@@ -1,0 +1,663 @@
+{
+  "verdict": "PASS: bounded technical preparation only; real backup execution remains root-only",
+  "audit_identity": "/root/audit_twentyfirst_backup_candidate",
+  "started_utc": "2026-10-31T19:52:17.700397+00:00",
+  "finished_utc": "2026-10-31T19:52:20.924862+00:00",
+  "fixed_target": "9535519f4662a8b0ed9fc13d52676fdba4ee27c0",
+  "fixed_tree": "c07c9db12976d9fb1e5527257589effef9e70cff",
+  "draft_paths": 1587,
+  "source_paragraphs_from_pinned_index_not_body_reaudit": 92846,
+  "m5_produced": 10,
+  "m5_not_completed": true,
+  "m6_all_not_started": true,
+  "prep_locks_recomputed": [
+    {
+      "path": "AUDIT-ALLOWLIST-PROPOSAL.json",
+      "bytes": 1397,
+      "sha256": "a816d5fee6f8d0518753da8009bddf7b5948992274f3739ae14638ce9ae4c496"
+    },
+    {
+      "path": "CHECK-bindings-and-scope-20261031-1942.json",
+      "bytes": 15577,
+      "sha256": "2d04db7a51541c73fce256e2861e0b52f015b4e348fc6d0ece5c0fedc422c2bd"
+    },
+    {
+      "path": "DIFF-vs-twentieth.patch",
+      "bytes": 33434,
+      "sha256": "e65f905d26207c1274e842faca376cbc40b481f85ce2029a4da816766d33e183"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14223,
+      "sha256": "0065ee2abd5f53a917ce6e2ee228a5de6a661e08432292fc3aa693fd073a6dfc"
+    },
+    {
+      "path": "ROOT-ALLOWLIST.json",
+      "bytes": 2841,
+      "sha256": "3df192588517a120d5b0cc6101f98960d4e0c4a5ca0d5134c5cbb6d00d760495"
+    },
+    {
+      "path": "ROOT-EXECUTION-BOUNDARY.json",
+      "bytes": 4505,
+      "sha256": "201501237826f8c4ba25ba80a2c0b8c8ea525d4f985b0bceb3d9c4f56d58f925"
+    },
+    {
+      "path": "SOURCE-DELTA-CHECK.json",
+      "bytes": 2231,
+      "sha256": "97e0696f1c98316b8d4f80cb24c28e314bde32a2b19a6585463a992525d12ddb"
+    },
+    {
+      "path": "SOURCE-PROVENANCE.json",
+      "bytes": 4822,
+      "sha256": "5ee75da21a1cd625b9c8d5d4c80f02268bebcc01241fdcdda3118a7901fd59d6"
+    },
+    {
+      "path": "archive_transport.py",
+      "bytes": 9520,
+      "sha256": "8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332"
+    },
+    {
+      "path": "audit_wip_input_preservation.py",
+      "bytes": 4146,
+      "sha256": "43859f78d83a7273af48f3682af4cfa4fadb53f128c55925855a18d1e9708946"
+    },
+    {
+      "path": "build_m5_cumulative_twentyfirst_20261031.py",
+      "bytes": 3544,
+      "sha256": "78b52e448933420b26e552cbbceff07f69b21066e9a7ae7a7f70ac6c857c242a"
+    },
+    {
+      "path": "check_bindings_and_scope.py",
+      "bytes": 10025,
+      "sha256": "98c83f74aa0f555dc60ca52c9ccbcf38379479bcc3e7b556509d98bf36b6bb92"
+    },
+    {
+      "path": "consolidate_m5_wip_twentyfirst_20261031.py",
+      "bytes": 15595,
+      "sha256": "dd4f4c41b662040068069e4aab64a99ac97af86888904f2198bc5e84e799c095"
+    },
+    {
+      "path": "inputs-twentieth-plus-eight.json",
+      "bytes": 3785,
+      "sha256": "3ef3ebc60a685d4ce9e0b6ef37dc661cbdca8473a7a6e29c606626f8f3275fec"
+    },
+    {
+      "path": "snapshot_m5_wip_workspace_twentyfirst_candidate.py",
+      "bytes": 41510,
+      "sha256": "fd5418b1eb5fa6ffdd9daf538fe0cbbb9946cd3c2add7c711f43b0a7a78ff8bf"
+    },
+    {
+      "path": "synthetic-tests-20261031-1942/REPORT.json",
+      "bytes": 12701,
+      "sha256": "1ecbb1a432fdaad02147ad9f5c907289d608fa2647c13383ff48eb2e35358e26"
+    },
+    {
+      "path": "test_candidates.py",
+      "bytes": 26965,
+      "sha256": "b50a6c0c18d113c9d8d3a41cfd5bc76716024c534e66252475842bddf5399a66"
+    },
+    {
+      "path": "verify-cumulative-twentyfirst-20261031.py",
+      "bytes": 8108,
+      "sha256": "13a41e2ef352c5b33b076f22f155d6e3ce1722295fc6958a95a93525061f4cdb"
+    },
+    {
+      "path": "verify_consolidated_wip_twentyfirst_20261031.py",
+      "bytes": 5019,
+      "sha256": "f2270f24a9115e4d60385ee44eb120bcbd4a6f5e0c54223e87fb4b5315f7759e"
+    }
+  ],
+  "runtime_whole_source_comparisons": [
+    {
+      "old": {
+        "path": "[historical staging path omitted]",
+        "bytes": 3534,
+        "sha256": "04cebbd10a8d30a3b6d6840752c8ce0fe028f3913be974941c35ef860bbf51b7"
+      },
+      "new": {
+        "path": "[historical staging path omitted]",
+        "bytes": 3544,
+        "sha256": "78b52e448933420b26e552cbbceff07f69b21066e9a7ae7a7f70ac6c857c242a"
+      },
+      "whole_source_round_labels_only": true
+    },
+    {
+      "old": {
+        "path": "[historical staging path omitted]",
+        "bytes": 15571,
+        "sha256": "5821cf9cf5a3bbd11babb535355d7dea9a1f71caf386f227a95c938e4776ab85"
+      },
+      "new": {
+        "path": "[historical staging path omitted]",
+        "bytes": 15595,
+        "sha256": "dd4f4c41b662040068069e4aab64a99ac97af86888904f2198bc5e84e799c095"
+      },
+      "whole_source_round_labels_only": true
+    },
+    {
+      "old": {
+        "path": "[historical staging path omitted]",
+        "bytes": 8106,
+        "sha256": "b2d93146a946a0b16ac02931b75f6673085e3ba91028f387b9131f20bb858318"
+      },
+      "new": {
+        "path": "[historical staging path omitted]",
+        "bytes": 8108,
+        "sha256": "13a41e2ef352c5b33b076f22f155d6e3ce1722295fc6958a95a93525061f4cdb"
+      },
+      "whole_source_round_labels_only": true
+    },
+    {
+      "old": {
+        "path": "[historical staging path omitted]",
+        "bytes": 5015,
+        "sha256": "33466c2e6d90b4b4ab0a4f34d75adac76b2aa3812eb168f0cb336f525684d2f6"
+      },
+      "new": {
+        "path": "[historical staging path omitted]",
+        "bytes": 5019,
+        "sha256": "f2270f24a9115e4d60385ee44eb120bcbd4a6f5e0c54223e87fb4b5315f7759e"
+      },
+      "whole_source_round_labels_only": true
+    }
+  ],
+  "transport_and_old_byte_auditor_identical_to_twentieth": true,
+  "tests_only_round_labels_and_prior_source_bindings_changed": true,
+  "complete_diff_reproduced_byte_for_byte": true,
+  "metadata_checker_reviewed_as_metadata_only_not_runtime": true,
+  "exact_prep_allowlist": {
+    "recovery-evidence/twentyfirst-backup-prep/README.md": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/SHA256SUMS.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/SOURCE-PROVENANCE.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/SOURCE-DELTA-CHECK.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/DIFF-vs-twentieth.patch": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/inputs-twentieth-plus-eight.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/CHECK-bindings-and-scope-20261031-1942.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/check_bindings_and_scope.py": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/test_candidates.py": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/synthetic-tests-20261031-1942/REPORT.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-prep/AUDIT-ALLOWLIST-PROPOSAL.json": "[historical staging path omitted]"
+  },
+  "exact_runtime_source_names": [
+    "consolidate_m5_wip_twentyfirst_20261031.py",
+    "verify_consolidated_wip_twentyfirst_20261031.py",
+    "build_m5_cumulative_twentyfirst_20261031.py",
+    "verify-cumulative-twentyfirst-20261031.py",
+    "archive_transport.py",
+    "snapshot_m5_wip_workspace_twentyfirst_candidate.py",
+    "audit_wip_input_preservation.py"
+  ],
+  "exact_six_audit_allowlist": {
+    "recovery-evidence/twentyfirst-backup-audit/AUDIT.md": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-audit/INDEPENDENT-RESULTS.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-audit/INDEPENDENT-SYNTHETIC-REPORT.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-audit/independent_audit.py": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-audit/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
+    "recovery-evidence/twentyfirst-backup-audit/AUDIT-SHA256SUMS.json": "[historical staging path omitted]"
+  },
+  "exact_five_note_audit_later_additions": {
+    "recovery-evidence/note-assembly-audit-1588-1595/AUDIT.md": "[historical staging path omitted]",
+    "recovery-evidence/note-assembly-audit-1588-1595/audit.py": "[historical staging path omitted]",
+    "recovery-evidence/note-assembly-audit-1588-1595/audit-results.json": "[historical staging path omitted]",
+    "recovery-evidence/note-assembly-audit-1588-1595/input-manifest.json": "[historical staging path omitted]",
+    "recovery-evidence/note-assembly-audit-1588-1595/legacy-checker-268D801F.py": "[historical staging path omitted]"
+  },
+  "note_assembly_audit_current_locks": {
+    "retained_files": [
+      {
+        "path": "[historical staging path omitted]",
+        "bytes": 3954,
+        "sha256": "b04c91afb8eaac2da6e5c6196dc4afeb50947fa3260dc1008b512c97bf96fdf9"
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "bytes": 17650,
+        "sha256": "69f3d4f0f071f61d8500b4c8e8717c22fd38f6c0ae15371dd7ecceed7390c873"
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "bytes": 7976,
+        "sha256": "bc7cf6f095640e1cd4b18055b7e2ab6fd61914a993054ea10edbe1821770b9d3"
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "bytes": 10503,
+        "sha256": "51a6ba8562fcb9029a2ca663d614335715fcda2af64015afea67104119ebcf53"
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "bytes": 2452,
+        "sha256": "268d801f26dee5947f8c50e8a9dc612badbb66ff70c80a98411489691901ba87"
+      }
+    ],
+    "current_49_input_size_hash_mtime_locks_match": true,
+    "existing_218_tests_not_repeated": true,
+    "technical_evidence_not_literary_acceptance": true
+  },
+  "snapshot_reference_sha256": "fd5418b1eb5fa6ffdd9daf538fe0cbbb9946cd3c2add7c711f43b0a7a78ff8bf",
+  "actual_snapshot_sha256_at_observation": "c9fdc255c7d64d2a9383964463210ecae1e96bee7500ad5d5eca8e4407c8c9f1",
+  "actual_snapshot_bytes": 41858,
+  "snapshot_reference_scope_and_all_function_AST_preserved": true,
+  "actual_current_RECOVERY_DIRS": {
+    "recovery-candidates/workspace/review-1594-mother": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 0
+    },
+    "recovery-candidates/workspace/review-1589-guixu": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 0
+    },
+    "recovery-candidates/workspace/review-1597-1598-surfaces": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 0
+    },
+    "recovery-candidates/workspace/v10-1596-1603-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 48
+    },
+    "recovery-candidates/workspace/review-1583-1584-earth-god": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 3
+    },
+    "recovery-candidates/workspace/v10-1588-1595-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 100
+    },
+    "recovery-candidates/workspace/review-1580-source-surfaces": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 2
+    },
+    "recovery-candidates/workspace/v10-1580-1587-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 103
+    },
+    "recovery-candidates/workspace/review-1568-xuan-paper": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 4
+    },
+    "recovery-candidates/workspace/v10-1572-1579-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 70
+    },
+    "recovery-candidates/workspace/v10-1564-1571-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 116
+    },
+    "recovery-candidates/workspace/v10-1556-1563-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 101
+    },
+    "recovery-candidates/workspace/v10-1548-1555-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 68
+    },
+    "recovery-candidates/workspace/v10-1540-1547-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 100
+    },
+    "recovery-candidates/workspace/v10-1516-1523-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 64
+    },
+    "recovery-candidates/workspace/v10-1524-1531-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 96
+    },
+    "recovery-candidates/workspace/v10-1532-1539-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 82
+    },
+    "recovery-candidates/workspace/v10-1508-1515-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 74
+    },
+    "recovery-candidates/workspace/v10-1500-1507-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 119
+    },
+    "recovery-candidates/workspace/v10-1492-1499-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 65
+    },
+    "recovery-candidates/tmp/review-1470-1475-C": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 104
+    },
+    "recovery-candidates/workspace/v10-1484-1491-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 120
+    },
+    "recovery-candidates/workspace/v10-1476-1483-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 101
+    },
+    "recovery-candidates/workspace/v10-1468-1475-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 58
+    },
+    "recovery-candidates/tmp/resume-1459-1467": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 133
+    },
+    "recovery-candidates/workspace/v09-1451-1458-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 41
+    },
+    "recovery-candidates/workspace/v09-1443-1450-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 64
+    },
+    "recovery-candidates/tmp/adjudicate-1416-1420": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 131
+    },
+    "recovery-candidates/tmp/review-1416-1420": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 35
+    },
+    "recovery-candidates/workspace/v09-1435-1442-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 51
+    },
+    "recovery-candidates/tmp/adjudicate-1401-1402": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 37
+    },
+    "recovery-candidates/tmp/review-1401-1402": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 2
+    },
+    "recovery-candidates/workspace/v09-1427-1434-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 29
+    },
+    "recovery-candidates/tmp/resume-1419-1426": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 67
+    },
+    "recovery-candidates/tmp/resume-1411-1418": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 156
+    },
+    "recovery-candidates/workspace/v09-1403-1410-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 49
+    },
+    "recovery-candidates/workspace/v09-1395-1402-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 48
+    },
+    "recovery-candidates/tmp/resume-1387-1394": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 111
+    },
+    "recovery-candidates/tmp/resume-1379-1386": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 70
+    },
+    "recovery-candidates/workspace/v09-1371-1378-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 37
+    },
+    "recovery-candidates/tmp/resume-1363-1370": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 116
+    },
+    "recovery-candidates/workspace/v09-1355-1362-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 30
+    },
+    "recovery-candidates/tmp/resume-1347-1354": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 40
+    },
+    "recovery-candidates/tmp/v09-pending-C": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 154
+    },
+    "recovery-candidates/workspace/v09-1339-1346-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 70
+    },
+    "recovery-candidates/tmp/resume-1307-1314": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 13
+    },
+    "recovery-candidates/tmp/resume-1331-1338": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 42
+    },
+    "recovery-candidates/tmp/v09-pending-A": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 214
+    },
+    "recovery-candidates/workspace/v09-resume-1315-1322": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 6
+    },
+    "recovery-candidates/workspace/v09-1323-1330-resumed": {
+      "path": "[historical staging path omitted]",
+      "observed_regular_files_selected": 26
+    }
+  },
+  "actual_current_RECOVERY_FILES_count": 149,
+  "actual_existing_additions": {},
+  "selected_paths_at_bounded_non_atomic_observation": 9196,
+  "inherited_cache_scope_preserved_not_filtered": {
+    "v06-458-643-package-candidate/__pycache__/preview_v06_m5_inputs.cpython-312.pyc": "[historical staging path omitted]",
+    "recovery-candidates/workspace/v10-1588-1595-resumed/__pycache__/check_locked_carriers.cpython-312.pyc": "[historical staging path omitted]",
+    "recovery-candidates/workspace/v10-1588-1595-resumed/__pycache__/note_input_validation.cpython-312.pyc": "[historical staging path omitted]"
+  },
+  "no_new_prep_audit_fixture_directory_scans": true,
+  "inputs_config_sha256": "3ef3ebc60a685d4ce9e0b6ef37dc661cbdca8473a7a6e29c606626f8f3275fec",
+  "nine_actual_local_whole_archive_bindings": [
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-e27490dce71e50e801",
+      "sha256": "cc7a3b29f0a982ff1cf8f360ecfa1e807c201187ac8ffa55df5b3e3f9acd6970",
+      "bytes": 48974170,
+      "drive_locator_kind": "archive-transport-manifest-v1",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 9836,
+      "formal_base": "0fdbb0c82a7f622552332a055c4671284b98a456",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-b01d6c45a36da02498",
+      "sha256": "82c67ea3d67a877c5fc79d57a6dba351b99a1ef93003900d6ff95436099ead5a",
+      "bytes": 564216,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 92,
+      "formal_base": "5fe02dbac84cc32a00286d83d8eb146d9eec5b95",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-6f131b343f0d3b85c2",
+      "sha256": "6d723ec20aa5e9c3367ff2ed25865396d41cb93166e45b200f5208589f892a74",
+      "bytes": 240237,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 46,
+      "formal_base": "43d5ce8a6735edae86471170010fe5794b7d1417",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-8e93b475876e936556",
+      "sha256": "09498c426f61729544e7a2c13f4162ba76718a7f6d7c51478789e498a75ae570",
+      "bytes": 399132,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 67,
+      "formal_base": "8d97240c8f2067a438f1a427f9c4b1fdbf0ae6ba",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-2e36dd6607c7335da7",
+      "sha256": "217301d2386db976c478af023a37ffc18bda1e884f0bf972f0d4e8ab0b2fe453",
+      "bytes": 397762,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 85,
+      "formal_base": "9ecdfc10b608de0e85d11e9363fa46661691e6bc",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-b5ee2d7e6e7ac70bc8",
+      "sha256": "84acac0c9dac4eb784fa3d8daaea253c076b7783fae555c0db1824d2e5b8caff",
+      "bytes": 558340,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 100,
+      "formal_base": "a26b5bd78db198457c6caa51c44d248d5b10b74d",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-44eba96c7f0337b959",
+      "sha256": "3f4dcdf43060fdc7a4f29c854ac5a1ed8a156b5835b9f91831c384db180fcfa6",
+      "bytes": 554522,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 91,
+      "formal_base": "35cf6aba863d66d945cff47e935da950dcd92ff5",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-fc92145ef06026f036",
+      "sha256": "5a966f30804ed6e7bc5cb85ed612c62bd7e6b25f1d0ac7048b80439a4979428b",
+      "bytes": 477405,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 96,
+      "formal_base": "3a347b13e92caddcc6548534c14d8bf57549595a",
+      "ordered_parent_and_receipt_bindings_match": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "drive_id": "private-drive-38d02fcf58de96bcc6",
+      "sha256": "3070128c70ef00ace286f87fdff85d3e451b095296a7e788374d75dc7b82c1a1",
+      "bytes": 529599,
+      "drive_locator_kind": "tar-gz",
+      "whole_local_archive_size_and_sha_rehashed": true,
+      "manifest_data_members": 132,
+      "formal_base": "9535519f4662a8b0ed9fc13d52676fdba4ee27c0",
+      "ordered_parent_and_receipt_bindings_match": true
+    }
+  ],
+  "ordered_formal_lineage": [
+    "0fdbb0c82a7f622552332a055c4671284b98a456",
+    "5fe02dbac84cc32a00286d83d8eb146d9eec5b95",
+    "43d5ce8a6735edae86471170010fe5794b7d1417",
+    "8d97240c8f2067a438f1a427f9c4b1fdbf0ae6ba",
+    "9ecdfc10b608de0e85d11e9363fa46661691e6bc",
+    "a26b5bd78db198457c6caa51c44d248d5b10b74d",
+    "35cf6aba863d66d945cff47e935da950dcd92ff5",
+    "3a347b13e92caddcc6548534c14d8bf57549595a",
+    "9535519f4662a8b0ed9fc13d52676fdba4ee27c0"
+  ],
+  "completed_transport_manifest": {
+    "path": "[historical staging path omitted]",
+    "bytes": 1903,
+    "sha256": "335666f472f781590f4d8ad9f696cb6a1297d9be3b76002d672ca3f44f1bb563"
+  },
+  "logical_manifest_ID_not_any_part_ID": true,
+  "input_preservation_metadata_plan": {
+    "old_member_instances": 10545,
+    "old_paths": 10474,
+    "distinct_path_hash_versions": 10545,
+    "prior_destinations": 71,
+    "collisions": 0,
+    "exact_historical_git_refs": 90,
+    "not_a_post_build_byte_preservation_audit": true
+  },
+  "independent_synthetic_cases_passed": 36,
+  "contracts": {
+    "original_full_plus_single_new_cumulative_in_empty_isolated_bare": true,
+    "original_full_and_LFS_hashes_unchanged": true,
+    "pure_standalone_WIP_no_old_archive_reads": true,
+    "separate_all_old_byte_version_audit_required": true,
+    "historical_Git_commit_path_blob_size_SHA_not_rewritten_to_TARGET": true,
+    "ge_32MiB_ordered_16MiB_parts_and_whole_reconstruction": true,
+    "stable_reads_terminal_additions_and_explicit_uncaptured_changes_not_global_atomicity": true
+  },
+  "limits": [
+    "No actual twentyfirst cumulative/WIP build, restore, deployment, upload, remote raw audit, or default switch performed",
+    "Whole local old archive locks and metadata rechecked; old payloads/original full/LFS not reaudited here; root must execute post-build independent old-byte audit and actual isolated recoveries",
+    "Remote statements are root-provided previously verified evidence, not independent remote proof",
+    "No project/index/ref/commit/actual snapshot/old audit edit, permission change, deletion, helper spawning, desktop awakening, M6/M7, or literary acceptance",
+    "Fixtures retained separately outside six-file audit deliverable; only exact reviewed additions may enter actual snapshot, preserving every inherited root/file"
+  ],
+  "snapshot_evolution_since_twentieth": {
+    "previous_reference": {
+      "path": "[historical staging path omitted]",
+      "bytes": 36324,
+      "sha256": "fc4143c3519e5600ae9a4d9af136cba963f9563a7ecb193a8340fbad29b8bcbe"
+    },
+    "new_reference": {
+      "path": "[historical staging path omitted]",
+      "bytes": 41510,
+      "sha256": "fd5418b1eb5fa6ffdd9daf538fe0cbbb9946cd3c2add7c711f43b0a7a78ff8bf"
+    },
+    "all_functions_and_all_non_scope_default_top_level_AST_unchanged": true,
+    "allowed_assignment_names_only": [
+      "NEW_BASE",
+      "NEW_BASE_ID",
+      "NEW_BASE_SHA",
+      "RECOVERY_DIRS",
+      "RECOVERY_FILES"
+    ],
+    "all_old_roots_and_files_preserved": true,
+    "new_exact_roots": {
+      "recovery-candidates/workspace/v10-1596-1603-resumed": "[historical staging path omitted]",
+      "recovery-candidates/workspace/review-1583-1584-earth-god": "[historical staging path omitted]",
+      "recovery-candidates/workspace/v10-1588-1595-resumed": "[historical staging path omitted]",
+      "recovery-candidates/workspace/review-1580-source-surfaces": "[historical staging path omitted]",
+      "recovery-candidates/workspace/v10-1580-1587-resumed": "[historical staging path omitted]",
+      "recovery-candidates/workspace/review-1568-xuan-paper": "[historical staging path omitted]",
+      "recovery-candidates/workspace/v10-1572-1579-resumed": "[historical staging path omitted]"
+    },
+    "new_exact_files": {
+      "recovery-evidence/twentieth-actual/WIP-consolidation-twentieth-summary-20261031-165900.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-actual/WIP-consolidation-twentieth-remote-summary-20261031-165900.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-actual/VERIFY-cumulative-twentieth-20261031-165900.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-actual/VERIFY-wip-consolidated-twentieth-20261031-165900.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-actual/AUDIT-wip-old-byte-preservation-twentieth-20261031-165900.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-actual/VERIFY-wip-remote-twentieth-20261031-165900.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-actual/RESTORE-twentieth-0fdbb0c8-20261031.md": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/README.md": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/SHA256SUMS.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/SOURCE-PROVENANCE.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/SOURCE-DELTA-CHECK.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/DIFF-vs-nineteenth.patch": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/inputs-nineteenth-plus-eight.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/CHECK-bindings-and-scope-20261031-1651.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/check_bindings_and_scope.py": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/test_candidates.py": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/synthetic-tests-20261031-1648/REPORT.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-prep/AUDIT-ALLOWLIST-PROPOSAL.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-audit/AUDIT.md": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-audit/INDEPENDENT-RESULTS.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-audit/INDEPENDENT-SYNTHETIC-REPORT.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-audit/independent_audit.py": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-audit/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
+      "recovery-evidence/twentieth-backup-audit/AUDIT-SHA256SUMS.json": "[historical staging path omitted]"
+    },
+    "new_defaults_match_twentieth_authority": true
+  },
+  "later_root_reviewed_exact_RECOVERY_DIRS_additions": {
+    "recovery-candidates/workspace/review-1589-guixu": "[historical staging path omitted]",
+    "recovery-candidates/workspace/review-1597-1598-surfaces": "[historical staging path omitted]",
+    "recovery-candidates/workspace/review-1594-mother": "[historical staging path omitted]"
+  }
+}

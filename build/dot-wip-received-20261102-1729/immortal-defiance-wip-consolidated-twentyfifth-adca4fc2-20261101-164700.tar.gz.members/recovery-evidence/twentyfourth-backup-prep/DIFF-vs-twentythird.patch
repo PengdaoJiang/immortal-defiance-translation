@@ -1,0 +1,371 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -3,15 +3,15 @@
+ B=Path('[historical staging path omitted]')
+ R=B.parent/'immortal-defiance-translation'
+ BASE='e237f01bb8ce60911514b29dbae5487f9e495177'
+-parser=argparse.ArgumentParser(description='Build one twentythird cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
++parser=argparse.ArgumentParser(description='Build one twentyfourth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;B=args.output_dir
+ assert B.is_dir() and not B.is_symlink() and B.resolve().is_relative_to(R.parent) and not B.resolve().is_relative_to(R)
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-DEST=B/f'immortal-defiance-cumulative-e237f01b-twentythird-{args.stamp}.bundle'
+-REPORT=B/f'BUILD-cumulative-twentythird-{args.stamp}.json'
+-LOG=B/f'BUILD-cumulative-twentythird-{args.stamp}.log'
+-assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing twentythird output'
++DEST=B/f'immortal-defiance-cumulative-e237f01b-twentyfourth-{args.stamp}.bundle'
++REPORT=B/f'BUILD-cumulative-twentyfourth-{args.stamp}.json'
++LOG=B/f'BUILD-cumulative-twentyfourth-{args.stamp}.log'
++assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing twentyfourth output'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+ ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def git(*args):return subprocess.check_output(['git','-C',str(R),*args],env=ENV,stderr=subprocess.PIPE)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,15 +8,15 @@
+ def safe(s):
+  p=PurePosixPath(s);assert not p.is_absolute() and all(x not in ('','.','..') for x in s.split('/')) and '\\' not in s,s
+  return s
+-parser=argparse.ArgumentParser(description='Twentythird one-shot WIP consolidation using only the previous verified standalone base plus its eight actual post22 deltas; never retired chains.')
++parser=argparse.ArgumentParser(description='Twentyfourth one-shot WIP consolidation using only the previous verified standalone base plus its eight actual post23 deltas; never retired chains.')
+ parser.add_argument('--inputs-json',type=Path,required=True);parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True,help='Root-chosen YYYYMMDD-HHMMSS output label, not an inferred formal boundary');parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--snapshot-sha256',required=True,help='Exact root-frozen current snapshot tool hash; scope remains entirely its existing selected_files/stable_read');args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;OUT=args.output_dir
+ assert OUT.is_dir() and not OUT.is_symlink() and OUT.resolve().is_relative_to(WORKSPACE) and not OUT.resolve().is_relative_to(REPO),'Output must be an existing explicit workspace backup directory outside canonical repo'
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ source_dir=Path(__file__).resolve().parent
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-SUMMARY=OUT/f'WIP-consolidation-twentythird-summary-{args.stamp}.json'
+-assert not SUMMARY.exists(),'Refusing existing twentythird summary; never overwrite older round or candidate'
++SUMMARY=OUT/f'WIP-consolidation-twentyfourth-summary-{args.stamp}.json'
++assert not SUMMARY.exists(),'Refusing existing twentyfourth summary; never overwrite older round or candidate'
+ started=now();assert git('rev-parse','HEAD').decode().strip()==TARGET
+ assert git('rev-parse',TARGET+'^{tree}').decode().strip()==TREE
+ input_config=json.loads(args.inputs_json.read_bytes());assert input_config['schema']=='immortal-defiance-consolidation-inputs-v1'
+@@ -50,9 +50,9 @@
+ # Finite one-shot utility-source additions only. Existing scope and stable-read
+ # implementations are unchanged; these exact files are declared to their existing
+ # RECOVERY_FILES allowlist, not scanned through a broader backup/temp directory.
+-BACKUP_SOURCE_NAMES=('consolidate_m5_wip_twentythird_20261101.py', 'verify_consolidated_wip_twentythird_20261101.py', 'build_m5_cumulative_twentythird_20261101.py', 'verify-cumulative-twentythird-20261101.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_twentythird_candidate.py', 'audit_wip_input_preservation.py')
++BACKUP_SOURCE_NAMES=('consolidate_m5_wip_twentyfourth_20261101.py', 'verify_consolidated_wip_twentyfourth_20261101.py', 'build_m5_cumulative_twentyfourth_20261101.py', 'verify-cumulative-twentyfourth-20261101.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_twentyfourth_candidate.py', 'audit_wip_input_preservation.py')
+ backup_source_files={'tools/backup/'+name:source_dir/name for name in BACKUP_SOURCE_NAMES}
+-assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact twentythird utility sources before capture'
++assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact twentyfourth utility sources before capture'
+ snapshot.RECOVERY_FILES.update(backup_source_files)
+ scanned_dirs=[];unstable=[];gone=[];captured_stats={};live_paths={};excluded=[]
+ def snapstat(st):return {'device':st.st_dev,'inode':st.st_ino,'mode':st.st_mode,'bytes':st.st_size,'mtime_ns':st.st_mtime_ns,'ctime_ns':st.st_ctime_ns}
+@@ -125,9 +125,9 @@
+ for name,e in sorted(latest.items()):files.append({'path':name,'bytes':len(e['bytes']),'sha256':e['sha256'],'provenance':e['origin']})
+ meta={'schema_version':1,'scope_and_stable_read_tool':{'path':str(snapshot_path),'sha256':snapshot_sha,'uses_current_selected_files_and_stable_read':True,'exact_one_shot_backup_source_additions':{k:str(v) for k,v in backup_source_files.items()}},'state':'Self-contained consolidated WIP/candidates, not formal delivery or literary acceptance. Unpack ONLY into a separate scratch directory. Never overlay an active formal repo automatically.','formal_base':TARGET,'formal_tree':TREE,'required_wip_base':None,'required_wip_deltas':[],'created_utc':now(),'collection_started_utc':started,'file_capture_started_utc':enumeration_start,'file_capture_finished_utc':ended,'terminal_inventory_utc':last_inventory_utc,'per_file_capture_not_atomic_global_instant':True,'restoration':'Restore original e237 complete Git baseline (its 17 binary transport parts plus historical LFS archive) and the single new cumulative bundle. Extract this tar into a separate scratch directory; verify every files[] member SHA/bytes. Main candidate paths retain their workspace-relative names; repo-wip/ is later uncommitted material, not part of formal_base; prior-wip/ preserves older different bytes at the same candidate path; tools/ holds only project-specific temporary tools. Read actual role scopes and frozen judgments, do not treat candidates as accepted. No earlier WIP tar is required.','input_archives':inputs,'scanned_project_directories':scanned_dirs,'initial_live_file_count':len(initial),'added_in_terminal_inventory':len(added),'preserved_prior_same_path_versions':len(prior),'files':files,'necessary_git_inputs':gitrefs,'unstable_not_included':unstable,'vanished_or_deleted':gone,'changed_after_capture_newer_bytes_not_included':after,'excluded_unrelated_paths':excluded,'explicit_exclusions':'No home directories, credentials, .aws/.codex/.orbit-os configuration, unrelated downloads, original .git, whole repo clone or build tree. No suffix/source-name/1MB filtering within selected candidate and preparation directories. Selected source excerpts are retained when they are unique input files; full canonical source/norms are exact target Git references, not duplicated as an engineering tree.','legacy_reference_limit':'Frozen literary/provenance bytes are unchanged. This transport does not regenerate retired build paths or recursively re-adjudicate old embedded references; their supplied Git history and existing exact readers remain available.'}
+ assert git('rev-parse','HEAD').decode().strip()==TARGET,'HEAD changed during capture; do not label WIP with old target'
+-raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-twentythird-{TARGET[:8]}-{stamp}.tar.gz'
+-assert not dest.exists(),'Refusing existing twentythird archive'
+-manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing twentythird manifest'
++raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-twentyfourth-{TARGET[:8]}-{stamp}.tar.gz'
++assert not dest.exists(),'Refusing existing twentyfourth archive'
++manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing twentyfourth manifest'
+ with tarfile.open(dest,'w:gz',compresslevel=6) as t:
+  for name,e in sorted(latest.items()):
+   ti=tarfile.TarInfo(name);ti.size=len(e['bytes']);ti.mode=0o600;t.addfile(ti,io.BytesIO(e['bytes']))
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,7 +8,7 @@
+ REPORT=args.report;WORKSPACE=Path('[historical staging path omitted]');CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ assert DEST.is_absolute() and DEST.resolve().is_relative_to(WORKSPACE) and not DEST.resolve().is_relative_to(CANONICAL),'Restore destination must be a NEW workspace path outside canonical repo'
+ assert REPORT.is_absolute() and REPORT.parent.is_dir() and REPORT.resolve().is_relative_to(WORKSPACE) and not REPORT.resolve().is_relative_to(CANONICAL)
+-assert not REPORT.exists(),'Refusing existing twentythird verification report'
++assert not REPORT.exists(),'Refusing existing twentyfourth verification report'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_OPTIONAL_LOCKS='0')
+ def git(*args):return subprocess.check_output(['git',*map(str,args)],env=ENV,stderr=subprocess.PIPE)
+ def g(*args):return git('-C',DEST,*args)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,12 +1,12 @@
+ from pathlib import Path,PurePosixPath
+ import tarfile,hashlib,json,os,subprocess,io,datetime,re,argparse
+ B=Path('[historical staging path omitted]')
+-parser=argparse.ArgumentParser(description='Independently expand twentythird standalone WIP and its exact historical Git references; no retired WIP archive is read.')
++parser=argparse.ArgumentParser(description='Independently expand twentyfourth standalone WIP and its exact historical Git references; no retired WIP archive is read.')
+ parser.add_argument('--summary',type=Path,required=True);parser.add_argument('--dest',type=Path,required=True);parser.add_argument('--git-dir',type=Path,required=True);parser.add_argument('--report',type=Path,required=True);args=parser.parse_args()
+ summary=json.loads(args.summary.read_bytes());archive=Path(summary['path']);TARGET=summary['formal_base'];DEST=args.dest;GIT=args.git_dir;REPORT=args.report
+ WORKSPACE=B.parent;CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ for p in (DEST,GIT,REPORT):assert p.is_absolute() and p.resolve().is_relative_to(WORKSPACE) and not p.resolve().is_relative_to(CANONICAL)
+-assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing twentythird report';assert not DEST.exists();DEST.mkdir()
++assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing twentyfourth report';assert not DEST.exists();DEST.mkdir()
+ 
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ raw=archive.read_bytes();assert sha(raw)==summary['sha256'] and len(raw)==summary['bytes'];data_index={};orig_index={}
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,9 +8,9 @@
+ import argparse, ast, datetime, hashlib, importlib.util, json, os, re, subprocess, sys, tarfile
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent;WORKSPACE=HERE.parent;REPO=WORKSPACE/'immortal-defiance-translation';B=WORKSPACE/'backups'
+-CONFIG_SHA256='5c0b127f2f11ceb0d8e8b6f6297c6465cf01fc4373f53fafa81bb8cadfe546b6'
+-COMPLETED_SHA256='0e827a114f8f9cbad770bef4bb2c1698cdb264d3febb3565f50532c2fd79e0d4';COMPLETED_BYTES=2192
+-REFERENCE_SHA256='aca45c56440ab7606d2f67aa88c51603351edd2bf532b9e4868facfe3c75c980';REFERENCE_BYTES=71873
++PENDING_CONFIG_SHA256='ff3a498c750af19ec045377e11fcb47c04000575b37e10218e10f53601fa8b2e'
++COMPLETED_SHA256='bc385097146c7302b0c236bc3557322345d7854576dd1b13ee6c4db7da7e5e6e';COMPLETED_BYTES=2241
++REFERENCE_SHA256='6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43';REFERENCE_BYTES=91590
+ SCOPE_CORRECTIONS=[]
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def sha(b):return hashlib.sha256(b).hexdigest()
+@@ -51,12 +51,23 @@
+  for name,typ in (('target',str),('tree',str),('drafts',int),('paragraphs',int),('produced',int)):p.add_argument('--'+name,type=typ)
+  args=p.parse_args();assert args.report.is_absolute() and args.report.parent==HERE and not args.report.exists()
+  formal=[args.target,args.tree,args.drafts,args.paragraphs,args.produced];assert all(v is None for v in formal) or all(v is not None for v in formal),'Supply all five explicit fixed-boundary arguments or none'
++ boundary_path=HERE/'ROOT-EXECUTION-BOUNDARY.json'
++ if not boundary_path.exists():boundary_path=HERE/'ROOT-EXECUTION-BOUNDARY.pending.json'
++ boundary=json.loads(boundary_path.read_bytes());receipts=[]
+  if args.target:
++  assert boundary['state']=='ROOT_CONFIRMED_FIXED_EXECUTION_BOUNDARY' and all(boundary[k]==getattr(args,k) for k in ('target','tree','drafts','paragraphs','produced')),'Root must create exact fixed-boundary file before formal execution preflight'
++ if args.target:
++  assert re.fullmatch('[0-9a-f]{64}',boundary['input_config_sha256']) and re.fullmatch('[0-9a-f]{64}',boundary['runtime_snapshot_sha256'])
++  assert re.fullmatch('[0-9a-f]{40}',boundary['last_backed_up_head'])
+   assert re.fullmatch('[0-9a-f]{40}',args.target) and re.fullmatch('[0-9a-f]{40}',args.tree)
+   assert git('rev-parse','HEAD').decode().strip()==args.target and git('rev-parse',args.target+'^{tree}').decode().strip()==args.tree
+-  assert args.target!='50e4664a9be0875b6e35410fdc947b28b1f26528','Last backed-up HEAD is not new safe-delivery target'
+-  git('merge-base','--is-ancestor','50e4664a9be0875b6e35410fdc947b28b1f26528',args.target)
+- config=HERE/'inputs-twentysecond-plus-eight.json';raw=config.read_bytes();assert sha(raw)==CONFIG_SHA256
++  assert args.target!=boundary['last_backed_up_head'],'Last backed-up HEAD is not new safe-delivery target'
++  git('merge-base','--is-ancestor',boundary['last_backed_up_head'],args.target)
++ config=HERE/'inputs-twentythird-plus-eight.json'
++ if not config.exists():
++  assert not args.target,'Final actual standalone23+eight inputs are required before formal execution'
++  config=HERE/'inputs-twentythird-known-six.pending.json'
++ raw=config.read_bytes();assert sha(raw)==(boundary['input_config_sha256'] if args.target else PENDING_CONFIG_SHA256)
+  data=json.loads(raw);assert data['schema']=='immortal-defiance-consolidation-inputs-v1';rows=data['archives'];assert len(rows)==9
+  completed=Path(rows[0]['path']+'.complete.transport.json');completed_raw=completed.read_bytes();assert len(completed_raw)==COMPLETED_BYTES and sha(completed_raw)==COMPLETED_SHA256
+  import archive_transport
+@@ -66,7 +77,7 @@
+  for ix,row in enumerate(rows):
+   path=Path(row['path']);assert path.is_file() and not path.is_symlink() and path.stat().st_size==row['bytes'] and file_sha(path)==row['sha256']
+   if ix==0:
+-   sidecar=B/(path.name.removesuffix('.tar.gz')+'-manifest.json');summary=json.loads((B/'WIP-consolidation-twentysecond-summary-20261101-064600.json').read_bytes());meta_raw=sidecar.read_bytes();assert sha(meta_raw)==summary['manifest_sha256'] and len(meta_raw)==summary['manifest_bytes'];meta=json.loads(meta_raw)
++   sidecar=B/(path.name.removesuffix('.tar.gz')+'-manifest.json');summary=json.loads((B/'WIP-consolidation-twentythird-summary-20261101-104600.json').read_bytes());meta_raw=sidecar.read_bytes();assert sha(meta_raw)==summary['manifest_sha256'] and len(meta_raw)==summary['manifest_bytes'];meta=json.loads(meta_raw)
+   else:
+    with tarfile.open(path,'r:gz') as t:meta=json.load(t.extractfile('RESTORE-WIP.json'))
+   assert meta.get('required_wip_base')==(None if ix==0 else rows[0]['drive_id']) and meta.get('required_wip_deltas')==[r['drive_id'] for r in rows[1:ix]]
+@@ -89,10 +100,12 @@
+    if h==latest[name]:continue
+    stamp=re.search(r'(2026\d{4}-\d{4})',origin['archive'])[1];dest='prior-wip/'+stamp+'/'+name
+    assert dest not in latest and dest not in prior,(dest,name,h);prior[dest]={'source_path':name,'sha256':h,'archive':origin['archive']}
+- snapshot=Path('[historical staging path omitted]');reference=HERE/'snapshot_m5_wip_workspace_twentythird_candidate.py';snapshot_raw=snapshot.read_bytes();reference_raw=reference.read_bytes();assert len(reference_raw)==REFERENCE_BYTES and sha(reference_raw)==REFERENCE_SHA256
+- # Both inherited 21 roots/files and the newest selected actual scope stay subsets.
++ snapshot=Path('[historical staging path omitted]');reference=HERE/'snapshot_m5_wip_workspace_twentyfourth_candidate.py';snapshot_raw=snapshot.read_bytes();reference_raw=reference.read_bytes();assert len(reference_raw)==REFERENCE_BYTES and sha(reference_raw)==REFERENCE_SHA256
++ if args.target:assert sha(snapshot_raw)==boundary['runtime_snapshot_sha256'],'Live collector differs from root-fixed exact execution hash'
++ # Every inherited21/22/23 selection and captured24 reference stays a subset.
+  verify_scope_subset(snapshot,WORKSPACE/'twentyfirst-backup-prep/snapshot_m5_wip_workspace_twentyfirst_candidate.py')
+  verify_scope_subset(snapshot,WORKSPACE/'twentysecond-backup-prep/snapshot_m5_wip_workspace_twentysecond_candidate.py')
++ verify_scope_subset(snapshot,WORKSPACE/'twenty-third-backup-prep/snapshot_m5_wip_workspace_twentythird_candidate.py')
+  module,refmodule=verify_scope_subset(snapshot,reference)
+  for correction in SCOPE_CORRECTIONS:
+   # Current standalone22 already captured the original corrected C.md bytes.
+@@ -108,11 +121,6 @@
+  allow=HERE/'ROOT-ALLOWLIST.json'
+  approved=json.loads(allow.read_bytes())['exact_RECOVERY_FILES_additions'] if allow.exists() else {}
+  assert all(approved.get(k)==v for k,v in prep_keys.items()),'Only reviewed exact prep additions; never add entire preparation/fixtures'
+- boundary_path=HERE/'ROOT-EXECUTION-BOUNDARY.json'
+- if not boundary_path.exists():boundary_path=HERE/'ROOT-EXECUTION-BOUNDARY.pending.json'
+- boundary=json.loads(boundary_path.read_bytes());receipts=[]
+- if args.target:
+-  assert boundary['state']=='ROOT_CONFIRMED_FIXED_EXECUTION_BOUNDARY' and all(boundary[k]==getattr(args,k) for k in ('target','tree','drafts','paragraphs','produced')),'Root must create exact fixed-boundary file before formal execution preflight'
+  for row in boundary['actual_receipt_locks']:
+   path=Path(row['path']);b=path.read_bytes();assert len(b)==row['bytes'] and sha(b)==row['sha256'];receipts.append(row)
+  counts=None
+@@ -123,7 +131,7 @@
+   counts={'target':args.target,'tree':args.tree,'drafts':len(paths),'source_paragraphs_sum_from_pinned_units_not_body_reaudit':paragraphs,'produced':produced,'m5_not_completed':True,'m6_all_not_started':True}
+   assert git('rev-parse','HEAD').decode().strip()==args.target
+  assert snapshot.read_bytes()==snapshot_raw,'Actual snapshot changed during observation; retain failed remnants and rerun new report'
+- result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'execution_boundary_state':boundary['state'],'execution_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_old22_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'no_real_backup_restore_or_remote_operation':True}
++ result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'execution_boundary_state':boundary['state'],'execution_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_old22_old23_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'no_real_backup_restore_or_remote_operation':True}
+  with args.report.open('x') as out:json.dump(result,out,indent=2);out.write('\n')
+  print(json.dumps({'report':str(args.report),'config_sha256':sha(raw),'selected_files':len(selection),'history_plan':result['input_history_metadata_plan'],'fixed_formal_boundary_checked':counts,'passed':True},indent=2))
+ if __name__=='__main__':main()
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -9,7 +9,7 @@
+ FULL=Path('[historical staging path omitted]')
+ 
+ def observe():
+- config=json.loads((HERE/'inputs-twentysecond-plus-eight.json').read_bytes())
++ config=json.loads((HERE/'inputs-twentythird-plus-eight.json').read_bytes());assert len(config['archives'])==9,'Final actual standalone23+eight inputs required; no incomplete planning PASS'
+  versions={}
+  for ix,row in enumerate(config['archives']):
+   if ix==0:
+@@ -24,9 +24,9 @@
+   pack_offset=f.tell();assert f.read(4)==b'PACK'
+  baseline_pack=FULL.stat().st_size-pack_offset
+  inherited_bytes=sum(versions.values())
+- paths=[W/'independent-twentysecond-20261101-064600.git',W/'independent-twentysecond-remote-20261101-064600.git',W/'independent-twentysecond-wip-20261101-064600',W/'independent-twentysecond-remote-wip-20261101-064600']
+- proof=HERE/'CAPACITY-20261101-1028.json';proof_raw=proof.read_bytes()
+- assert hashlib.sha256(proof_raw).hexdigest()=='d4ea7c6fabaff89430fead2a573227d59fb2af50f75f1ab77d2228a1d74c879b'
++ paths=[W/'independent-twentythird-20261101-104600.git',W/'independent-twentythird-remote-20261101-104600.git',W/'independent-twentythird-wip-20261101-104600',W/'independent-twentythird-remote-wip-20261101-104600']
++ proof=HERE/'CAPACITY-PRIOR23-MEASUREMENTS.json';proof_raw=proof.read_bytes()
++ assert hashlib.sha256(proof_raw).hexdigest()=='c2012e82b0091c83ed25c82101dfc166e6ce3174e579063175f7d1cd5dcac2f7'
+  prior_measurements={r['path']:r['allocated_bytes'] for r in json.loads(proof_raw)['retained_prior_four_restore_footprints']}
+  footprints=[]
+  for p in paths:
+@@ -46,7 +46,7 @@
+  # assembled whole, plus one raw verification copy of each predicted archive.
+  # Prior compressed outputs + every actual input delta form a planning estimate,
+  # never a claim that future compression or new live scope is already bounded.
+- prior_cumulative=json.loads((B/'BUILD-cumulative-twentysecond-20261101-064600.json').read_bytes())['bytes']
++ prior_cumulative=json.loads((B/'BUILD-cumulative-twentythird-20261101-104600.json').read_bytes())['bytes']
+  archive_forecast=prior_cumulative+sum(x['bytes'] for x in config['archives'])
+  reserve=256*1024*1024
+  planning_required=max(restore_payload_floor,measured_prior)+5*archive_forecast+reserve
+--- [historical staging path omitted] (reference only, not capture source)
++++ [historical staging path omitted]
+@@ -3,8 +3,8 @@
+ import argparse,tarfile,json,hashlib,io,datetime,os,subprocess,re
+ BASE=Path('[historical staging path omitted]');HOME=BASE/'immortal-defiance-restore-20261027.VwZ9Gh'
+ WORKSPACE=Path('[historical staging path omitted]');REPO=WORKSPACE/'immortal-defiance-translation';OUT=WORKSPACE/'backups'
+-NEW_BASE=OUT/'immortal-defiance-wip-consolidated-twentysecond-9c092b8f-20261101-064600.tar.gz'
+-NEW_BASE_ID='private-drive-7c3557839857a3df28';NEW_BASE_SHA='96ced984ada1e8c08ac9ed02cde208ba523e6af408e016f98e60f5b4a331b0c4'
++NEW_BASE=OUT/'immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz'
++NEW_BASE_ID='private-drive-ab2ab1e22ff3571e67';NEW_BASE_SHA='6bb9f7aad886c365fbacd9da5053cf04184d9e9f662e92642abb13f1e9c5291b'
+ PREFIXES=('v0','su','m4-next-locals','m5-local-names','m5-metadata','next-locals','origin-pill','storage-pouch')
+ VOLUME_CANDIDATE_DIR=re.compile(r'^v(?:0[1-9]|1[0-3])-\d+(?:-\d+)?-')
+ VOLUME_ROLE_DIR=re.compile(r'^v(?:0[1-9]|1[0-3])-\d+(?:-\d+)?-(?:[a-z0-9]+-)*[pca](?:-\d{8})?$')
+@@ -12,6 +12,54 @@
+ # Only these explicitly authorized new recovery roots are added. No /tmp or
+ # workspace-wide discovery. Old shared and repo-wip recovery keys stay unchanged.
+ RECOVERY_DIRS={
++ 'recovery-candidates/workspace/review-1681-double-negation':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1675-four-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1674-guixu-chant':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1680-sound-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1688-effort-head':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1674-guixu-chant':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1680-sound-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1679-three-objects':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1688-effort-head':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1673-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1679-three-objects':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1686-1687-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1685-gate-agency':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1673-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1686-1687-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1685-gate-agency':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1678-orders-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1672-continent-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1672-continent-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1678-orders-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1677-location-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1676-addressee':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1671-step-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1677-location-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1676-addressee':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1671-step-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/v11-1684-1691-resumed':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/v11-1676-1683-resumed':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1668-menger-reference':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1668-menger-reference':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1658-1659-xizi-nieyuan':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1666-1667-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1658-1659-xizi-nieyuan':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1657-1659-edict-puppet':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/v11-1668-1675-resumed':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1656-three-names':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1665-distant-gaze':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1666-1667-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1657-1659-edict-puppet':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1665-distant-gaze':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1656-three-names':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1655-eye-instant':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1664-tremor-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1655-eye-instant':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1654-local-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1651-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1650-wheel-interface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1664-tremor-surface':Path('[historical staging path omitted]'),
+  'recovery-candidates/workspace/review-1651-two-surfaces':Path('[historical staging path omitted]'),
+  'recovery-candidates/workspace/review-1650-wheel-interface':Path('[historical staging path omitted]'),
+  'recovery-candidates/workspace/review-1654-local-interfaces':Path('[historical staging path omitted]'),
+@@ -155,6 +203,85 @@
+  'recovery-candidates/workspace/v09-1323-1330-resumed':WORKSPACE/'v09-1323-1330-resumed',
+ }
+ RECOVERY_FILES={
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-5cffce0b-20261101-1242.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-6fe04eef-20261101-1215.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-f2364a86-20261101-1152.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-9470d0c3-20261101-1133.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/raw-snapshot.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/final-backup-evidence.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/final-audit.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-3b803d97-20261101-1122.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/latest-backup-evidence.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/precheck-notes.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/precheck.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/report-1130-20261101/audit.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-6e949c83-20261101-1112.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/immortal-defiance-cumulative-e237f01b-twentythird-20261101-104600.bundle.complete.transport.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz.complete.transport.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/WIP-consolidation-twentythird-remote-summary-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/WIP-consolidation-twentythird-summary-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/AUDIT-wip-old-byte-preservation-twentythird-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/VERIFY-wip-remote-twentythird-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/VERIFY-wip-twentythird-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/VERIFY-cumulative-remote-twentythird-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/VERIFY-cumulative-twentythird-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-actual/RESTORE-twentythird-cc181ec4-20261101.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/EXECUTION-SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/EXECUTION-ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/EXECUTION-ALLOWLIST-AUDIT.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/APPROVED-CANDIDATE-LOCKS-execution.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/ALLOWLIST-EXECUTION-REVISION.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/CAPACITY-root-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/CHECK-root-20261101-104600.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/ROOT-EXECUTION-BOUNDARY.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/FINAL-SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/FINAL-ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/FINAL-AUDIT.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/APPROVED-CANDIDATE-LOCKS-final.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/METADATA-REVISION.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/tiny_cumulative_audit.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/adversarial_audit.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/SCOPE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/TINY-CUMULATIVE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/ADVERSARIAL.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/HARNESS-NOTE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/CAPACITY.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/BINDINGS-SCOPE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/PREFLIGHT-GATES.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/SMALL-TESTS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/APPROVED-CANDIDATE-LOCKS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-independent-audit/AUDIT.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/synthetic-tests-live-20261101-1034/REPORT.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/test_preflight_gates.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/test_candidates.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/check_capacity.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/check_bindings_and_scope.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/PREFLIGHT-GATE-SYNTHETIC-20261101-1034.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/CAPACITY-current-20261101-1035.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/CAPACITY-20261101-1028.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/CHECK-live-additions-20261101-1034.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/SOURCE-CAPTURE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/inputs-twentysecond-plus-eight.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/DIFF-vs-twentysecond.patch':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/SOURCE-DELTA-CHECK.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/SOURCE-PROVENANCE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-backup-prep/README.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/root-deletion-older-git.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/root-deletion-older-wip-and-synthetic.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/root-deletion-first-four.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/older-git-only-allowlist.txt':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/older-git-only-proof.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/synthetic-payload-allowlist.txt':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/synthetic-payload-eligibility.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/older-wip-only-allowlist.txt':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/older-wip-only-proof.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/first-four-allowlist.txt':Path('[historical staging path omitted]'),
++ 'recovery-evidence/cleanup-20261101/first-four-eligibility.json':Path('[historical staging path omitted]'),
+  'recovery-evidence/twentysecond-increments/RESTORE-increment-50e4664a-20261101-0952.md':Path('[historical staging path omitted]'),
+  'recovery-evidence/twentysecond-increments/RESTORE-increment-d5fa2927-20261101-0923.md':Path('[historical staging path omitted]'),
+  'recovery-evidence/twentysecond-increments/RESTORE-increment-12cde792-20261101-0909.md':Path('[historical staging path omitted]'),

@@ -1,0 +1,53 @@
+# M5 production notes — SU634–641
+
+Real producer: `/root/complete_su219_221_drafts`. Intended formal note: `data/editorial/m5/local-20261029/v06-634-641/production-notes.md`. Root remains the sole formal writer. These are M5 drafts, not chapter approval or a volume producer receipt.
+
+## Actual input and scope
+
+On2026-10-29 I checked that all eight assigned units were absent from the formal directory, read their complete469 generated Chinese paragraphs and eight titles, and read633P66–80 for the necessary seam. I reread the present M5/continuity contract in `docs/workflow/translation-production.md`. The authorized range ends at641. Only the unit(s) actually completed below are signed as full drafts; source reading is not a claim that the other English chapters have been written or checked.
+
+Source originals remain `data/source/history/zh-critical-B180D6461297.txt`, `paragraphs-BFB1F7BD9B4C.jsonl`, and `source-units-8E0A7047DCB2.jsonl`; their established exact identities are B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0, BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD, and8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141. They were not edited. Existing, unchanged original spirit / spiritual consciousness / storage pouch and other previously consumed roots retain their actual semantic scopes, not automatic substitution into every neighboring word.
+
+## SU634 — complete54-paragraph draft
+
+Title: Fortune in Peril, a Chance at the Dao in Danger! I completed the full Chinese comparison, then a continuous English reading. The title/P50 retain the parallel fortune/Dao-opportunity maxim, not a guarantee of success. The source's forceful pursuit, repeated Hold! commands, falling distances, three then five anchored weapons, and the dragon's self-severing remain in sequence. The pit-wall 吭壁 surface in P1–2 is read through its immediate physical continuity with 坑壁 elsewhere; no Chinese character or patch is changed. The crevice is ordinary rock space, not a dimensional fissure.
+
+I actually consumed the necessary current SPECIES.cultural P/A23 and43, FORMATIONS.cultural P/A18 and4, TECHNIQUES.m5-eight-source P/A55, including the referenced species/technique item records through the existing reader. Their effective choices are primordial thunder dragon, devouring soul, Three Powers Sword Formation, teleportation formation and Immobilization Art. I read SPECIES `M3-species-20261007-complete/decisions-inherited.md`:34/59 and `producer-inherited.md`:171; FORMATIONS `M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv`:20 and `formation-decisions.md`:85; TECHNIQUES `M3-techniques-20261011-delegated-final/dispositions.tsv`:57. These are actual retained originals under `data/nomenclature/batches/attempts/`, not a restored historical build. The current families inherit the unchanged full-use limits; I have not re-adjudicated them.
+
+Specifically, the dragon is a spirit-body, severed before Wang Lin swallows the remaining half; it is not half of a newly introduced living fleshly dragon or the chariot's silver-horned thunder beast. His original spirit is transformed qualitatively, not identified as a new hybrid species, and full absorption is not announced. P41's locally broad statement that he could devour every soul is retained without retroactively rewriting the earlier108 restriction or inventing an intervening upgrade. The formation's anchoring function does not rename it or identify any arbitrary three swords with it. Immobilization can be momentary yet decisive under suction; it is not universal permanent paralysis. The source's heavenly-tribulation comparison is not an actual tribulation event.
+
+P48's birth from thunder, favor of Heaven's Dao and former exercise of its thunder power all remain reported legend. P52 keeps the uncertainty about cultivation gain and the figurative future scroll; it does not introduce another physical scroll. P53 is limited to Tianyunzi's experience. The voice from the pouch is still unnamed and unexplained. The source's terror, retaliation, reckless gamble and final resistance are retained without a moral gloss. No substantive naming or source-meaning hold remains for this unit; later assigned units' actual dependencies remain separately under work.
+
+Author freeze: 2026-10-29T11:06:53Z. SU-000634.json: 19162 B / B43D457ED4A4E9312D32C67095D15279C9CD9628594DF685A8A7B4A52701C66B. Existing validator:54/54 nonempty aligned paragraphs and translated title, no errors or warnings.
+
+## SU635 — The Transformed Original Spirit (35 paragraphs)
+
+Completed full Chinese comparison and continuous English reading. The dragon/body/original-spirit sequence continues directly from634, without equating soul absorption with complete refinement. The explicit one-fifth refinement, remaining sealed portion, shrinking to three chi, continuing resistance, fleshly body's deathlike preservation and later recovery retain their limits. The Primordial Infant is a comparison, not a change of cultivation stage. Wang Lin remains at early Tripod-Questioning, although he assesses his strengthened abilities against higher cultivators. His inability to leave his body is discovered only after he tests his abilities; the possible cost of transformation remains his question, not an explained mechanism. The sensed membrane is not silently diagnosed as real-world anatomy or body possession. P19's uncertainty whether the gain is good or bad and P21's qualified confidence both survive.
+
+Newly consumed exact current roots: TECHNIQUES.m5-eight-source P/A52 (NOM601, The Dao Becomes the Yellow Springs), CULTURE.cultural P/A24 (NOM216, sea of consciousness), and0079.cultural P/A0 (NOM29, Primordial Infant, including the entity/realm distinction). Their complete necessary item/selection/owner/n4 projections and A dispositions were read; referenced item content used the existing reader. I also read the retained TECHNIQUES delegated-final/dispositions.tsv:54 and CULTURE/P-CU-item-index.tsv:26, including the latter's complete usage text. The river technique is not a natural underworld river; sea of consciousness is not all mental life; an infant-shaped original spirit is not automatically a new Primordial Infant. The dispersed demon remains the previously accepted object root, not a newly declared rank. Its containment informs Wang Lin's local reasoning about possession, without supplying a universal rule.
+
+The title uses ordinary transformation language, not a newly named mutation category or modern biological diagnosis. The thunder's apparent snakes/dragons and the ghost/wolf sounds remain similes. No substantive local hold remains for this chapter. The preceding4596 bytes remain unchanged; no completion claim is made for636–641.
+
+Author freeze: 2026-10-29T11:10:31Z. SU-000635.json: 12569 B / 852031AF0C4D8E3BCA94C879E50AE038F2216828A615A1350D826AF77A208391. Validator35/35, title present, no errors or warnings.
+
+## SU637 — Refining an Immortal Guard（本次完成）
+
+本人完成59段与题名逐段中文对回、随后连续纯英语顺读；冻结UTC 2026-10-29T11:28:23Z。634/635已交段不重做。636的66段也已完成两种自核，但其中P25/P31仍待本批local-issues-01真实独立处分，未列作已交稿。
+
+- 637继续636的证词，不把灰衣身份或吞孙云的记忆升为客观认证。P1保“不似说谎”；杜建把所在误作王林密府是其内心判断。问鼎赌命、救命之后的仇/谢/悔/惧并存；千年自由有“若不死”条件，王林没有正面回答能否保神智。不将受胁迫的杜建与忠从换修为者写成一律自愿。
+- 新实际消费ARTIFACTS当前P/A55（NOM619）完整必要item/selection/promotion/A，沿AY原`m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md` L362/375（5340299A…53F6）实际完整读域：immortal guard、lower-grade；不把后章金银铜铁肉身强度压成分品。本章毁神识留灵智，最后定义不冒全书mindless准则；三步炼身/磨神/枯器官保先后和失败条件。
+- 本次实读CULTURE当前P/A74、76：original qi / primal power；原`M3-cultural-20261011-complete/P-BZ-producer.md` L28–29及`P-BZ-use-decisions.md` L9/109/133，后者SHA9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D。L9直接处置637P30/P38气/力交称：各保原面，不添加第三转化阶段，也不反推杜建已进第二步；fire of original qi只本次反噬。L109/133保spiritual consciousness与responsive intelligence，不把神/识/智全压soul。
+- 637P24“阴阳虚实境界”、P41“阴阳虚实二意”沿本人已读且本次复核的共享A `data/editorial/m5/local-20261029/v06-498-505/local-issues-02/adjudication/adjudication.md`（5FA3E60F…8121F），按本处分别用realm和paired understandings。四构件仍未裁定内部配对，不偷换Yin-Void/Yang-Substance固定阶段，不移501的beyond谓词；“半只脚”及chance均保，原共享A未审本章整句。
+
+本章是完整M5 draft，不是独立整章approved。unit原准根的局部应用不另立名词审层；形式验证只核结构、题名与59段覆盖，未代文学自核。
+
+## SU638 — A Powerful Puppet（本次完成）
+
+本人完成62段及题名全中文对回与连续纯英顺读，冻结UTC 2026-10-29T11:33:00Z。沿637刚实读的仙卫/气力/意识准根，不重签旧A。
+
+- 本章金银铜铁明确是四种肉身强度，不是把lower/middle/upper改成四品。第一次失败未毁被炼者，第二步失败却不能再夺舍换神；不混两个失败条件。数月、两月及两次大半年各保叙述本字，不另算总历时。蓝玫瑰所唤火红人影不添姓名；636四剑待裁不影响这里既有七剑/仙卫事件。
+- 新实读SPECIES当前P/A11、46、94及完整原`M3-species-20261007-complete/decisions-inherited.md` L22/62/115、`producer-inherited.md` L73：qilin短形、immortal fodder、sky ghost。后者L73直接限定638进入杜建傀儡的个体与后获另一头不同；此处不借早天鬼长术名、不称人死后鬼。仙粮是准活物食链名的短形，不误作普通谷粮。current A沿原限制继承，未审本章完整新英语。
+- 本人亦核ARTIFACTS P/A7 Great Wealth，638P62仍为王林怀旧呼名；不提前泄露下一章剑诀。散魔之魂沿前批真实已读对象根，不改Ancient Demon或制造九等级；本章未投入散魔，仅比较另方案。sky ghost与杜建元神的融合/吞噬/磨灭保持，不据未明施受关系擅定谁先吞谁，也不抹尚能相连、意中存神的条件。
+- P51/53阴阳虚实复称沿637所记共享准根，仍由王林感知/比较司徒南。未定阴/阳与虚/实逐项映射，不声称等强或真实自修所得；很多神通不能用与玉简特制能力并存。六成离开只是其当前估计。百万slaughter qi明确转入傀儡，后效尚待后文，不先补彻底排除隐患。
+
+结构验证62/62与题名通过。全稿为本职M5 draft，既有真实术名选择不等整章approved。

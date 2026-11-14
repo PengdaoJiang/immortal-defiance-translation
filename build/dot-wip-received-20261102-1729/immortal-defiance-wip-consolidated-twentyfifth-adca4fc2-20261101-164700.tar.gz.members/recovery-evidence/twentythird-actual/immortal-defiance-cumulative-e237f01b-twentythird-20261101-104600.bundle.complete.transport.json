@@ -1,0 +1,23 @@
+{
+  "schema": "immortal-defiance-archive-transport-v1",
+  "mode": "single-file",
+  "logical_archive": {
+    "name": "immortal-defiance-cumulative-e237f01b-twentythird-20261101-104600.bundle",
+    "bytes": 31148219,
+    "sha256": "b4721feacbbe72203b3af7028f74689e3098fe441e36423172e08f4de0ad94e8"
+  },
+  "materialization_limit_bytes": 33554432,
+  "part_bytes": 16777216,
+  "transport_files": [
+    {
+      "index": 1,
+      "name": "immortal-defiance-cumulative-e237f01b-twentythird-20261101-104600.bundle",
+      "bytes": 31148219,
+      "sha256": "b4721feacbbe72203b3af7028f74689e3098fe441e36423172e08f4de0ad94e8",
+      "drive_id": "private-drive-8a14ededebf99f8b83"
+    }
+  ],
+  "restore": "Verify this manifest lock and each listed file, concatenate in index order, verify whole bytes/SHA256, then inspect/extract the single reconstructed tar.gz. A .partNNN is NOT an independent tar.",
+  "lineage": "The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.",
+  "upload_state": "All actual transport files uploaded and raw downloaded; exact local/remote bytes, lengths and hashes verified by root before completing this manifest. Manifest itself awaits separate remote raw verification."
+}

@@ -1,0 +1,39 @@
+{
+  "at_utc": "2026-10-29T19:26:52.471081+00:00",
+  "mechanical_preparer_task_id": "/root/verify_v02_registration_script",
+  "old_installer": {
+    "path": "[historical staging path omitted]",
+    "bytes": 3034,
+    "sha256": "E43B3457C0084A03A49F03A37E1B1E1862D28EEBF50B868E70B1AF9244F8B6A2"
+  },
+  "candidate_installer": {
+    "path": "[historical staging path omitted]",
+    "bytes": 3957,
+    "sha256": "52F24E28F66ABD593DDF1B1F04C61554B4D2571C1F2BD9C3B1DBE2ADE1A72ACE"
+  },
+  "patch": {
+    "path": "[historical staging path omitted]",
+    "bytes": 3037,
+    "sha256": "58F2DDCB35B937DD9E8584ED47D0872908A4038D639FAB7E4D040F05E0471D00"
+  },
+  "tests": {
+    "path": "[historical staging path omitted]",
+    "bytes": 4250,
+    "sha256": "580955A5DCF434CC3994E88E64BF991BDFDC9A802C7C995377E7D5ABB051B762"
+  },
+  "test_command": [
+    "python",
+    "-B",
+    "[historical staging path omitted]",
+    "-v"
+  ],
+  "exit_code": 0,
+  "test_count": 15,
+  "test_stdout": "",
+  "test_stderr": "test_both_hooks_precede_atomic_install (__main__.StoragePouchTests.test_both_hooks_precede_atomic_install) ... ok\ntest_case_and_word_boundaries (__main__.StoragePouchTests.test_case_and_word_boundaries) ... ok\ntest_correct_plural_passes (__main__.StoragePouchTests.test_correct_plural_passes) ... ok\ntest_correct_storage_pouch_passes (__main__.StoragePouchTests.test_correct_storage_pouch_passes) ... ok\ntest_larger_english_words_are_not_exact_phrase (__main__.StoragePouchTests.test_larger_english_words_are_not_exact_phrase) ... ok\ntest_multi_source_segment_exact_mapping (__main__.StoragePouchTests.test_multi_source_segment_exact_mapping) ... ok\ntest_no_automatic_mutation (__main__.StoragePouchTests.test_no_automatic_mutation) ... ok\ntest_notes_do_not_trigger (__main__.StoragePouchTests.test_notes_do_not_trigger) ... ok\ntest_other_segment_does_not_trigger (__main__.StoragePouchTests.test_other_segment_does_not_trigger) ... ok\ntest_plain_bag_is_not_banned (__main__.StoragePouchTests.test_plain_bag_is_not_banned) ... ok\ntest_plural_wrong_rejected (__main__.StoragePouchTests.test_plural_wrong_rejected) ... ok\ntest_singular_wrong_rejected (__main__.StoragePouchTests.test_singular_wrong_rejected) ... ok\ntest_source_without_pouch_passes (__main__.StoragePouchTests.test_source_without_pouch_passes) ... ok\ntest_title_outside_explicit_body_scope (__main__.StoragePouchTests.test_title_outside_explicit_body_scope) ... ok\ntest_whitespace_inside_exact_phrase (__main__.StoragePouchTests.test_whitespace_inside_exact_phrase) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK\n",
+  "formal_shared_installer_unchanged": true,
+  "scope": "Only body segment.en bag(s) of holding, case-insensitive whole-word match, AND same segment exact source_paragraph_ids points to paragraph containing 储物袋. No notes/title/other-segment cross-match, no automatic replacement or other family checks.",
+  "reused_existing_checks": "Existing source hash, Draft202012 schema, ordered source coverage and nonempty English checks stay before hook. Native atomic writer and verification remain unchanged. No equivalent pouch regression checker found in existing scripts/*.py.",
+  "before_atomic_proof": "Candidate new-unit hook line60 and replacement hook line49 precede only formal _atomic_replace_file_set line68; AST regression test verifies both live call sites after schema/source-hash/coverage assertions. Helper exception is unhandled and aborts before formal replacement.",
+  "test_limits": "Only pure helper extracted from exact candidate AST plus static live-hook ordering. Did not import/execute wrapper main, rebuild corpus, scan historical translations/notes, invoke atomic writer, or modify any formal file. No literary acceptance/translation claim."
+}

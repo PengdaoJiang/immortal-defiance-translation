@@ -1,0 +1,17 @@
+# V08 SU995–1002 production notes
+
+真实正文作者 /root/complete_su219_221_drafts，Astra/xhigh/ordinary；仅本人实际制作、自核与依赖记录。当前M5完整draft合同沿docs/workflow/translation-production.md；非全章独立approved、非M6。root唯一正式安装出口。
+
+## 输入及范围
+
+2026-10-30 01:54:33–52 UTC本人完整实读995–1002八题515段及994P45–62接缝，核八稿正式缺席。生成原件仍data/source/history/zh-critical-B180D6461297.txt（B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0）、paragraphs-BFB1F7BD9B4C.jsonl（BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD）、source-units-8E0A7047DCB2.jsonl（8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141）。不使用既有英语版；后章尚未交不预签。
+
+## SU995 — Whose Statue?
+
+本人67段/题名完整制作，02:03:07逐段中文全对回，02:03:33纯英连续顺读并回核自修细节；2026-10-30T02:04:30Z冻结，validator零错。unit 19759 B／SHA256 3A0401620A045A5E13C695C4C5065FE669EC9C1F1C8F360D75F810D69F4ECA80。
+
+本批新增实消费TECHNIQUES.m5-eight-source-20261023当前P/A363（P E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB；A ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959），原delegated-final/dispositions.tsv365、准确original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv365和最终A G1完整条件：Immortal Art: Void Rending保当场低喝、空间攻势/穿身无效，不并破虚传承、不因名称认定有效伤害。原A 7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6；dispositions12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F。定身术沿本人原已读准根并本次核57行Immobilization Art，非Body-Stilling。
+
+PERSONS当前P/A23、31及原current-decisions27/32本次实核Qingshuang/Yanleizi；保整名、尸体与原人层次，不预揭女子身份。当前P766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E／A6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9，原件82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478。Origin及primal power/spiritual consciousness、无连字Nirvana阶段沿本人已读未变有效根；本次核BZ77和PLACES W398的Luotian Star Domain，未把技术Origin泛成一切根源。此前同作者971–978真实读取记录可作未变根导航，不宣别人已读为本人。
+
+司徒援手的回叙/未言信任、女子杀意消退但仍危险、王林独入和比较第三步老者的主观感受保留。九雕像八围一中，不提前点出青霖；雕像不可知材料、静止龙纹的威势不写成活龙。P24原『白碎裂』按同场白玉瓶碎片自然成句；P30『在哪里』、P38『之前』按完整句清楚指向当地与两人之间承源，不修改中文字或赋新机制。声量/即时动作随实际语境保，P19不新增侧向移动。

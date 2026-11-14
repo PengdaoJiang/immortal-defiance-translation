@@ -1,0 +1,11 @@
+--- snapshot_m5_wip.py (8059 B baseline)
++++ snapshot_m5_wip.py (EXTRA candidate)
+@@ -7,7 +7,7 @@
+ PREFIXES=('v0','su','m4-next-locals','m5-local-names','m5-metadata','next-locals','origin-pill','storage-pouch')
+ VOLUME_CANDIDATE_DIR=re.compile(r'^v(?:0[1-9]|1[0-3])-\d+(?:-\d+)?-')
+ VOLUME_ROLE_DIR=re.compile(r'^v(?:0[1-9]|1[0-3])-\d+(?:-\d+)?-(?:[a-z0-9]+-)*[pca](?:-\d{8})?$')
+-EXTRA=('v01-package-input-preparation','v01-plan-reference-correction','su219-221-handoff-check','su222-224-inputs','m4-next-locals-prepared-pilot-20261028','thunder-immortal-hall-preflight-candidate')
++EXTRA=('v01-package-input-preparation','v01-plan-reference-correction','su219-221-handoff-check','su222-224-inputs','m4-next-locals-prepared-pilot-20261028','thunder-immortal-hall-preflight-candidate','tianyun-root-preflight-candidate')
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def signature(p):

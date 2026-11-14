@@ -1,0 +1,37 @@
+{
+  "schema": "immortal-defiance-archive-transport-v1",
+  "mode": "binary-parts",
+  "logical_archive": {
+    "name": "immortal-defiance-wip-consolidated-nineteenth-2ed2fe9c-20261031-140100.tar.gz",
+    "bytes": 44219433,
+    "sha256": "3b13f56cc5af8690711346c373f3da28a5da05d0bbba50fc252ae9d95f584ed3"
+  },
+  "materialization_limit_bytes": 33554432,
+  "part_bytes": 16777216,
+  "transport_files": [
+    {
+      "index": 1,
+      "name": "immortal-defiance-wip-consolidated-nineteenth-2ed2fe9c-20261031-140100.tar.gz.part001",
+      "bytes": 16777216,
+      "sha256": "cafb1c2052070ec086e723382b2d42be6129b13a3c8a473257caeed0af30252f",
+      "drive_id": "private-drive-412402f6bcb0f2a6f1"
+    },
+    {
+      "index": 2,
+      "name": "immortal-defiance-wip-consolidated-nineteenth-2ed2fe9c-20261031-140100.tar.gz.part002",
+      "bytes": 16777216,
+      "sha256": "35699df3da4bfb776ff86f7e2de23bcda7b1f1597e0255500a807f38ed557101",
+      "drive_id": "private-drive-62cd72bdefd6d1759a"
+    },
+    {
+      "index": 3,
+      "name": "immortal-defiance-wip-consolidated-nineteenth-2ed2fe9c-20261031-140100.tar.gz.part003",
+      "bytes": 10665001,
+      "sha256": "0642d988c77b5327a10dc7723f6d6356ae040652cd44cad7242d7c121ac87b10",
+      "drive_id": "private-drive-4acd38c43133de0119"
+    }
+  ],
+  "restore": "Verify this manifest lock and each listed file, concatenate in index order, verify whole bytes/SHA256, then inspect/extract the single reconstructed tar.gz. A .partNNN is NOT an independent tar.",
+  "lineage": "The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.",
+  "upload_state": "Not uploaded by this tool. Fill every transport_files[].drive_id, upload the completed manifest, record its returned Drive ID separately. No self-referential manifest hash/ID."
+}

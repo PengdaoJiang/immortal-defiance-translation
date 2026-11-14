@@ -1,0 +1,54 @@
+# SU252—257：连续场景 M5 作者说明
+
+producer_task_id: `/root/draft_su228_230_scenes`  
+role: M5 literary producer；full-context；Astra/xhigh  
+正式说明地址：`data/editorial/m5/local-20261028/su252-257/production-notes.md`
+
+本批仅完整英文draft，不代M6、独立C/A或approved；root唯一正式写入、组合、分ID及Git。源仍为`data/source/history/zh-critical-B180D6461297.txt`、`paragraphs-BFB1F7BD9B4C.jsonl`与`source-units-8E0A7047DCB2.jsonl`，沿前批实核的准确锁；旧228—230不重译。AGENTS、现有style/taste已沿用实读，卷级生产合同本批再次读到适用边界。逐章全部源段新读、中文对回及连续英文顺读后交付；程序只索引、序列化、对齐。后续说明留不可变累计版本，新版本保已交全文前缀；正式仍一份批note。下文只记录已经完成章。
+
+## SU252 — Killing：已完成
+
+54段及题头完整；必要前情实读SU251 P20—37。已逐段中文对回并连续英文顺读，末次仅回核P13英语语法、P22师叔肖像强调、P37准确domain构式及动作句。unit critical=`A1AAD670BCEAA4C8A9E238951D398246B35FA446E7FCF95E996113E7A2587B92`。
+
+### 实际用法与继承
+
+下列相对领域路径均以`data/nomenclature/batches/attempts/`为根；reading包装按各自声明取版，不与旧原件冒混。仅读本项相关词形、判断及用法，不声称重新验证全部历史逐锚map。
+
+- 周武泰用Zhou Wutai，不与周武德合人；实读0080 next-locals reading（声明源340d9c、P D72F27…）/25回指final-20261013 P /25的当前选择及完整准用拼写条件；原表示A F011570…此前已读，本次最新`M3-N2N4-20261011-0080.next-locals-20261025/adjudication/dot-20261028/adjudication.json`/25明确accepted并继承。称呼Brother Zhou／Fellow Daoist Zhou不添血缘。
+- 青松实读`M3-persons-20261007-complete/inherited-decisions.md`40及PERSONS cultural-20261022 A /137：Qingsong为完整道号，师叔关系不入名字。252P22是周武泰的Martial Uncle；木雕为人物肖像，不误写雕作者或宗门建筑。
+- 白云宗／四派联盟实读`M3-organizations-20261007-complete/producer-inherited.md`209、use-review-inherited326／338，以及`M3-organizations-additions-20261011-english-final/P-choices.tsv`5；当前ORGANIZATIONS cultural reading声明P52ECD2…的/26与/214有效选择/用途边界，最新A /26、/214均accepted。White Cloud School、Alliance of Four Schools兼组织与政域语境；不推全体居民有门籍，不与五派联盟私并，也不提前采用王林后来的伪装师承。
+- 岁月意境实读`M3-cultural-20261011-complete/P-BZ-producer.md`69—86及use-decisions249，最新CULTURE cultural A /39：the domain of Passing Years，仅这里青衫老人具名意境，不是全书每个time或岁月禁。P37是从肖像悟得的运用，不提前等同原主全部修为。化凡实读BL producer291和use-decisions182／208及同A NOM-000379：cultivation through mortal life／his life as a mortal，不是废功、永久失去杀意或复回凡人的境阶名。
+- PLACES原W `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md`71／180／181／193、use-review202／221及BS `original-evidence/01a115c3-0f75-7fb3-a57e-05db8cc4f29f/producer.md`43—45已实读；delegated-final的有关逐项A及当前PLACES cultural A /42继承。Vermilion Bird Planet不是同名国家；the Snowlands State保国形；the Rain Gate of the Immortal Realm是门户非宗派；the ancient Immortal Realm的ancient是时代，不是Ancients种族。源P13风雨雷电、P14风云雷电保Rain／Cloud差别；按既准门户构件组织英文，不另立Cloud Gate实体，不校中文。
+- 吞魂实读species decisions-inherited59及完整包A适用限制：devouring soul，魂为吞噬施事，不改soul-devourer或另造魔物；其黑雾形态与王林肉身张口分述。神识、灵力、元婴实体／阶段、精血、禁气及zhang沿前批已读有效领域边与本句施受，不合成一个spirit或凭黑色合并魂幡／禁幡。
+
+### 声音与源面
+
+开场礼貌逐步冷却，周武泰不肯明说与王林拒入战各保盘算；P9八成作most likely，不写必拒。P19两百年范围保留，不自行缩成现时一批奸细；四人必杀的豪言和周武泰无法留人的判断不由旁白认证。
+
+杀戮段保短句、反复及风雪的拟人，不把恶神凶煞／煞星另命为神体、族类或天文星体。寒剑段作为叙述性的反复比喻，英文The cold sword stays sheathed / Once drawn, it kills / …kills again / Ten steps, and a man is slain逐层累积；王林并未因此凭空拔实体剑。三十多年／四百年、百丈、万一夸张、第二个等按源，不替作者修数。P37剑气滞顿与P38王林脱网为连贯先后；两次杀人与吞婴分动作，后两人尚逃的尾钩保留。P43原叙述的反事实责难保留，不额外替杀戮作道德论证。“朱雀星大了”“萧杀”“比不是”等可读异态按当地句义写英文，不回改源。
+
+
+## SU253 — The Rain Cauldron：已完成
+
+49段及题名完整draft，已逐段中文对回并连续英文顺读；最后回核P4冷静判杀、P7未得宝的条件、P11假神准确称形、P13意识施受、P15措辞与P35鼎的指代。unit critical=`CA3F96368848DBC32A645ECFD76D1DEF7230AC8D8C6CBCF800B3A101D112D2DC`。本节仅追加，不改252旧稿与说明。
+
+新增实读：ART原W `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`238／278，当前cultural reading /45的单件/多件继承，最新`M3-N2N4-20261011-ARTIFACTS.m5-eight-source-20261023-adjudication/adjudication.json`/45；Rain Cauldron可复数，不把同类鼎全部认作周武泰那一件，也不添加求雨功能。0079 cultural reading（声明340d9c源、P A8FB247…）/83及final reading同项，当前A /83：False-Spirit-Transformation Realm保临界而未真正化神，不造假灵体、不与幻婴并项；P11用完整境阶构式。
+
+CULTURE BZ producer12—32、BL use-decisions19—25、BL producer292与current A /41、/42：qi of the Immortal Realm可承前the realm's qi / its immortal qi；ascend to the Immortal Realm是当地古时门槛叙述，不把将来其它升仙制度倒灌。MATERIALS producer-choices21、producer-usage52及最新A /12：Primordial-Infant Transformation Pill保丹体与突破条件，名称不保证服后成功。PERSONS current-decisions57及最新A /114：Daniu不提前补姓Zeng，不并王林借名。修真联盟实读ORGANIZATIONS producer-inherited150及最新A /5：Cultivation Alliance，不据组织名加联邦、教廷或固定制度细节。Heavenly Dao沿BZ74及current A /18，不换成Heaven's Will或人格神。
+
+252结尾十步的重复接本章P2—4实际十步；首三人为王林所杀、第四人为周武泰灭口，不改成四杀皆属王林。P7原『朱雀星镇国之宝』以Vermilion Bird Planet's state-protecting treasure保星与镇国描述的张力，未命名或预揭某件法宝，也不暗改成朱雀国。P14不知情是周武泰以行动传递的意思，不替他作独立清白认证。P17—22从杀意回到老态、取暖为化凡状态，不宣告修为毁掉。
+
+P25老头粗口、鸡食和夸口保喜剧切换，不提前给未明人物真名。P27半只鸡再说分一半，后续自己吃完的动作照源，未补王林确曾吃鸡。P36—42全死／余者极少、古界空而仍存分别属原人物说明与王林既知，未作世界史统一修正。P23／34风云雷电、P35／41／42风雨雷天、P49风雨雷电保Cloud／Heaven／Lightning表层；PLACES已读use-review202明确不校天字，未据差异新立门实体。仙界残域与门的连接不扩大为每门通全界。P46稀少丹药例外与P47老头无他法的概括并存，不替角色去除前后张力。
+
+
+## SU254 — The Heavenly Dao Is Unfeeling：已完成
+
+52段及题头完整draft，已逐段中文对回并连续英文顺读；末次核P19草帽是借用、P47／50／52朱雀国不省成有歧义的星名。unit critical=`F21C427C3D4F26D997378529B665533052FB0DAFE1EA29189259E2C576EDDCDB`。本节只追加，不改已交252—253记录。
+
+P7两个真正新称名已经独立局部P/C/A，不把一般描述一并立项。实读正式`local-issues/adjudication/adjudication.md`完整终裁（7349B，SHA `3138EDF7C99AABBB0EC5B9FAA7FDE0011F7D127927404A262E8D9A1F9182C816`）；本人的P为`local-issues/producer/producer.md`（SHA `44D10AC6B1ADBA293097B7DECA2F9FDEAC0E3AC3C007AABC1707046E2636E42C`），独立C `/root/review_m5_local_names`、独立A `/root/adjudicate_m5_local_names`。上述路径均相对本批正式说明所在目录。A接受Rouge House、Xiaocui及完整P7载体，无必修，本稿原句原样接回。Rouge House不证妓院／营业事实，Xiaocui不证姓、年龄、职业或情史；思念及俊美均属老人自夸，不与近似旧名合并。此局部接受不使全章draft变approved。
+
+草帽继承实读AY `m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md`147／206与最新ARTIFACTS m5-eight-source A /183：straw hat仍普通物面称呼；借用不改赠与，不提前揭示老人姓名、草帽后出力量或唯一器主。朱雀国用the Vermilion Bird State，实读PLACES原W producer27完整条件，不把国家／星球政治转喻机械归并。另补实读0079 remaining的`P-n-item-choices.jsonl`84完整项及`adjudication.md`19—25，确认253已用False-Spirit-Transformation Realm和假神未真正化神边界，不改253文本。
+
+场景从老人荒唐自赞、裸体肖像转向残界危险，再转入战争征役；不让笑料提前揭穿人物身份，也不使灌入意境的肖像等于本人。P14原『从而有过』等局部粗疏按清楚上下句消费，不改中文；P18新像俊美但不像、P20老人声称自己年轻时如此均保声源。P17两倍速度、余九十九鼎不补成整百；P5最大／最小碎片的例外与化神上下限制照老人说法，不外添世界机制。
+
+百姓被强征、妇孺后来遭征和守护家园的动员同时保留；不消去强迫，也不替战争作正当化。P25降雪变小与P48阵幕以上仍不减是不同位置的观察，不擅自统一。P49灭国战争判断保叙述力度，P52『很有可能』的合谋猜测仍非事实。标题Unfeeling不把天道人格化为蓄意邪恶的神。

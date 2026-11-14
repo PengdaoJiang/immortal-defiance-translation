@@ -1,0 +1,26 @@
+--- preview_v08_m5_inputs.py
++++ preview_v08_m5_inputs.py
+@@ -38,9 +38,20 @@
+  n=int(uid[3:]);lo=875+((n-875)//8)*8;hi=min(lo+7,1122)
+  pattern=rf'data/editorial/m5/local-[0-9]{{8}}/v08-{lo}-{hi}/production-notes[.]md'
+  if saved is not None:
+-  require(isinstance(saved,str) and re.fullmatch(pattern,saved),'Unexpected V08 notes edge '+uid)
+-  require(inputs.path(saved).is_file(),'Formal unit refers to absent production notes '+uid)
+-  return saved
++  require(isinstance(saved,str),'Unexpected V08 notes edge '+uid)
++  edge=saved
++  if uid=='SU-001101':
++   # Only the installed, already-adjudicated complete title-note payload.
++   # Do not accept arbitrary trailing text or strip/drop the mandatory note.
++   require(hashlib.sha256(saved.encode('utf-8')).hexdigest().upper()=='A1BE05C9F0AE76D7BC2E6BF64B03CF1466B24A90DB5A4B277E264ABF821E0703',
++           'Unexpected SU1101 mandatory title-note payload')
++   edge=saved.split('\n\n',1)[0]
++  require(re.fullmatch(pattern,edge),'Unexpected V08 notes edge '+uid)
++  require(inputs.path(edge).is_file(),'Formal unit refers to absent production notes '+uid)
++  matches=sorted(inputs.root.glob(f'data/editorial/m5/local-*/v08-{lo}-{hi}/production-notes.md'))
++  require(len(matches)==1 and matches[0].relative_to(inputs.root).as_posix()==edge,
++          'Multiple or mismatched current note domains for '+uid)
++  return edge
+  matches=sorted(inputs.root.glob(f'data/editorial/m5/local-*/v08-{lo}-{hi}/production-notes.md'))
+  require(len(matches)<=1,'Multiple current note domains for missing '+uid)
+  return matches[0].relative_to(inputs.root).as_posix() if matches else None

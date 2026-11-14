@@ -1,0 +1,38 @@
+--- a/install_frozen_m5_batch.py
++++ b/install_frozen_m5_batch.py
+@@ -32,6 +32,19 @@
+     f"({', '.join(anchors)}): source contains 雷仙殿 but English uses {match.group()!r}; "
+     "return to the original producer for Hall of the Thunder Immortals. No automatic replacement.")
+ 
++def _thunder_immortal_realm_regression_preflight(document, source_paragraphs):
++ # Only this confirmed root; no generic immortal-realm or cross-segment rule.
++ source_by_id={para.paragraph_id:para.zh_critical for para in source_paragraphs}
++ for number,seg in enumerate(document['segments'],1):
++  match=re.search(r'\bThunder\s+Immortal\s+Realm\b',seg['en'],re.IGNORECASE)
++  if match is None:continue
++  anchors=[pid for pid in seg['source_paragraph_ids'] if '雷之仙界' in source_by_id[pid]]
++  if anchors:
++   raise ValueError(
++    f"Thunder-Immortal-Realm regression: {document['source_unit_id']} segment {number} "
++    f"({', '.join(anchors)}): source contains the confirmed thunder-realm root but English uses {match.group()!r}; "
++    "return to the original producer for Immortal Realm of Thunder / Thunder Realm within the approved scope. No automatic replacement.")
++
+ root=Path.cwd();sys.path.insert(0,str(root))
+ from scripts import novel_pipeline as p
+ import jsonschema
+@@ -61,6 +74,7 @@
+  assert all(seg['en'].strip() for seg in d['segments'])
+  _storage_pouch_regression_preflight(d,source)
+  _thunder_immortal_hall_regression_preflight(d,source)
++ _thunder_immortal_realm_regression_preflight(d,source)
+ for rec in spec['units']:
+  sid=rec['id']; t=root/'translation/en/units'/(sid+'.json')
+  assert not t.exists() and not any(r['source_unit_id']==sid for r in rows)
+@@ -73,6 +87,7 @@
+  assert all(seg['en'].strip() for seg in d['segments'])
+  _storage_pouch_regression_preflight(d,source)
+  _thunder_immortal_hall_regression_preflight(d,source)
++ _thunder_immortal_realm_regression_preflight(d,source)
+  label=str(u.declared_start) if u.declared_start==u.declared_end else f'{u.declared_start}-{u.declared_end}'
+  if u.declared_occurrence>1:label+='#'+str(u.declared_occurrence)
+  added.append(dict(zip(head,[sid,u.volume_id,label,'draft',u.critical_sha256,datetime.now(timezone.utc).isoformat(),rec['notes']])))

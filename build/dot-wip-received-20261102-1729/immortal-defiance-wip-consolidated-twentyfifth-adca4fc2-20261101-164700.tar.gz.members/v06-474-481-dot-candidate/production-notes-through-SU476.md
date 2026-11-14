@@ -1,0 +1,31 @@
+# V06 SU474–481 正文制作记录
+
+作者：`/root/complete_su219_221_drafts`。正式意向：`data/editorial/m5/local-20261029/v06-474-481/production-notes.md`。本记录按实际交付累计；完整稿均为 M5 draft，不是整章 approved、M6 或卷级接受。正式安装、台账与 Git 由 root 完成。
+
+## 本批输入与实际范围
+
+本次按现行 `docs/workflow/translation-production.md` 的完整正文合同续写。作者已在本批实际读 SU474–481 全部486个生成中文段落及8题，另读473P48–54连续接缝；未使用既有英译。正式目录缺稿已核。此全源阅读不等于八章已经完成英文制作或全部依赖已准。
+
+生成源为 `data/source/history/zh-critical-B180D6461297.txt`、`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`；三原件沿本项目准确锁，逐章 JSON 保相应源单元 SHA 与全部原段锚。本次不改中文。未变且本人旧批已读的一般规则及根，按原责任继承；本批实际新依赖另读，不把他人的阅读记在本人名下。神识使用 spiritual consciousness，神念按实际作用区分；储物袋全称 storage pouch。
+
+## 已完成 SU475（56段、1题）
+
+题名 `Purple Vapors from the East`。作者已完整逐段中文对回（00:41 UTC）和连续英语顺读（00:42 UTC），核全56段、题名、顺序及单段对齐。本次冻结仅签此章；474等其余章节尚未在本节签完。
+
+实际消费的新增准根与用途：
+- ALLUSIONS 当前 P/A 第28项 NOM535，题名主选 Purple Vapors from the East。实读 `data/nomenclature/batches/attempts/M3-allusions-20261011-delegated-final/usage-adjudication.md` U022 及相应 item/group 裁定：475题名、475P56／476P1可写真实紫色遁光的东来，不把早期比况限制机械套到后段；不新增老子现身或独立术法。当前 A SHA `59AC8E5AE2FFF2E30310F0ED967430CB607CC1C1CB77F33A7EE93C7CF0EED840`。
+- TECHNIQUES.m5-eight-source 当前 P/A 第61、62项：Finger of Quiescent Extinction／Devil-Transforming Finger。实读原 `M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv` 63–64行及当前完整必要选择／条件。右拇指与右食指分开；后者逆转本人仙力，不写成必使敌人成魔；寂灭不是证得宗教涅槃。
+- 0080.next-locals 当前 P/A 第39、40项：Bai Wei／Zhao Xingsha。实际展开 reading 的 original_record_ref 至 `M3-N2N4-20261011-0080.final-20261013.producer.json` 对应项，读完整必要姓名判断及原 n 两项，再读当前 `M3-N2N4-20261011-0080.next-locals-20261025/adjudication/dot-20261028/adjudication.json` 第39、40项（SHA `90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4`）。白姓薇名、赵姓星煞名，不因同拼音并人，不补后层身份；不宣称旧 A 已审475新整句或本次重读全部旧逐锚 map。
+- Tianyun School 的七色内部分支、49名亲传与七席称号分层，实读 ORGANIZATIONS 30项继承的 `M3-organizations-20261007-complete/use-review-inherited.md` 必要分支用途，以及 TITLES139 的原 AH220与旧 item-adjudication.tsv80。选定称号 the Tianyun Seven、个人席位 among the Tianyun Seven；Purple／Yellow Branch 是内部各支，不是独立七个宗派，不把所有普通弟子都写作亲传。Cao Yidou 等未变主称沿本人前批已读有效根，不冒本次另作新名裁定。
+
+局部文学处理：保王林已在P7明名、P10再揭示的原顺序；保阵幕两次复原、紫火三息烧尽与三寸距离，普通阵幕不添专名。突破为实际中期 Primordial-Infant Transformation Stage，不删 Primordial。曹一斗是被收为随从、以将来寻得新身体为约定的向导，非已兑现新躯。传送回程的西向、三十余万里及次日下午不压缩。P43不先犯人但被犯必杀的独白保有条件与杀意。七日席宴、次日讲道、紫黄两支各争席与全月寿庆不混成同一时长。来宾个人高修为与所属宗门弱小的座次理由并存。P51“王林不再”按此处不在席的上下文译 absent，不改中文，也不解释为已死。
+
+其余已读准根与本批薄P仍按各自范围处理：474P29源“本我怨仇”的否定释读正在真实独立链中，本章不依赖它。首章475不因该局部问题或其它未完章连坐。
+
+## 已完成 SU476（63段、1题）
+
+题名 `Storming the Feast`。00:51 UTC 完成63段逐段中文对回、局部语气补足和连续英文顺读；标题、段序、全覆盖自核完成。本章无依赖474薄P的新增未决。
+
+本次新增实际读域：TECHNIQUES当前 P/A350 的完整必要记录，及上述原 selections.tsv352，接受 Great-Freedom Heaven-and-Earth Method；白环是其显效而非另一件神器，不把大自在转成神格，也不预先并后来妖灵。ABILITIES当前 P/A46、原 producer-inherited.md103–105／239／439与相应C，明保 Immortal-Devil Body／FORM161完整喝名 `Forbidden Art—Immortal-Devil Body!`；这是禁术身体状态，不改物种或写成一切攻击免疫。ARTIFACTS当前 P/A46／166及原 `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`465／538完整条：God-Felling Chariot、Kunji Whip。昆极不拆姓、不添昆仑／因果改造，当前鞭长跟随目光的具体能力来自本段，不冒旧逐锚句已审；驱兽圈变战车保本处连续持物，不强并全书三辆同称物。Sun Yun 当前0080 P41的完整姓名、排除及原n记录和A41已实际读；仍为孙姓云名，同门议论不升级旁白生死认定。
+
+人物语气及声源：王林两次被犯的杀意、平淡威胁与赵的低沉劝止分开；P17宣称争位、P19称并非今日相互对抗，不替任何一方裁为叙事实况。宾客的魔火识别／七弟猜测保为宾客话。二师兄先指控硬闯、后借师尊寿宴恐吓；元神入幡后赵称“杀了老二”，不据此把刚才收魂另改成魂灭。四师姐冷静拒援、三月前还情与不争七席承诺均保留。P33“千丈之内再无任何修士”的原绝对表达不擅改，后续王林动作仍接原顺序。P45源“那跑不掉”在追逃对话中译作对目标的“You will not get away”，不改源、不新认第三人。P36“多处仙剑”、P59“那边让你”依紧接动作自然成句，未新增道具或空间去向。

@@ -1,0 +1,43 @@
+# V09 SU1171–1178 — production notes
+
+作者：`/root/complete_su219_221_drafts`，Astra/xhigh／普通速率。正式说明位置：`data/editorial/m5/local-20261030/v09-1171-1178/production-notes.md`。本版仅冻结实际完成的SU1171，不预签余下七章，不构成整章approved、M6或卷级接受。冻结UTC：2026-10-30T12:41:14Z。
+
+## 输入与实际范围
+
+本批manifest属V09，八章段数57／63／59／52／57／53／56／55，共452段，开工时正式八稿均缺席。本人已实际读全452段、八题和1170P43–64必要尾景；这是源读，不是其余七章已制成。源仍是`data/source/history/`的`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`及`zh-critical-B180D6461297.txt`三有效生成原件，未修改。现行M5合同与本人未变有效风格、准根阅读继承，不重新签旧链。
+
+## SU1171 — 完整57段／题名
+
+逐段中文对回、连续纯英语顺读均已完成；顺读后P19、P26、P54只作自然句法／报话顺序整理，实际局部再次对回。保路径未知、苍松子推断与所述旧游、陈天军凶多吉少而非已证死亡、老妇识阵及能力自述。五步／第六未成、苍松子四加三加一再试九、十步可破不混算；步数不改阵名。身体变年轻仅按眼前表现，不提前解释1176以后母女术法。青衫本场用blue，普通衣着描述，不新增人物号。
+
+### 本批实际消费的准根／用法
+
+- `data/nomenclature/batches/attempts/M3-N2N4-20261011-FORMATIONS.cultural-20261022.producer.reading.json`按其原SHA `4B966005B42AFFB5C3AA978A81526D11F53FECA07288B95F30979192F8F0602B`经现成reader取/item_records/28及当前同stem A28；NOM994 **Nine-Step Heaven-Sealing Formation**。原`M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv`第30行完整1171–72条件已实读：Nine不随十步破阵变Ten，不作九阶升级表。本章题及P39/41依此，原旧A及当前继承不重裁。
+- PERSONS cultural P/A56与58：**Cangsongzi／the Lost Ones**；原`M3-persons-20261007-complete/current-decisions.md`L41、`inherited-decisions.md`L144及`inherited-producer.md`L177/199实读。道号不切姓、不译树龄；P19一个具体者用**a Lost One**，不确证死亡或地理迷路。当前A是完整旧判断继承，不冒其新审本章全句。
+- PLACES m5-three-existing P/A128：**the Seven-Hued Realm**；原`M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md`L124/143完整限制实读，保苍松子自取暂名，不认证真实古名／其他七彩空间同物；普通光仍小写seven-hued。
+- ARTIFACTS m5-eight-source P/A82：**Shenmo Armor**。原`m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md`（SHA `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`）L153的暂说由L161/178明确后继覆盖，保神宗来源标称与王林旧散魔甲后显同物，不并791塔山相似甲。P46神魔甲用已准称面；P57散魔之甲沿本人已读未变3108根及此次L191用**armor of the dispersed demon**，不抹两称面、不新立散魔等级。
+- ORGANIZATIONS cultural P/A74及`M3-organizations-20261007-complete/producer-inherited.md`L129、`item-opinions.tsv`L76：**Beast-Commanding School**，役使不等已驯服，不把所有驭兽人纳门籍。
+
+上列领域路径统一以`data/nomenclature/batches/attempts/`为根；只实际相关记录/原用途被消费，不称重读整包。Nirvana Shattering不加旧连字，supernatural power、primal power、domain及量词等沿本人已读未变准根与本场自然构式。
+
+陈天军按普通已准姓名路线实例写**Chen Tianjun**：必要前源1165P40陈某、P46完整自报、P48陈兄已本人实读，陈姓与天军名可分；不冒另有本句整载体A。端木道友依1168P32/34明确端木姓童子，用**Fellow Daoist Duanmu**，不补八极魔君姓名或并其人。庞姓仍仅Pang，不提前补1174的德才；赵姓仅Zhao。这里没有因缺旧逐句英文新建审裁门槛，也无待处理实质源义hold。后续道经及具体新用途仍按其真实有效条件核，不以本章完成预放行。
+
+本章无另裁mandatory reader-note对象；不把这份制作记录冒作已附读者整注。若后续A要求正文整注，必须在对应JSON的segment.notes实际保全。正式安装／台账／Git仅root；本人冻结此完整JSON及本版说明准确字节。
+
+
+## SU1172 — 完整63段／题名（2026-10-30T12:49:37Z冻结）
+
+本人已完成全部63段逐源对回及连续纯英语顺读；P8抬手、P9主动植入禁制、P34接住飞回身体的自然句法修订再次局部核合。题名为 **As It Should Be**，承末段庞姓人物的理应如此声腔，不增加道法名称。保王林假伤、青衫老妇／苍松子的观察与误判分层；P9秘密植入与P16退路受阻相接，不替人物提前解释；六／七／八／九／十步、四人进洞、药物拒服和疗伤借口均保。九步封天阵及神魔甲等未变准根沿前节实际原用途，十步破阵不改阵名。
+
+新实读0078 final-m2-20261015当前P/A第5项NOM970完整选择／继承条件：**Sima Mo**，复姓司马与名墨分界，不并司马老者或把后期司墨子倒入；current P原SHA40F771FC8945E16F997A1D27CB0EEEC772D1552B77771F20106C69B24C04E666，A原SHA1E4EC7984E46F836EDFC44AB53C3B2E48F3CB1BA5AF927B0D6B7B64ABB53B67F。P52洞府归属只在苍松子话内，未旁白认证；后续真实洞府揭示未提前。
+
+P49原“快不走去”按完整动作语境作hurried toward it，不校中文、不新设否定动作；P62“担心其安慰”用well-being保关切借口与护法请求，不把字形改安危，也不增受袭事实。这两处均为清楚局部动作／普通宽义应用，不冒已有源修A。吕称依已准姓名的Lü拼写及眼前借名声源，不并真实吕子浩；庞姓此章仍不补全名。无本章新增mandatory-note裁定对象，未签后六章完成。JSON status保持draft，正式操作仍仅root。
+
+
+## SU1173 — 完整59段／题名（2026-10-30T12:52:59Z冻结）
+
+本人全部逐段中文对回与连续纯英语顺读完成，P6戒指在手不增戴于指、P14忌惮声腔、P39重复句法经局部再核。**A Rich Harvest!**保题名收获／掠夺反讽。庞的肉身被毁、半元神被吞、余半仍活且被拘分层；P23/51斩杀按眼前被击倒而非取消P30尚未死亡，P56仍保王林“killing him”自语。P32命简只是王林防备推测、记忆中未得证，普通**life slip**不添玉材／魂名或并命魂玉简。神念如常写mind remained unperturbed，不静改神色或把所有神念当神识；其余神识用spiritual consciousness、元神用original spirit。
+
+实际新读MATERIALS cultural当前P/A51 NOM979完整记录，主选 **origin crystal**（不是凭元力根拼primal crystal），原`M3-materials-20261007-complete/producer-choices.md`L60和`producer-usage.md`L72–74：雾兽生成／凝实则散、交易报价与各场量分别限定，不增固定汇率。当前P原SHA21382EF533CFEF30D4B27F6162E8309AC0BBF56484D29CB28BDB9391EB590BCE，A779350E85D8269C1F452E2DA4B6EDFF9D587E41FC9DCF11BF99D1999624D9247，完整继承原A。数十万仙玉／五六万元晶、两地图和口诀印记分开；不把封印未开的短剑提前认成具体旧器，鹿形骨及熟悉气息仍未知。
+
+P46–48才由搜得记忆揭示苍松子随意取洞府、真实司马墨洞府另处，不倒写1172对白；P39/41“为王林／还给王林”保叙述讽意，不认证庞原愿赠。指环七层已开、八层大半到本章完整打开，未写第九已破；五彩护光与七彩界不混。P59散魔铠甲沿已读3108 demon armor，不替换回Shenmo Armor抹称面。无新增实质命名／源义hold或mandatory-note对象；本版只加已完成1173事实，前版原字节保持，draft不升approved。

@@ -1,0 +1,39 @@
+# V09 SU1259–1266 — literary production notes
+
+task_id: /root/complete_su220_draft
+role: producer
+stage: M5
+scope: SU-001259–SU-001266
+formal_target: data/editorial/m5/local-20261030/v09-1259-1266/production-notes.md
+confirmed_at_utc: 2026-10-30T15:46:52Z
+
+Same actual author, dispatched Astra/xhigh/ordinary. Root alone installs formal files. These are complete M5 drafts, not approved translations.
+
+## Actual preparation and boundaries
+
+I verified the eight formal units were absent and personally read all **438 generated Chinese paragraphs**, with SU1258 P40–49 for the immediate seam. The source-unit metadata remains V09, including original titles and unchanged empty patch_ids. Current AGENTS and the M5 production contract continue to govern this work. I do not claim new reading of other authors' English or of every upstream package.
+
+Source originals are `data/source/history/zh-critical-B180D6461297.txt` (SHA256 `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`), `paragraphs-BFB1F7BD9B4C.jsonl` (`BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`) and `source-units-8E0A7047DCB2.jsonl` (`8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`). Unit hashes are recomputed from each actual heading and ordered critical paragraphs before delivery.
+
+SU1259–1261 have complete source comparisons and separate continuous English readings, but are not delivered by this note: P14/P15/P23 respectively remain the three local source-meaning proposals in `local-issues/producer/source-proposals.jsonl`, with the sole origin-crystal correction in `source-proposals-p2.json`. Their independent acceptance is still pending. This does not hold SU1262 or the rest of the batch.
+
+## SU1262 — first complete delivery
+
+56 paragraphs and **Counterattack!**, critical SHA256 `C97014D110CFC23042786A3F207D7A478DD094E4AFB4218E3DCC48EF0FD6B21C`. I completed all 56 paragraph-by-paragraph comparisons and then a continuous English-only reading. Existing `validate_translation_units(...validation_only=True)` confirms 56/56 coverage, a translated title and zero errors/warnings. Mechanical QA is not literary acceptance.
+
+The stone figure's reincarnation and bead guesses remain questions; Shuidaozi's failed search remains his limited conclusion, not the narrator's denial of Heaven-Defiance. His possession-taking stops before the coffin is opened. The woman's sleeping presentation and his later word ‘corpse’ retain their separate voices. The purported consequence of improper removal remains a rumor he proposes to test, not a guaranteed resurrection/death mechanism. His recognition of the silver-robed woman is interrupted before a name is disclosed.
+
+The first chariot's beast and the second chariot's self-destroying butterfly are distinct losses. The butterfly first dissipates, its chariot becomes ordinary, and only then is the object shattered. P17 retains the beast's passage into eternal stillness rather than inventing an escaped soul. P26 崩就 is interpreted through the explicit scattering into crystal light and the next paragraph's dissipation, without certifying replacement characters. P44 preserves the reverse-scale image and its local inviolable emotional referent, not a literal new scale on Wang Lin or a claim of direct historical quotation.
+
+The ordinary storage-space / storage-pouch source alternation is preserved, including the separate linked mosquito-beast space. 神识 is spiritual consciousness; 神念 in P10/39–40 is the operative thought/will, not a global replacement rule. The sudden recoil, immediate targeting, one-breath interval, inner storage locations, right-hand actions and full-body confinement were checked in the normal source comparison. Wang Lin's consumption of the hidden blood bead and ensuing movement are not moved earlier to make Shuidaozi's inattention a complete explanation of the bead's concealment.
+
+### Necessary actual input consumption
+
+All naming paths below are under `data/nomenclature/batches/attempts/`. Existing explicit `.producer.reading.json` readers were used for selected current items and their actual accepted A, not for a claim to have reread whole packages. Unchanged earlier personal readings are inherited with their original responsibility.
+
+- Current PERSONS /60 Shuidaozi and /21 Qinglin; full new original `M3-persons-20261007-complete/current-decisions.md` L42 and `inherited-producer.md` L203/205 preserve the boy-shaped original body, distinct servant/chief-elder roles, unconfirmed reincarnation, and the undisclosed silver-robed woman's identity. Current PERSONS P/A are `766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E` / `6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9`. Previously read Bai Fan, Xu Liguo, Xukongzi, Tianyunzi and Wang Lin's Lü Zihao alias retain their actual owners, not other homonymous people.
+- Current TECHNIQUES /96 Spirit-Immobilizing Art, /180 Six Ways and Three Levels and /192 The Shadowed Moon Finds Clear Skies. Full original selected lines 98/182/194 of `M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv`, SHA256 `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`, and corresponding final dispositions were read. This is not Body-Immobilizing Art, no Six Paths religion or unknown membership/order is supplied, and 晴 is not replaced with 情. Current TECH P/A `E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB` / `ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959` preserve the actual conditions.
+- ARTIFACTS current /46 God-Felling Chariot, /67 Heaven-Evading Coffin and /83 Seven-Colored Shenkong Nail. Original W `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L465, SHA256 `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`, and AY `resumed-natural-producers/artifact-naming.md` L318/420, SHA256 `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`, were actually read. Separate chariots are not one object with three forms; coffin does not promise unconditional revival; Shenkong remains unexplained, the descriptive nail precedes the recognized full name, and seven colors do not mean seven nails. Current ART P/A `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD` / `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6` accepted those inherited uses.
+- TITLES current /65 Ruling Venerable and /71 Lord of the Sealed Realm, including the actual **Venerable of the Sealed Realm** form in P7. Original AY `M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md` L307/311, SHA256 `A41EF6D7F488A4DDC883A6AE8C4C5193604C4DA62756666D61FA647CFD7AB405`, was read; 尊/主/至尊/封尊 are not flattened. Current A `3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C` retains the actual form conditions.
+- PLACES current /105 **the Lightning Realm**, original W `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md` L567, SHA256 `B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE`, with accepted current A `CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10`. It is not the Thunder Realm. The already read Wind Realm and early-stage Emptiness-Nirvana usages remain unchanged.
+- Previously consumed supernatural powers / original spirit / spiritual consciousness / storage pouch / Heaven-Defiance versus Heaven-Defiance Bead roots remain source-specific. Newly checked ABILITIES /20,22 and original `producer-inherited.md` L413/415 retain Call the Wind / Summon the Rain, not new weather powers. Full L770 of that same original explicitly distinguishes this immobilization and the separately divided consciousness from personal death; SHA256 `F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412`.

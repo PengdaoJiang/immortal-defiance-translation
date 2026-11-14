@@ -1,0 +1,193 @@
+{
+  "script": "[historical staging path omitted]",
+  "script_bytes": 21709,
+  "script_sha256": "885135B0D9A7104B9472BA740427F59C2EF4F9C97DE4388AF9BF8D0C152D2A5F",
+  "tests": [
+    {
+      "test": "valid scalar arguments fixture only (not root allocation)",
+      "result": "passed"
+    },
+    {
+      "test": "argument producer_task_id=/root/mechanical_fixture_only",
+      "result": "correctly rejected",
+      "reason": "V06 requires actual root-designated producer /root/complete_su220_draft"
+    },
+    {
+      "test": "argument input_sha256=abc",
+      "result": "correctly rejected",
+      "reason": "Malformed frozen --input-sha256"
+    },
+    {
+      "test": "argument dossier_sha256=000000000000000000000000000000000000000000000000000000000000000",
+      "result": "correctly rejected",
+      "reason": "Malformed frozen --dossier-sha256"
+    },
+    {
+      "test": "argument input_manifest_path=data/editorial/m5/local-20261029/v06-642-643/volume-input-manifest.json",
+      "result": "correctly rejected",
+      "reason": "This narrow intake requires retained r2 manifest path"
+    },
+    {
+      "test": "argument dossier_path=[historical staging path omitted]",
+      "result": "correctly rejected",
+      "reason": "This narrow intake requires real V06 literary dossier domain path"
+    },
+    {
+      "test": "argument confirmed_at=2026-10-29T13:00:00+00:00",
+      "result": "correctly rejected",
+      "reason": "Actual freeze must be UTC seconds"
+    },
+    {
+      "test": "argument confirmed_at=2026-10-32T13:00:00Z",
+      "result": "correctly rejected",
+      "reason": "time data '2026-10-32T13:00:00Z' does not match format '%Y-%m-%dT%H:%M:%SZ'"
+    },
+    {
+      "test": "argument confirmed_at=2099-10-29T13:00:00Z",
+      "result": "correctly rejected",
+      "reason": "Future producer freeze is not actual"
+    },
+    {
+      "test": "argument receipt_id=RCP-20261028-9999",
+      "result": "correctly rejected",
+      "reason": "Receipt date differs from actual freeze"
+    },
+    {
+      "test": "new ID has no old scope registration",
+      "result": "passed"
+    },
+    {
+      "test": "existing ID blocks",
+      "result": "correctly rejected",
+      "reason": "Root receipt ID is already registered"
+    },
+    {
+      "test": "active scope blocks repeat",
+      "result": "correctly rejected",
+      "reason": "V06 already active; no replacement/force mode"
+    },
+    {
+      "test": "existing same-scope producer blocks even unused supplied ID",
+      "result": "correctly rejected",
+      "reason": "V06 producer already registered"
+    },
+    {
+      "test": "existing six exact control shapes",
+      "result": "passed"
+    },
+    {
+      "test": "candidate seven exact control shapes",
+      "result": "passed"
+    },
+    {
+      "test": "any M6 activity blocks",
+      "result": "correctly rejected",
+      "reason": "M6 changed or active"
+    },
+    {
+      "test": "other scope activity blocks",
+      "result": "correctly rejected",
+      "reason": "Unexpected active/stale M5 scope TR-V07"
+    },
+    {
+      "test": "all other package rows byte-value preserved; all M6 equal",
+      "result": "passed"
+    },
+    {
+      "test": "exact plain fields + native subject parser",
+      "result": "passed"
+    },
+    {
+      "test": "dossier duplicate same",
+      "result": "correctly rejected",
+      "reason": "Frozen dossier field differs: task_id"
+    },
+    {
+      "test": "dossier duplicate conflicting",
+      "result": "correctly rejected",
+      "reason": "Frozen dossier field differs: task_id"
+    },
+    {
+      "test": "dossier bad subject",
+      "result": "correctly rejected",
+      "reason": "Frozen dossier field differs: subject_sha256"
+    },
+    {
+      "test": "dossier wrong source/manifest",
+      "result": "correctly rejected",
+      "reason": "Frozen dossier field differs: input_sha256"
+    },
+    {
+      "test": "exact dash-list + one inline code pair",
+      "result": "passed"
+    },
+    {
+      "test": "native seven selected receipt/subject checks in memory",
+      "result": "passed"
+    },
+    {
+      "test": "native receipt bad output hash",
+      "result": "correctly rejected",
+      "reason": "Native selected receipt validation: ['task-receipts.tsv:3706: output dossier is missing or has drifted']"
+    },
+    {
+      "test": "native receipt wrong literary subject even matching bytes",
+      "result": "correctly rejected",
+      "reason": "Native scoped M5 receipt: TR-V06 ['producer dossier subject_sha256 does not match the governed payload']"
+    },
+    {
+      "test": "atomic failed verification raises",
+      "result": "correctly rejected",
+      "reason": "intentional temp verify rejection"
+    },
+    {
+      "test": "both temporary atomic files restored exactly",
+      "result": "passed"
+    },
+    {
+      "test": "temporary atomic success exact bytes",
+      "result": "passed"
+    }
+  ],
+  "formal_registry_control_unchanged": true,
+  "never_ran_main_or_execute_or_real_assembler": true,
+  "limits": "Fixture scalar/receipt tests are not actual P work, allocation, installed dossier, formal preflight or final transaction. Existing atomic primitive exercised only on disposable files. Actual root uses real final P facts later.",
+  "final_freshness_utc": "2026-10-29T13:51:33.195554+00:00",
+  "current_186_files_14_inputs_24_notes_status_selection_match_r2": true,
+  "native_scoped_QA": {
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "files": 186,
+    "paragraphs": 11434,
+    "su522_native_title_translated": true
+  },
+  "review_dependencies": [
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "E8BFA9C1B437351DE690001C5BFDA368ACA80218D6612C96E87F79F29A122780",
+      "bytes": 13573
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "F219CACA7F175FE47F889F5FBB707ACDE52F31B5E7CB3193E3A7E4078AD51977",
+      "bytes": 30817
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "328FA05B4B4A74204D326338809234C233EA331D7E8EB7AB2C7C512660CEF025",
+      "bytes": 16085
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "67DC5192E24FA3C4DD36B78FC2E50A0B98BBB9F66805DF6A2D9D7E6014EA00C5",
+      "bytes": 1368420
+    },
+    {
+      "path": "scripts/pipeline_governance.py",
+      "sha256": "62E58F463C382A6FF59A622EC8A40BEB81B566677CC05F21099C834856981E38",
+      "bytes": 55170
+    }
+  ],
+  "old_F253_formal_manifest_preserved": true
+}

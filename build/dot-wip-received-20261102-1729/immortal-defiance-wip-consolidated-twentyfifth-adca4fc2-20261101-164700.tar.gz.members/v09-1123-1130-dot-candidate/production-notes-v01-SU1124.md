@@ -1,0 +1,19 @@
+# V09 SU1123–1130 — cumulative production notes
+
+Producer: `/root/complete_su219_221_drafts`. Formal intention: `data/editorial/m5/local-20261030/v09-1123-1130/production-notes.md`. M5 complete drafts, not M6 or whole-chapter approval.
+
+## Actual input and responsibility
+
+The current volume plan places V09 at SU1123–1467 (345 units / 19,134 source paragraphs). At startup all eight assigned formal files were absent. I personally read all 424 generated Chinese paragraphs and eight titles, plus the complete 68-paragraph SU1122 seam; these readings alone are not English deliverables. Source inputs remain `data/source/history/zh-critical-B180D6461297.txt`, `paragraphs-BFB1F7BD9B4C.jsonl` (BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD), and `source-units-8E0A7047DCB2.jsonl`. I refreshed the current M5/DRAFT-complete contract. Previously consumed, unchanged judgments are inherited within their actual limits, not represented as newly read or as approvals of new full sentences. No existing English edition or another author's chapter prose was used.
+
+## SU1124 — Rain
+
+Frozen 2026-10-30T11:02:00.700811+00:00: all 49 paragraphs and title. Full Chinese–English comparison was followed by a continuous English read; actual corrections were checked locally. Source-unit SHA BB78FBB909005318F8499199EFBC899ED7FF5CC22D99AB2372F6BE0A8E97BFCE; unit 17680 bytes / BCAF0B0287147D9A9D5C937F1DA0239C68544B8C2B301E1B1F334323E7755B02. Candidate-only validation checks identity and full alignment, not literary quality.
+
+This batch's actual current P/A and original-use reading establishes School of Return to the Source / Purple Way School / Lingyuan School (ORGANIZATIONS cultural items65/66/210; original `M3-organizations-20261007-complete/producer-inherited.md` L319–321 and `item-opinions.tsv` L67–68/212); Branch-Sect Tournament and Spirit Companion (TITLES70/341; original AH producer L247–248, AY producer L117); purple-eyed python (SPECIES101, original `decisions-inherited.md` L122); and Moluo (PLACES122, AY producer L103/use L115–116). These retain the effective final adjudications and current accepted inheritance, not merely early candidate heads. The parent school's people, rather than an invented collective policy of every member, drain the master's lifespan. The tournament's local frequency and wider participation remain the narrator's statements; no format or guaranteed success is added. Spirit Companion remains an unfulfilled selection, not a child, heir, or already chosen Wang Lin.
+
+TECHNIQUES444 with original `M3-techniques-20261011-delegated-final/dispositions.tsv` L446/573 preserves the source's two local surfaces: P25 Great Art of Spirit Selection (择灵) and subsequent Great Art of Spirit's Favor (泽灵), one continuous performance without silently changing either Chinese face. FORMATIONS cultural item4/current A and the effective original final selection require **teleportation formation** at P33, not the working draft's transposition wording. Existing original spirit, spiritual consciousness, wronged souls, and Nirvana Shattering are retained within their established senses.
+
+P19 retains 一半 as half, even beside the source's withered/skeletal imagery; it does not silently turn 半 into 般 or strengthen the extraction to all flesh and blood. P17's 含笑九泉 is expressed as resting smiling in the grave, preserving the death-and-consolation idiom without establishing nine physical underworld springs. The dying master's terror, his failed attempt to warn the disciples, and their subsequent mistaken search remain distinct. P41 disappearance and P42 last-instant shout retain the source's sequence. The snow/rain seam closes the chapter without adding a successful Spirit Companion selection.
+
+SU1123 has been fully drafted/self-read but its P30 inherited realm-list question is separately pending under `local-issues-01`; it is not signed as delivered here. No later chapter is pre-signed.

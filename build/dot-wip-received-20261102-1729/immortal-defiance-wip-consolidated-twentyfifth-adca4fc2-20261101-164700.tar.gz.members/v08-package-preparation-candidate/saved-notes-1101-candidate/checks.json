@@ -1,0 +1,91 @@
+{
+  "verified_utc": "2026-10-30T12:05:02.159334+00:00",
+  "source": "[historical staging path omitted]",
+  "source_bytes": 17491,
+  "source_sha256": "DF5E3BAA254F85ACD41F3BA708AE0B1B8BE09F896486BB1129CAA9165832B8C1",
+  "candidate": "[historical staging path omitted]",
+  "candidate_bytes": 18196,
+  "candidate_sha256": "50C39174382E91AAFDEF5688DD420189B15CA891AE495B452ECCF9693243E8E9",
+  "patch": "[historical staging path omitted]",
+  "patch_bytes": 1629,
+  "patch_sha256": "9B2F4F1BDB9ADD208688556CD47202975F841A0EEBDCE5B60660BF76ECCDCFF8",
+  "old_actual_function_failure_reproduced": "Unexpected V08 notes edge SU-001101",
+  "actual1101_unit_bytes": 19627,
+  "actual1101_unit_sha256": "C3EF81BC39CFD66B01C275BC0CA38DFBB39B522E51237570AD903FAA0202EBF5",
+  "exact_complete_saved_notes_sha256": "A1BE05C9F0AE76D7BC2E6BF64B03CF1466B24A90DB5A4B277E264ABF821E0703",
+  "saved_notes_complete_bytes": 673,
+  "mandatory_title_note_matches_existing_locked_producer": "data/editorial/m5/local-20261030/v08-1099-1106/local-issues/producer/title-proposal.json",
+  "existing_locked_producer_bytes": 9443,
+  "existing_locked_producer_sha256": "C32A2E00E9E6C96AC2ED90591A872C4949F392C84782028EF37529844D16B028",
+  "only_notes_for_unit_AST_changed": true,
+  "existing_full_saved_field_retention_sites_unchanged": [
+    "inventory: saved_notes=saved",
+    "prepare_manifest: production_notes_pointer_as_saved=doc.get(notes)"
+  ],
+  "tests": [
+    {
+      "case": "actual1101_exact_full_saved_note",
+      "accepted": true,
+      "result": "data/editorial/m5/local-20261030/v08-1099-1106/production-notes.md"
+    },
+    {
+      "case": "unchanged_plain_path_other_unit",
+      "accepted": true,
+      "result": "data/editorial/m5/local-20261030/v08-1099-1106/production-notes.md"
+    },
+    {
+      "case": "1101_missing_complete_mandatory_note",
+      "rejected": true,
+      "reason": "Unexpected SU1101 mandatory title-note payload"
+    },
+    {
+      "case": "1101_arbitrary_suffix",
+      "rejected": true,
+      "reason": "Unexpected SU1101 mandatory title-note payload"
+    },
+    {
+      "case": "1101_altered_mandatory_note",
+      "rejected": true,
+      "reason": "Unexpected SU1101 mandatory title-note payload"
+    },
+    {
+      "case": "1101_extra_trailing_newline",
+      "rejected": true,
+      "reason": "Unexpected SU1101 mandatory title-note payload"
+    },
+    {
+      "case": "wrong_batch_existing_path",
+      "rejected": true,
+      "reason": "Unexpected V08 notes edge SU-001100"
+    },
+    {
+      "case": "other_unit_cannot_inherit1101_extra_note",
+      "rejected": true,
+      "reason": "Unexpected V08 notes edge SU-001100"
+    },
+    {
+      "case": "absolute_path_refused",
+      "rejected": true,
+      "reason": "Unexpected V08 notes edge SU-001100"
+    },
+    {
+      "case": "path_traversal_refused",
+      "rejected": true,
+      "reason": "Unexpected V08 notes edge SU-001100"
+    },
+    {
+      "case": "missing_actual_notes_file",
+      "rejected": true,
+      "reason": "Formal unit refers to absent production notes SU-001101"
+    },
+    {
+      "case": "duplicate_batch_note_domains_refused",
+      "rejected": true,
+      "reason": "Multiple or mismatched current note domains for SU-001101"
+    }
+  ],
+  "no_inventory_full_manifest_build_QA_or_pipeline_run": true,
+  "unit_note_lock_and_source_tool_unmodified": true,
+  "no_formal_apply_no_new_literary_judgment": true,
+  "boundary": "Only exact already-installed SU1101 complete mandatory title-note payload is admitted. Exact correct unique batch path and file existence remain required. Ordinary path-only other units retain original behavior; arbitrary trailing text remains rejected. Candidate returned path is separate from untouched full saved field retained in manifest."
+}

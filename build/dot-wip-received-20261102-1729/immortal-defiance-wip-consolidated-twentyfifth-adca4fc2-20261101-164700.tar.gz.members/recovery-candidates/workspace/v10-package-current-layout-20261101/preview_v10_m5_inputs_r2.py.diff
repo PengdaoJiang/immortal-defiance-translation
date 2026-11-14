@@ -1,0 +1,73 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -32,12 +32,19 @@
+   require((digest(raw),len(raw))==expected,'Native pipeline changed during import: '+path)
+  return p
+ IDS=[f'SU-{n:06d}' for n in range(1468,1604)];SCOPE='TR-V10';TEMPLATE=v5.TEMPLATE
+-MECHANICAL_PREPARER='/root/prepare_v10_package_layout'
++MECHANICAL_PREPARER='/root'  # Actual preparer of the exact retained r1; metadata correction only.
++TECHNICAL_TOOL_AUTHOR_TASK_ID='/root/prepare_v10_package_layout'
+ DEFAULT_DOMAIN=None  # Only root may select the actual final volume producer/domain.
+ TASK_PATTERN=r'/root/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*'
+ EXPECTED_UNITS=136;EXPECTED_PARAGRAPHS=8010;EXPECTED_TITLES=136
+ ACTUAL_PRODUCER='/root/resume_1307_1314_drafts'
+-DOMAIN='data/editorial/m5/local-20261031/v10-1596-1603/volume-input-manifest.json'
++DOMAIN='data/editorial/m5/local-20261031/v10-1596-1603/volume-input-manifest-r2.json'
++R1_MANIFEST='data/editorial/m5/local-20261031/v10-1596-1603/volume-input-manifest.json'
++R1_SHA256='A49295D30904DEB3A31EF13DF38403600114101ABB314F6EEBDB70212C993206'
++R1_BYTES=1279667
++R1_PREPARED_AT_UTC='2026-11-01T06:20:05.299889+00:00'
++R1_SUBJECT='BF0C82348FEE9ED45BF1585C8CFC7B2977234EB5E085E9D723D59931160B22CA'
++R2_ALLOWED_FIELDS=frozenset(('prepared_by','mechanical_preparer_task_id','technical_tool_author_task_id','proposed_domain_path'))
+ # Concrete new findings are still with their original chapter authors. Do not
+ # freeze a complete-looking population before these exact current edges exist.
+ FINAL_LOCAL_BINDINGS = [{'path': 'data/editorial/m5/local-20261031/v10-1500-1507/local-issues/producer/1505-1506-nether-beast-spelling-successor.md',
+@@ -910,6 +917,40 @@
+  subject=p.translation_work_package_subject_sha256(milestone_id='M5',scope=scope,documents=documents)
+  return report,subject
+ 
++def read_exact_r1_manifest(inputs):
++ raw=inputs.read(R1_MANIFEST)
++ require((digest(raw),len(raw))==(R1_SHA256,R1_BYTES),'Exact retained r1 manifest bytes differ')
++ baseline=json.loads(raw)
++ require(baseline['prepared_at_utc']==R1_PREPARED_AT_UTC and baseline['m5_subject_sha256']==R1_SUBJECT,'Retained r1 actual preparation/subject differs')
++ require(baseline['proposed_domain_path']==R1_MANIFEST,'Retained r1 domain differs')
++ require(baseline['prepared_by']==TECHNICAL_TOOL_AUTHOR_TASK_ID and baseline['mechanical_preparer_task_id']==TECHNICAL_TOOL_AUTHOR_TASK_ID and 'technical_tool_author_task_id' not in baseline,'Unexpected r1 metadata shape; not this exact correction')
++ return baseline
++
++def exact_r2_metadata(baseline):
++ # Do not alter the real original preparation time or any substantive value.
++ corrected=dict(baseline)
++ corrected.update(prepared_by='/root',mechanical_preparer_task_id='/root',
++  technical_tool_author_task_id=TECHNICAL_TOOL_AUTHOR_TASK_ID,proposed_domain_path=DOMAIN)
++ return corrected
++
++def validate_r2_manifest(inputs,manifest):
++ expected=exact_r2_metadata(read_exact_r1_manifest(inputs))
++ require(json.dumps(manifest,ensure_ascii=False,sort_keys=True,separators=(',',':'))==json.dumps(expected,ensure_ascii=False,sort_keys=True,separators=(',',':')),'r2 must be exact r1 metadata-only successor at the one fixed r2 domain')
++ return manifest
++
++def r2_manifest_for_current(inputs,current,domain_path):
++ require(domain_path==DOMAIN,'Only exact fixed r2 domain is permitted')
++ baseline=read_exact_r1_manifest(inputs)
++ require(current['prepared_by']=='/root' and current['mechanical_preparer_task_id']=='/root' and current['proposed_domain_path']==DOMAIN,'Current r2 candidate executor/domain metadata differs')
++ # Existing native current-state validation still precedes this conversion.
++ # Its newly observed timestamp is not copied over the actual original time.
++ ignored=R2_ALLOWED_FIELDS|{'prepared_at_utc'}
++ require(set(current)-ignored==set(baseline)-ignored,'Current native candidate schema differs from exact r1')
++ for key in set(baseline)-ignored:
++  require(current[key]==baseline[key],'Current native candidate differs from exact r1 substantive field: '+key)
++ corrected=exact_r2_metadata(baseline)
++ return validate_r2_manifest(inputs,corrected)
++
+ def content_candidate(root, temp, producer, domain_path):
+     p, inputs = import_locked_pipeline(root), v.Inputs(root)
+     require(producer==ACTUAL_PRODUCER, 'Root-designated true V10 volume producer differs; mechanical preparer is not P')
+@@ -981,6 +1022,7 @@
+     inherited_paragraphs=[p for g in inv['original_source_paragraph_author_groups'] if g['task_id']!=producer for p in g['source_paragraph_ids']]
+     groups=[x for x in inv['original_author_groups'] if x['task_id']!=producer]
+     manifest={'schema_version':1,'artifact':'TR-V10 M5 exact volume input preparation','prepared_by':MECHANICAL_PREPARER,'mechanical_preparer_task_id':MECHANICAL_PREPARER,'prepared_at_utc':datetime.now(timezone.utc).isoformat(),'proposed_domain_path':domain_path,'scope':scope,'m5_subject_sha256':subject,'subject_method':'scripts/novel_pipeline.py::translation_work_package_subject_sha256(M5, exact scope, 136 actual documents in source order)','summary':{'expected_units':136,'formal_draft_units':136,'expected_paragraphs':8010,'covered_paragraphs':8010,'nonempty_english_segments':sum(x['nonempty_english_segments'] for x in report['files']),'required_chapter_titles':136,'source_units_without_titles':inv['source_units_without_titles'],'required_chapter_titles_present':True},'inputs':bindings,'files':files,'scoped_status_evidence':{'source_path':'data/alignment/status.tsv','selected_rows':136,'selection':'V10 source-order rows; original header; UTF-8/LF TSV','selected_tsv_sha256':digest(status),'selected_tsv_bytes':len(status)},'volume_metadata_input':inv['volume_metadata_input'],'current_required_successors':inv['current_required_successors'],'final_current_successors':inv['final_current_successors'],'production_responsibility':{'producer_task_id_supplied_by_root':producer,'direct_production_source_unit_ids':direct,'direct_units':len(direct),'direct_paragraphs':len(direct_paragraphs),'direct_source_paragraph_ids':direct_paragraphs,'inherited_source_unit_ids':inherited,'inherited_units':len(inherited),'inherited_paragraphs':len(inherited_paragraphs),'inherited_source_paragraph_ids':inherited_paragraphs,'base_source_paragraph_author_groups':inv['original_source_paragraph_author_groups'],'inherited_author_groups':groups,'original_author_groups':inv['original_author_groups'],'production_notes_inputs':inv['production_notes_inputs'],'per_unit_responsibility':[{'source_unit_id':x['source_unit_id'],**x['production_responsibility']} for x in inv['files']],'boundary':'Mechanical base-unit authorship partition only; mixed and local contributions remain explicitly in per_unit_responsibility, so whole-unit count is NOT exclusive authorship. Actual volume P must supply own real reading/judgment/freeze. No claim of personal whole-volume translation or reread; bounded amendments do not transfer base authorship.'},'metadata_boundary':'TR-META and existing V01–V09 controls/receipts remain untouched; no old-volume unit QA invoked.','limits':'External mechanical candidate only; not literary P, receipt allocation, formal acceptance/installation, M5 PROJECT or M6/M7.'}
++    manifest=r2_manifest_for_current(inputs,manifest,domain_path)
+     require(len(direct)+len(inherited)==136 and set(direct).isdisjoint(inherited),'V10 authorship partition mismatch');inputs.verify();import_locked_pipeline(root);require(selected_status(inputs)==status,'V10 ledger drift during preparation');return p,inputs,corpus,plan,report,selected,status,manifest
+ 
+ def main():

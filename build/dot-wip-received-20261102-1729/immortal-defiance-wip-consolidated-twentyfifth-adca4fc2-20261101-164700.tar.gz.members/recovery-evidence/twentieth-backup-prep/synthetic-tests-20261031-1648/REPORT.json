@@ -1,0 +1,316 @@
+{
+  "synthetic_only": true,
+  "retained_test_directory": "[historical staging path omitted]",
+  "static": {
+    "comparisons": [
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "c1de8d7f1355da87f379acbc19900a7a70cb1ec7679507aa0fb78e605cdabc70",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "5821cf9cf5a3bbd11babb535355d7dea9a1f71caf386f227a95c938e4776ab85",
+        "unchanged_function_AST": [
+          "now",
+          "sha",
+          "git",
+          "safe",
+          "snapstat",
+          "readstable",
+          "capture",
+          "selection"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "1a0ce001f05b66705f0ada5ee5e14fe41b9893e4565648920d8a47c5273dde28",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "04cebbd10a8d30a3b6d6840752c8ce0fe028f3913be974941c35ef860bbf51b7",
+        "unchanged_function_AST": [
+          "git",
+          "now"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "ccdcdf59e465c21ededb67a24cb24ca20965c893bc315d286eac1705548df418",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "b2d93146a946a0b16ac02931b75f6673085e3ba91028f387b9131f20bb858318",
+        "unchanged_function_AST": [
+          "git",
+          "g",
+          "sha",
+          "header",
+          "blob"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "8f4035d8e928ba86e76b7667ecd4ff7da27c435280e830d868403a0c2e3b4b3f",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "33466c2e6d90b4b4ab0a4f34d75adac76b2aa3812eb168f0cb336f525684d2f6",
+        "unchanged_function_AST": [
+          "sha"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "fc4143c3519e5600ae9a4d9af136cba963f9563a7ecb193a8340fbad29b8bcbe",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "fc4143c3519e5600ae9a4d9af136cba963f9563a7ecb193a8340fbad29b8bcbe",
+        "unchanged_function_AST": [
+          "allowed_source",
+          "sha",
+          "now",
+          "signature",
+          "stable_read",
+          "git",
+          "selected_files"
+        ]
+      }
+    ],
+    "history_preservation_loop_AST_unchanged": true,
+    "thin_pack_construction_AST_unchanged": true,
+    "current_capture_three_base_defaults_not_changed": true,
+    "no_builder_executed_against_formal_repo": true
+  },
+  "transport": [
+    {
+      "case": "small",
+      "bytes": 8193,
+      "mode": "single-file",
+      "parts": 1,
+      "whole_sha256": "6df7c9a65b31fda6951ea383546c202378e707ae44ddbcf447ff328bf3e88603",
+      "exact_round_trip": true,
+      "split_download_dir_had_no_original_archive": false
+    },
+    {
+      "case": "exact32",
+      "bytes": 33554432,
+      "mode": "binary-parts",
+      "parts": 2,
+      "whole_sha256": "73b9d55f03a1b0476f732c6ca3578879a89732fe11033ae4424df5900d4c3c69",
+      "exact_round_trip": true,
+      "split_download_dir_had_no_original_archive": true
+    },
+    {
+      "case": "large33",
+      "bytes": 34603025,
+      "mode": "binary-parts",
+      "parts": 3,
+      "whole_sha256": "d523e7c3dc5839dd3871f4a8cbcda9b58013dafa51fadec665b48aa6da5f66ce",
+      "exact_round_trip": true,
+      "split_download_dir_had_no_original_archive": true
+    },
+    {
+      "case": "wrong-manifest-lock",
+      "expected_failure": true,
+      "error": "Transport manifest SHA256 differs"
+    },
+    {
+      "case": "refuse-overwrite-manifest",
+      "expected_failure": true,
+      "error": "Refusing existing manifest"
+    },
+    {
+      "case": "refuse-overwrite-reconstruction",
+      "expected_failure": true,
+      "error": "Use a NEW explicit absolute reconstruction path"
+    },
+    {
+      "case": "out-of-order",
+      "expected_failure": true,
+      "error": "Noncanonical, duplicate, or out-of-order transport entry"
+    },
+    {
+      "case": "duplicate-entry",
+      "expected_failure": true,
+      "error": "Missing/extra/duplicate transport entries"
+    },
+    {
+      "case": "duplicate-index",
+      "expected_failure": true,
+      "error": "Noncanonical, duplicate, or out-of-order transport entry"
+    },
+    {
+      "case": "missing-manifest-entry",
+      "expected_failure": true,
+      "error": "Missing/extra/duplicate transport entries"
+    },
+    {
+      "case": "whole-sha-tampered",
+      "expected_failure": true,
+      "error": "Ordered concatenation whole archive SHA256/length differs"
+    },
+    {
+      "case": "unsafe-filename",
+      "expected_failure": true,
+      "error": "Unsafe transport filename"
+    },
+    {
+      "case": "duplicate-remote-id",
+      "expected_failure": true,
+      "error": "Duplicate remote transport file ID"
+    },
+    {
+      "case": "missing-actual-part",
+      "expected_failure": true,
+      "error": "Not a regular local file: [historical staging path omitted]"
+    },
+    {
+      "case": "tampered-actual-part",
+      "expected_failure": true,
+      "error": "Missing/changed transport file: synthetic.bin.part001"
+    }
+  ],
+  "git_and_byte_preservation": [
+    {
+      "case": "old-TARGET-only-same-path-different-bytes",
+      "expected_failure": true,
+      "error": ""
+    },
+    {
+      "case": "old-TARGET-only-deleted-at-target",
+      "expected_failure": true,
+      "error": "Command '['git', '-C', '[historical staging path omitted]', 'show', 'fefef53daf2898fa542b118b3b5c0fdd8b77d583:deleted.txt']' returned non-zero exit status 128."
+    },
+    {
+      "case": "new-reader-exact-historical-commit",
+      "historical_same_path_differs_at_target": true,
+      "historical_path_missing_at_target": true,
+      "inherited_refs": 2,
+      "both_refs_passed": true
+    },
+    {
+      "case": "exact-input-loop-and-history-loop",
+      "old_member_instances": 5,
+      "prior_versions": 2,
+      "independent_old-authority-audit_passed": true
+    },
+    {
+      "case": "independent-audit-catches-self-consistent-omission",
+      "expected_failure": true,
+      "error": "('OLD_UNIQUE_VERSION_LOST', '[historical staging path omitted]', 'candidate/frozen.txt', 'c1dc4c8eb8d14357c29f653e36fba0e551c6d05330012d8a2dfdab905"
+    },
+    {
+      "case": "full-pure-WIP-verifier-with-old-paths-unavailable",
+      "all_members": 5,
+      "historical_refs": 2,
+      "retired_archives_read": 0,
+      "passed": true
+    },
+    {
+      "case": "logical-manifest-opaque-base-ID",
+      "mocked_synthetic_empty_selection_only": true,
+      "manifest_ID_not_part_ID": true,
+      "whole_tar_sha_retained": true,
+      "passed": true
+    },
+    {
+      "case": "reject-part-ID-as-logical-base",
+      "expected_failure": true,
+      "error": "Logical base ID must be the manifest Drive ID, not any transport file/part ID"
+    },
+    {
+      "case": "reject-old-sixteenth-tar-ID-as-new-manifest-ID",
+      "expected_failure": true,
+      "error": "Supply the newly uploaded logical manifest Drive ID, not the old sixteenth tar Drive ID"
+    },
+    {
+      "case": "reject-incomplete-remote-locator-manifest",
+      "expected_failure": true,
+      "error": "Base transport manifest still has missing remote file IDs"
+    },
+    {
+      "case": "reject-tampered-logical-manifest-lock",
+      "expected_failure": true,
+      "error": "Locked base transport manifest hash differs"
+    },
+    {
+      "case": "reject-logical-ID-empty",
+      "before_git_or_selection": true,
+      "before_archive_output": true,
+      "expected_failure": true
+    },
+    {
+      "case": "reject-logical-ID-space",
+      "before_git_or_selection": true,
+      "before_archive_output": true,
+      "expected_failure": true
+    },
+    {
+      "case": "reject-logical-ID-whitespace",
+      "before_git_or_selection": true,
+      "before_archive_output": true,
+      "expected_failure": true
+    },
+    {
+      "case": "reject-logical-ID-leading-space",
+      "before_git_or_selection": true,
+      "before_archive_output": true,
+      "expected_failure": true
+    },
+    {
+      "case": "reject-logical-ID-trailing-space",
+      "before_git_or_selection": true,
+      "before_archive_output": true,
+      "expected_failure": true
+    },
+    {
+      "case": "new-manifest-default-ID-after-root-update",
+      "synthetic_only": true,
+      "passed": true
+    },
+    {
+      "case": "deployed-complete",
+      "passed": true,
+      "cwd": "[historical staging path omitted]",
+      "PYTHONPATH_unset": true,
+      "sys_path": [
+        "[historical staging path omitted]",
+        "[historical staging path omitted]",
+        "[historical staging path omitted]",
+        "[historical staging path omitted]",
+        "[historical staging path omitted]"
+      ],
+      "prep_not_on_sys_path": true,
+      "deployed_script": "[historical staging path omitted]",
+      "helper_retained_under_exact_key": true,
+      "archive": "[historical staging path omitted]"
+    },
+    {
+      "case": "deployed-missing-helper",
+      "expected_failure": true,
+      "error": "[Errno 2] No such file or directory: '[historical staging path omitted]'",
+      "before_selection_and_output": true,
+      "cwd": "[historical staging path omitted]",
+      "PYTHONPATH_unset": true,
+      "prep_not_on_sys_path": true
+    },
+    {
+      "case": "deployed-tampered-helper",
+      "expected_failure": true,
+      "error": "Adjacent archive_transport.py differs from the locked reviewed helper",
+      "before_selection_and_output": true,
+      "cwd": "[historical staging path omitted]",
+      "PYTHONPATH_unset": true,
+      "prep_not_on_sys_path": true
+    },
+    {
+      "case": "deployed-legacy-default",
+      "passed": true,
+      "cwd": "[historical staging path omitted]",
+      "PYTHONPATH_unset": true,
+      "sys_path": [
+        "[historical staging path omitted]",
+        "[historical staging path omitted]",
+        "[historical staging path omitted]",
+        "[historical staging path omitted]",
+        "[historical staging path omitted]"
+      ],
+      "prep_not_on_sys_path": true,
+      "deployed_script": "[historical staging path omitted]",
+      "helper_retained_under_exact_key": false,
+      "archive": "[historical staging path omitted]"
+    }
+  ],
+  "limits": "No actual twentieth capture, actual cumulative generation, real baseline/LFS recovery, current formal HEAD capture, upload, remote audit, or default change was performed."
+}

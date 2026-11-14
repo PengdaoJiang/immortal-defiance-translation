@@ -1,0 +1,34 @@
+# Accurate saved point — 2026-10-31 07:49 UTC
+
+Actual author `/root/resume_1323_1330_drafts`; root sole formal writer/ID/commit. Only assignment SU1468–1475 (actual chapters1478–1485),488 paragraphs. No helpers/English editions/M6–7/next range. Repo remains `.`; this directory is candidate only.
+
+## Complete work
+
+All488 generatedChinese personally read06:47–06:48 plus necessarySU1467P42–56. All8 English drafts/nativeJSONs exist. ALL8 fullparagraphbilingualselfchecks plus separatecontinuousEnglish reads completed; do not redo valid wholechapters after local chains. Precise timestamps and literary responsibility are in cumulative notes-v6-held and QA1–5.
+
+INSTALLED and personally rawcmp:1468/1469/1471/1472 =240paragraphs.
+-1468 20074B E97DF6731B743C5F634AFA44460681508AA14FE6D70B21CCD74F8BF8C288BEF6
+-1469 19442B 710D79D9359F8069596DFFA9689E6B079A77F40018CE4FCBCE0DA82FCC2E9485
+-1471 19923B B6733FED610F275AEB7A7748F4CF46ED6C4E1EB6DEFCD4FD1B2163FC5D6AA679
+-1472 19118B 51ABD580E08C3FC586CD74101A8CE23153BFC0CAD40938CA4A796943E8435879
+
+HELD full4/248 nativevalid candidate locks in producer-scoped-qa-v5-held.json4172B/81026A39E32439153B59E614C4A636E9088B851C56B772D406F9079705976413:
+-1470 20048B 3E8D36B8357EDBC9DC3E1503BFF1F7ABF7264DA8479CDFF5B80BFFA3D50E3713: ONLYheadingP/no-note remains pending. BodyP1P15+P2P46withwholeoriginalnotesacceptedA13976B/CC68DA5D34907F48B847AEFD451ABF38140EF6668A85C44DFBFC23C866AAA557; personallyfullC1/C2/Aread07:47:11–16;exactapplicationproofready2463B/0FE7E3B430D939A9979E702DA482133F8D02A788EF5DA0E40D23D218C42CA8E2. Notinstallableuntilheadingchain.
+-1473 19993B 3D466281CFB78970E4373D8ED3208A506755C3DA81FE939C54104D6ED2C61EE7:P5InnerRealm/P47daodi. P8684B/D9DA88BABDAAF72EC0F260901B6B6B8D7E3820A04F93E3E780D4A44579004053 formallyplaced and personallycmpFROZEN07:47. AwaitdifferentC/A.
+-1474 19586B 97AD1228B8E7642C16FB79757AAE234C17030AFA8F1506B1269F44FF5526D5B1:P58sky/crater. P5439B/5C19FB4AEF0B33363D6C88F164A0E7A6BE28A29599BB312083CCD690EA8DB4FC formallyplaced and personallycmpFROZEN07:47. AwaitdifferentC/A.
+-1475 19119B 9B8F228348582C9574C92872FC6C90F39D33DE7A7D5961C520BC38D2D56990A8:P39wanglimian/right hand. P5005B/34B6523AD3DEBEDAE850D8993AC805F055CC1FCC75F9765E63DAAFCDB9602756 awaitingrootplacementnotificationthenpersonallycmpfreeze.
+
+## Last exact delivery awaiting domain handshake
+
+Latestproduction-notes-v6-held.md46084B/9AB82F4680C61795780A4C532922360E7888773B6A07C5767D6597250ADE132A retainsv5held43423B andoriginalv4domain29173B allprefix. rootcanplacev6direct. QA5/proof1470-body-Aasabove stillawaitplacementnotice; don'tclaimfrozenuntilactualcmp.
+
+1470-heading-P.json5989B/DA6F166C0F95FFDA9B91848A3913D7D1CAE2BA1E31C832321906859C6DA4FBD1; research1470-heading-sources.md2195B/9360A5A7F61B794E46C5F249F57BB0104602B81CAD610209EBEC28BABBD865C9. formal_target inP;research data/research/m5/local-20261031/1470-heading-sources.md. Bothawaitrootplacementthenmycmpfreeze. SuccessfulopenedBeijinggovernmentpageonlyattestsidenticalcoupletlowerline; noearliestauthor/directnovelborrowingclaim. Twootherpagesopenfailedtimeoutnotfullread,notadoptedasproof. ProposedtitleRare Is the Old Friend Who Comes Through Wind and Rain/no-note. BodyP15/P46Adoesnotcoverheading.
+
+## Accurate local root read boundaries
+
+Details inlatestnotes. 1473ThunderImmortal isWANGLINcurrentitem6/NOM794,notTITLES; fullcurrentP/C/AandoldchoicesL13/inheriteduse-reviewL52read07:33. Do notredoallnamepackages. CurrentTERMsFifthCelestialDecline/Emptiness-NirvanaRealm/immaterialfire; DivineTremorandthree1474callsfullread. Genericblood-figurecallislocalactionnotnewregisteredname; noPgatecreated. W400/W403oldProwsunrecovered;currentcompleteeffectiveitems/Avalid,notchapterhold. NoChineseedited;paragraphpatcheseffectivedespiteunitnormal.
+
+RootrequestedshortfinalreleaseafterpendingPdomaincmpsoanotherCreviews; laterAresumeunderthissameidentityandexactacceptedcarrierapplicationwithoutretranslation. Untilthosebytesconfirmed,continuehandshakenotfinal. Nootherauthorizationblock/denial/uncertainexecution.
+
+## 07:52:22 final domain handshake
+Allpendingobjects above nowrootplaced, personallyrawcmpall6SAME. 1475P34B6523A… and1470headingPDA6F166C…+research9360A5A7… nowproducerFROZEN for distinctC/A. Canonicalnotesv6-held9AB82F46…/QA5held81026A39…/1470body-Aproof0FE7E3B4… personallydomainFROZEN,29173/43423byteprefixesexact. Still4HELD:1470headingonly;1473P5/P47;1474P58;1475P39. No morecandidatecreation neededbeforeincomingC/A. Parentrequestsreleaseofslotnow; laterresumeonlypreciseC/Aresponse/applicationunderthissameauthor.

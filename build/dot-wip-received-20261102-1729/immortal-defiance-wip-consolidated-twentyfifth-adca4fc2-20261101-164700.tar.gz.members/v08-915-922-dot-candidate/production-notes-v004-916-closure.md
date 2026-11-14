@@ -1,0 +1,98 @@
+# SU915–922 — M5 production notes
+
+Actual literary producer: `/root/draft_su228_230_scenes` (dot; Astra/xhigh, ordinary rate). Intended formal note: `data/editorial/m5/local-20261029/v08-915-922/production-notes.md`. Root alone installs formal units/notes and registers IDs or Git changes. These are complete chapter drafts as individually recorded below, not approved translations or a declaration that TR-V08 is complete. Only SU915–922 are assigned here; the eight units contain **456 source paragraphs**. Their absence from the formal unit directory was checked before production.
+
+The inherited production contract is `docs/workflow/translation-production.md`; the current plan keeps TR-V08 at SU875–1122, 248 units/13911 paragraphs. Actual Chinese input remains `data/source/history/zh-critical-B180D6461297.txt` (SHA `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`), `paragraphs-BFB1F7BD9B4C.jsonl` (`BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`), and `source-units-8E0A7047DCB2.jsonl` (`8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`). No immutable Chinese was changed, and no existing English edition was used. Necessary SU914 P40–58 seam reading is **19 source paragraphs**, not new translation responsibility.
+
+Prior personally consumed, unchanged roots and style judgments remain valid at their actual scopes. Current domain reading views are used through the existing exact reader and their declared original version, not treated as new literary evidence. Missing physical original bytes, when needed, are read at explicit Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb`. Nomenclature original paths abbreviated below are under `data/nomenclature/batches/attempts/`; earlier M5 notes are formal-domain references, never temporary candidate dependencies.
+
+## SU915 — What Belongs to Wang Lin
+
+Author-frozen **2026-10-30T00:08:00Z**. The heading and all **55 paragraphs** were personally read, every English paragraph compared with the generated Chinese, and the revised English read continuously. Source-critical SHA256: `8ED5CADFD0DD3BA773D78CEB704D5D56F4681E49C870869D50A8E33D2A3E691F`. The preceding corpse pursuit, seal collapse, and emerging finger were read directly at the seam. Wang Lin's declaration of ownership at the end does not become an earlier completed seizure.
+
+### Actual roots and uses
+
+**Moongazer**, SPECIES25, was read with its full current P/owner and accepted A25; original `M3-species-20261007-complete/decisions-inherited.md` L36, SHA `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`, supplies the adopted whole spelling, article/plural behavior, and restricted Moon Beast alias. The old Moon-Gazer candidate is not the current selection. The name does not imply literal moon-gazing, a moon deity, or an unmentioned planetary identity. Current SPECIES P `ABF978416DFB7437D24FFDD558CAC5FCDE2CCC5D5A735AEB60D9D3322F8902BA`, A `3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3`.
+
+**An Ancient God's finger strike**, ABILITIES40, was consumed with current accepted A40, original `M3-abilities-20261007-complete/producer-inherited.md` L433 (`F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412`), counter-item-review L47 (`73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B`), and original A's retained-use scope (`EE41A1A0801614C8FC8BD24418438E0DDC6FF74037C39421050DAD884F79C9FD`). The actual manifested finger and the attack remain distinguishable. P16's full-grown Ancient God is Wang Lin's impression, not an additional god physically appearing behind the Moongazer. No permanent severed-finger artifact or universally identical named spell is invented. Current ABILITIES P `2B8F45C8A6AFCBCB0C89209A99EC96185AD746B36D2B661FF44D7B6345480955`, A `11E33E1183839C29697B297ED07A91F00F7464AA6BB316D93889CA052232BB75`.
+
+**Demonic Venerable Heisha**, PERSONS38/A38, retains original inherited-decisions L19, SHA `C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966`. The title is not a declaration that he is an Ancient Demon species, and black-bane mechanisms are not derived from its name. The full source appellation is kept rather than using an unlicensed bare Heisha where the source has not shortened it. Current PERSONS P `766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E`, A `6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9`.
+
+**Refined corpse**, ARTIFACTS74/A74, follows the current complete record and AY `m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md` L377, SHA `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`. **Silver corpse** is the actual local class; neither corpse becomes a naturally risen zombie, nor is the silver an asserted chemical composition. The current conditional successor supersedes the old Five-Phase wording where that longer form is actually used; that longer form is not inserted into this chapter. Current ARTIFACTS P `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD`, A `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`.
+
+P26–28 **black zhi herb** is an ordinary lower-case material construction, not a new proper-name head. The actual MATERIALS143 P/A and original producer-choices L152/158 were read: `M3-materials-20261007-complete/producer-choices.md`, SHA `0BDF1AE60E0C0CAECA41F0435E40F66470E7C5AFADFDA6B56FC24A1A86692579`, keeps the zhi class and ordinary herb head; current A143 (`779350E85D8269C1F452E2DA4B6EDFF9D587E41FC9DCF11BF99D1999624D9247`) inherits the unchanged choice and usage. The original A `C34B1FC0D4CC714286F568A23AE7EA290EC1DF1CBEB4CFA33C5971DA2000DACD` was read for its unaffected-use retention, not misread as fresh rejection of this root. This does **not** identify the present manifested plant as Inkcloud Zhi, a real-world Ganoderma species, or a medicine with a certified effect. The source's one leaf, black color, sudden growth, and defensive function remain explicit. No old complete SU915 sentence is claimed as adjudicated.
+
+Previously consumed unchanged roots include original spirit, spiritual consciousness, supernatural powers, restrictions, the Alliance Star Domain, the Luotian root, Immortal-Forsaken Clan, and the ancient god's great cauldron (ARTIFACTS69). The current 0079 selections for **Nirvana Clarity** and **Nirvana Shattering** were checked against the already consumed cultural successor, not reconstructed from legacy names.
+
+### Source surfaces, scale, and continuity
+
+P11's **呆在了当成**, P14's **眨眼睛／骨头已经全部**, and P29's **多处一块木雕** are rough grammatical surfaces. The English retains freezing in place, successive destruction of skin/flesh/bone, and a carving appearing in the hand, without certifying Chinese emendations or introducing a missing action. P52's 魂飞魄散 is terror while he escapes, not actual soul dispersal. P32's apparent animation remains separate from P35's actual coming to life. The finger attack, not the Moongazer's whole body, self-destructs; the creature remains unharmed afterward.
+
+P37's assessment of the strongest Luotian asset, P38's suspicion of something inside the giant tree, and P18's sense of being watched all keep their uncertainty and Wang Lin's viewpoint. The rhetorical absolutes of the attack are preserved without adding a permanent system rule. More than ten corpses remains more than ten, not a new exact dozen; the two silver survivors and five flowers are distinct counts. Spatial measurements retain li/zhang without invented metric conversions or an unexpressed radius/diameter. The source's roaring violence, Wang Lin's cautious opportunism, and the final possessive delight were read as one continuous scene.
+
+No substantive unresolved hold attaches to SU915. This version completes **SU915 only**; it does not claim the remaining seven units have been translated or self-checked.
+
+
+## SU916 — The Alliance Council of Elders
+
+Author-frozen **2026-10-30T00:15:58Z** after personal reading of all **53 source paragraphs and the heading**, full Chinese comparison, and continuous English reading. Source-critical SHA256: `2AEFA503954328BABCE3D04E740523454D633EBEBF27AB843247D6F2AFFFA744`. The corpse contest and the later revelation of Alliance authority form one continuous chapter; neither the title nor the notes discloses the unnamed woman's later identity.
+
+### Precise newly consumed roots
+
+Current PERSONS P/A39/40/41/103 and their full owner/use limits were read for **Jixiantian**, **Yao Venerable Yunlong**, **Venerable Xuanbao**, and **Wudongchan**. Original inherited-decisions L137/20/138/156, SHA `C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966`, retains whole-name uncertainty for Jixiantian and Wudongchan, the chan/shan reading limit without claiming author-certified pronunciation, title/name distinction, and no invented biological dragon or monastic affiliation. **Xueshenzi**, PERSONS29/A29, was read with current-decisions L30 (`82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478`): he is not conflated with the Blood Ancestor or made a blood god's literal son. Tianyunzi, Yanleizi, and **Lingtianhou** retain earlier personally consumed roots; their exact current selected spellings were checked again here. All PERSONS current locks are those cited for SU915.
+
+**Alliance Council of Elders**, ORGANIZATIONS49/A49, and **Hall of Earth's Mysteries**, ORGANIZATIONS179/A179, were read with original producer-inherited L363/376 (`9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23`) and item-opinions L51/181 (`91308E59E2C2DBB07FB2BE035ED378B487B4E11E7B717466242DE0F3DC30AAD6`). The Council is the actual secretive decision-making body, not all elderly cultivators, an elected senate, or proof of equal voting. The chief elder belongs to the Hall; that office alone is not the source of his higher Council authority. Current ORGANIZATIONS P `52ECD26D18CC5DBA02764FC1B231CA454CB8F5E7BB9C75D1D11024B83E94EE16`, A `F493DE97C01BD7896F498EB209C224E9F8D8505AB2FF4783E591301F25B6354E`.
+
+**Four Venerables**, TITLES234/A234, and **Wise Venerable**, TITLES235/A235, were consumed with the complete current owner conditions, original AY titles producer L112/342 (`A41EF6D7F488A4DDC883A6AE8C4C5193604C4DA62756666D61FA647CFD7AB405`), and final item-adjudication L216/339 (`AA2A1CF7BC9ED7D5578807BCDF980B364EA3FF16A09B4A1BCCB4DB3E66A79D9D`). Each of the Moon/Cloud/Wise/Medicine principal seats has three subordinates, producing local four-member groups; this is not reduced to only four people in the Alliance, nor made an arbitrary combination of any four powerful men. Wise is a seat-name, not continuous narrator praise of moral virtue. The source's one hall, one Venerable, and three realms remain distinct organizational commitments. Current TITLES P `8D258916231180A046F56A01C8894987694F81857F4C2F45EF88212FDA34845D`, A `3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C`.
+
+**Luofu blood spheres** follows ARTIFACTS73/A73 and the full AY artifact-naming L376 condition, within **Eighteen Luofu**: the bloody figures are their manifested forms; Luofu is not removed or translated into mountains. The actual current A preserves this construction. The current P/A locks and original AY artifact lock are cited for SU915. The silver/golden corpse classes, cauldron's position exchange, Immobilization Art's **Hold!**, the paired yin-and-yang fish, primal power, essence blood, original spirit, and storage pouch inherit earlier personally consumed unchanged rules. The positions are actually exchanged here, not merely one person's unexplained teleportation.
+
+### Local language and source limits
+
+P18's **蟒袍** is rendered descriptively as **a robe patterned with serpentine dragons**, not as a new proper name, a claim of literal python skin, or an awarded rank. A narrow dictionary check was made on 2026-10-30: the Ministry of Education's [蟒袍](https://dict.revised.moe.edu.tw/dictView.jsp?ID=30416&la=0&powerMode=0) and [蟒衣](https://dict.revised.moe.edu.tw/dictView.jsp?ID=30418&la=0&powerMode=0) distinguish historical ceremonial uses and describe the movement from snake imagery to dragon-patterned robes. This supports the clothing image, not a finding that this unnamed fictional cultivator holds a Ming/Qing office. No claw count, robe color, dynasty, or entitlement is added. The nearby source's separate 龙袍 remains **dragon robe**; the two are not declared one uniform or one rank. **Blue water-gauze dress** retains 水罗蓝裙 as a descriptive garment surface rather than inventing a woman named Shuiluo or identifying the textile's precise manufacture. Neither ordinary clothing phrase is claimed to have a previously adjudicated complete SU916 carrier.
+
+The attacker's mockery about the corpse's beauty remains his taunt, not Wang Lin's demonstrated motive. Seven initial contenders, the three accelerated arrivals including Wang Lin, and three consumed cultivators retain their source numbers and sequence. Wang Lin's decision follows a faint change in the corpse; this does not grant unconditional immunity to its blood absorption. The white chest flash does not become an invented named protective artifact. His original spirit's essential qi is a contextual combination, not a newly established independent substance or an interchangeable name for primal power.
+
+P36's **没并没有** retains the clear limited amount of cultivation in the laugh rather than turning it into an opposite assertion through the duplicated negative. P49's unfinished **仙风道** is carried by the air of immortal refinement; the English does not certify restoration of a missing 骨 or actual immortality. Tianyunzi's fall in standing does not cancel his expressly retained membership. His withdrawal and the counterfactual destruction of rivals stay conditional; the unknown membership threshold remains unknown, with cultivation as only part of a reported suspicion. Martial Uncle preserves a cultivation relationship, not biological kinship. Xuanbao's meaningful reaction to the Moongazer is not explained ahead of the source.
+
+Final comparison restored the exact whole spelling **Lingtianhou**, kept the Venerable group structure explicit, and made Wang Lin's expectation **no one will object** rather than granting a right that no one can object. The revised chapter was read through in English. No substantive unresolved hold attaches to SU916. This cumulative note completes SU915–916 only.
+
+
+## 916P18 后继限缩（2026-10-30；旧记录留史）
+
+上一完成节的“无未决”不再覆盖 P18 蟒袍的衣纹对应：此项是本人新文化适配，不是既准普通衣物构式。已提交本域 `local-issues/producer/916-mang-robe.md`（6129 B，249813FB12DBFF6E4B790F4FC9848E519352BE1F106449FF9739BE6AFDDBD3E0），待真实不同 C/A；原 SU916 冻件与原说明保持不变，完整 53 段自核成果保留，仅此载体待结论。这个局部问题不阻本节 SU917。
+
+## SU917 — Secondary Emptiness-Nirvana（完整 draft）
+
+- 本人 /root/draft_su228_230_scenes 实际读取本章题头及全部 56 段；逐段中文对回后又独立连续读取全部英语，修正风暴前后的无根据相对位置，并保留三十多丈的约数。无跳段、未译空位或以名词检索代全文阅读。冻结于 2026-10-30T00:24:33Z；不称 approved。
+- 源单元 critical SHA256：26750F5DFAD8EA150F3139946934F578B60835627B67A138652ACBD5EEAC332F。
+- SU917.json：18497 B；SHA256 5B85077990D494178880339FA2B2381F95F3B41734B1DA29073B033B4E6CD27F；正式意向 translation/en/units/SU-000917.json。
+
+### 实际必要依赖与应用
+
+已读而未变的神识 spiritual consciousness、元神 original spirit、神通 supernatural power(s)、Moongazer、Demonic Venerable Heisha、Venerable Xuanbao、Wudongchan、Lingtianhou、God-Felling Chariot、古神大鼎等沿本人既有原读，不再次复制整链。本章新用以下完整有效条件，均由本人实读，不把索引或本笔记当新文学接受：
+
+- ARTIFACTS 当前 m5-eight-source-20261023 P（6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD）/55 与对应 A（32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6）/55：immortal guard。原 `m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md` L375（5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）明确 immortal guards of Rain、gold-armored immortal guards 等用法。P9 青霖秘术及 P10 金银铜铁是此处王林认知；不将人工炼制者改天然物种，不借相同金银字面合并前章炼尸类。
+- PLACES 当前 m5-three-existing-20261022 P/A /106 完整继承原 W producer.md L321（B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE）：雨之仙界 the Immortal Realm of Rain、雨界 the Rain Realm。本章长形不倒灌后出昆虚关系。
+- PERSONS 当前 cultural-20261022 P/A /24，原 `M3-persons-20261007-complete/current-decisions.md` L28（82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）：Chen Dragon 为辰字代号，不作陈姓或真龙。ORGANIZATIONS 当前 cultural-20261022 P/A /29，原 producer-inherited.md L218（9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23）及 item-opinions.tsv L31：Daluo Sword School，不把大罗文化根证成实在大罗天驻地。
+- ARTIFACTS 当前 P/A /66，原 W `three-natural-packages/artifact-naming.md` L396（E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7）：P37 两次显形分别保 Immortal-Sealing Seal of the Eighteen Levels of Hell / ...of the Eighteen Hells；同物不同源长短形，不私补第二次“层”。
+- ARTIFACTS /113 与 OTHER cultural-20261022 /14 的当前 P/A 完整选择已读；题头 Secondary Emptiness-Nirvana，P56 a secondary Emptiness-Nirvana-grade arrow。实际原后继 `M3-cultural-transfer-20261022-evidence/P-self/emptiness-family/exact-field-deltas.json`（FEDBEC87DA38EA626954F7849A1BA3734CADEFF9DC5FE3A5ABF0C112024B51D7）内 NOM1492/NOM825 的完整对应设计/用法已读，替代历史 Void 形式；次是器物品次而非人物第二境，题不添 Realm/Arrow。此处惊呼不提前详解后文内外箭体、真假或品质上限；不以专业构件存在冒称完整虚构词已获外文术语认证。当前 OTHER A 为 99B699A52B122948C61166EA12C6F57FC3655EA999BC7835A28184BF44881F9A。
+
+上述原路径均在 data/nomenclature/batches/attempts/；current reading 声明的固定原版本及实际 A 不与旧暂拟状态混用。
+
+### 原文张力与叙事限度
+
+P15“崛空而起”、P22“向前前方”、P45“练成一片”、P47“一生咆哮”原字不动；英语依本段可明的风暴升起、前方目标、四道金光围成环、张口咆哮自然成句，没有替中文校成其他字，也不另造修炼法。P38 “未亡之魂”保为人物讥刺的 soul ... escaped ... alive，不认证辰龙已失肉身；并保王林此时不杀而非无力杀。P18–21 两类法宝相似是王林观察/震惊，不认证黑蝶与其五彩蝶是同一件，也不补玄宝真实身份。P28–29 仅初融、尚未显露全部威力；不把对手若不退的死亡推感写成已经死亡。P43 传承仍是等待机会的目标，P44 女子身份仍未知。P53 约三十多丈/P55 三十丈分别保其表达；P54 震慑源头是血迹，不因箭名将其力量全部改归箭体。六棱、七尺、紫羽及金甲四人/黑蝶九只保持。
+
+SU917 无新增实质 hold。916P18 的独立局部链继续，不宣其已接受。
+
+
+## SU916P18 独立接受后接回；SU916完整稿释放（2026-10-30T00:33:13Z）
+
+本人完整读了本域 local-issues/adjudication/916-mang-robe-adjudication.md（8122 B，2ACF60AE6038D8FF750642EFE24225537D6B6772BE175C7F7940FC6F6523C98E），并消费 counter-review/916-mang-robe-counter-review.md（B2FC6269249C13AE22FE0F936C1DAB53C2411EF14BCF467193751760CD18D2BB）相关完整载体、五路竞争与限度。实际 A /root/adjudicate_su310_local_names 与 P/C 互异。完整 P18 原样接受，无必修；不是整章 approved。
+
+沿本人既完成的53段全源对回/连续英读停点，只回核 P18 及 P17/19/P34 必要邻接。正文未改，SU916.json 仍18492 B、SHA256 9224459A6D7D263556B8C0D1CEA1C9BA4BBADA9A4AF0744262FEE7F5AF79F3A6，现准确冻结供 translation/en/units/SU-000916.json 安装。旧 v002/v003 不抹除；此前“无未决”的过早覆盖已经先限缩，现由这次真实 A 而不是作者自释解除 P18 hold。
+
+serpentine dragons 是本处有代价的龙纹显化，增加蛇形轮廓感、弱化独立服类标签；不是两条辞典已经鉴定本物，也不能完整编码蟒袍/龙袍的制度差别。礼服路线并非因为现场争夺便逻辑不可能，P先前该竞争理由据C/A收紧为不必要地突出用途。纹样数、爪数、底色、刺绣工艺、朝代、爵位和实际龙种全未认证；P18修士/P34金尸不并人并物。后出需依真实语境，不全书机械套译。保完整推视与动作：看似伸手取尸、却好似攻击，不删除“好似”，不从P19嘲讽认定王林动机。
+
+SU916由此已无本案未决，可作为完整draft接回；本批918P49另案只待其实际一句，不受本A覆盖。

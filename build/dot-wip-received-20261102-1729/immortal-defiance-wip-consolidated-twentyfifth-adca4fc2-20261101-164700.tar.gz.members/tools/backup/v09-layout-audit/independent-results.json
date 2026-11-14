@@ -1,0 +1,704 @@
+{
+  "auditor_task_id": "/root/audit_v09_package_reader",
+  "checked_at_utc": "2026-10-31T07:09:35.907795+00:00",
+  "candidate_code": [
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 30844,
+      "sha256": "0F24CBE7FA3058F8E42E7029E4E1B517F49F7BF015CB82FAE35A1FC3FA526F32"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 26076,
+      "sha256": "64E3CBF4E90E4B722A8DDF96E1F33509549F1903E2B1700FA649176C2548BC08"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 15632,
+      "sha256": "ED66D8FE00361D54F5AA60AF1AF00F61148B59CD40420E28FB6238C2411E7EDC"
+    }
+  ],
+  "old_code": [
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 18588,
+      "sha256": "E00C4B4797D42B6DFA9FABB57D9236212B99CDAAA2B29FF463FB01CE4A0E7F85"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 26069,
+      "sha256": "8680007A091093DFD08A1FA41F22A28EFBD159886A14AC9681939D935A68CDDE"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 9330,
+      "sha256": "5000A7ED3AC9E227D784CF926EC5697F0A8A3935581F54494D4A5DA86A10FBAA"
+    }
+  ],
+  "checks": [
+    {
+      "name": "candidate exact identities / compile / both help imports",
+      "passed": true
+    },
+    {
+      "name": "installer pins sibling preview and assigns no real P / manifest / freeze",
+      "passed": true
+    },
+    {
+      "name": "all six existing import dependencies byte-exact",
+      "passed": true,
+      "dependencies": [
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 30817,
+          "sha256": "F219CACA7F175FE47F889F5FBB707ACDE52F31B5E7CB3193E3A7E4078AD51977"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 16085,
+          "sha256": "328FA05B4B4A74204D326338809234C233EA331D7E8EB7AB2C7C512660CEF025"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 19476,
+          "sha256": "2C227B51978216498091D7B79DDA53054B4A53F089BE72DE5C54A60E121971FF"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 23668,
+          "sha256": "1E2441E96D96158D973D1E8CC1948CE1432274D04EFE2A8D14EB8FF8A2F33268"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 28878,
+          "sha256": "9C8DA4C4849A9E9EF580007B2E905C3AF199F345AE322C241B2ACE3F1A0A1F6E"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 15239,
+          "sha256": "E9A9F37A53A2182BE306F43FF32FAAEFC30060B5181F1FBF357C2429F8578BA8"
+        }
+      ]
+    },
+    {
+      "name": "old prep originals retain exact original byte identities",
+      "passed": true,
+      "identities": [
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 18588,
+          "sha256": "E00C4B4797D42B6DFA9FABB57D9236212B99CDAAA2B29FF463FB01CE4A0E7F85"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 26069,
+          "sha256": "8680007A091093DFD08A1FA41F22A28EFBD159886A14AC9681939D935A68CDDE"
+        },
+        {
+          "path": "[historical staging path omitted]",
+          "bytes": 9330,
+          "sha256": "5000A7ED3AC9E227D784CF926EC5697F0A8A3935581F54494D4A5DA86A10FBAA"
+        }
+      ]
+    },
+    {
+      "name": "original old reader reproduces SU1310 rejection",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001310"
+    },
+    {
+      "name": "actual first edge SU-001167",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md",
+      "owner": "/root/complete_su220_draft",
+      "saved_notes_sha256": "F0609957990A86E6A2651461C1B22B9A495058926C2E2E18B2BDAFFC847422BD"
+    },
+    {
+      "name": "actual first edge SU-001310",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1307-1314/production-resumption-notes.md",
+      "owner": "/root/resume_1307_1314_drafts",
+      "saved_notes_sha256": "FDB2B27E650F13B3AA6F0FF13FF51B8AFDB3DF67CF794AB7C9B8E1C983A0D943"
+    },
+    {
+      "name": "actual first edge SU-001318",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1315-1322/production-resumption-20261030.md",
+      "owner": "/root/resume_1315_1322_drafts",
+      "saved_notes_sha256": "C00F6D36FB522E329157264DF8279AFF7F20715D2003A3C5F3BADAC48AB50AC7"
+    },
+    {
+      "name": "actual first edge SU-001329",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1323-1330/resumed-production-notes.md",
+      "owner": "/root/resume_1323_1330_drafts",
+      "saved_notes_sha256": "35F7E49ED6303D72917D234BFC5C5B1555DE2AF458B3B8C4BE69A448AA60EBC8"
+    },
+    {
+      "name": "actual first edge SU-001343",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1339-1346/production-SU-001343.md",
+      "owner": "/root/resume_1315_1322_drafts",
+      "saved_notes_sha256": "3C523E3BAF415917A169792E0D218AA72035D2140602A2EB4FC3D6BBEA85538E"
+    },
+    {
+      "name": "actual first edge SU-001355",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1355-1362/production-notes.md",
+      "owner": "/root/resume_1323_1330_drafts",
+      "saved_notes_sha256": "D7F1A9E4E46AB4B9A81B5F87A3C86F8327EAABA8E2D5AD242ECFE0754900A1FF"
+    },
+    {
+      "name": "actual first edge SU-001380",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1379-1386/production-SU1380-R2.md",
+      "owner": "/root/resume_1307_1314_drafts",
+      "saved_notes_sha256": "074502E8CB26150522D05465A2DC51133E6C065A0CE3ECFCACDFCF7E0351EB1B"
+    },
+    {
+      "name": "actual first edge SU-001460",
+      "passed": true,
+      "edge": "data/editorial/m5/local-20261030/v09-1459-1467/production-SU1460.md",
+      "owner": "/root/resume_1307_1314_drafts",
+      "saved_notes_sha256": "48BAF204537EC1D43BA52A1048CAD019DE89EC349A173AE0AC66A58783EDC31A"
+    },
+    {
+      "name": "reader rejects bad first then valid later",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects empty first then valid later",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects wrong first batch then valid later",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects traversal",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects post-md traversal",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects backslash",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects absolute",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects whitespace prefix",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects whitespace suffix",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects unknown prefix",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects empty pointer",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects CRLF first edge",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects non-string <class 'dict'>",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects non-string <class 'int'>",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects non-string <class 'list'>",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "reader rejects non-string <class 'bool'>",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001167"
+    },
+    {
+      "name": "literal prefix and complete appended saved notes survive byte-for-byte",
+      "passed": true
+    },
+    {
+      "name": "same selected basename in two dated domains ambiguous",
+      "passed": true,
+      "error": "Multiple or mismatched current note domains for SU-001167"
+    },
+    {
+      "name": "missing selected first edge does not search later",
+      "passed": true,
+      "error": "Formal unit refers to absent production notes SU-001167"
+    },
+    {
+      "name": "symlink may not escape checkout",
+      "passed": true,
+      "error": "Reference escapes checkout"
+    },
+    {
+      "name": "arbitrary root names do not establish author",
+      "passed": true,
+      "error": "No explicit original producer declaration in data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "explicit initial signer not earlier prose or later body",
+      "passed": true
+    },
+    {
+      "name": "owner rejects conflict",
+      "passed": true,
+      "error": "Conflicting explicit producer declarations in data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "owner rejects malformed then valid",
+      "passed": true,
+      "error": "Malformed explicit producer declaration in data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "owner rejects missing task_id",
+      "passed": true,
+      "error": "Malformed explicit producer declaration in data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "structured wrong role",
+      "passed": true,
+      "error": "Structured notes producer role/stage differs data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "structured wrong stage",
+      "passed": true,
+      "error": "Structured notes producer role/stage differs data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "structured wrong formal_target",
+      "passed": true,
+      "error": "Structured production-note formal_target differs data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md"
+    },
+    {
+      "name": "exact single-unit and tail interface SU-001467",
+      "passed": true
+    },
+    {
+      "name": "exact single-unit and tail interface SU-001343",
+      "passed": true
+    },
+    {
+      "name": "wrong tail domain",
+      "passed": true,
+      "error": "Unexpected V09 notes edge SU-001467"
+    },
+    {
+      "name": "wrong single-unit filename",
+      "passed": true,
+      "error": "Wrong unit or unsupported V09 production-note filename SU-001343"
+    },
+    {
+      "name": "wrong successor unit scope",
+      "passed": true,
+      "error": "Wrong unit or unsupported V09 production-note filename SU-001311"
+    },
+    {
+      "name": "absent formal prose yields no inferred writer or completed unit",
+      "passed": true
+    },
+    {
+      "name": "altered sibling preview rejected before any dependent import",
+      "passed": true
+    },
+    {
+      "name": "modified inherited-code lock rejected",
+      "passed": true,
+      "error": "Exact inherited code dependency changed: [historical staging path omitted]"
+    },
+    {
+      "name": "live partial inventory exact denominators / all saved annotations / disjoint installed attribution",
+      "passed": true,
+      "time": "2026-10-31T07:09:35.102806+00:00",
+      "formal": 342,
+      "paragraphs": 18984,
+      "missing": [
+        "SU-001464",
+        "SU-001466",
+        "SU-001467"
+      ]
+    },
+    {
+      "name": "actual inherited base / current signer and bounded contributors stay distinct",
+      "passed": true
+    },
+    {
+      "name": "1329 P3 inherited complete joint carrier/note plus 54 new paragraphs",
+      "passed": true,
+      "proposal_identity": {
+        "path": "data/editorial/m5/local-20261030/v09-1323-1330/local-issues/producer/source-proposals.jsonl",
+        "bytes": 7167,
+        "sha256": "75D1B26AA262F5850B5759014FEC171A84F54376DD583E1E10FC1CACCED89E64"
+      },
+      "groups": [
+        {
+          "task_id": "/root/resume_1323_1330_drafts",
+          "source_paragraph_ids": [
+            "SU-001329-P0001",
+            "SU-001329-P0002",
+            "SU-001329-P0004",
+            "SU-001329-P0005",
+            "SU-001329-P0006",
+            "SU-001329-P0007",
+            "SU-001329-P0008",
+            "SU-001329-P0009",
+            "SU-001329-P0010",
+            "SU-001329-P0011",
+            "SU-001329-P0012",
+            "SU-001329-P0013",
+            "SU-001329-P0014",
+            "SU-001329-P0015",
+            "SU-001329-P0016",
+            "SU-001329-P0017",
+            "SU-001329-P0018",
+            "SU-001329-P0019",
+            "SU-001329-P0020",
+            "SU-001329-P0021",
+            "SU-001329-P0022",
+            "SU-001329-P0023",
+            "SU-001329-P0024",
+            "SU-001329-P0025",
+            "SU-001329-P0026",
+            "SU-001329-P0027",
+            "SU-001329-P0028",
+            "SU-001329-P0029",
+            "SU-001329-P0030",
+            "SU-001329-P0031",
+            "SU-001329-P0032",
+            "SU-001329-P0033",
+            "SU-001329-P0034",
+            "SU-001329-P0035",
+            "SU-001329-P0036",
+            "SU-001329-P0037",
+            "SU-001329-P0038",
+            "SU-001329-P0039",
+            "SU-001329-P0040",
+            "SU-001329-P0041",
+            "SU-001329-P0042",
+            "SU-001329-P0043",
+            "SU-001329-P0044",
+            "SU-001329-P0045",
+            "SU-001329-P0046",
+            "SU-001329-P0047",
+            "SU-001329-P0048",
+            "SU-001329-P0049",
+            "SU-001329-P0050",
+            "SU-001329-P0051",
+            "SU-001329-P0052",
+            "SU-001329-P0053",
+            "SU-001329-P0054",
+            "SU-001329-P0055"
+          ],
+          "paragraphs": 54
+        },
+        {
+          "task_id": "/root/complete_su220_draft",
+          "source_paragraph_ids": [
+            "SU-001329-P0003"
+          ],
+          "paragraphs": 1
+        }
+      ]
+    },
+    {
+      "name": "nine produced scope/manifest/dossier/subject/native-selected-receipt bindings and 14 M6 not-started",
+      "passed": true
+    },
+    {
+      "name": "four original preservation function ASTs unchanged",
+      "passed": true
+    },
+    {
+      "name": "candidate whole directory and selected governance/approval/schema bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "static final candidate retains missing-unit fail and exact source/title/status/coverage guards",
+      "passed": true
+    }
+  ],
+  "partial": {
+    "prepared_at_utc": "2026-10-31T07:09:35.102806+00:00",
+    "expected_units": 345,
+    "expected_paragraphs": 19134,
+    "expected_titles": 343,
+    "formal_draft_units": 342,
+    "installed_source_paragraphs": 18984,
+    "missing_formal_source_unit_ids": [
+      "SU-001464",
+      "SU-001466",
+      "SU-001467"
+    ],
+    "source_units_without_titles": [
+      "SU-001361",
+      "SU-001378"
+    ]
+  },
+  "preserved_bindings": [
+    {
+      "scope_id": "TR-V01",
+      "manifest_path": "data/editorial/m5/local-20261028/v01-eight/volume-input-manifest-reference-corrected.json",
+      "manifest_sha256": "22A5ED2F0105695D004054173C11B505401EBE631D0B9796E0CE19FDB69E6E49",
+      "manifest_bytes": 24492,
+      "subject_sha256": "BF266D2220924A61E93CF43C5359F1C3062A9AECC49E4D70D19EA2F10773448C",
+      "receipt": {
+        "receipt_id": "RCP-20261028-0001",
+        "task_id": "/root/complete_su220_draft",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V01",
+        "input_sha256": "22A5ED2F0105695D004054173C11B505401EBE631D0B9796E0CE19FDB69E6E49",
+        "output_path": "data/editorial/m5/local-20261028/v01-eight/volume-producer-reference-correction.md",
+        "output_sha256": "96BBA3A06E0DA5A66F2C70995A3B40930CD4E693EB66292BC21DEE421D9F336E",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-28T00:52:35Z",
+        "notes": "Actual TR-V01 M5 producer; 56 draft units/1951 paragraphs; not M6 or PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V02",
+      "manifest_path": "data/editorial/m5/local-20261028/v02-119-125/volume-input-manifest-su112-successor.json",
+      "manifest_sha256": "711E72A0B7274E9B3FB87063C57B43E9D5D8A1138AA70243990F7818429667E5",
+      "manifest_bytes": 42188,
+      "subject_sha256": "EB588CD995ECC2CD8107BD9BCF06C64B51FA7F5C1E76715FADF8A4EAF3EA390B",
+      "receipt": {
+        "receipt_id": "RCP-20261028-0003",
+        "task_id": "/root/complete_su220_draft",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V02",
+        "input_sha256": "711E72A0B7274E9B3FB87063C57B43E9D5D8A1138AA70243990F7818429667E5",
+        "output_path": "data/editorial/m5/local-20261028/v02-119-125/volume-producer-dossier.md",
+        "output_sha256": "FCEEAB375EFF9523274C18F82F00E12445A7EBA97BA470839ADEC71BA351172B",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-28T15:18:37Z",
+        "notes": "Actual TR-V02 M5 producer;69 draft units/3541 paragraphs; original production responsibilities inherited; not M6/PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V03",
+      "manifest_path": "data/editorial/m5/local-20261028/v03-180-184/volume-input-manifest-root-successor.json",
+      "manifest_sha256": "1BA52D097D366B15BC274BE0A8DA53CD90BC56994D7E5592F6F305991264359D",
+      "manifest_bytes": 35478,
+      "subject_sha256": "39905F984E791211EF8F8DE19645B2A8FA135E979F67329B23C8016667110472",
+      "receipt": {
+        "receipt_id": "RCP-20261028-0004",
+        "task_id": "/root/complete_su219_221_drafts",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V03",
+        "input_sha256": "1BA52D097D366B15BC274BE0A8DA53CD90BC56994D7E5592F6F305991264359D",
+        "output_path": "data/editorial/m5/local-20261028/v03-180-184/producer-registration.md",
+        "output_sha256": "117481FD6C50678D0FB18946BF1DD775A5622DA91CC3CDB7D940C2D80189EF3E",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-28T20:22:24Z",
+        "notes": "Actual TR-V03 M5 producer;60 draft units/4164 paragraphs; original production responsibilities inherited; not M6/PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V04",
+      "manifest_path": "data/editorial/m5/local-20261028/v04-366-373/volume-input-manifest.json",
+      "manifest_sha256": "CD5FC85B559E150FF6F1B7048DA67A954E516127392361D2843DF13E7B91EFC0",
+      "manifest_bytes": 102495,
+      "subject_sha256": "4C99129878AF664B8D0F9797CE4BEBC53FB6C5FD0A017683F93C2F101848E447",
+      "receipt": {
+        "receipt_id": "RCP-20261028-0005",
+        "task_id": "/root/draft_su228_230_scenes",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V04",
+        "input_sha256": "CD5FC85B559E150FF6F1B7048DA67A954E516127392361D2843DF13E7B91EFC0",
+        "output_path": "data/editorial/m5/local-20261028/v04-366-373/producer-registration.md",
+        "output_sha256": "EDED7BD778BD61F95000D84825218777861597AA47898F4F05893B62CC0E34EB",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-28T21:30:21Z",
+        "notes": "Actual TR-V04 M5 producer;205 draft units/14276 paragraphs; original production responsibilities inherited; not M6/PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V05",
+      "manifest_path": "data/editorial/m5/local-20261028/v05-455-457/volume-input-manifest.json",
+      "manifest_sha256": "6AF6DFBC7653929CB2DA129549E13D0AB11B82EE09F08BB79DFCF6A1DB6348A6",
+      "manifest_bytes": 36634,
+      "subject_sha256": "E8B276269793E103EEC7D877DA8BFFD2B4A33BAB73484E094ADFD25E2A203E39",
+      "receipt": {
+        "receipt_id": "RCP-20261029-0001",
+        "task_id": "/root/draft_su228_230_scenes",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V05",
+        "input_sha256": "6AF6DFBC7653929CB2DA129549E13D0AB11B82EE09F08BB79DFCF6A1DB6348A6",
+        "output_path": "data/editorial/m5/local-20261028/v05-455-457/volume-producer-dossier.md",
+        "output_sha256": "149EA9C7BD03E4DBB27D1B563DB61D9F476EDC1E1020559FA32D777D3FDC2D6B",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-29T00:48:54Z",
+        "notes": "Actual TR-V05 M5 producer;67 draft units/4267 paragraphs; original production responsibilities inherited; not M6/PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-META",
+      "manifest_path": "data/editorial/m5/local-20261028/metadata/input-manifest.json",
+      "manifest_sha256": "F066D51B08B8F746810217B14F5CFCFA835C372DC7A317DE5137A4CE81E973FA",
+      "manifest_bytes": 21808,
+      "subject_sha256": "2EAC5F9D38BD7E9C3759AF4F03197CD2651BC795161143BDDD496DE79BFAC8B2",
+      "receipt": {
+        "receipt_id": "RCP-20261028-0002",
+        "task_id": "/root/draft_m5_metadata",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-META",
+        "input_sha256": "F066D51B08B8F746810217B14F5CFCFA835C372DC7A317DE5137A4CE81E973FA",
+        "output_path": "data/editorial/m5/local-20261028/metadata/production-notes.md",
+        "output_sha256": "2FEFF6B64A53DED33D29E84D9B0FEA3DEFE0FBB0D1CFEFCF940CB088859CD788",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-28T01:07:48Z",
+        "notes": "Actual TR-META M5 producer; 23 metadata source items, draft only; no M6 or PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V06",
+      "manifest_path": "data/editorial/m5/local-20261029/v06-642-643/volume-input-manifest-r2.json",
+      "manifest_sha256": "F3A03B1E3D0FB8A851ECA6725BB2EEAE628CB9EBFBC403B6B6D7D6BA07E383BE",
+      "manifest_bytes": 116151,
+      "subject_sha256": "5B4BE013D14EB9DA5E1C765F64C28475F08B469CF5F45EB9BE0E301537D2CBD6",
+      "receipt": {
+        "receipt_id": "RCP-20261029-0002",
+        "task_id": "/root/complete_su220_draft",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V06",
+        "input_sha256": "F3A03B1E3D0FB8A851ECA6725BB2EEAE628CB9EBFBC403B6B6D7D6BA07E383BE",
+        "output_path": "data/editorial/m5/local-20261029/v06-642-643/volume-producer-dossier.md",
+        "output_sha256": "8EECB3E1C13872458C748D3B9DEF19EA7EE38B94B73B412AF92C856856466ADF",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-29T13:52:19Z",
+        "notes": "Actual TR-V06 M5 producer;186 draft units/11434 paragraphs; direct58/3587 inherited128/7847; original authors retained; not M6/PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V07",
+      "manifest_path": "data/editorial/m5/local-20261029/v07-860-867/volume-input-manifest-r2.json",
+      "manifest_sha256": "0660E2FC543D03B0A707979589526081802F1C5A14ACC739D20BD3596FAAF2A6",
+      "manifest_bytes": 141288,
+      "subject_sha256": "308CDFC4F27FD7B18175883DD61DEDFE39F1CFC619E0E09CD5FAA8937E6F824B",
+      "receipt": {
+        "receipt_id": "RCP-20261029-0003",
+        "task_id": "/root/complete_su220_draft",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V07",
+        "input_sha256": "0660E2FC543D03B0A707979589526081802F1C5A14ACC739D20BD3596FAAF2A6",
+        "output_path": "data/editorial/m5/local-20261029/v07-860-867/volume-producer-dossier.md",
+        "output_sha256": "86DE9E30F5BDB66AA9E7E06E335135335D896CDEB2BF16BB472361BABD1EC90C",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-29T23:36:41Z",
+        "notes": "Actual TR-V07 M5 producer;231 draft units/13152 paragraphs; direct56/3280 inherited175/9872; original authors retained; not M6/PROJECT acceptance."
+      }
+    },
+    {
+      "scope_id": "TR-V08",
+      "manifest_path": "data/editorial/m5/local-20261030/v08-1067-1074/volume-input-manifest-r2.json",
+      "manifest_sha256": "70B1814BBC29F55144942AE29BDF43E2B110BB198A194E60987AE93A13AA0559",
+      "manifest_bytes": 153273,
+      "subject_sha256": "1AE64151516F3EFEA683B2A8B6494A73F65CA4BBE7A087287B731CD33D37C998",
+      "receipt": {
+        "receipt_id": "RCP-20261030-0001",
+        "task_id": "/root/complete_su219_221_drafts",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "TR-V08",
+        "input_sha256": "70B1814BBC29F55144942AE29BDF43E2B110BB198A194E60987AE93A13AA0559",
+        "output_path": "data/editorial/m5/local-20261030/v08-1067-1074/volume-producer-dossier.md",
+        "output_sha256": "C64A9DF5D8BA7786E7757AD3B00B233BF4239C10EF3627E5A99727F99C9C02E6",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-10-30T12:30:23Z",
+        "notes": "Actual TR-V08 M5 producer;248 draft units/13911 paragraphs; direct72/4115 inherited176/9796; original authors retained; not M6/PROJECT acceptance."
+      }
+    }
+  ],
+  "control_identities": [
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "bytes": 2062567,
+      "sha256": "1206D897E2CF5B2CD47053E3D17E2809D669BD4EE32AF6FCD0AFE1CFDD4B5302"
+    },
+    {
+      "path": "data/editorial/translation-work-packages.json",
+      "bytes": 10311,
+      "sha256": "36B364654B144CC57274C27F7CBEFD24B533CDD856E780D3CA00B3013E7FE77D"
+    },
+    {
+      "path": "data/editorial/full-draft-approval.json",
+      "bytes": 420,
+      "sha256": "6C3CD2BDE30A942446EEB43F7F59F60A677FE06B9133A870527AB78B0C48F1A4"
+    },
+    {
+      "path": "schemas/translation-unit.schema.json",
+      "bytes": 1422,
+      "sha256": "3941420602AB95FFC908548E5B3D18423423850158B43D2A79262A92C2C1A41A"
+    }
+  ],
+  "not_run": [
+    "candidate verify script main",
+    "content_candidate",
+    "prepare-manifest",
+    "installer main/preflight",
+    "receipt assembly",
+    "ID allocation",
+    "execute",
+    "formal repo write",
+    "git mutation",
+    "upload",
+    "literary QA",
+    "M6/M7"
+  ],
+  "boundary": "Narrow independent technical audit of exact candidate. Actual P responsibility/reading/freeze remain literary facts, not certified by mechanical declarations."
+}

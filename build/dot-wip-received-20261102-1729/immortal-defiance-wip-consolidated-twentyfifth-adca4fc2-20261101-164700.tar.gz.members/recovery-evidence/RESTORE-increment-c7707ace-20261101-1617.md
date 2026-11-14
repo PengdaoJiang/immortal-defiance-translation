@@ -1,0 +1,9 @@
+# Private recovery increment 20261101-1617
+Formal checkpoint c7707ace953ca01c32502478ca819480431fa481; Git prerequisite 3f988686254aa87313cce5c7b467bf63affa080d.
+1715 complete draft units / 99981 source paragraphs; 11/14 produced, accepted 0, M6/M7 not started. Four newly installed complete drafts (1715,1706,1713,1716), 224 source paragraphs, all author final cmp closed. Not a scheduled-report baseline.
+Git immortal-defiance-increment-3f988686-20261101-1617.bundle: 71655 bytes; SHA256 1320ada331958c9ad1049e5c3001dc77b43277d9941ef10b09df6866128411af; Drive 1O8TlGgzMBu79YCKywTP013kswawpiBok.
+WIP immortal-defiance-wip-delta-20261101-1617.tar.gz: 497328 bytes; SHA256 3ea3ebc1cfda8135119f51cfef6a744001b984f7adab86b8762e6bac2821324f; Drive private-drive-d674da4a07884e0049.
+Both remote raw downloads compared byte-for-byte; all 125 WIP member lengths and SHA256 verified. Local git bundle verify passed exact prerequisite/HEAD. Not a fresh isolated full restore.
+Required standalone24 WIP logical manifest: private-drive-77a0e44c8c31164753. Preceding post24 deltas in order: private-drive-db5b279c9d6109f6b2, private-drive-8052ce48d09129452e, private-drive-aa49702ad8be19f23e, private-drive-66e2137209b32c29ae, private-drive-3db80e30b3adca655b, private-drive-1479079cdcf56ba43d. This is seventh post24 delta; after eighth consolidate, never ninth. Candidate25 has independent repaired-pending PASS, not actual execution/default switch.
+Collection started 16:17:41.194762 UTC; per-file capture ended 16:18:00.263355 UTC. Changed/new lists empty, not global atomic. Later1716 invocation-form repair is not claimed included; fixed CFAA8357 original whole bytes remain protected. No fixed source text was modified.
+Next17:30 report retains immutable14:30 baseline1697/98960/639.3333333333334. Original M5 continues.

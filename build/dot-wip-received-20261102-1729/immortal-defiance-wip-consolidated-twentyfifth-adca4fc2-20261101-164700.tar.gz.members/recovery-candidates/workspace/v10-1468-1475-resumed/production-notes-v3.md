@@ -1,0 +1,117 @@
+# M5 TR-V10 / SU1468–1475：本职完整初稿生产说明
+
+真实作者 `/root/resume_1323_1330_drafts`。2026-10-31 UTC。root唯一正式写口；本人只写候选。此域拟为 `data/editorial/m5/local-20261031/v10-1468-1475/`。本说明随逐章完成追加，不能把批范围当作已交全批。本轮不重新署旧作者，不重做已装SU1443–1450；那八稿465段均已正式安装且本人cmp完成。
+
+## 合同、源与实际读域
+
+本人已实读根AGENTS、`docs/workflow/translation-production.md`本次M5合同、`data/editorial/translation-volume-plan.tsv`本卷行及完整当前`docs/editorial/translation-style-guide.md`。TR-V10为SU1468–1603，136单元/8010段；本职唯一范围SU1468–1475，共488段，实际声明章号1478–1485，不以SU编号生成章号。
+
+生成源依`data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`，80836528B / SHA256 `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`，配`source-units-8E0A7047DCB2.jsonl`与`zh-critical-B180D6461297.txt`。全部译文只从zh_critical生产。06:47–06:48本人完整读本批488段，另读必要前接SU1467P42–56。源单元头normal且unit patch_ids空不是正文无patch的证明：SU1469P28/P43、SU1474P59为GLOBAL0001；SU1472P3为GLOBAL0100；SU1473P23为M1-FOR-U014A。保留实际生成字，不另校中文。其他本批单元本次提取未见paragraph patch_ids。机械提取/当前根字符串导航仅供定位，不能代义读或证明无未登记疑义。
+
+| 单元 | 声明章 | 段数 | 原题 | critical SHA256 |
+|---|---:|---:|---|---|
+| SU1468 | 1478 | 62 | 回家！ | 4EFE2EAAAFAA8F997BFA0EF20337839E03E8EB00EF260865B23F81EDFEF03695 |
+| SU1469 | 1479 | 57 | 备战中的罗天 | 58C116DA641949A5E7544882A96CD1DF6F9FE95027873EB9A918F0D062594342 |
+| SU1470 | 1480 | 62 | 最难风雨故人来 | A8C8A3602F8B9934359DC2FD1389D2DFDA9A908C0D85180043A6DB923953B41D |
+| SU1471 | 1481 | 60 | 今昔横云有雨 | 05A3A240FA85C85997F2E102D6F80C92B50D53E5A543B90CC0679B2CE2C2C6C7 |
+| SU1472 | 1482 | 61 | 东临星向家！ | 14A6D3E75DEEB2F67C00543DC531B122CFE192FF64BC4B552CDD86E713B69E73 |
+| SU1473 | 1483 | 62 | 此事，无碍！ | 4ED29595496C01B78E1BBD2FDDCFC8E3F10B96E1B75929F0A9C15D48E2844E51 |
+| SU1474 | 1484 | 63 | 鲁夫子的错误！ | 4DF8E60824B7FFAAB84BD33F61CC8097D424659DCB5A520E470945525DB136C0 |
+| SU1475 | 1485 | 61 | 远古诏曰 | 2EF48C0E0368A90F5A93FF95FBC61503AEA9EA6873E219E26C5A055C7C2AD0FB |
+
+## 已准边的实际继承，而非再审/全局和谐
+
+本人在旧本职已完整读并应用的有效准根、条件和原责任继续继承，准确入口为`data/editorial/m5/local-20261030/v09-1403-1410/production-notes.md`及其`ability-root-successor/producer.md`、`v09-1427-1434/production-notes.md`、`v09-1443-1450/production-notes.md`。神通为supernatural power(s)，神识为spiritual consciousness；不把所有art/divine字面全局换写。Ancient God族类、血材和个体名、Ancient Demon/Ancient Yao分别按原条件；Daogu、Yemo、Heavenly Sovereign Furnace、Ancient-Breath Leaf、Earth Mansion、Miaoyin及Nine Heavens完整尊称/短称、Dahuang当前短名均承已读准确局部路线，不以大写猜新机制。普通immortal不由复合名Celestial推导。
+
+本批新增必要定点实读如下（这些不是全文重开旧包）：
+
+- PERSONS现行cultural-20261022的55/8/7/39/103/42完整items、六测设计和对应A；原`M3-persons-20261007-complete/current-decisions.md`（33733B/82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）L40 Master Lu，L18 Tuosen含托森表层，L17 Tusi；`inherited-decisions.md`（C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966）L137 Jixiantian/L156 Wudongchan/L139 Luochen。三非汉姓结构全名不拆假姓；Lu+夫子不是孔子身份或师生事实；托森与拓森表层保真实汉字而沿同音名。current原P766E0B82…、A6F33D5AF…及旧原A3415B2C2…未改字节。
+- TECHNIQUES当前157/NOM1570完整item/design/A，Inkflow Spirit-Division Art；`M3-techniques-20261011-delegated-final/dispositions.tsv`L159，240770B/12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F。分的是spiritual consciousness，不能把功法头形变成元神分身定论；失败/后来完成的时间边不同。本章Tuosen怀疑他是否就是功法的一部分仍是问句，不用后文消疑。
+- PLACES当前71/NOM635完整M2、设计、条件和item A：the Immortal Realm of Thunder，与Luotian星域不是同物。未找到旧W/job02 L400的原行时，明确该原行尚未重读，不把现行item冒称整份旧P；当前有效完整条件和A本身已实际读。旧W全文SHA B2512546…只作历史身份，不冒本次全文重算/阅读。
+- PLACES旧共同A `M3-places-20261011-delegated-final/adjudication.md`（22621B/4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93）既有有效阅读与责任继承，新增实际读`additional-adjudication.tsv`L70/C_line77（22947B/3BA6ABEDA0319A256052A28FBC5A8FDDDE133103EF1BCD20093585580F0E41B7）的Inner/Outer宏观分域。原完整策略行准确读Git340d9c4e502b9ae3a60f0f9593f50b4d82941674:`data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022/current-assets/M3-N2N4-20261011-PLACES.final-20261013/complete-package-condition-carriers.jsonl`（1226539B/C1B65D4FC657BF0799266F382E9904A01E7D5DCD895F0C6C0B79172B457BAE1C），一基record4/current_content_utf8 L330。界内/界外宏观成对时the Inner Realm/the Outer Realm；显式封界仍the Sealed Realm，普通地方内外不专名化；Primordial Starfield不替代Outer Realm全义，不移植仙罡与洞府外层。只读这一必要完整原行，不声称读完巨型载体全文。
+
+## SU1468：Home! / 完整62段就绪
+
+06:53–06:54写全章；06:56逐段完整双语自核；06:57另轮从头连续英语阅读。真实义读由本人完成，不是coverage或哈希代做。之后局部措辞仅针对已读中文核准：P16不将更多了解加强为超越每个人；P37重在机智找到逃生办法而不写耗尽手段；P41保对掌尊挑战时的疯狂与当下不全杀的对照；P57保老道身份；P59保贪狼被吸入；P62保界内/罗天双落点。07:02完整英语再次阅览用于交付核，非补造前两轮完成声明。
+
+文学取舍与源约束：
+
+1. 首尾由索取传承、交还光团与沉默，转到真正归家的微笑。短“Here!”/“Thank you…”保人物突兀及第一次道谢；没有替Tuosen加悔悟。P11的夸大傲意属于人物心念，非作者对世人的判定。
+2. 八星巅峰说Tusi，不把尚未成形的第八星或部分Daogu传承误写王林已八星。P13只继承部分却成为唯一继承者；将来修为可承受才返回，不补保证。传承完成会否复活Tusi/消灭Tuosen与真假记忆、功法失败都保持直接疑问及or停顿。
+3. P15生成源“他更是那个古魔尸体放入储物空间”语法脱漏，但明确对象/放入动作完整，无新身份竞争；英语正常补足句法，不改中文、不添所有权或新动作。P26按真实外字保just outside the newly manifested net，即使P30又经裂缝出去，也不静校站位。宫内可见外、外不能见内的单向可见性保留。
+4. Moongazer封符“plainly a seal”承明显封印样子，没发明封者。Luochen“should still”保推测，未写已证实解救。两个修士被摄入储物空间而未看清王林，Moongazer随后另经裂缝收去，动作先后分明。
+5. tomb各地图所指区域不是手中纸图；Earth Mansion显出三扇窗内三光人，未给身份。P53幸存者先奔地府波动，几股神识已锁王林所在地，不合并成一队同见他。雾海凄叫“as though”有战魂，不认证真实主体。打开第二层的符文只是此时临别动作，不把下一层情节提前。
+6. Ancient-Breath Leaf开封、取回、本人进入、最终抓走整个封地连漩涡的次序及永远消失均保。Miaoyin等晚一步、Tuosen似有决定、Master Lu先于别人从入定惊醒分别保声源和认识层次。结尾不是重获新修为的炫耀，而是久违的归家笑，保全先前杀意冷峻与末尾松动的音域差异。
+7. 标题“Home!”保回家感叹及终句的归属，未加副标题。62段一对一，不并段或补连接叙述；无本章新译注、无未决新局部薄P。
+
+### 本次唯一OFFERED组合（须域放后本人cmp冻结）
+
+| 文件 | 字节 | SHA256 |
+|---|---:|---|
+| SU-001468.json | 20074 | E97DF6731B743C5F634AFA44460681508AA14FE6D70B21CCD74F8BF8C288BEF6 |
+| producer-scoped-qa-v1.json | 1718 | 8C5261DCFD10BE0B3DBB64903F67FDA04B013021E77D903369EE6D2269237D11 |
+
+原生`validate_translation_units`在scratch精确62段Corpus/源单元/status上以validation_only=True运行：valid=true，62/62非空、全覆盖、无错误/警告。report的entry_authorized/production_authorized=false是validation_only不行使写入授权，不否定root已授M5本职。机械QA不作新的文学接受。
+
+其他SU1469–1475目前只有完整源阅读和必要根核；本notes不声称其英语完成、自核完成或可装。实际尽管/不用/伸出/界内等可能局部源面已识别，后续以完整carrier及实质竞争提出薄P，不隐蔽改源、不凭注自动免审，也不连坐本章。此批全成前持续生产，不把首章交付当M5终止。
+
+## 07:16 UTC追加：SU1471完整60段OFFERED；1469/1470独立held
+
+首9437字节说明不变。SU1468已经root实际安装，07:07本人raw cmp正式稿与准锁全同，不重复全章核读。本次新可接仅SU1471（实际章1481），不是中间两章已经解除hold。
+
+### 必要新准根与准确阅读
+
+PERSONS31/33/29/30/104的完整item/design/A及current-decisions L32 Yanleizi/L34 Lieyunzi/L30 Xueshenzi/L31 Qingshui、inherited-decisions L157 Yimuzi已定点实读。Xueshenzi不合血祖，Lieyunzi不合Zhan Konglie，Qingshui是师兄不是师尊。0078 Shengong Hu当前完整item4（NOM706）、当前item A与旧`M3-N2N4-0078-20261007-representation/adjudication.md`完整共同A已实际读；申公复姓/虎名，当前A保原18项/当地称面责任，未冒重读全部实际用法。0080现行next-locals-20261025的共同A全文已实际读于07:02，279项未变准根继承，仅199三用途新后继；Zhan Konglie/Xie Qing/Xiang Yundong完整item65/133/134之本范围结构与条件实际读，未由同字猜姓。
+
+对1471实际使用，再读CULTURE1/2/3/94/95完整当前item/design/A与`M3-cultural-20261011-complete/P-CU-item-index.tsv`所保完整原P行（L3–5/L96–97）：普通修真cultivation；对照析真cultivating reality；修仙cultivate immortality；修道cultivate/pursue the Dao；修魂soul cultivation，修魂者soul cultivator。原BL完整用途段`P-BL-use-decisions.md`L147–155已读，`P-BZ-use-decisions.md`L177谢青无元神/元婴而有魂、L225本锚因果bond及L304只修domain也实读。NOM2835当前item174对应A及`P-CU-item-index.tsv`L176完整原P：Dao soul在本处可用，但不把申公虎契约机制移给谢青，也不提前第三魂后揭。道心准形Dao-heart、道念Dao-intent、意境domain，不物化所有意境为攻击空间。
+
+ALLUSIONS旧共同A `M3-allusions-20261011-delegated-final/adjudication.md`全文07:02实读，`group-adjudication.md`G13/G16/G20及`usage-adjudication.md`U073/U074完整命题已实读：1471P24保Heaven, Earth, Sovereign, Parents, and Teachers的五项列举，不补五法或三纲；P30/P31返朴/反朴同次授道保return(ing) to simplicity and the true，真不可过早封为naturalness或终局true self。英句中这些是王林此刻授道，不是本译者宣称现实宗教唯一教义。原A3A75912A1AB36DCAE529406F4B02A1772487B5520D5C8DDDD3ABB82AFEF7D8E9、U073完整行852EBBEB…、U074完整行4CD705B0…沿旧责任。
+
+唤雨回忆实际核ABILITIES22/NOM812完整当前item/design/A；`M3-abilities-20261007-complete/producer-inherited.md`L255、L415与counter-item-review L29：Summon the Rain / the art of Summoning the Rain，不回退Art of Calling Rain或据普通雨全换招名。同原P L841明确1471先概说只修意境而后发现小法术的有意张力须保，不替源消矛盾；雨剑是王林留护，不是谢青现有能力。星损七劫阵核FORMATIONS44当前完整item/A及原P `M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv`L46（完整表SHA BB950FEB08F51DF3E605389AD57AAF03CF7B0BB838E9489FF443F10B8E5CEBA7）：Star-Ruining Seven-Tribulation Formation，七不移给星，未实际发动不认证机制；普通星阵为star formation（同表L34），罗天幻镜为Luotian Illusory Mirror（L35），各自不是全局同物。原共同A01CE8576…全文实读，但旧局部返修状态不被误读成当前整包未接受；当前item A沿精确已准链继承。
+
+SPECIES28/NOM757当前完整item/A与`M3-species-20261007-complete/decisions-inherited.md`L39已读：Immortal-Chosen Clan，不与Immortal-Forsaken或所有入选修士合并；本章只记已迁无痕，不添去向。青灵/横云完整原P行来自PLACES retained scoped-source-views（1471353B/35738345281056647C691BB8B6A4EBF0A20ECCAFCD51C41ACB963D43D25BA52C）：strategy-delta exact_original_records索引65/66/exact_prior_P，旧W452 Azure Spirit Planet/W451 Mount Cloudspan、Cloudspan Peak及语境短locative Cloudspan。它们是完整保留原行，非声称读取旧W全文。
+
+### SU1471的实际完整文学核
+
+07:12–07:14写60段，07:15:00完整逐段双语自核，07:15:26独立另轮连续英语读完。以雨声的烦乱被风舒展开场，风弹雨、白衣自然立雨、师徒重逢、雨剑与末尾冷意分节；不用战斗节奏覆盖山顶温缓授道。末吟重复“Now as then, rain on Cloudspan”，首来末去，保雨送/子跪/恩在；恩译Kindness保所受恩而不窄成已证报恩行动。九天作诗性高天图景，不是Nine Heavens人物登场，也不认证九层天地图。
+
+- P8眼角雨流不可分借前激动保雨与泪不可辨，不把眼泪流下当独立新动作或添加哭号。P10瞬间画面与800年弟子等候形成不对称，未增师徒日常教导。
+- P14/P16概说没有神通，与P26自悟挡雨、P28仍未尽舍都保；未把回忆改成“已知有小法术”来抹反转。身弱一剑可死而魂生机丰沛，元神/元婴缺位，既不能写不死者也不能按境阶替他补元神。
+- P19仅意境/Dao-intent比较及初窥规则，不直接授谢青Nirvana Clarity全面战力。P24四路径目标并列，不从通用cultivator把析真语义抹去；五项到此未一一解释，英文也不解释。
+- P29万物之灵采取most discerning of all creatures，保灵性的知觉/聪辨而不借lord of creation输入宗教授主或把灵误写固定魂体。仍是王林对“我等”的授道口吻，非译者新增科学等级。P30/P31按已准返朴/反朴英语分支，中文两写不改；为师自陈过去也误以为懂，现悟不是永久全知认证。
+- P34/P35雨如无形血液为条件/类比，不改雨实际化人血；舍身/忘术/只余Dao soul后才可来找，不写当场已经脱体。P37约万丈、P38近三成/约六七千丈、P51/P53三千万里均保，不按算术替源静校。
+- P41“两道大成本源”与P42“近本源大成”分别保fully attained与nearing，不和谐源的层次措辞；P42是强者也会考虑值不值得，不写必退或无人可犯。Daogu战天威势不新造术名，也不借它给王林完整继承。
+- P43入门礼为理解以后，不取消当前记名弟子条件。P47迁走不推死亡/目的地。P49四地方/四件事只是本场计划，不补另外目的地。P53强行搬迁保强制，P54–55吐血后退不写杀死；Master Lu等王林离去才来，末惊两Origin，认识时序保。
+
+| 新OFFERED文件 | 字节 | SHA256 |
+|---|---:|---|
+| SU-001471.json | 19923 | B6733FED610F275AEB7A7748F4CF46ED6C4E1EB6DEFCD4FD1B2163FC5D6AA679 |
+| producer-scoped-qa-v2.json | 1872 | 65F9C2A822504E3C68BE418048289E6311C117207328B941E272131B49E9DB77 |
+
+native validation_only准确60段valid=true，全覆盖、非空60/60、无警误。题译Now as Then, Rain on Cloudspan；无本章新段注或待审薄P。仍是M5 draft而非全章独立接受。
+
+### 中间两章与剩余工作不混状态
+
+SU1469全57段初稿07:05–06；完整双语07:07:33、另轮英语07:07:47完。之后准确继承普通star formation及Dao-heart作有限根形补正，逐改处与中文回核，不重做全章；P56已原字节正式域核冻5266B/65E7BF95FB0E9937C54C1E213BC2F042221D103D3FA0C4F02877EC93FDBB533D，仍仅此段等不同C/A。SU1470全62段初稿07:09–10；P15/P46完整P已本人正式域cmp冻6413B/6DDB0C2A65DB3AABC74EC91A990C1837A8DCB3C96C22D8C009FACC29EDD05C36，未提前算整章已自核或已交。SU1472–1475仅源完整读与局部准根核，正在实际继续生产。所有原P/注支持与退项须按后续独立链真实处分，不能靠此notes解除它们。
+
+## 07:21 UTC追加：1469局部链闭合，完整57段OFFERED
+
+前17137字节原样保留。1471已实际正式安装，07:20本人只读raw cmp与B6733FED…准锁全同。1469本章全双语与独立连续英语自核责任沿上节07:07完成记录，不因局部A到再重做全文。
+
+本人07:20完整实际读本域`local-issues/counter-review/1469-urgency-C.md`（13218B/91453814F4DFC8A185BF1ABBED28E55AEEE0B318C527BCB2FA9BC69EC7EB7FA0）及`adjudication/1469-urgency-A.md`（12834B/E13364490B670BB0D2ADA6A7E38F371992183A15CBB07C7F27499704E571EF9B）全部处分，不只首结论。真实C `/root/review_1416_1420_surfaces`、A `/root/adjudicate_v09_pending_chains`与本人互异。
+
+准确消费：P56整段与原整注按原冻结P 65E7BF95…逐字节字段相等地接回；整注必随，没有只接as quickly as possible。本人明确接受C/A对我原P排除“只管／不顾其他”过强的实质纠正：鲁夫子说留下安全、血神子不敢出去，确提供向云东离开时可顾虑的自身风险；第三人称目的叙述也可承只管决断，不能用无发令者或缺顾虑将它判不可能。速度读法仍有同句急离、报信备战目的链支持，但尽管本身并非速度义，不确证必须校尽快。让步后件可以由末句反问承担，不因无但是排除；宽化只报信也是真选择但有待解词消失损失。C/A接受原载荷而保这些不同意见，并不回溯使原P所有理由都正确。
+
+完全prepare fully仍是普通充分义，不静校万全/不保证准备必成；the Luotian ancestor为同位描述而不造全罗天血祖或向家亲属；三人未含已走鲁夫子；troubled的收窄限当地恐慌，不补悔罪。he could defeat指鲁夫子没有把握而非必败；末反问/惊惧不变客观无敌结论或王林已定袭族计划。源未改，P/C/A原字节不改，原state历史字段不覆盖本人实际域冻结事实。
+
+全章文体与意义自核结论：由备战439星、拖星的远景转入鲁夫子的畏惧，再由幻镜爆雷压到四人不同往怨与反应。439为明确构件数；星阵普通star formation，未把七劫阵名字提前强套所有星阵。鲁夫子初未看清、四人镜成才辨、王林先逐探察再回旧游，时序与可见性完整保。mirror无携带实物保证；P28同一supernatural power四人共同完成，不写four separate new arts。P23将崩溃是错觉，P39雷劫是as though；雷击确令吐血而未写死亡。P33/P35实际眼中已成整体雷图沿原TITLES完整Thunder Diagram路线，与ABILITIES一般thunder pattern条件不同，不做文字全局和谐。P42逼压写brought his power to bear，不额外确定烈云子正式臣服；原神识与元神分spiritual consciousness/original spirit，P45 Dao-heart留下裂缝，不把末P56恐慌重复写成第二次损毁。P19几乎全生机与P46人物忆全生机各按源保，不互校量。P26丧家犬保持受挫侮比，P51保证留此平安仍是鲁夫子说话，不由叙述认证其后绝对安全。炎雷子自评无越界/小恩归自评，烈云子无语及血神子不敢走与向云东急报形成结尾差别。
+
+| 新OFFERED文件 | 字节 | SHA256 |
+|---|---:|---|
+| SU-001469.json | 19442 | 710D79D9359F8069596DFFA9689E6B079A77F40018CE4FCBCE0DA82FCC2E9485 |
+| producer-scoped-qa-v3.json | 1865 | 270AFBC74780540B43E9A85C240F673FB856649CAF8915817716C45213E80C48 |
+| local-issues/producer/1469-final-exact-application.json | 2297 | 7D5E421644933F748E6A9BAAFE85CBA36B9E0F4F2F14BA62833DD024E7C3A037 |
+
+题译Luotian Prepares for War，实际声明1479。native validation_only57/57全覆盖非空、valid=true、无警误；只有P56含准注。根域放本追加与proof/QA后本人cmp确认即接完整draft；此A只文学接受一完整局部载体，不署57段整章独立A。
+
+1470已完成07:17全双语、07:18独立连续英读。自核发现P46准根误形spiritual energy，保P1原字节另名`1470-spiritual-qi-P2.json`4697B/778135BC2578C910F31A08BDE03938FFE5C9AACC4FDD4BDBA84111053456C687，仅P46这一en span改spiritual qi，完整原注与两源面竞争不变；本人07:20已域cmp冻供C。有效审理组合为P1P15+P2P46，各随原整注，尚未A。该更正来自实际CULTURE49当前完整item/A及P-CU-item-index L8原P，非新增命名决定。全章P5同词也在未冻候选改准；另外P28保probably推测、P53与我有因不改成与我的道、P56三日内保within three days，P14群体狂热与P15不同层次不借near-every自修源。SU1472全61段初稿07:20写完，正核读；1473–75仍继续，不把本节交付当全批完成。

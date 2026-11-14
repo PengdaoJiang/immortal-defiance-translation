@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Root-only, one-shot TR-V02 M5 candidate preparation/installation.
+
+Default validates only; --prepare-manifest writes ONLY an external candidate.
+Only root may use --execute after the actual producer freezes the exact inputs
+and dossier. No ID allocation, literary judgment, full build, M6, or Git.
+Reuses the existing V01 and metadata installation primitives and validators.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+from copy import deepcopy
+from datetime import datetime, timezone
+import importlib.util
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+from types import SimpleNamespace
+sys.dont_write_bytecode = True
+
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    value = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(value)
+    return value
+
+v = module('v02_v01_primitives', '[historical staging path omitted]')
+m = module('v02_metadata_primitives', '[historical staging path omitted]')
+require, digest = v.require, v.digest
+IDS = [f'SU-{n:06d}' for n in range(57, 126)]
+OLD = [f'SU-{n:06d}' for n in (58,61,64,66,70,73,83,84,85,91,93,94,97,98,99,100,101,104,105,106,109,112,116,117,118,124)]
+NEW = [x for x in IDS if x not in OLD]
+TEMPLATE = 'data/editorial/m5/local-20261028/v01-eight/volume-input-manifest-reference-corrected.json'
+SCOPE = 'TR-V02'
+
+
+def selected_status(inputs):
+    # Reuse the existing projection code with an explicitly scoped module copy.
+    saved = v.IDS
+    v.IDS = IDS
+    try:
+        # V01's only hard-coded count in this helper is replaced locally below.
+        import csv, io
+        with inputs.path('data/alignment/status.tsv').open(encoding='utf-8', newline='') as handle:
+            reader = csv.DictReader(handle, delimiter='\t')
+            header = reader.fieldnames
+            rows = [r for r in reader if r['source_unit_id'] in IDS]
+        require(len(rows) == 69 and len({r['source_unit_id'] for r in rows}) == 69,
+                'V02 ledger coverage/uniqueness differs')
+        rows.sort(key=lambda r: IDS.index(r['source_unit_id']))
+        output = io.StringIO(newline='')
+        writer = csv.DictWriter(output, fieldnames=header, delimiter='\t', lineterminator='\n')
+        writer.writeheader(); writer.writerows(rows)
+        return output.getvalue().encode('utf-8')
+    finally:
+        v.IDS = saved
+
+
+def content_candidate(root, temp, producer, domain_path):
+    p, inputs = v.import_pipeline(root), v.Inputs(root)
+    inputs.path(domain_path)  # Validate the intended canonical domain reference.
+    missing = [x for x in IDS if not inputs.path(f'translation/en/units/{x}.json').is_file()]
+    require(not missing, 'V02 incomplete: missing formal units ' + ', '.join(missing))
+    template = json.loads(inputs.read(TEMPLATE))
+    bindings = []
+    for old in template['inputs']:
+        path = old['path']
+        # Immutable retained source originals keep the original explicit locks.
+        if path in (v.UNITS, v.PARAS, 'data/source/history/zh-critical-B180D6461297.txt'):
+            inputs.check(old)
+        raw_sha, size = inputs.identity(path)
+        row = {'path': path, 'sha256': raw_sha, 'bytes': size}
+        inputs.check(row); bindings.append(row)
+    pilot = json.loads(inputs.read('data/editorial/pilot-approval.json'))
+    style = json.loads(inputs.read('data/editorial/style-freeze.json'))
+    require(pilot['status'] == 'approved' and style['status'] == 'frozen',
+            'Current M4 pilot/style are not approved/frozen')
+    all_units = [p.SourceUnit(**json.loads(line)) for line in inputs.path(v.UNITS).open(encoding='utf-8')]
+    units = [x for x in all_units if x.source_unit_id in IDS]
+    require([x.source_unit_id for x in units] == IDS, 'Retained V02 source order differs')
+    paragraphs, all_refs = [], []
+    with inputs.path(v.PARAS).open(encoding='utf-8') as handle:
+        for line in handle:
+            row = json.loads(line)
+            if row['source_unit_id'] in IDS:
+                paragraph = p.Paragraph(**row)
+                require(p.sha256_text(paragraph.zh_critical) == paragraph.critical_sha256,
+                        'Source paragraph content/hash differs')
+                paragraphs.append(paragraph); all_refs.append(paragraph)
+            else:
+                all_refs.append(SimpleNamespace(source_unit_id=row['source_unit_id']))
+    for unit in units:
+        own = [x for x in paragraphs if x.source_unit_id == unit.source_unit_id]
+        require([x.paragraph_id for x in own] == [f'{unit.source_unit_id}-P{n:04d}' for n in range(1, unit.paragraph_count+1)],
+                'Retained V02 paragraph count/order differs: ' + unit.source_unit_id)
+    require(len(paragraphs) == 3541 and sum(bool(x.title_zh) for x in units) == 62,
+            'V02 expected 3541 paragraphs/62 required titles')
+    corpus = p.Corpus(volumes=[], units=units, paragraphs=paragraphs, paratext_paragraphs=[], coverage={})
+    plan_corpus = p.Corpus(volumes=[], units=all_units, paragraphs=all_refs, paratext_paragraphs=[], coverage={})
+    plan = p.validate_translation_volume_plan(plan_corpus)
+    require(plan['valid'], 'Actual volume-plan validator: ' + repr(plan['errors']))
+    scope = next(x for x in p.translation_work_package_scopes(plan, {'items': []}) if x['scope_id'] == SCOPE)
+    status = selected_status(inputs); status_path = temp / 'v02-status.tsv'; status_path.write_bytes(status)
+    selected = temp / 'v02-units'; selected.mkdir()
+    documents, files = [], []
+    for unit in units:
+        path = f'translation/en/units/{unit.source_unit_id}.json'; raw = inputs.read(path); doc = json.loads(raw)
+        require(doc['source_critical_sha256'] == unit.critical_sha256, 'V02 unit source hash differs: ' + path)
+        documents.append(doc)
+        files.append({'path': path, 'sha256': digest(raw), 'bytes': len(raw),
+                      'source_critical_sha256': unit.critical_sha256, 'paragraph_count': unit.paragraph_count,
+                      'production_notes_pointer_as_saved': doc.get('notes', '')})
+        (selected / (unit.source_unit_id + '.json')).symlink_to(inputs.path(path))
+    report = p.validate_translation_units(corpus, translation_dir=p.Path(selected), status_path=p.Path(status_path),
+                                         formal_entry_authorized=False, validation_only=True)
+    require(report['valid'] and not report['warnings'], 'Actual V02 unit validator: ' + repr(report['errors'] + report['warnings']))
+    require(report['translation_files'] == 69 and report['status_counts'] == {'draft':69}, 'V02 draft population differs')
+    require(sum(x['source_paragraphs_covered'] for x in report['files']) == 3541
+            and all(x['complete_source_coverage'] and not x['empty_english_segments'] and x['title_translated'] for x in report['files']),
+            'V02 incomplete paragraph/title coverage')
+    subject = p.translation_work_package_subject_sha256(milestone_id='M5', scope=scope, documents=documents)
+    counts = {u.source_unit_id:u.paragraph_count for u in units}
+    require(sum(counts[x] for x in OLD) == 1168 and sum(counts[x] for x in NEW) == 2373,
+            'V02 inherited26/new43 mechanical partition differs')
+    manifest = {'schema_version':1, 'artifact':'TR-V02 M5 exact volume input preparation',
+                'prepared_by':'/root', 'mechanical_preparer_task_id':'/root/locate_ready_batch_inputs',
+                'prepared_at_utc':datetime.now(timezone.utc).isoformat(), 'proposed_domain_path':domain_path,
+                'scope':scope, 'm5_subject_sha256':subject,
+                'subject_method':'scripts/novel_pipeline.py::translation_work_package_subject_sha256(M5, exact scope, 69 actual documents in source order)',
+                'summary':{'expected_units':69, 'formal_draft_units':69, 'expected_paragraphs':3541,
+                           'covered_paragraphs':3541, 'nonempty_english_segments':sum(x['nonempty_english_segments'] for x in report['files']),
+                           'required_chapter_titles':62, 'required_chapter_titles_present':True},
+                'inputs':bindings, 'files':files,
+                'scoped_status_evidence':{'source_path':'data/alignment/status.tsv', 'selected_rows':69,
+                    'selection':'V02 source-order rows; original header; UTF-8/LF TSV',
+                    'selected_tsv_sha256':digest(status), 'selected_tsv_bytes':len(status)},
+                'production_responsibility':{'producer_task_id_supplied_by_root':producer,
+                    'direct_production_source_unit_ids':NEW, 'direct_units':43, 'direct_paragraphs':2373,
+                    'inherited_source_unit_ids':OLD, 'inherited_units':26, 'inherited_paragraphs':1168,
+                    'boundary':'Mechanical scope only. Actual producer must confirm accurate evidence and authorship; old authors/limits remain. No new full-volume literary reread or independent acceptance asserted.'},
+                'metadata_boundary':'TR-META remains separate; existing V01 and metadata controls/receipts are preserved.',
+                'limits':'Mechanical candidate only. No producer judgment, receipt allocation, formal installation, M5 PROJECT acceptance, M6 or M7.'}
+    inputs.verify(); require(selected_status(inputs) == status, 'V02 ledger drift during preparation')
+    return p, inputs, corpus, plan, report, selected, status, manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', required=True)
+    parser.add_argument('--producer-task-id', required=True, help='Actual producer supplied by root; never invented here')
+    parser.add_argument('--input-manifest-path', required=True, help='Exact intended/retained project-relative domain path')
+    parser.add_argument('--prepare-manifest', action='store_true')
+    parser.add_argument('--output', help='Prepare-mode candidate output OUTSIDE repo only')
+    parser.add_argument('--input-sha256')
+    parser.add_argument('--dossier-path')
+    parser.add_argument('--dossier-sha256')
+    parser.add_argument('--confirmed-at', help='Actual producer freeze timestamp, UTC seconds')
+    parser.add_argument('--receipt-id', help='Actual root-allocated receipt ID; never allocated here')
+    parser.add_argument('--execute', action='store_true', help='Root only; installs registry+control atomically after full preflight')
+    args = parser.parse_args(); root = Path(args.repo).resolve()
+    require(re.fullmatch(r'/root/[A-Za-z0-9_/-]+', args.producer_task_id), 'Malformed actual task identity')
+    with tempfile.TemporaryDirectory(prefix='v02-root-candidate-') as directory:
+        temp = Path(directory)
+        p, inputs, corpus, plan, qa, selected, status_raw, generated = content_candidate(root,temp,args.producer_task_id,args.input_manifest_path)
+        if args.prepare_manifest:
+            require(not args.execute and args.output, 'Prepare mode requires external --output and forbids --execute')
+            output=Path(args.output).resolve(); require(not output.is_relative_to(root), 'Candidate output must remain outside repo')
+            raw=(json.dumps(generated,ensure_ascii=False,indent=2)+'\n').encode(); output.parent.mkdir(parents=True,exist_ok=True); output.write_bytes(raw)
+            print(json.dumps({'prepared_only':True,'path':str(output),'sha256':digest(raw),'bytes':len(raw),'subject_sha256':generated['m5_subject_sha256']})); return
+        for name in ('input_sha256','dossier_path','dossier_sha256','confirmed_at','receipt_id'):
+            require(getattr(args,name), 'Frozen registration input required: --'+name.replace('_','-'))
+        require(re.fullmatch(r'RCP-[0-9]{8}-[0-9]{4}',args.receipt_id), 'Malformed root receipt ID')
+        require(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ',args.confirmed_at), 'Actual freeze timestamp must be UTC seconds')
+        require(args.receipt_id[4:12]==args.confirmed_at[:10].replace('-',''),'Receipt date differs from actual freeze')
+        raw=inputs.read(args.input_manifest_path); require(digest(raw)==args.input_sha256,'Frozen manifest SHA differs'); manifest=json.loads(raw)
+        for key in ('scope','m5_subject_sha256','summary','inputs','files','scoped_status_evidence','production_responsibility'):
+            require(manifest[key]==generated[key], 'Frozen manifest differs from actual V02 state: '+key)
+        dossier_raw=inputs.read(args.dossier_path); require(digest(dossier_raw)==args.dossier_sha256,'Frozen dossier SHA differs')
+        text=dossier_raw.decode('utf-8')
+        for key,expected in {'task_id':args.producer_task_id,'role':'producer','stage':'M5','scope_id':SCOPE,
+                'input_sha256':args.input_sha256,'formal_target':args.dossier_path,'confirmed_at_utc':args.confirmed_at}.items():
+            found=re.findall(r'(?m)^'+re.escape(key)+r': ([^\r\n]+)',text)
+            require(len(found)==1 and found[0].strip()==expected,'Frozen dossier field differs: '+key)
+        require(p.read_dossier_subject_sha256(p.Path(inputs.path(args.dossier_path)))==generated['m5_subject_sha256'],'Dossier subject differs')
+        before_registry=(root/v.REGISTRY).read_bytes(); before_control=(root/v.CONTROL).read_bytes(); control=json.loads(before_control)
+        require(len(control['packages'])==14,'Expected14-package control')
+        for row in control['packages']:
+            require(row['m6']['status']=='not-started','Unexpected active M6')
+            require(row['m5']['status']==('produced' if row['scope_id'] in ('TR-V01','TR-META') else 'not-started'),'Unexpected active M5 scope')
+        # Preserve both already-produced packages using their existing exact QA,
+        # not synthesized summary markers or renewed literary judgments.
+        old_registry=list(__import__('csv').DictReader(before_registry.decode().splitlines(),delimiter='\t'))
+        old=next(x for x in old_registry if x['receipt_id']==control['packages'][0]['m5']['producer_receipt_id'])
+        prior_temp=temp/'prior-v01'; prior_temp.mkdir()
+        _, prior_inputs, prior_corpus, prior_plan, prior_qa, prior_selected, prior_status = v.content_preflight(root,old['output_path'],old['output_sha256'],old['created_at'],old['input_sha256'],prior_temp,TEMPLATE)
+        meta_manifest=json.loads(inputs.read(m.MANIFEST)); inputs.check({'path':m.MANIFEST,'sha256':m.MANIFEST_SHA,'bytes':21808})
+        for row in meta_manifest['inputs']:inputs.check(row)
+        inputs.check(meta_manifest['output'])
+        source=m.retained_metadata_source(p,inputs,meta_manifest,plan)
+        meta_qa=p.validate_metadata_translation(source,translation_path=p.Path(inputs.path(m.METADATA)))
+        require(meta_qa==meta_manifest['metadata_qa'] and meta_qa['valid'],'Existing metadata QA differs')
+        combined_report={'files':prior_qa['files']+qa['files']}
+        combined_dir=temp/'existing-and-v02-units'; combined_dir.mkdir()
+        for folder in (prior_selected,selected):
+            for path in folder.glob('*.json'):(combined_dir/path.name).symlink_to(path.resolve())
+        receipt={'receipt_id':args.receipt_id,'task_id':args.producer_task_id,'role':'producer','stage':'M5','scope_id':SCOPE,
+                 'input_sha256':args.input_sha256,'output_path':args.dossier_path,'output_sha256':args.dossier_sha256,
+                 'review_of_receipt_id':'','context_policy':'full-context','status':'completed','created_at':args.confirmed_at,
+                 'notes':'Actual TR-V02 M5 producer;69 draft units/3541 paragraphs; original production responsibilities inherited; not M6/PROJECT acceptance.'}
+        incoming=temp/'incoming.tsv'; incoming.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER,[receipt]),encoding='utf-8',newline='')
+        candidate_registry=temp/'registry.tsv'; candidate_registry.write_bytes(before_registry)
+        appended=p.assemble_task_receipts(p.Path(incoming),registry_path=p.Path(candidate_registry))
+        require(appended['valid'] and set(appended['validated_output_receipt_ids'])=={args.receipt_id},'Existing temporary receipt assembler rejected candidate')
+        require(candidate_registry.read_bytes().startswith(before_registry),'Existing registry bytes changed')
+        candidate=deepcopy(control); row=next(x for x in candidate['packages'] if x['scope_id']==SCOPE)
+        row['m5'].update(status='produced',producer_receipt_id=args.receipt_id,dossier_path=args.dossier_path,updated_at=args.confirmed_at,
+                         notes='Actual volume producer completed; exact69-unit draft only; no M6 or whole-book M5 acceptance.')
+        require([x for x in candidate['packages'] if x['scope_id']!=SCOPE]==[x for x in control['packages'] if x['scope_id']!=SCOPE],'Other package control changed')
+        require(row['m6']==next(x for x in control['packages'] if x['scope_id']==SCOPE)['m6'],'V02 M6 changed')
+        candidate_raw=(json.dumps(candidate,ensure_ascii=False,indent=2)+'\n').encode(); candidate_control=temp/'translation-work-packages.json'; candidate_control.write_bytes(candidate_raw)
+        def validate_package(control_path,registry_path):
+            saved=p.TASK_RECEIPTS_PATH; p.TASK_RECEIPTS_PATH=p.Path(registry_path)
+            try:
+                result=p.validate_translation_work_packages(corpus,plan,source,combined_report,meta_qa,path=p.Path(control_path),translation_dir=p.Path(combined_dir),metadata_path=p.Path(inputs.path(m.METADATA)))
+            finally:p.TASK_RECEIPTS_PATH=saved
+            require(result['valid'],'Actual package validator: '+repr(result['errors']))
+            require(result['m5_produced_packages']==3 and all(result['by_scope'][x]['m5_produced'] for x in ('TR-V01',SCOPE,'TR-META')),'Expected3 produced packages differ')
+            require(not result['m5_complete'] and not result['m6_complete'] and result['m6_reviewed_packages']==result['m6_approved_packages']==0,'Unexpected M5/M6 completion')
+            return result
+        validate_package(candidate_control,candidate_registry)
+        payloads={p.Path(root/v.REGISTRY):candidate_registry.read_bytes(),p.Path(root/v.CONTROL):candidate_raw}
+        require(p._prepare_install_evidence_handoff(payloads,None) is None,'Unexpected retired alias handoff')
+        def verify_inputs():
+            inputs.verify(); prior_inputs.verify()
+            require(selected_status(inputs)==status_raw and v.selected_status(prior_inputs)==prior_status,'Scoped ledger drift')
+        verify_inputs(); require((root/v.REGISTRY).read_bytes()==before_registry and (root/v.CONTROL).read_bytes()==before_control,'Formal state drift')
+        summary={'executed':bool(args.execute),'scope_id':SCOPE,'units':69,'paragraphs':3541,'m5_subject_sha256':generated['m5_subject_sha256'],'receipt_id':args.receipt_id,
+                 'preserved_produced_scopes':['TR-V01','TR-META'],'m5_produced_packages':3,'m5_complete':False,'m6_complete':False,
+                 'registry_sha256':digest(payloads[p.Path(root/v.REGISTRY)]),'control_sha256':digest(candidate_raw)}
+        summary_text=json.dumps(summary,ensure_ascii=False,sort_keys=True)
+        if args.execute:
+            def verify():
+                for path,raw in payloads.items():require(path.read_bytes()==raw,'Installed bytes differ: '+str(path))
+                verify_inputs();validate_package(root/v.CONTROL,root/v.REGISTRY)
+            p._atomic_replace_file_set(payloads,verify=verify)
+        print(summary_text)
+
+if __name__=='__main__':
+    main()

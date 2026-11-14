@@ -1,0 +1,9 @@
+# Actual producer stop — 2026-10-30 12:51 UTC
+
+Task /root/complete_su220_draft. 1163 (66 paragraphs) and 1164 (68) complete, fully source-compared/continuously English-read, frozen and delivered with production-notes-v2.md; do not overwrite. Miluo School full P/C/A consumed. All 473 batch source paragraphs and 1162 P51–64 seam read. 1165 .en is 55-line unfinalized draft; final full comparison/read still required and Butianzi/source P49 chains await true acceptance. 1166 52-source-paragraph composition read complete; English not yet written. 1167–1170 source read, no English yet. 1167 title and P20 source carriers are in pending source-proposals.jsonl. Ordinary ready chapters proceed.
+
+Accepted current roots and exact source ownership recorded in delivered notes; no formal/Git edits. Existing source current hashes and metadata retained. 1170 title/refrain has effective ALLUSIONS /62 positive acceptance; Sun-and-Moon Rebirth CULTURE /138 also positive—neither is a new naming hold.
+
+12:55 UTC: 1166 52 paragraphs and title frozen/delivered with notes v3, native QA clean. 1165 full source comparison and continuous English reading now complete; P8 concealment, P16 bodily comparison, P31 ability-to-turn-to-mist wording refined and reread. Waiting only effective Butianzi/P49 local decisions before final assembly. Additional actual positive reads: SPECIES original producer-inherited L233/235 and current /96 accepted conditions; TECH current /55 plus dispositions L57/591–593, Immobilization Art/Hold! with target limits.
+
+12:58 UTC: 1167 complete 53-line .en now full source-compared and continuously English-read; only title/P20 local P/C/A pending. Accepted P20 candidate text remains unchanged. P16 half a foot is rendered one foot halfway through (body part, not a converted unit); P18 brief-pause syntax refined and local reread. Do not claim final accepted/frozen JSON yet.

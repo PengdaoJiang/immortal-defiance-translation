@@ -1,0 +1,30 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -14,8 +14,8 @@
+ from pathlib import Path
+ sys.dont_write_bytecode = True
+ 
+-PREVIEW = Path(__file__).resolve().with_name('preview_v10_m5_inputs_final.py')
+-PREVIEW_SHA = '3DADFD2A59F7A288993656DE4843CB808080279980B08E2DF948133D40CA5F6B'
++PREVIEW = Path(__file__).resolve().with_name('preview_v10_m5_inputs_r2.py')
++PREVIEW_SHA = '44F6F0B3A119AEDC2166332F43E8CE43F37A830B4DC980F13F3002580971DDA7'
+ import hashlib
+ if hashlib.sha256(PREVIEW.read_bytes()).hexdigest().upper() != PREVIEW_SHA:
+     raise RuntimeError('Exact V10 scoped preview dependency changed')
+@@ -353,6 +353,7 @@
+     raw=inputs.read(args.input_manifest_path)
+     require(digest(raw)==args.input_sha256,'Frozen final manifest SHA differs')
+     manifest=json.loads(raw)
++    q.validate_r2_manifest(inputs,manifest)
+     require(manifest['proposed_domain_path']==args.input_manifest_path,'Retained final manifest domain differs')
+     for key in MANIFEST_KEYS:
+         require(manifest[key]==generated[key],'Frozen final manifest differs from actual V10 state: '+key)
+@@ -406,7 +407,7 @@
+         def verify_inputs():
+             q.verify_code_dependencies();q.import_locked_pipeline(root);inputs.verify();require(q.selected_status(inputs)==status_raw,'V10 selected ledger drift')
+         verify_inputs();require((root/v.REGISTRY).read_bytes()==before_registry and (root/v.CONTROL).read_bytes()==before_control,'Formal registry/control drift')
+-        summary={'executed':bool(args.execute),'actual_executor_task_id_declared':args.executor_task_id,'tooling_author_task_id':q.MECHANICAL_PREPARER,'actual_volume_producer_task_id':args.producer_task_id,'scope_id':SCOPE,'units':136,'paragraphs':8010,'required_titles':136,
++        summary={'executed':bool(args.execute),'actual_executor_task_id_declared':args.executor_task_id,'tooling_author_task_id':q.TECHNICAL_TOOL_AUTHOR_TASK_ID,'actual_volume_producer_task_id':args.producer_task_id,'scope_id':SCOPE,'units':136,'paragraphs':8010,'required_titles':136,
+             'm5_subject_sha256':SUBJECT,'manifest_sha256':args.input_sha256,'receipt_id':args.receipt_id,
+             'direct_units':responsibility['direct_units'],'direct_paragraphs':responsibility['direct_paragraphs'],'inherited_units':responsibility['inherited_units'],'inherited_paragraphs':responsibility['inherited_paragraphs'],
+             'preserved_produced_scopes':list(PRESERVED),'m5_produced_packages':11,'m5_complete':False,'m6_complete':False,

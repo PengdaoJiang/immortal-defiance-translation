@@ -1,0 +1,38 @@
+--- [historical staging path omitted]	2026-10-30 11:51:36.603915483 +0900
++++ [historical staging path omitted]	2026-10-30 19:24:59.782979268 +0900
+@@ -77,6 +77,19 @@
+    f"but English uses {match.group()!r} without a Planet/School head; "
+    "return to the original producer for Tianyunzi. No automatic replacement.")
+ 
++def _qingshui_regression_preflight(document, source_paragraphs):
++ # Only this confirmed spaced-name regression; no generic water-word rule.
++ source_by_id={para.paragraph_id:para.zh_critical for para in source_paragraphs}
++ for number,seg in enumerate(document['segments'],1):
++  match=re.search(r'\bQing\s+Shui\b',seg['en'],re.IGNORECASE)
++  if match is None:continue
++  anchors=[pid for pid in seg['source_paragraph_ids'] if '清水' in source_by_id[pid]]
++  if anchors:
++   raise ValueError(
++    f"Qingshui regression: {document['source_unit_id']} segment {number} "
++    f"({', '.join(anchors)}): source contains 清水 but English uses {match.group()!r}; "
++    "return to the original producer for the accepted Qingshui root. No automatic replacement.")
++
+ root=Path.cwd();sys.path.insert(0,str(root))
+ from scripts import novel_pipeline as p
+ import jsonschema
+@@ -109,6 +122,7 @@
+  _thunder_immortal_realm_regression_preflight(d,source)
+  _tianyun_school_regression_preflight(d,source)
+  _tianyunzi_regression_preflight(d,source)
++ _qingshui_regression_preflight(d,source)
+ for rec in spec['units']:
+  sid=rec['id']; t=root/'translation/en/units'/(sid+'.json')
+  assert not t.exists() and not any(r['source_unit_id']==sid for r in rows)
+@@ -124,6 +138,7 @@
+  _thunder_immortal_realm_regression_preflight(d,source)
+  _tianyun_school_regression_preflight(d,source)
+  _tianyunzi_regression_preflight(d,source)
++ _qingshui_regression_preflight(d,source)
+  label=str(u.declared_start) if u.declared_start==u.declared_end else f'{u.declared_start}-{u.declared_end}'
+  if u.declared_occurrence>1:label+='#'+str(u.declared_occurrence)
+  added.append(dict(zip(head,[sid,u.volume_id,label,'draft',u.critical_sha256,datetime.now(timezone.utc).isoformat(),rec['notes']])))

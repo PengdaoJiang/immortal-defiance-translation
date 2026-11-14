@@ -1,0 +1,37 @@
+# M5 V07 SU868–874 — original-author production notes
+
+Author: `/root/draft_su270_277_scenes` (dot, Astra/xhigh). Formal prose remains draft, not bilingual-approved. Root alone installs formal files. Intended formal notes: `data/editorial/m5/local-20261029/v07-868-874/production-notes.md`. This is the first immutable cumulative version; successors preserve its complete prefix.
+
+## Scope, real reading and source locks
+
+On 2026-10-29 22:17 UTC I read the current AGENTS and M5 production contract, confirmed all seven formal unit files absent, and read all 400 generated source paragraphs of SU868–874 plus SU867P45–52 for the immediate seam. The manifest gives 55/62/62/56/53/55/57 paragraphs respectively; SU874 remains V07 despite the parenthetical volume-ending title at SU873. No SU875 prose is assigned or read. Chinese source files are unchanged:
+
+- `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`, SHA256 `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`.
+- `data/source/history/source-units-8E0A7047DCB2.jsonl`, SHA256 `8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`.
+- `data/source/history/zh-critical-B180D6461297.txt`, SHA256 `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`.
+
+These hashes were checked again when freezing SU868. No existing English edition, helper, source correction, formal write, or new mechanical platform was used. Preliminary source reading is not claimed as completed bilingual/continuous-English self-check of the remaining units.
+
+## SU868 — ready and frozen
+
+Title: **Spatial Barrier, Open!** All 55 paragraphs are mapped singly and in order. Unit critical SHA256 `8B7838E0D8A7573C61092F3E4D883C671FB745324263467EA0CD2DCCA6332E7F`; source anchor `151F69E14032F1F2A65DBC0C9488FCD0FE615EBF91FE28B19A76BFE69A6F6D82`.
+
+I wrote the complete English, compared all 55 paragraphs against the generated Chinese at 22:20 UTC, then read the complete English continuously at 22:21. During that check I kept 十多个 as more than ten, rather than fixing it at a dozen. The change from initial dozens to later 无数 is the source's own scale shift, not reconciled numerically. Similarity to a shattered mirror does not introduce an actual mirror. P27–29 极 is the previously accepted Extreme Realm short reference, explicitly attached here to Qingshui's gift, not a new unnamed force. P45 is Wang Lin's negative assessment about the arm; the arm's identity remains unrevealed. The figure is recognized as the earlier intervener, not named. P53's rules and P54's challenge belong to different speakers; the Ancient Immortal Domain's continued existence is not certified. P55's return-home emotion retains the long absence from Vermilion Bird Planet.
+
+### Actual dependency consumption
+
+Unchanged personally consumed roots are inherited with the exact current records and original limitations recorded in my preceding formal `data/editorial/m5/local-20261029/v07-836-843/production-notes.md`: Hall of the Thunder Immortals (ORGANIZATIONS/36), Yanleizi/Xueshenzi/Immortal Lord Qingshui, Luotian and Alliance Star Domains, Vermilion Bird Planet, Nirvana Glimpsing/Clarity, original spirit, supernatural power(s), Extreme Realm and Origin. This does not claim a new reading of those whole packages or old adjudication of this chapter.
+
+I additionally read the complete following current item/selection and current accepted-A entries, through their existing producer.reading.json views, and the exact original rows below:
+
+- PLACES.m5-three-existing-20261022 P/A /73: **the Ancient Immortal Domain**, not one of the Four Great Immortal Realms. P SHA `D0792B0B36D25608C3D5231BCB552126C6B3408459702C967A22EC16CCF32948`, A `CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10`. Original `data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md` L400–405, SHA `B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE`: the Thunder Realm is a licensed short form; Ancient Immortal Domain and Immortal Realm are distinct. The old complete A is inherited unchanged, not freshly reread.
+- PERSONS.cultural-20261022 P/A /33 **Lieyunzi**, original current-decisions.md L34, SHA `82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478`. Current P/A hashes remain `766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E` / `6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9`; no Liekongzi surface occurs here.
+- TITLES.cultural-20261022 P/A /310 **Ancestor Shengong**, original `M3-titles-20261011-delegated-final/item-adjudication.tsv` L296, SHA `AA2A1CF7BC9ED7D5578807BCDF980B364EA3FF16A09B4A1BCCB4DB3E66A79D9D`, and `M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md` L257: compound Shengong is supported by the in-book family, no Shen/Gong split, no added given name or Shengong Bao equation.
+- TECHNIQUES.m5-eight-source-20261023 P/A /306 **Prop Up Heaven!**, with exact SU868P34 space-support use; dispositions.tsv L308, SHA `12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F`. Current P/A `E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB` / `ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959`. P25 is an ordinary imperative built from Immortal Realm and the source's cleaving-creation phrase, not a newly registered art or literal cosmogenesis.
+- CULTURE.cultural-20261022 P/A /142 **spatial barrier** and original `M3-cultural-20261011-complete/P-CU-item-index.tsv` L144, SHA `C0FE404AF887B498C69B32543EEB2C51A53573EC4A3910496240C6EC5364C280`: concrete boundary, not a single artifact or universally unbreakable wall. Current P/A `F450433C557DE1A7D47F39BB46CC0E270A04DEF9629B33D91BDBC809432CD851` / `EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C`.
+- ARTIFACTS.m5-eight-source-20261023 P/A /199 **voice-transmitting stone**, original `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L142, SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`: it transmits voices and projects images, not bodies; no broadcast-screen modernization. Current P/A `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD` / `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`.
+- SPECIES.cultural-20261022 P/A /22 and original decisions-inherited.md L33 (`51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`): **thunder beast**, no storm substitution or thunder-dragon conflation. Current P/A `ABF978416DFB7437D24FFDD558CAC5FCDE2CCC5D5A735AEB60D9D3322F8902BA` / `3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3`. Here beasts take shape on realm fragments and turn into lightning; this does not identify them as Wang Lin's particular chariot beast or add horns/evolution.
+
+The complete current entries, not merely legacy TERM rows, were actually read. Their unchanged original A conditions remain inherited. No new nomenclature/source decision blocks SU868.
+
+Frozen author-confirmed `SU-000868.json`: **17673 bytes**, SHA256 **5170ADC222A48C49751A60B0643397BCF079EBA8C75DFACE8CF08C8D6455B582**. I confirm these exact bytes and freeze them for root's formal installation at `translation/en/units/SU-000868.json`. The remaining six units continue under the same original author and scope; this is not a seven-unit completion statement.

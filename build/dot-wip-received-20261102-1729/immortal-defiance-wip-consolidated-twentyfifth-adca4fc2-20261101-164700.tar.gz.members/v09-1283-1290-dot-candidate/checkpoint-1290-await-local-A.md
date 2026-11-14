@@ -1,0 +1,7 @@
+# SU1290 actual checkpoint — not delivery
+
+2026-10-30T17:22:31Z: 54 source paragraphs completely compared with the full English working text; continuous English reading completed. P15/16/18 local wording refined and rechecked, without revising Chinese. Full working JSON saved with proposed P2 reader note in segment.notes; P2 remains subject to the independent local C/A and this file is not a frozen delivered unit.
+
+Only outstanding local dependency: SU1290P2 如泰 comparison, local-issues-02 original P. All remaining 53 paragraphs written and self-checked. Title actual 九宫八卦; current CULTURE87/68/196 and BL-use L134 already consumed, including Nine Palaces / Eight Trigrams / Boundless, natural-image order, seal not investiture. P37 source 五宫 remains five palaces; P38/42 final chest palace remains, without adding/correcting anatomical count. P39 meteor disclosure is not moved earlier. P43 beginning/end paradox retained. P50 Li Qianmei's continuous need for supernatural power over time and ongoing Ancient God resistance retained; no claim that removal already succeeded.
+
+Next safe action after actual local A: read complete A and necessary effective P/C, compare P2 with P1–3 and mandatory note, then freeze complete unit and append notes after production-notes-v07-SU1289.md (17770 B / 0B4F8E4385F31467ED473D212763E81626ABEB8479B6093ACEDD993BFA703825). Do not repeat the 54-paragraph whole-chapter self-check absent changes.

@@ -1,0 +1,44 @@
+{
+  "schema": "immortal-defiance-archive-transport-v1",
+  "mode": "binary-parts",
+  "logical_archive": {
+    "name": "immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz",
+    "bytes": 64393136,
+    "sha256": "6bb9f7aad886c365fbacd9da5053cf04184d9e9f662e92642abb13f1e9c5291b"
+  },
+  "materialization_limit_bytes": 33554432,
+  "part_bytes": 16777216,
+  "transport_files": [
+    {
+      "index": 1,
+      "name": "immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz.part001",
+      "bytes": 16777216,
+      "sha256": "9f29e222893ebad0b8619be8c858079238acfe4812cbff3a290a6221f6cc3f2d",
+      "drive_id": "private-drive-d4e5223ad1da6a569c"
+    },
+    {
+      "index": 2,
+      "name": "immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz.part002",
+      "bytes": 16777216,
+      "sha256": "ed3cbbd4726267bed74d34f8d9567b21b1165d88b7b22cdd12002773e2a18ff4",
+      "drive_id": "private-drive-00cf81f361af976075"
+    },
+    {
+      "index": 3,
+      "name": "immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz.part003",
+      "bytes": 16777216,
+      "sha256": "6fc93d827ab58c1f910f27022391bcb77d93e100499d0315311689743d426e1c",
+      "drive_id": "private-drive-9d2f567d99a0aab8e6"
+    },
+    {
+      "index": 4,
+      "name": "immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz.part004",
+      "bytes": 14061488,
+      "sha256": "84bd3e95a2647944f175ecda652ba364ad291026f8d47adc026d2b728a18247e",
+      "drive_id": "private-drive-e4d65964384ca6f7ca"
+    }
+  ],
+  "restore": "Verify this manifest lock and each listed file, concatenate in index order, verify whole bytes/SHA256, then inspect/extract the single reconstructed tar.gz. A .partNNN is NOT an independent tar.",
+  "lineage": "The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.",
+  "upload_state": "All actual transport files uploaded and raw downloaded; exact local/remote bytes, lengths and hashes verified by root before completing this manifest. Manifest itself awaits separate remote raw verification."
+}

@@ -1,0 +1,26 @@
+# SU240—245：连续正文作者说明
+
+作者：`/root/complete_su220_draft`。同一真实文学作者接续，调度指定 Astra／xhigh。根唯一正式安放、登记、组合及Git出口；候选均为M5 draft，不冒正文独立C/A或批准。正式共同说明：`data/editorial/m5/local-20261028/su240-245/production-notes.md`。仓外说明按不可变累计版本交付，已交unit不原位续改。
+
+## 实读范围与继承
+
+本批240—245共338段生成中文及六题头已完整实读；必要邻境只读239末8段和246首8段，不重译旧成果。AGENTS重读；同一作者此前已读且未变的style、taste、schema与适用基础构式继承。现成`_m2_domain_original_bytes`沿SU220中文producer原锁再核三项准确领域原件：`data/source/history/zh-critical-B180D6461297.txt`（SHA `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`）、`paragraphs-BFB1F7BD9B4C.jsonl`（`BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`）、`source-units-8E0A7047DCB2.jsonl`（`8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`）。现成`_current_critical_unit`核六单元hash与段数一致，无需重建build。
+
+已读237—239正式production notes只取准确姓名／称谓依赖导航，不借其正文替源。下列原P与相关A均为本人实际阅读；导航摘要不记本人已读。退休载体经`GitPinnedEditorialView`读明确Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb`；当前producer经现成read-evidence及其reading view，不重新造读取器。未变旧阅读仍属本作者之前的实际工作，不冒本批全部重读。
+
+## SU240 — Thieves：完成62段
+
+源SHA `84DE405EAAE7490DA8697EC615A8F997B8BA3D628B36DA715EB5A7C22E4BC528`。完整题名、逐段对应及全部非空英语已制作；逐段对回与连续英语顺读完成，局部修辞再对回。本节只签240完成，不预签其余五章。
+
+本章新增实际消费：
+- White Cloud School：`M3-organizations-20261007-complete/producer-inherited.md` L209（SHA `9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23`）与该包完整A；当前ORGANIZATIONS cultural producer `52ECD26D18CC5DBA02764FC1B231CA454CB8F5E7BB9C75D1D11024B83E94EE16` item26及最新A `F493DE97C01BD7896F498EB209C224E9F8D8505AB2FF4783E591301F25B6354E` item26：保组织，非云法、不并Purple Cloud；旧过程pending不覆盖现接受。
+- Daniu：`M3-persons-20261007-complete/current-decisions.md` L57（SHA `82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478`）及该包A；乡里昵称不提前添Zeng、不以牛义增玩笑、不并王林借名。
+- Xu Tao：当前0080 next-locals producer `D72F27F656EFB435A9371730016CECBD140B9347A391718214B20D3D5803F692` item157完整本项；Git242 `M3-N2N4-20261011-0080.final-20261013/exact-P-scope-handoffs.jsonl`（SHA `0B58346318A7AEB4760FA0BD6304C0473C6195DDBE2265C0F0159A1E8E824605`）L158完整selection record；最新dot A `90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4` item157。徐／涛姓—名与此前239自报时点已成立；不译涛字寓意，不并徐离，不冒虚构人确切读音证据。
+- Demon Lord of the Six Desires、the prince's heir：`M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md` L147／152（SHA `A41EF6D7F488A4DDC883A6AE8C4C5193604C4DA62756666D61FA647CFD7AB405`）完整P及TITLES原A相关AY05／称位条件；当前TITLES A `3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C` item128／186继承。Six Desires不变六感或Six Lusts；世子不是Crown Prince，不把徐涛当继嗣；His Highness在转述送礼处保敬称，不新增皇储身份。
+- Shopkeeper Lü：Git242 TITLES cultural current-assets内`M3-N2N4-20261011-TITLES.final-m2-20261015/exact-P-scope-handoffs.jsonl`（SHA `DFC8C8CCDDD4F03B77C4BD9738DF1B4BFA410D272C17568CBF325B4E9FE03FCB`）L188的完整strategy_P与条件；原TITLES A AH05及当前A item187。经营者衔不保产权，未证店类不作Innkeeper，不与吕兴并人；婚议仍是大牛转述。
+- the Kong family's cloth shop：Git242 PLACES cultural current-assets内`M3-N2N4-20261011-PLACES.final-20261013/exact-P-scope-handoffs.jsonl`（SHA `EB302A76D017398F74BB5712922645B88B62E22D3746E24EEC624836E20713E4`）L267完整P及有效继承边；孔家不是孔教，cloth shop不是纺织厂，盘店不倒改旧称。
+- 计量：本人前批已读的MEASURES现行共享覆盖继承；c2原图`M3-measures-20261007-complete/original-evidence/01a113fc-9185-7413-aa60-0d79ef6e1840/use-map.jsonl`（SHA `05F3638FDA11706FE319D8862D429B2F4BEF4282DF09DEB4A1FB921FCC6712A7`）L535实际读，十多里保more than ten li；金银按taels，不造金币数／兑换价。文化Heavenly Dao、化凡与神识／灵力／煞气等沿本人234—236已读未变条件，化凡不等功力废去。
+
+本章声线与未知：开头激烈修行和静水生活对比、未杀一年而仍留神识杀机的反差均保；游魂只为二人身法比喻，木雕凶兽与灵威不变活兽。四千五百报价／四千或四万筹款按各句保留，不调账；三年与11至14岁按源，不据前章年龄重编年。P43“没到过年时”沿上下文明白的每逢年关义，不改源。P45薄雾余量与三个已凝珠并存，不译为红雾已全消。徐家铺普通家户称说不造新专号；P50框只译容器，不补材质。末段有妻／赚钱迎娶两种说法分属王林和孩子，不旁白修正关系，也不提前添女子姓名。
+
+机械自核：schema、62段源序／逐段hash／完整单段映射／非空均通过；现成`validate_translation_units(validation_only=True)`为0 errors、0 warnings。临时status fixture自动删除，entry_authorized／production_authorized均false，不写正式台账。无外部英译、平台目录、外访、源改、正式写或Git操作。

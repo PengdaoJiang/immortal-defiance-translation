@@ -1,0 +1,811 @@
+--- twenty-fifth-backup-prep/before-scope-repair-20261101-1557/check_bindings_and_scope.py
++++ twenty-fifth-backup-prep/check_bindings_and_scope.py
+@@ -23,6 +23,26 @@
+ def load_module(path,label):
+  spec=importlib.util.spec_from_file_location(label,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+ def functions(raw):return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)}
++def required_execution_files(report):
++ # Derive only from root's actual chosen literal CHECK path; never guess time.
++ match=re.fullmatch(r'CHECK-root-([0-9]{8}-[0-9]{6})\.json',report.name)
++ assert report.parent==HERE and match,'Formal CHECK report needs exact root-chosen stamp'
++ names=('inputs-twentyfourth-plus-eight.json','ROOT-EXECUTION-BOUNDARY.json','EXECUTION-SHA256SUMS.json','ROOT-ALLOWLIST.before-fixed.json',report.name,'CAPACITY-root-'+match[1]+'.json')
++ return {'recovery-evidence/twentyfifth-backup-prep/'+name:HERE/name for name in names}
++def verify_required_execution_scope(required,approved,recovery_files,selection,capture_ready):
++ # This round's six literals only, not all89 entries or historical absent roots.
++ checked=[]
++ for key,path in required.items():
++  assert approved.get(key)==str(path),('Required execution file not exactly approved',key)
++  assert str(recovery_files.get(key))==str(path),('Required execution live map missing or wrong',key)
++  future_report=path.name.startswith(('CHECK-root-','CAPACITY-root-'))
++  if not capture_ready and future_report and not path.exists() and not path.is_symlink():
++   assert key not in selection,('Absent prospective report must not appear selected',key)
++   checked.append({'key':key,'path':str(path),'state':'PENDING_REPORT_GENERATION_NOT_CAPTURE_READY'});continue
++  assert path.is_file() and not path.is_symlink(),('Required execution file missing/nonregular/symlink',key)
++  assert str(selection.get(key))==str(path),('Required execution file omitted or wrongly selected',key)
++  checked.append({'key':key,'path':str(path),'state':'EXISTS_REGULAR_AND_EXACTLY_SELECTED'})
++ return {'stage':'CAPTURE_READY_ALL_SIX_PRESENT' if capture_ready else 'BINDINGS_ONLY_CAPTURE_READINESS_STILL_REQUIRED','required_files':checked}
+ def verify_scope_subset(actual,reference):
+  assert functions(actual.read_bytes())==functions(reference.read_bytes()),'Snapshot runtime function change needs separate review; never overwrite actual with reference'
+  m=load_module(actual,'actual_snapshot_metadata');r=load_module(reference,'reference_snapshot_metadata')
+@@ -48,8 +68,11 @@
+ 
+ def main():
+  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path,required=True)
++ p.add_argument('--capture-ready',action='store_true',help='Read-only final phase after CHECK and CAPACITY exist; require all six current execution literals actually selected. Does not overwrite any report.')
+  for name,typ in (('target',str),('tree',str),('drafts',int),('paragraphs',int),('produced',int)):p.add_argument('--'+name,type=typ)
+- args=p.parse_args();assert args.report.is_absolute() and args.report.parent==HERE and not args.report.exists()
++ args=p.parse_args();assert args.report.is_absolute() and args.report.parent==HERE
++ if args.capture_ready:assert args.target and args.report.is_file() and not args.report.is_symlink(),'Capture-readiness requires five formal arguments and the existing exact CHECK report'
++ else:assert not args.report.exists(),'Refusing existing CHECK report'
+  formal=[args.target,args.tree,args.drafts,args.paragraphs,args.produced];assert all(v is None for v in formal) or all(v is not None for v in formal),'Supply all five explicit fixed-boundary arguments or none'
+  boundary_path=HERE/'ROOT-EXECUTION-BOUNDARY.json'
+  if not boundary_path.exists():boundary_path=HERE/'ROOT-EXECUTION-BOUNDARY.pending.json'
+@@ -122,6 +145,8 @@
+  allow=HERE/'ROOT-ALLOWLIST.json'
+  approved=json.loads(allow.read_bytes())['exact_RECOVERY_FILES_additions'] if allow.exists() else {}
+  assert all(approved.get(k)==v for k,v in prep_keys.items()),'Only reviewed exact prep additions; never add entire preparation/fixtures'
++ required=required_execution_files(args.report) if args.target else {}
++ scope_record=verify_required_execution_scope(required,approved,module.RECOVERY_FILES,selection,args.capture_ready) if args.target else None
+  for row in boundary['actual_receipt_locks']:
+   path=Path(row['path']);b=path.read_bytes();assert len(b)==row['bytes'] and sha(b)==row['sha256'];receipts.append(row)
+  counts=None
+@@ -132,7 +157,20 @@
+   counts={'target':args.target,'tree':args.tree,'drafts':len(paths),'source_paragraphs_sum_from_pinned_units_not_body_reaudit':paragraphs,'produced':produced,'m5_not_completed':True,'m6_all_not_started':True}
+   assert git('rev-parse','HEAD').decode().strip()==args.target
+  assert snapshot.read_bytes()==snapshot_raw,'Actual snapshot changed during observation; retain failed remnants and rerun new report'
+- result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'execution_boundary_state':boundary['state'],'execution_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_old22_old23_old24_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'no_real_backup_restore_or_remote_operation':True}
++ if args.capture_ready:
++  # A normal CHECK is explicitly only a bindings result. Failed final readiness
++  # leaves it unchanged and pending, never an artifact mislabeled capture PASS.
++  previous_raw=args.report.read_bytes();previous=json.loads(previous_raw)
++  assert previous['fixed_formal_boundary_checked']==counts and previous['config_sha256']==sha(raw)
++  assert previous['execution_boundary_state']==boundary['state'] and previous['current_snapshot']['sha256']==sha(snapshot_raw)
++  assert previous['execution_required_scope']['stage']=='BINDINGS_ONLY_CAPTURE_READINESS_STILL_REQUIRED'
++  capacity_path=HERE/('CAPACITY-root-'+re.fullmatch(r'CHECK-root-([0-9]{8}-[0-9]{6})\.json',args.report.name)[1]+'.json')
++  capacity_raw=capacity_path.read_bytes();capacity=json.loads(capacity_raw)
++  assert capacity['gate']=='PLANNING_PASS_REFRESH_BEFORE_EXECUTION' and capacity['mandatory_new_independent_bare_count']==2 and capacity['mandatory_new_pure_WIP_restore_count']==2,'Actual matching CAPACITY report must pass without lowering isolation'
++  scope_record=verify_required_execution_scope(required,approved,module.RECOVERY_FILES,module.selected_files(),True)
++  assert args.report.read_bytes()==previous_raw and capacity_path.read_bytes()==capacity_raw and snapshot.read_bytes()==snapshot_raw,'Required report/tool changed during capture-readiness observation'
++  print(json.dumps({'capture_ready':True,'passed':True,'report_not_overwritten':str(args.report),'check_report_sha256':sha(previous_raw),'capacity_report_sha256':sha(capacity_raw),'target':args.target,'tree':args.tree,'config_sha256':sha(raw),'runtime_snapshot_sha256':sha(snapshot_raw),'execution_required_scope':scope_record},indent=2));return
++ result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'execution_boundary_state':boundary['state'],'execution_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_old22_old23_old24_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'execution_required_scope':scope_record,'capture_ready':False,'no_real_backup_restore_or_remote_operation':True}
+  with args.report.open('x') as out:json.dump(result,out,indent=2);out.write('\n')
+- print(json.dumps({'report':str(args.report),'config_sha256':sha(raw),'selected_files':len(selection),'history_plan':result['input_history_metadata_plan'],'fixed_formal_boundary_checked':counts,'passed':True},indent=2))
++ print(json.dumps({'report':str(args.report),'config_sha256':sha(raw),'selected_files':len(selection),'history_plan':result['input_history_metadata_plan'],'fixed_formal_boundary_checked':counts,'bindings_passed':True,'capture_ready':False,'final_capture_readiness_phase_still_required':bool(args.target)},indent=2))
+ if __name__=='__main__':main()
+--- twenty-fifth-backup-prep/before-scope-repair-20261101-1557/README.md
++++ twenty-fifth-backup-prep/README.md
+@@ -1,6 +1,6 @@
+ # Standalone25 — pending-only minimal engineering candidate
+ 
+-**39 narrow source/binding/preservation cases + 5 unchanged preflight AST cases + 12 retained tiny transport/preservation cases PASS. This is not an execution-ready25 boundary, a backup or a recovery result.** A distinct actual technical reviewer must examine these exact files before root execution. Only `/root` writes the formal repository, performs Git operations, freezes the final boundary, uploads to Drive or changes rolling defaults. No efficiency research or new handoff system is introduced.
++**The initial39 narrow cases + 5 unchanged preflight AST cases + 12 retained tiny cases passed; see the narrowly repaired current-stage scope gate below and its separate adversarial result.** This is not an execution-ready25 boundary, a backup or a recovery result.** A distinct actual technical reviewer must examine these exact files before root execution. Only `/root` writes the formal repository, performs Git operations, freezes the final boundary, uploads to Drive or changes rolling defaults. No efficiency research or new handoff system is introduced.
+ 
+ ## Actual inherited base and actual known inputs
+ 
+@@ -22,9 +22,18 @@
+ 
+ Necessary non-core changes are explicit in `SOURCE-PROVENANCE.json` and `DIFF-vs-twentyfourth.patch`: bind actual24 completed-manifest/summary, six-row pending hash, exact captured25 reference and extra inherited24 scope subset; update capacity to read-only actual24 footprint labels/lock; adapt/add bounded tests. Final config/runtime hashes and five formal arguments still bind root's future exact boundary. Scope checks retain old21/22/23/24 and captured25 subsets, historical1619 correction and distinct C2, and unchanged function ASTs.
+ 
+-`ROOT-ALLOWLIST.json` has **89 exact pairs**: all **45** effective24 pairs unchanged, **9** exact existing independent24 audit pairs, and **35** finite25 pairs. Those35 include all seven runtime utility sources, compact candidate/test metadata and exact future boundary/config/execution-lock/prior-map paths. Utilities are in the actual same map, not just a synthetic test map. Missing future files are not completion claims. No whole prep/audit/fixture/backup/tmp/workspace root, wildcard report name or suffix filter is added. The unchanged exact allowance assertion rejects unapproved CHECK/CAPACITY paths and whole-prep selection.
++`ROOT-ALLOWLIST.json` now has **102 exact pairs**: all **45** effective24 pairs unchanged, **9** exact existing independent24 audit pairs, and **48** finite25 pairs. Those48 include all seven runtime utility sources, compact candidate/test metadata and exact future boundary/config/execution-lock/prior-map paths. Utilities are in the actual same approval map, not just a synthetic test map, **but that does not authorize bulk-installing all102 pairs into live**. The live `tools/backup/archive_transport.py` must retain its unchanged `__file__`-adjacent `[historical staging path omitted]` path. Only the consolidator's existing one-shot in-memory seven-utility override points this key to this prep's byte-identical helper. `exact_new_live_evidence_additions_without_utility_overrides` is the finite permanent-live proposal; do not update live with the utility override map. The composition test actually ran `selected_files()` for compact-only then seven-utility-memory combinations, without modifying live. Missing future files are not completion claims. No whole prep/audit/fixture/backup/tmp/workspace root, wildcard report name or suffix filter is added. The original exact allowance assertion still rejects unapproved CHECK/CAPACITY paths and whole-prep selection. It was insufficient alone: the independent `MISSING-SCOPE-PROBE.json` proved a missing approved execution file was silently omitted by `selected_files()`, while the empty selected subset passed. The successor adds the reverse current-stage gate described below; the collector is unchanged.
+ 
+ The fixed names `EXECUTION-SHA256SUMS.json` and `ROOT-ALLOWLIST.before-fixed.json` are already exact approved proposals, preventing the known missing-execution-metadata trap. Root must still choose STAMP, append **only its two exact literal CHECK/CAPACITY report paths**, preserve this prior map and obtain distinct narrow independent review before deploying those literals to live. A new additional file requires its own exact review; no broad grant is implied.
++
++## Narrow scope-repair successor: two explicit execution phases
++
++The original candidate is preserved byte-for-byte through `ORIGINAL-CANDIDATE-RETENTION.json`: all51 original files reconstruct through either their unchanged current files or four exact retained original copies under `before-scope-repair-20261101-1557/`. No directory scan is granted. Original `SHA256SUMS.json`, `SOURCE-PROVENANCE.json`, `SOURCE-DELTA-CHECK.json` and original diff remain **historical initial-candidate evidence**, not hashes of the repaired checker/README/map. **Use current `SCOPE-REPAIR-SHA256SUMS.json`, `SCOPE-REPAIR-PROVENANCE.json`, `DIFF-scope-repair.patch` and `SCOPE-REPAIR-TESTS-FINAL.json` for this successor.**
++
++1. **Bindings phase:** all five formal arguments and the root-fixed boundary remain mandatory. Derive the two exact report paths only from root's actual `CHECK-root-YYYYMMDD-HHMMSS.json` argument. Require four current fixed literals (final config, fixed boundary, execution hash list, preserved prior map) to exist as regular non-symlink files and be present with the exact key→path in the reviewed allowance, actual live `RECOVERY_FILES` and actual `selected_files()`. Require both exact report key→paths already reviewed and mapped. Only those two reports may still be absent because this NEW CHECK is written first and capacity follows. A successful normal CHECK is explicitly marked `capture_ready:false` / `BINDINGS_ONLY_CAPTURE_READINESS_STILL_REQUIRED`, never a capture PASS.
++2. **Final `--capture-ready` phase:** after the actual matching CHECK and CAPACITY reports exist, call the same checker read-only against the existing CHECK with the same five formal arguments, immediately before WIP consolidation. All six current literals must be regular/non-symlink and exactly approved, mapped and actually selected. Require existing CHECK counts/config/runtime/boundary to match and the matching actual CAPACITY to report PASS with two bares and two WIP restores; recheck required selection and stable report/tool bytes at the end. Only exit0 and stdout `capture_ready:true` establish readiness. Preserve stdout as root execution proof. This phase never overwrites a report, including on failure; the original CHECK remains explicitly pending capture-readiness, so a failed final gate cannot leave an artifact mislabeled capture PASS.
++
++This is **not** a reverse demand that all102 allowed paths or every historical root exist. Pending final files remain a truthful pending state. Missing historical `adjudicate-1618-locals` is not recreated or silently declared captured. Tests distinguish four-fixed/two-prospective bindings from all-six-present final readiness, and independently reject actual missing files, omitted selections/live keys, wrong maps/approvals and a real symlink. No new full archive/read/restore is run by these tiny tests.
+ 
+ ## Bounded reproducible tests
+ 
+@@ -34,6 +43,8 @@
+ # Always NEW report/fixture names. Never overwrite retained proof.
+ python "$P/test_delta_scope.py" --report "$P/SMALL-DELTA-TESTS-REVIEWER-NEW.json"
+ python "$P/test_preflight_gates.py" --report "$P/PREFLIGHT-GATE-TESTS-REVIEWER-NEW.json"
++python "$P/test_required_scope.py" --report "$P/SCOPE-REPAIR-TESTS-REVIEWER-NEW.json" \
++ --fixture-dir "$P/scope-fixture-REVIEWER-NEW"
+ python "$P/test_tiny_transport.py" --report "$P/TINY-TRANSPORT-TESTS-REVIEWER-NEW.json" \
+  --fixture-dir "$P/tiny-fixture-REVIEWER-NEW"
+ ```
+@@ -56,7 +67,7 @@
+ 
+ 1. Create a NEW final nine-record `inputs-twentyfourth-plus-eight.json` from actual base24 plus eight ordered verified deltas; retain pending config, every original archive/version and the six known exact receipt locks. Add the three actual new receipt locks. Independently bind actual eighth formal checkpoint and ordered parents/whole hashes/manifest IDs to those receipts; a well-formed synthetic hash is not evidence.
+ 2. Fix future exact TARGET/TREE/DRAFTS/PARAGRAPHS/PRODUCED and actual eighth `last_backed_up_head`. The unchanged gate requires target to differ from and descend from that checkpoint. An actual route needing another relationship requires an explicit separately audited successor, not a bypass.
+-3. Preserve candidate map at already-proposed `ROOT-ALLOWLIST.before-fixed.json`. Choose NEW STAMP; add exact `CHECK-root-$STAMP.json` and `CAPACITY-root-$STAMP.json` literals only, plus any independently approved final audit literals; obtain narrow review. Add only reviewed exact files to then-current live; **never install the reference**. Freeze actual live SHA after additions.
++3. Preserve candidate map at already-proposed `ROOT-ALLOWLIST.before-fixed.json`. Choose NEW STAMP; add exact `CHECK-root-$STAMP.json` and `CAPACITY-root-$STAMP.json` literals only, plus any independently approved final audit literals; obtain narrow review. Add only reviewed exact **evidence** pairs to then-current live, never bulk-update the full map or overwrite the permanent adjacent transport helper; seven utility overrides remain consolidator-memory-only. **Never install the reference**. Freeze actual live SHA after additions.
+ 4. Create NEW `ROOT-EXECUTION-BOUNDARY.json` with state `ROOT_CONFIRMED_FIXED_EXECUTION_BOUNDARY`, exact fields, final input SHA and fresh runtime SHA, retaining known receipt locks. Create exact execution hash list without rewriting historical candidate locks. Distinct final technical audit is mandatory. Hold selected HEAD/tool identity through capture; later work needs later capture.
+ 5. Run genuine gates/builds/restorations, stop on every rejection. No `-O`, stale report substitution, weakened scope/count or cleanup. The following recipe is root-only and was syntax/CLI checked, not executed:
+ 
+@@ -75,6 +86,9 @@
+  --target "$TARGET" --tree "$TREE" --drafts "$DRAFTS" --paragraphs "$PARAGRAPHS" --produced "$PRODUCED"
+ python "$P/check_capacity.py" --report "$P/CAPACITY-root-$STAMP.json" --require-pass
+ python "$P/build_m5_cumulative_twentyfifth_20261101.py" --output-dir "$B" --stamp "$STAMP" --target "$TARGET" --tree "$TREE"
++# Strict final scope phase: both actual reports must now exist and be selected.
++python "$P/check_bindings_and_scope.py" --capture-ready --report "$P/CHECK-root-$STAMP.json" \
++ --target "$TARGET" --tree "$TREE" --drafts "$DRAFTS" --paragraphs "$PARAGRAPHS" --produced "$PRODUCED"
+ python "$P/consolidate_m5_wip_twentyfifth_20261101.py" --inputs-json "$P/inputs-twentyfourth-plus-eight.json" \
+  --output-dir "$B" --stamp "$STAMP" --target "$TARGET" --tree "$TREE" --snapshot-sha256 "$SNAPSHOT_SHA256"
+ CUM="$B/immortal-defiance-cumulative-e237f01b-twentyfifth-$STAMP.bundle"
+--- twenty-fifth-backup-prep/before-scope-repair-20261101-1557/ROOT-ALLOWLIST.json
++++ twenty-fifth-backup-prep/ROOT-ALLOWLIST.json
+@@ -1,5 +1,5 @@
+ {
+-  "note": "Candidate only. All45 effective prior24 map pairs plus9 exact existing audit pairs unchanged;25 finite compact additions only. Never scan prep/audit/fixture trees; never deploy captured reference. All seven consolidator utility additions are finite. Future literal CHECK/CAPACITY names must be chosen by root, prior map preserved, independently narrowly reviewed and appended before actual gates. No report-name wildcard. The seven exact utility pairs are also explicitly present in this same reviewed map; no synthetic merge is needed to pass the exact allowance assertion.",
++  "note": "Candidate only. All45 effective prior24 map pairs plus9 exact existing audit pairs unchanged;25 finite compact additions only. Never scan prep/audit/fixture trees; never deploy captured reference. All seven consolidator utility additions are finite. Future literal CHECK/CAPACITY names must be chosen by root, prior map preserved, independently narrowly reviewed and appended before actual gates. No report-name wildcard. The seven exact utility pairs are also explicitly present in this same reviewed map; no synthetic merge is needed to pass the exact allowance assertion. Scope repair: never bulk-update this full map into live. tools/backup/archive_transport.py remains live /tmp-adjacent via unchanged __file__ expression; seven candidate utility paths apply only in the consolidator existing one-shot module-memory override. Permanent new live map proposal is only the exact recovery-evidence/twentyfifth-backup-prep/ pairs. Formal phase requires four current fixed inputs and exact two prospective report mappings; --capture-ready requires all six current literals actually present/non-symlink/selected, not all102 entries or missing historical roots.",
+   "apply_only_after_root_review_and_separate_actual_independent_audit": true,
+   "exact_RECOVERY_FILES_additions": {
+     "recovery-evidence/twentythird-backup-prep/README.md": "[historical staging path omitted]",
+@@ -90,11 +90,24 @@
+     "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-FINAL.json": "[historical staging path omitted]",
+     "recovery-evidence/twentyfifth-backup-prep/EXECUTION-SHA256SUMS.json": "[historical staging path omitted]",
+     "recovery-evidence/twentyfifth-backup-prep/ROOT-ALLOWLIST.before-fixed.json": "[historical staging path omitted]",
+-    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-LOCKED.json": "[historical staging path omitted]"
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-LOCKED.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ORIGINAL-CANDIDATE-RETENTION.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_required_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-SCOPE-REPAIR.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/PREFLIGHT-GATE-TESTS-SCOPE-REPAIR.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-PROVENANCE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/DIFF-scope-repair.patch": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/check_bindings_and_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/README.md": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-TESTS-FINAL.json": "[historical staging path omitted]"
+   },
+   "inherited24_effective_exact_entries": 45,
+   "inherited24_audit_exact_entries": 9,
+-  "candidate25_exact_entries": 35,
++  "candidate25_exact_entries": 48,
+   "pending_root_execution_additions": {
+     "fixed_boundary_exact_path_already_listed": "[historical staging path omitted]",
+     "check_report": "Root chooses one future exact literal filename only",
+@@ -111,5 +124,48 @@
+     "tools/backup/archive_transport.py": "[historical staging path omitted]",
+     "tools/backup/snapshot_m5_wip_workspace_twentyfifth_candidate.py": "[historical staging path omitted]",
+     "tools/backup/audit_wip_input_preservation.py": "[historical staging path omitted]"
++  },
++  "exact_new_live_evidence_additions_without_utility_overrides": {
++    "recovery-evidence/twentyfifth-backup-prep/README.md": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-PROVENANCE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-CAPTURE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-DELTA-CHECK.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/DIFF-vs-twentyfourth.patch": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/INHERITED24-ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/INHERITED24-EVIDENCE-LOCKS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/inputs-twentyfourth-known-five.pending.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/inputs-twentyfourth-plus-eight.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/CAPACITY-PRIOR24-MEASUREMENTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_delta_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_preflight_gates.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/check_bindings_and_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/check_capacity.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/PREFLIGHT-GATE-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-OBSERVATION-after-tests.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/TINY-TRANSPORT-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_tiny_transport.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-OBSERVATION-explained.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-FINAL.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/EXECUTION-SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-ALLOWLIST.before-fixed.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-LOCKED.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ORIGINAL-CANDIDATE-RETENTION.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_required_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-SCOPE-REPAIR.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/PREFLIGHT-GATE-TESTS-SCOPE-REPAIR.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-PROVENANCE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/DIFF-scope-repair.patch": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/check_bindings_and_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/README.md": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/before-scope-repair-20261101-1557/SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SCOPE-REPAIR-TESTS-FINAL.json": "[historical staging path omitted]"
+   }
+ }
+--- /dev/null
++++ twenty-fifth-backup-prep/test_required_scope.py
+@@ -0,0 +1,124 @@
++"""Exact current-stage reverse-scope adversarial tests; no formal backup/gate."""
++from pathlib import Path
++from types import SimpleNamespace
++import argparse, ast, copy, hashlib, importlib.util, json, re, sys
++sys.dont_write_bytecode=True
++HERE=Path(__file__).resolve().parent
++
++def load(path,name):
++ s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
++def main():
++ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path,required=True);p.add_argument('--fixture-dir',type=Path,required=True);a=p.parse_args()
++ assert a.report.is_absolute() and a.report.parent==HERE and not a.report.exists()
++ assert a.fixture_dir.is_absolute() and a.fixture_dir.parent==HERE and not a.fixture_dir.exists();a.fixture_dir.mkdir()
++ checker=load(HERE/'check_bindings_and_scope.py','repaired25_checker');cases=[]
++ def passed(name,**more):cases.append({'case':name,'passed':True,**more})
++ def rejects(name,fn):
++  try:fn()
++  except (AssertionError,FileNotFoundError):passed(name,expected_rejection=True)
++  else:raise AssertionError('Unexpected acceptance: '+name)
++ def fixture(label,missing=(),symlink=None):
++  base=a.fixture_dir/label;base.mkdir();checker.HERE=base
++  report=base/'CHECK-root-20990101-010203.json';required=checker.required_execution_files(report)
++  for key,path in required.items():
++   if path.name in missing:continue
++   if path.name==symlink:
++    target=base/'tiny-symlink-target.txt';target.write_bytes(b'not allowed through link\n');path.symlink_to(target.name)
++   else:path.write_bytes(b'tiny required fixture\n')
++  approved={k:str(v) for k,v in required.items()};selection={k:v for k,v in required.items() if v.is_file()}
++  return required,approved,dict(required),selection
++ required,approved,mapped,selection=fixture('all-six')
++ def verify(required=required,approved=approved,mapped=mapped,selection=selection,ready=True):
++  return checker.verify_required_execution_scope(required,approved,mapped,selection,ready)
++ assert verify()['stage']=='CAPTURE_READY_ALL_SIX_PRESENT';passed('all-six-real-regular-files-exact-maps-and-selection-accept')
++ for key in required:
++  rejects('omitted-selected-key-'+Path(key).name,lambda key=key:verify(selection={k:v for k,v in selection.items() if k!=key}))
++  rejects('omitted-live-map-key-'+Path(key).name,lambda key=key:verify(mapped={k:v for k,v in mapped.items() if k!=key}))
++  rejects('wrong-live-map-'+Path(key).name,lambda key=key:verify(mapped={**mapped,key:a.fixture_dir/'wrong-but-not-required.txt'}))
++  rejects('missing-approval-'+Path(key).name,lambda key=key:verify(approved={k:v for k,v in approved.items() if k!=key}))
++ rejects('empty-prep-selection-never-capture-pass',lambda:verify(selection={}))
++ r,allow,m,s=fixture('missing-execution',missing=('EXECUTION-SHA256SUMS.json',))
++ rejects('actually-missing-execution-file-fails-even-if-map-and-selection-forged',lambda:checker.verify_required_execution_scope(r,allow,m,dict(r),True))
++ r,allow,m,s=fixture('reports-not-produced',missing=('CHECK-root-20990101-010203.json','CAPACITY-root-20990101-010203.json'))
++ result=checker.verify_required_execution_scope(r,allow,m,s,False)
++ assert result['stage']=='BINDINGS_ONLY_CAPTURE_READINESS_STILL_REQUIRED' and sum(x['state'].startswith('PENDING_') for x in result['required_files'])==2
++ passed('binding-phase-allows-only-two-not-yet-generated-report-files-not-capture-completion')
++ rejects('same-two-pending-reports-fail-final-capture-readiness',lambda:checker.verify_required_execution_scope(r,allow,m,s,True))
++ r,allow,m,s=fixture('symlink-execution',symlink='EXECUTION-SHA256SUMS.json')
++ rejects('actual-file-symlink-fails-with-correct-allow-map-and-is-file-selection',lambda:checker.verify_required_execution_scope(r,allow,m,s,True))
++ checker.HERE=HERE
++ rejects('nonliteral-or-unfixed-CHECK-report-name-rejected',lambda:checker.required_execution_files(HERE/'CHECK-root-UNAPPROVED.json'))
++ # The exact capture-ready branch contains no output-file write: failed final
++ # readiness cannot mutate the original bindings-only pending-capture artifact.
++ tree=ast.parse((HERE/'check_bindings_and_scope.py').read_bytes());main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
++ final=next(n for n in main.body if isinstance(n,ast.If) and ast.unparse(n.test)=='args.capture_ready' and any(isinstance(x,ast.Return) for x in n.body))
++ assert not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr in ('open','write_text','write_bytes','unlink','rename','replace') for n in ast.walk(final))
++ passed('final-readiness-branch-is-read-only-no-report-mutation-on-pass-or-failure')
++ # Execute the exact final AST branch against real tiny report/config/tool files.
++ # Only formal Git/content enumeration is supplied as already-computed fixture
++ # values; its exact preceding hash/HEAD/tree assertions are tested separately.
++ r,allow,m,s=fixture('real-file-final-branch');base=next(iter(r.values())).parent;checker.HERE=base
++ report=next(p for p in r.values() if p.name.startswith('CHECK-root-'))
++ capacity=next(p for p in r.values() if p.name.startswith('CAPACITY-root-'))
++ snapshot=base/'tiny-snapshot.py';snapshot.write_bytes(b'# tiny retained collector fixture\n');snapshot_raw=snapshot.read_bytes()
++ raw=b'fixture-final-config';target='1'*40;target_tree='2'*40
++ counts={'target':target,'tree':target_tree,'drafts':3,'source_paragraphs_sum_from_pinned_units_not_body_reaudit':4,'produced':['fixture']}
++ boundary={'state':'ROOT_CONFIRMED_FIXED_EXECUTION_BOUNDARY','input_config_sha256':checker.sha(raw),'runtime_snapshot_sha256':checker.sha(snapshot_raw),'last_backed_up_head':'3'*40}
++ previous={'fixed_formal_boundary_checked':counts,'config_sha256':checker.sha(raw),'execution_boundary_state':boundary['state'],'current_snapshot':{'sha256':checker.sha(snapshot_raw)},'execution_required_scope':{'stage':'BINDINGS_ONLY_CAPTURE_READINESS_STILL_REQUIRED'},'capture_ready':False}
++ cap={'gate':'PLANNING_PASS_REFRESH_BEFORE_EXECUTION','mandatory_new_independent_bare_count':2,'mandatory_new_pure_WIP_restore_count':2}
++ args=SimpleNamespace(capture_ready=True,target=target,tree=target_tree,report=report)
++ def write_variant(label,prior,capacity_value):
++  # Retain each exact adversarial input as well as exercising the actual reader.
++  (base/(label+'-CHECK-input.json')).write_text(json.dumps(prior)+'\n')
++  (base/(label+'-CAPACITY-input.json')).write_text(json.dumps(capacity_value)+'\n')
++  report.write_text(json.dumps(prior)+'\n');capacity.write_text(json.dumps(capacity_value)+'\n')
++ def run_node(node,extra):
++  env={**checker.__dict__,**extra}
++  fn=ast.FunctionDef(name='_exact_gate',args=ast.arguments(posonlyargs=[],args=[],kwonlyargs=[],kw_defaults=[],defaults=[]),body=[copy.deepcopy(node)],decorator_list=[])
++  exec(compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),'<exact-current25-final-phase>','exec'),env)
++  return env['_exact_gate']()
++ def final_run():
++  output=[];before_check=report.read_bytes();before_capacity=capacity.read_bytes()
++  module=SimpleNamespace(RECOVERY_FILES=m,selected_files=lambda:{k:p for k,p in m.items() if p.is_file()})
++  try:run_node(final,{'args':args,'counts':counts,'boundary':boundary,'raw':raw,'snapshot':snapshot,'snapshot_raw':snapshot_raw,'required':r,'approved':allow,'module':module,'print':lambda text:output.append(json.loads(text))})
++  finally:assert report.read_bytes()==before_check and capacity.read_bytes()==before_capacity
++  assert output and output[0]['capture_ready'] and output[0]['report_not_overwritten']==str(report)
++ write_variant('valid',previous,cap);final_run();passed('exact-final-branch-real-existing-reports-PASS-without-overwrite')
++ initial=next(n for n in main.body if isinstance(n,ast.If) and ast.unparse(n.test)=='args.capture_ready' and 'Capture-readiness requires five formal arguments' in ast.unparse(n))
++ run_node(initial,{'args':args});passed('capture-ready-existing-report-does-not-enter-normal-nooverwrite-guard')
++ rejects('normal-NEW-CHECK-still-rejects-existing-report',lambda:run_node(initial,{'args':SimpleNamespace(capture_ready=False,target=target,report=report)}))
++ for label,bad in [('wrong-counts',{**previous,'fixed_formal_boundary_checked':{}}),('wrong-config',{**previous,'config_sha256':'0'*64}),('wrong-runtime',{**previous,'current_snapshot':{'sha256':'0'*64}}),('wrong-boundary-state',{**previous,'execution_boundary_state':'PENDING'}),('wrong-initial-stage',{**previous,'execution_required_scope':{'stage':'CAPTURE_READY_ALL_SIX_PRESENT'}})]:
++  write_variant(label,bad,cap);rejects('real-file-final-branch-'+label,final_run)
++ for label,bad in [('capacity-not-PASS',{**cap,'gate':'BLOCKED_INSUFFICIENT_CAPACITY'}),('capacity-one-bare',{**cap,'mandatory_new_independent_bare_count':1}),('capacity-one-WIP',{**cap,'mandatory_new_pure_WIP_restore_count':1})]:
++  write_variant(label,previous,bad);rejects('real-file-final-branch-'+label,final_run)
++ # Reuse the exact production hash/runtime/HEAD/tree gates, not reimplementations.
++ rawgate=next(n for n in main.body if isinstance(n,ast.Assert) and ast.unparse(n.test).startswith('sha(raw) =='))
++ runtimegate=next(n for n in main.body if isinstance(n,ast.If) and 'Live collector differs from root-fixed exact execution hash' in ast.unparse(n))
++ headgate=next(n for n in main.body if isinstance(n,ast.If) and "git('merge-base', '--is-ancestor'" in ast.unparse(n))
++ for label,node,extra in [('config-now-changed',rawgate,{'raw':raw+b'changed'}),('runtime-now-changed',runtimegate,{'snapshot_raw':snapshot_raw+b'changed'}),('HEAD-now-changed',headgate,{'git':lambda *a:('4'*40+'\n').encode()}),('tree-now-changed',headgate,{'git':lambda *a:((target if a==('rev-parse','HEAD') else '4'*40)+'\n').encode()})]:
++  rejects('exact-preceding-current-'+label,lambda node=node,extra=extra:run_node(node,{'args':args,'boundary':boundary,'raw':raw,'snapshot_raw':snapshot_raw,**extra}))
++ write_variant('final-valid-pending-capture-artifact',previous,cap);final_run()
++ passed('failed-final-attempts-never-relabel-or-overwrite-bindings-only-report')
++ checker.HERE=HERE
++ # Actual composition, not a bulk89 map install: retain the live adjacent helper;
++ # inject only compact evidence permanently, seven tools only in test memory.
++ livepath=Path('[historical staging path omitted]');before=livepath.read_bytes();live=load(livepath,'repair25_actual_collector')
++ amap=json.loads((HERE/'ROOT-ALLOWLIST.json').read_bytes());allmap=amap['exact_RECOVERY_FILES_additions']
++ compact={k:Path(v) for k,v in allmap.items() if k.startswith('recovery-evidence/twentyfifth-backup-prep/')}
++ live.RECOVERY_FILES.update(compact)
++ adjacent=livepath.resolve().with_name('archive_transport.py')
++ assert live.RECOVERY_FILES['tools/backup/archive_transport.py']==adjacent
++ assert live.selected_files()['tools/backup/archive_transport.py']==adjacent
++ assert adjacent.read_bytes()==(HERE/'archive_transport.py').read_bytes()
++ passed('actual-live-plus-only-compact-evidence-keeps-adjacent-helper-selected-byte-identical')
++ utilities={k:Path(v) for k,v in amap['exact_consolidator_RECOVERY_FILES_additions'].items()};assert len(utilities)==7
++ live.RECOVERY_FILES.update(utilities);selected=live.selected_files()
++ assert all(selected.get(k)==v and allmap.get(k)==str(v) for k,v in utilities.items())
++ passed('actual-seven-utility-in-memory-composition-selected-and-exactly-approved')
++ assert livepath.read_bytes()==before
++ passed('composition-test-did-not-modify-live-collector',observed_live_bytes=len(before),observed_live_sha256=hashlib.sha256(before).hexdigest())
++ files=[p for p in a.fixture_dir.rglob('*') if p.is_file() and not p.is_symlink()]
++ result={'candidate_only':True,'passed':True,'case_count':len(cases),'cases':cases,'finite_fixture_regular_bytes':sum(p.stat().st_size for p in files),'retained_symlink_adversarial_fixture_count':sum(p.is_symlink() for p in a.fixture_dir.rglob('*')),'only_current_six_required_not_all_allowlist_or_historical_roots':True,'no_real_final_preflight_backup_restore_upload_delete_or_live_write':True}
++ with a.report.open('x') as f:json.dump(result,f,indent=2);f.write('\n')
++ print(json.dumps({'report':str(a.report),'cases':len(cases),'fixture_bytes':result['finite_fixture_regular_bytes'],'passed':True}))
++if __name__=='__main__':main()
+--- /dev/null
++++ twenty-fifth-backup-prep/SCOPE-REPAIR-PROVENANCE.json
+@@ -0,0 +1,96 @@
++{
++  "candidate_scope_repair_only": true,
++  "created_utc": "2026-11-01T16:05:46.100566+00:00",
++  "trigger_actual_probe": {
++    "path": "[historical staging path omitted]",
++    "bytes": 485,
++    "sha256": "16c4578bd52d2db0518e0df3cf5d02ab82b983b140123e9ba15a4a5c4e25257c"
++  },
++  "original_candidate_retention": {
++    "path": "[historical staging path omitted]",
++    "bytes": 17221,
++    "sha256": "26303166975198e53164a9a2d045833bdcdde9072fd9a236904b89de1ee5d120"
++  },
++  "original51_exact_files_verified_via_retained_pointers": true,
++  "changed_sources": [
++    {
++      "original": {
++        "path": "[historical staging path omitted]",
++        "bytes": 14653,
++        "sha256": "90a2ac501d86b2a0405554d5347d02513b6bbd8c3bf56703b34d2a359732b5b6"
++      },
++      "repaired": {
++        "path": "[historical staging path omitted]",
++        "bytes": 18949,
++        "sha256": "f68717603adc0a9b24292f0d27e217f1e2972af7cf08d1e5b2203c1da0834604"
++      }
++    },
++    {
++      "original": {
++        "path": "[historical staging path omitted]",
++        "bytes": 17375,
++        "sha256": "885a4ccd399293f2636f20233b1bb6814677d745343138e432c4287a89fc9623"
++      },
++      "repaired": {
++        "path": "[historical staging path omitted]",
++        "bytes": 21783,
++        "sha256": "0247b7a9911b02fc9ebd0a83c5a86f436eeb515705a15763932792d4411b4c20"
++      }
++    },
++    {
++      "original": {
++        "path": "[historical staging path omitted]",
++        "bytes": 17344,
++        "sha256": "ff32b27bd011f9c8396c98b85b008dacf36a3ec3180ed188c89c22f2fcc8ca7d"
++      },
++      "repaired": {
++        "path": "[historical staging path omitted]",
++        "bytes": 27319,
++        "sha256": "4c079a6d0a901724839647cc93d33dfae137b8afbd407f546f8af2426beb05c1"
++      }
++    }
++  ],
++  "new_test_source": {
++    "path": "[historical staging path omitted]",
++    "bytes": 12297,
++    "sha256": "63247c2c46beaa6fd5c6ce04df79881321087b11757fc716d63eb7acc4098841"
++  },
++  "actual_results": [
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 7145,
++      "sha256": "670c59df3c7cc9c38e5b80bf1f09b1fc902ab1a02787b3c2d6ac03f4c03a5224"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5799,
++      "sha256": "049f3b2a55d6c1b1c916105b58d2b5f49dc52cce8023b97286ad0fca3e251263"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 764,
++      "sha256": "f11c6839a0ab3a598d2a15256fbed13bc756bbda9fe852e3fe6d01bf5590db97"
++    }
++  ],
++  "case_counts": {
++    "SCOPE-REPAIR-TESTS-FINAL.json": 51,
++    "SMALL-DELTA-TESTS-SCOPE-REPAIR.json": 39,
++    "PREFLIGHT-GATE-TESTS-SCOPE-REPAIR.json": 5
++  },
++  "final_phase_test_detail": "Exact production final AST branch read real tiny CHECK/CAPACITY files, accepted existing report without normal NEW-output guard, rejected wrong counts/config/runtime/boundary/stage and nonPASS/lowered-isolation CAPACITY, retained report bytes on every pass/failure. Exact preceding HEAD/tree/config/runtime assertions separately rejected changes. Full production preflight not run.",
++  "map_composition": "Actual selected_files() with compact-only evidence preserved live /tmp-adjacent transport helper; exact seven-tool module-memory overlay then selected every utility. No live source modification; all original subset/security checks unchanged.",
++  "current_round_required_files_only": 6,
++  "allowlist_pairs": 102,
++  "initial89_pairs_retained_exactly": true,
++  "no_all_allowlist_or_missing_historical_root_requirement": true,
++  "cli_validation": {
++    "bash_blocks": 3,
++    "help_programs": 12,
++    "actual_recipe_commands": 15,
++    "all_current_python_compile": true
++  },
++  "original_four_core_files_unchanged_from_initial_label_only25_candidate": true,
++  "no_real25_build_restore_upload_delete_live_or_formal_repo_write": true,
++  "known_sixth_delta_from_later_root_message_not_invented_into_old_five_pending_config": true,
++  "final_config_boundary_runtime_reports_actual_capacity_and_independent_audit_still_pending": true
++}
+--- /dev/null
++++ twenty-fifth-backup-prep/ORIGINAL-CANDIDATE-RETENTION.json
+@@ -0,0 +1,365 @@
++{
++  "created_utc": "2026-11-01T15:59:44.512766+00:00",
++  "original_candidate_manifest_sha256": "c5d0a1901a0e616a827f4863ac22623f6b01cc40be2d578b6a44d540de9d7206",
++  "all51_original_files_reconstructible_without_rewriting_their_bytes": true,
++  "original_files": [
++    {
++      "path": "CAPACITY-PRIOR24-MEASUREMENTS.json",
++      "bytes": 798,
++      "sha256": "0661bdce75931c5c2d804cbe392705518338a262e2248679b077443fd809de0d",
++      "original_relative_path": "CAPACITY-PRIOR24-MEASUREMENTS.json",
++      "retained_original_relative_path": "CAPACITY-PRIOR24-MEASUREMENTS.json"
++    },
++    {
++      "path": "DIFF-vs-twentyfourth.patch",
++      "bytes": 171325,
++      "sha256": "69e86440338ceaac11bec3939d3c0b1678501e820dce9853903cfecee05f04b2",
++      "original_relative_path": "DIFF-vs-twentyfourth.patch",
++      "retained_original_relative_path": "DIFF-vs-twentyfourth.patch"
++    },
++    {
++      "path": "INHERITED24-EVIDENCE-LOCKS.json",
++      "bytes": 9207,
++      "sha256": "6182cca42353228028c685e633f673388f8511a33acdd81697677506b621b0d3",
++      "original_relative_path": "INHERITED24-EVIDENCE-LOCKS.json",
++      "retained_original_relative_path": "INHERITED24-EVIDENCE-LOCKS.json"
++    },
++    {
++      "path": "INHERITED24-ROOT-ALLOWLIST.json",
++      "bytes": 8801,
++      "sha256": "f482805259fd0f3dc5e7b7cc130a5aa936ec63c7181e9db2fcea80a1038a2863",
++      "original_relative_path": "INHERITED24-ROOT-ALLOWLIST.json",
++      "retained_original_relative_path": "INHERITED24-ROOT-ALLOWLIST.json"
++    },
++    {
++      "path": "PREFLIGHT-GATE-TESTS.json",
++      "bytes": 764,
++      "sha256": "f11c6839a0ab3a598d2a15256fbed13bc756bbda9fe852e3fe6d01bf5590db97",
++      "original_relative_path": "PREFLIGHT-GATE-TESTS.json",
++      "retained_original_relative_path": "PREFLIGHT-GATE-TESTS.json"
++    },
++    {
++      "path": "README.md",
++      "bytes": 17375,
++      "sha256": "885a4ccd399293f2636f20233b1bb6814677d745343138e432c4287a89fc9623",
++      "original_relative_path": "README.md",
++      "retained_original_relative_path": "before-scope-repair-20261101-1557/README.md"
++    },
++    {
++      "path": "ROOT-ALLOWLIST.json",
++      "bytes": 17344,
++      "sha256": "ff32b27bd011f9c8396c98b85b008dacf36a3ec3180ed188c89c22f2fcc8ca7d",
++      "original_relative_path": "ROOT-ALLOWLIST.json",
++      "retained_original_relative_path": "before-scope-repair-20261101-1557/ROOT-ALLOWLIST.json"
++    },
++    {
++      "path": "ROOT-EXECUTION-BOUNDARY.pending.json",
++      "bytes": 3019,
++      "sha256": "11eeab17be2566be33d6c35d9d2e0fa1391d4d46452d522afd24feeae826afc3",
++      "original_relative_path": "ROOT-EXECUTION-BOUNDARY.pending.json",
++      "retained_original_relative_path": "ROOT-EXECUTION-BOUNDARY.pending.json"
++    },
++    {
++      "path": "SMALL-DELTA-TESTS-FINAL.json",
++      "bytes": 5799,
++      "sha256": "876e9e28c11931c74117a0f0e91e610f36e5a737b4ec9fb0bca6309158928492",
++      "original_relative_path": "SMALL-DELTA-TESTS-FINAL.json",
++      "retained_original_relative_path": "SMALL-DELTA-TESTS-FINAL.json"
++    },
++    {
++      "path": "SMALL-DELTA-TESTS-LOCKED.json",
++      "bytes": 5799,
++      "sha256": "876e9e28c11931c74117a0f0e91e610f36e5a737b4ec9fb0bca6309158928492",
++      "original_relative_path": "SMALL-DELTA-TESTS-LOCKED.json",
++      "retained_original_relative_path": "SMALL-DELTA-TESTS-LOCKED.json"
++    },
++    {
++      "path": "SMALL-DELTA-TESTS.json",
++      "bytes": 5799,
++      "sha256": "876e9e28c11931c74117a0f0e91e610f36e5a737b4ec9fb0bca6309158928492",
++      "original_relative_path": "SMALL-DELTA-TESTS.json",
++      "retained_original_relative_path": "SMALL-DELTA-TESTS.json"
++    },
++    {
++      "path": "SOURCE-CAPTURE.json",
++      "bytes": 898,
++      "sha256": "f10794fd0a2a9368c99534f9d7e12a5f9956a30be48c764454a161df1ab166dd",
++      "original_relative_path": "SOURCE-CAPTURE.json",
++      "retained_original_relative_path": "SOURCE-CAPTURE.json"
++    },
++    {
++      "path": "SOURCE-DELTA-CHECK.json",
++      "bytes": 5467,
++      "sha256": "a114080892544c9d6ef8390debbf457e517067d4cfdd588e12252c6948de4e5d",
++      "original_relative_path": "SOURCE-DELTA-CHECK.json",
++      "retained_original_relative_path": "SOURCE-DELTA-CHECK.json"
++    },
++    {
++      "path": "SOURCE-OBSERVATION-after-tests.json",
++      "bytes": 1429,
++      "sha256": "4c4eff4df28e41077e0acaebc20e582c92415cb52c4827245a685bd1c9b74ed7",
++      "original_relative_path": "SOURCE-OBSERVATION-after-tests.json",
++      "retained_original_relative_path": "SOURCE-OBSERVATION-after-tests.json"
++    },
++    {
++      "path": "SOURCE-OBSERVATION-explained.json",
++      "bytes": 1883,
++      "sha256": "1fde01a1231dd647c8b5ec71f5b339be33a4d1ad5a6f6d1646768b3684c61834",
++      "original_relative_path": "SOURCE-OBSERVATION-explained.json",
++      "retained_original_relative_path": "SOURCE-OBSERVATION-explained.json"
++    },
++    {
++      "path": "SOURCE-PROVENANCE.json",
++      "bytes": 8475,
++      "sha256": "46c877d7a9424986bb91235f4870a58ede573fd9231a9bb73b6c39cffd4efd84",
++      "original_relative_path": "SOURCE-PROVENANCE.json",
++      "retained_original_relative_path": "SOURCE-PROVENANCE.json"
++    },
++    {
++      "path": "TINY-TRANSPORT-TESTS.json",
++      "bytes": 3050,
++      "sha256": "1f54e4bf8ed9fb27b4ddd38e4f5b190ad43c28944226f90d582e2c0066d01b50",
++      "original_relative_path": "TINY-TRANSPORT-TESTS.json",
++      "retained_original_relative_path": "TINY-TRANSPORT-TESTS.json"
++    },
++    {
++      "path": "archive_transport.py",
++      "bytes": 9520,
++      "sha256": "8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332",
++      "original_relative_path": "archive_transport.py",
++      "retained_original_relative_path": "archive_transport.py"
++    },
++    {
++      "path": "audit_wip_input_preservation.py",
++      "bytes": 4146,
++      "sha256": "43859f78d83a7273af48f3682af4cfa4fadb53f128c55925855a18d1e9708946",
++      "original_relative_path": "audit_wip_input_preservation.py",
++      "retained_original_relative_path": "audit_wip_input_preservation.py"
++    },
++    {
++      "path": "build_m5_cumulative_twentyfifth_20261101.py",
++      "bytes": 3544,
++      "sha256": "7f1ca813f9caf1ef174aafbee21abe918709764417b4dc10dc1d280060004814",
++      "original_relative_path": "build_m5_cumulative_twentyfifth_20261101.py",
++      "retained_original_relative_path": "build_m5_cumulative_twentyfifth_20261101.py"
++    },
++    {
++      "path": "check_bindings_and_scope.py",
++      "bytes": 14653,
++      "sha256": "90a2ac501d86b2a0405554d5347d02513b6bbd8c3bf56703b34d2a359732b5b6",
++      "original_relative_path": "check_bindings_and_scope.py",
++      "retained_original_relative_path": "before-scope-repair-20261101-1557/check_bindings_and_scope.py"
++    },
++    {
++      "path": "check_capacity.py",
++      "bytes": 5587,
++      "sha256": "3bc51e8963f95b63f3492a995e55aa0cafda0dda17e3ec63e1c991fcc0d0b80d",
++      "original_relative_path": "check_capacity.py",
++      "retained_original_relative_path": "check_capacity.py"
++    },
++    {
++      "path": "consolidate_m5_wip_twentyfifth_20261101.py",
++      "bytes": 15584,
++      "sha256": "2f6900ca6eb5cc6ea0f01da2de4ba489d30fe482f355a08b3bf6430223a8838e",
++      "original_relative_path": "consolidate_m5_wip_twentyfifth_20261101.py",
++      "retained_original_relative_path": "consolidate_m5_wip_twentyfifth_20261101.py"
++    },
++    {
++      "path": "inputs-twentyfourth-known-five.pending.json",
++      "bytes": 2044,
++      "sha256": "ddf39bcf19e850558dba15090303cb4c7f2b7ad45c632a1ba0054bd6d9e35f24",
++      "original_relative_path": "inputs-twentyfourth-known-five.pending.json",
++      "retained_original_relative_path": "inputs-twentyfourth-known-five.pending.json"
++    },
++    {
++      "path": "snapshot_m5_wip_workspace_twentyfifth_candidate.py",
++      "bytes": 106212,
++      "sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e",
++      "original_relative_path": "snapshot_m5_wip_workspace_twentyfifth_candidate.py",
++      "retained_original_relative_path": "snapshot_m5_wip_workspace_twentyfifth_candidate.py"
++    },
++    {
++      "path": "test_delta_scope.py",
++      "bytes": 14313,
++      "sha256": "366373e5077ffd9b1ef6c078b2212bb779d25f1d6ec6079b68db415fcf241aab",
++      "original_relative_path": "test_delta_scope.py",
++      "retained_original_relative_path": "test_delta_scope.py"
++    },
++    {
++      "path": "test_preflight_gates.py",
++      "bytes": 2948,
++      "sha256": "480564b4e9c4c951869536850d09afb2cac11004603bcba14bda532a92432587",
++      "original_relative_path": "test_preflight_gates.py",
++      "retained_original_relative_path": "test_preflight_gates.py"
++    },
++    {
++      "path": "test_tiny_transport.py",
++      "bytes": 9293,
++      "sha256": "ecff894a2891e340d7e13c94aeef1c3e403ed120b7de15f517fef0b8312e4b2c",
++      "original_relative_path": "test_tiny_transport.py",
++      "retained_original_relative_path": "test_tiny_transport.py"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/missing-part-proof/tiny.bundle.complete.transport.json",
++      "bytes": 1565,
++      "sha256": "95933cdcb3049c9f0545989d0f0bf270ab04039d439f9ba7ebad74dde885fc2d",
++      "original_relative_path": "tiny-fixture-20261101-1546/missing-part-proof/tiny.bundle.complete.transport.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/missing-part-proof/tiny.bundle.complete.transport.json"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/remote-only/downloaded-only.bundle",
++      "bytes": 95,
++      "sha256": "7d1905a3ace827ea1ac51c4fa08c281ed3be87e7f4e928d696bfde35c8f2dc0f",
++      "original_relative_path": "tiny-fixture-20261101-1546/remote-only/downloaded-only.bundle",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/remote-only/downloaded-only.bundle"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.complete.transport.json",
++      "bytes": 1565,
++      "sha256": "95933cdcb3049c9f0545989d0f0bf270ab04039d439f9ba7ebad74dde885fc2d",
++      "original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.complete.transport.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.complete.transport.json"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part001",
++      "bytes": 32,
++      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
++      "original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part001",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part001"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part002",
++      "bytes": 32,
++      "sha256": "72dbb7336c76780023f83da4c355f2eeea85733b13d3477697917790c1229084",
++      "original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part002",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part002"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part003",
++      "bytes": 31,
++      "sha256": "09e37449c5e3eb73bfca423806814431f947bcd079717e4c639c16f2ca067abc",
++      "original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part003",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/remote-only/tiny.bundle.part003"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-base.tar.gz",
++      "bytes": 417,
++      "sha256": "72353bf2dfd550a61e19f0c328dbb56aff3b07f011a873d29c2602d19f5c9727",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-base.tar.gz",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-base.tar.gz"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-delta.tar.gz",
++      "bytes": 327,
++      "sha256": "80e0a20c137c6d76443a6c15adfa1e66ebb62c17d5c1c14ce640a4750db46445",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-delta.tar.gz",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-delta.tar.gz"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-inputs.json",
++      "bytes": 694,
++      "sha256": "b303f3111f5ef2643cfe13d7490100c56e7d741fb2a2dcb2002c1fc1d6336727",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-inputs.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-inputs.json"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-lossy-summary.json",
++      "bytes": 214,
++      "sha256": "ae9f3dc0343cf176fab4fe93ae06db352a8287bb38fe051376baf8d12783c62c",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-lossy-summary.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-lossy-summary.json"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-lossy.tar.gz",
++      "bytes": 653,
++      "sha256": "3d75acea1dd07b1fbba3aa2a5a8f1fdfaaaf59e148c5c06dfaa3a7a186c204b3",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-lossy.tar.gz",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-lossy.tar.gz"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-preserved.tar.gz",
++      "bytes": 753,
++      "sha256": "07f947e372711e7566f7e6b05b508f47b85111ae5db9358da9df5ca960e7b940",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-preserved.tar.gz",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-preserved.tar.gz"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-single.bundle",
++      "bytes": 20,
++      "sha256": "affe1276a44d112c943cdc8fff1abc06bd5767174ff0ce3d1cb13faae1d82fc2",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-single.bundle",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-single.bundle"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-single.bundle.transport.json",
++      "bytes": 1143,
++      "sha256": "07efc089e6417dedf614fec7eb587dc5d80b7bc17e58ca0247aaceb9037e1ce6",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-single.bundle.transport.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-single.bundle.transport.json"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny-summary.json",
++      "bytes": 218,
++      "sha256": "06418b8a0df1c58cfa3306900a35c6bfd8fee148e192c164dcbcfc1ec24672d8",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny-summary.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny-summary.json"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny.bundle",
++      "bytes": 95,
++      "sha256": "7d1905a3ace827ea1ac51c4fa08c281ed3be87e7f4e928d696bfde35c8f2dc0f",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny.bundle.part001",
++      "bytes": 32,
++      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.part001",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.part001"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny.bundle.part002",
++      "bytes": 32,
++      "sha256": "72dbb7336c76780023f83da4c355f2eeea85733b13d3477697917790c1229084",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.part002",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.part002"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny.bundle.part003",
++      "bytes": 31,
++      "sha256": "09e37449c5e3eb73bfca423806814431f947bcd079717e4c639c16f2ca067abc",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.part003",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.part003"
++    },
++    {
++      "path": "tiny-fixture-20261101-1546/tiny.bundle.transport.json",
++      "bytes": 1514,
++      "sha256": "048c6bdb1da023eeadb48c54104bdd35026f583a0270e5a0b9b12717db2f991a",
++      "original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.transport.json",
++      "retained_original_relative_path": "tiny-fixture-20261101-1546/tiny.bundle.transport.json"
++    },
++    {
++      "path": "verify-cumulative-twentyfifth-20261101.py",
++      "bytes": 8108,
++      "sha256": "f2d097bd327d9cfe81df9d73586c0ca510a8c07cc405c910c677c4cb23928107",
++      "original_relative_path": "verify-cumulative-twentyfifth-20261101.py",
++      "retained_original_relative_path": "verify-cumulative-twentyfifth-20261101.py"
++    },
++    {
++      "path": "verify_consolidated_wip_twentyfifth_20261101.py",
++      "bytes": 5019,
++      "sha256": "6333fd8d09de174085f42254d0f45d27e3c91966029e2e01945a2fbbe66d50c2",
++      "original_relative_path": "verify_consolidated_wip_twentyfifth_20261101.py",
++      "retained_original_relative_path": "verify_consolidated_wip_twentyfifth_20261101.py"
++    },
++    {
++      "path": "SHA256SUMS.json",
++      "bytes": 8893,
++      "sha256": "c5d0a1901a0e616a827f4863ac22623f6b01cc40be2d578b6a44d540de9d7206",
++      "original_relative_path": "SHA256SUMS.json",
++      "retained_original_relative_path": "before-scope-repair-20261101-1557/SHA256SUMS.json"
++    }
++  ],
++  "no_directory_is_allowlisted": true
++}

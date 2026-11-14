@@ -1,0 +1,240 @@
+# Original producer SU1700–1707
+
+task_id: /root/resume_1307_1314_drafts
+Unique root dispatch1700–1707; candidate-only. Root checked no overlap; own formal/candidate absence verified13:25:28Z. Native extraction 2026-11-01T13:25:55.714182+00:00; counts58/55/52/61/54/56/61/52=449. No previous batch reread. Current unit/paragraph metadata follows.
+
+[
+  {
+    "unit": {
+      "source_unit_id": "SU-001700",
+      "ordinal": 1700,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1710,
+      "declared_end": 1710,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "一缕魂",
+      "heading_critical": "第1710章 一缕魂",
+      "heading_diplomatic": "第1710章 一缕魂",
+      "source_line_start": 104237,
+      "source_line_end": 104295,
+      "paragraph_count": 58,
+      "character_count": 3024,
+      "source_anchor_sha256": "1D284E964357412B695971739A4310C3E0FEAE82380610ACEBDBA4CAD6737FD7",
+      "critical_sha256": "826E01CB07125AD3912C66080DEB63787D82A59399E94895098A10FD7F49B5BE",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": []
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001701",
+      "ordinal": 1701,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1711,
+      "declared_end": 1711,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "古道逆",
+      "heading_critical": "第1711章 古道逆",
+      "heading_diplomatic": "第1711章 古道逆",
+      "source_line_start": 104298,
+      "source_line_end": 104353,
+      "paragraph_count": 55,
+      "character_count": 3108,
+      "source_anchor_sha256": "4C56833DDBA75CDC1A5952B1779DB19C9E6C3217FCA6F7DA97BCE977BF28C07D",
+      "critical_sha256": "DD456825D090AACEC6DA695ADABE1AAF88425AFC60FBF33A633B4919484EAAAE",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": []
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001702",
+      "ordinal": 1702,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1712,
+      "declared_end": 1712,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "三命术！",
+      "heading_critical": "第1712章 三命术！",
+      "heading_diplomatic": "第1712章 三命术！",
+      "source_line_start": 104356,
+      "source_line_end": 104408,
+      "paragraph_count": 52,
+      "character_count": 3019,
+      "source_anchor_sha256": "2635FB9240F215EC828E938A71085812FA15924D0CBAAAEF934095EFDE946D5E",
+      "critical_sha256": "E98A91311EA2E60E3DD3108D5D68E7BE7D044AF75777B392F8F04651C7E92862",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": [
+      [
+        "SU-001702-P0032",
+        [
+          "PATCH-GLOBAL-0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001703",
+      "ordinal": 1703,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1713,
+      "declared_end": 1713,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "斩鬼帆！",
+      "heading_critical": "第1713章 斩鬼帆！",
+      "heading_diplomatic": "第1713章 斩鬼帆！",
+      "source_line_start": 104411,
+      "source_line_end": 104472,
+      "paragraph_count": 61,
+      "character_count": 3112,
+      "source_anchor_sha256": "DF1B80552B5A1E0EE789681B5426F73E34EF40D42AEDA5D7ED7DC258BC852FF2",
+      "critical_sha256": "BBD633D1697A6083F94E3505E48D7860B5EA8EBDA310961E0A704ED9CED9EF04",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": []
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001704",
+      "ordinal": 1704,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1714,
+      "declared_end": 1714,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "禁制本源",
+      "heading_critical": "第1714章 禁制本源",
+      "heading_diplomatic": "第1714章 禁制本源",
+      "source_line_start": 104475,
+      "source_line_end": 104529,
+      "paragraph_count": 54,
+      "character_count": 3026,
+      "source_anchor_sha256": "8563D52C1558347DB9D795997AF8617B9F0C9EA3C6E304CC4E5A04953972A5AD",
+      "critical_sha256": "1E8A51B90B97BEF1BD9A723BD9DA6838DCD7E41652F4C809A366B1C784550647",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": []
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001705",
+      "ordinal": 1705,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1715,
+      "declared_end": 1715,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "目丝如则",
+      "heading_critical": "第1715章 目丝如则",
+      "heading_diplomatic": "第1715章 目丝如则",
+      "source_line_start": 104532,
+      "source_line_end": 104588,
+      "paragraph_count": 56,
+      "character_count": 3038,
+      "source_anchor_sha256": "ABEB290BD5F613392A550C07C591C423143567DFFCA6B98679ADC6ADCDE83F23",
+      "critical_sha256": "E24B9A76CDA7F9E3A2E66C13D5ED49524E69705F8C08E60205E2EB71A8A3432A",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": []
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001706",
+      "ordinal": 1706,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1716,
+      "declared_end": 1716,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "算天运！",
+      "heading_critical": "第1716章 算天运！",
+      "heading_diplomatic": "第1716章 算天运！",
+      "source_line_start": 104591,
+      "source_line_end": 104652,
+      "paragraph_count": 61,
+      "character_count": 3019,
+      "source_anchor_sha256": "4A2732FD1C0BDBADD2059274E8C44C8B79442B76080BD0357339111ED5C0E725",
+      "critical_sha256": "18EEA09A048C84C66E9416D6FDDA1CA05FF33E60BD334F1FC157C3EB15D4390C",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": [
+      [
+        "SU-001706-P0039",
+        [
+          "PATCH-GLOBAL-0100"
+        ]
+      ]
+    ]
+  },
+  {
+    "unit": {
+      "source_unit_id": "SU-001707",
+      "ordinal": 1707,
+      "volume_id": "V11",
+      "volume_number": 11,
+      "volume_title_zh": "远古谜团",
+      "declared_start": 1717,
+      "declared_end": 1717,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "天运子",
+      "heading_critical": "第1717章 天运子",
+      "heading_diplomatic": "第1717章 天运子",
+      "source_line_start": 104655,
+      "source_line_end": 104707,
+      "paragraph_count": 52,
+      "character_count": 3041,
+      "source_anchor_sha256": "BABCBDBB314373B5853AB6C3565A7B2286D79EB274101566B0421315CEF4362F",
+      "critical_sha256": "0F6A105CC969CAF352E4AFB67B673F0F6DF6888E27D0C193E1011BE540D2DAD0",
+      "flags": [],
+      "patch_ids": []
+    },
+    "patches": []
+  }
+]
+
+## Actual stop 2026-11-01T13:48:24Z
+SU1700 complete58 draft, source/English paired read13:36:39Z, separate continuous-English read13:38:09.102665Z; minor unfrozen P13 rhetoric/P48 note precision/P57 current Abode World root restored before continuous read. NativeQA valid58/58. Working20088B/09267DE6C9BDC9E3D9892D3D2ABFAE7CCBDDEDC6216697F74C70BC990796328C. Only P10轿子/骄子, P38烨道 proposedYedao, P48少卿/少顷 await independent local chain. P20222B/7EAD44FF0A923C17F4AF02964AFEAFCA01FDFDB2619312CBFB6C0C5348DB2C5E and research5042B/3C531FE2A302A7F55682AD0A10BCEFB129AE66D1C68829CCD0946418A22CA529 rootplaced and personallycmpfrozen13:45:14.346414Z. No final unit submitted. FormalP contains actual root/read details and full joints. make-1700-P.py is generator history and still has earlier abbreviated filename refs; do not rerun over the delivered P without deliberate new version.
+
+Actual new currentPLACES149 whole originalP316 operation read13:37:34Z exposed my prior same-root error. Root authorized previous1668–1675 only. Four actual sourceuses:1672P47;1674P33/P49;1675P5. Only these four EN name spans plus appended unit.notes changed in separatelynamed *.abode-r2.json; old wholebytes saved *.before-abode-r2.json. Exact raw inverse reconstructs allold bytes. NativeQA regenerated valid. No accepted local joint touched:1672P45,1674P60,1675P6/12/14/18/25 unchanged. Source/title/status/allotherfields/allsegmentnotes unchanged. Root has locks and request to place oldbatch production-abode-world-successor.md15402B/FB2F2C99601661C4AB822604B9FDEA45E16D0C68A3CCBE3D1702A03E9555A46C, proof8783B/8B39746B7CB0FF5E9B1E2BBA1B137B9A82E5A8501425863468F30D8461C71C0C, threeQA. Pendingrootplacement→owncmp→rootreplacement→ownfinalcmp. The note truthfully distinguishes newlyreadcurrentC/A row149/scopes from unavailable old CC/job06 bytes. No hashhunt/new rootcase. Do not mask oldformal seam with new1700 fix. Generator make-abode-note.py had minor1676/1636 rationale typo manually fixed in deliverednote; do not overwrite.
+
+SU1701–1707 source JSON metadata extracted, fulltext notyetread. Next read1701 complete55 and produce. No Englishfiles for1701+ yet.
+
+## Actual update13:55:51Z
+OldAbode4span/3unit successor domainnotes/proof/3QA personallyfrozen13:52:16.670349Z; rootstandardreplacementexit0; ownfinalformalcmp13:55:43.618649Z allnewlocks exact. Oldloop CLOSED,zero addedcoverage. No oldwholechapter reread. Newlocks inproof,originalnotes pointers preserved.
+
+1701 all55source read13:48:47Z;firstdraft13:52:10.500576;allsourceENpaired13:52:33;separateallEnglish+title13:53:18;completefinalP46EN/note narrowreread13:53:48;nativeQAvalid55/55. Newcurrent TECH117/NOM1224 and122/NOM1264 fullitems, exactdispositions119/124andA G1/G2;DreamingtheDao exactL110/574/580G9;ALLUSIONS4/9and149/3113current, actual1701P33U003/U109/G01/G17 read. DetailsinP. SoleP46二十四颗眉心 completejoint P15602B/F86E82E33E901E1A8D0F864747E4673F97AE14E1AEDF4E421501DD9F6291C995 sentrootforplacement, notyetdomainfrozen. Working19326B/63FE7085BA257620FCDCBAC97C853C24F392BAC04016E41CF3BE3C9F21B5C27F. No finalunitinstall.
+Next1702 source read/production;1700/01pendinglocalchains do notblockit.
+
+
+## Actual continuation 2026-11-01T14:19Z
+1702 all52 source/English paired check14:07:39Z, separate continuous English14:08:24Z, exact later local refinements recorded in P. Current working19039B/6E8B6BE38ECA6A98016108491DB7C7AFDD7E00E881EFBF891473BDCD8CF96B66; QA546B/B2C6431CDA2CD17543BBE127E5F7E60741C391D308988123C3A5949C056598A5. 1702-three-interfaces-P.md35334B/06CCA7338DEB7798B1214FFDF55D04A77CEEA9A8E5E4CAADF360D9D667604CCA and research4805B/EF567D03BA3FA88DD7CA52388B72C3952AA1BDE4BDB85735FFA62F4B67EEC1DD BOTH formally placed by root and my own domain cmp/freeze14:16:08.260725Z. Three interfaces/eight complete EN/two notes; held onlylocalC/A. Generator make-1702-P.py has earlier selfcheck wording 'three near-million salvos'; final P corrected that to initial and renewed groups with unnumbered intervening restrictions. DO NOT rerun generator over frozen P.
+1700 formal C/A whole actualread14:15:22Z/14:15:30Z; all three original complete joints accepted with two mandatorynotes and P38 absent. Final SU-001700.json exactworkingbytes20088B/09267DE6C9BDC9E3D9892D3D2ABFAE7CCBDDEDC6216697F74C70BC990796328C. nativefinalQA546B/5344F6356F75BF985930609853D41CC93BEF540FB0D368E1FCAA4BBAAA7D324B. production-SU1700.md18212B/459603525009D9044B3FC454A36C117264C67497D40A9448270C7FA3F2C465C6 sentroot14:19:08Z; awaitdomainplacement/owncmp thenrootinstall/ownfinalcmp. No58recheckclaimed. OneJScompilefailure had noexec; absencecheckedbeforecorrectedsuccess.
+1701 remainsfrozenP awaitingC/A. Currentnewproductionnext1703, noENyet1703–07.

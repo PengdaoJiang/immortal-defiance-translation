@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+# Temporary root-only wrapper around existing pipeline atomic installation.
+# Run from the authorized checkout with one exact frozen-input spec JSON path.
+
+import sys,json,csv,io,hashlib
+from pathlib import Path
+from datetime import datetime,timezone
+root=Path.cwd();sys.path.insert(0,str(root))
+from scripts import novel_pipeline as p
+import jsonschema
+spec=json.loads(Path(sys.argv[1]).read_text())
+_,_,_,_,corpus,_=p._current_corpus_for_assembly()
+units={u.source_unit_id:u for u in corpus.units}
+status=root/'data/alignment/status.tsv'; old=status.read_bytes()
+reader=csv.DictReader(io.StringIO(old.decode()),delimiter='\t');head=reader.fieldnames;rows=list(reader)
+payloads={};added=[]
+for f in spec['files']:
+ b=Path(f['source']).read_bytes()
+ assert hashlib.sha256(b).hexdigest().upper()==f['sha256'].upper()
+ t=root/f['target']
+ if t.exists():
+  before=t.read_bytes()
+  if f['target'] in spec.get('replacements',{}):
+   assert hashlib.sha256(before).hexdigest().upper()==spec['replacements'][f['target']],str(t)
+  else:assert b.startswith(before),str(t)
+ payloads[t]=b
+schema=json.loads((root/'schemas/translation-unit.schema.json').read_text())
+for target in spec.get('replacements',{}):
+ d=json.loads(payloads[root/target]);jsonschema.Draft202012Validator(schema).validate(d);u=units[d['source_unit_id']]
+ assert d['source_critical_sha256']==u.critical_sha256 and d['status']=='draft'
+ expected=[x.paragraph_id for x in corpus.paragraphs if x.source_unit_id==u.source_unit_id]
+ assert expected==[z for seg in d['segments']for z in seg['source_paragraph_ids']]
+ assert all(seg['en'].strip() for seg in d['segments'])
+for rec in spec['units']:
+ sid=rec['id']; t=root/'translation/en/units'/(sid+'.json')
+ assert not t.exists() and not any(r['source_unit_id']==sid for r in rows)
+ d=json.loads(payloads[t]);jsonschema.Draft202012Validator(schema).validate(d)
+ u=units[sid];assert d['source_critical_sha256']==u.critical_sha256 and d['status']=='draft'
+ expected=[x.paragraph_id for x in corpus.paragraphs if x.source_unit_id==sid]
+ actual=[z for seg in d['segments'] for z in seg['source_paragraph_ids']]
+ assert expected==actual and len(d['segments'])==u.paragraph_count
+ assert all(seg['en'].strip() for seg in d['segments'])
+ label=str(u.declared_start) if u.declared_start==u.declared_end else f'{u.declared_start}-{u.declared_end}'
+ if u.declared_occurrence>1:label+='#'+str(u.declared_occurrence)
+ added.append(dict(zip(head,[sid,u.volume_id,label,'draft',u.critical_sha256,datetime.now(timezone.utc).isoformat(),rec['notes']])))
+s=io.StringIO();w=csv.DictWriter(s,fieldnames=head,delimiter='\t',lineterminator='\n');w.writerows(added)
+payloads[status]=old+s.getvalue().encode()
+def verify():
+ for t,b in payloads.items():assert t.read_bytes()==b
+p._atomic_replace_file_set(payloads,verify=verify)
+files=list((root/'translation/en/units').glob('SU-*.json'))
+print('Installed', [r['source_unit_id']for r in added], 'formal',len(files),sum(len(json.loads(f.read_text())['segments'])for f in files))
+

@@ -1,0 +1,59 @@
+--- install_frozen_m5_batch.py (5853 B baseline)
++++ install_frozen_m5_batch.py (candidate)
+@@ -45,6 +45,38 @@
+     f"({', '.join(anchors)}): source contains the confirmed thunder-realm root but English uses {match.group()!r}; "
+     "return to the original producer for Immortal Realm of Thunder / Thunder Realm within the approved scope. No automatic replacement.")
+ 
++def _tianyun_school_regression_preflight(document, source_paragraphs):
++ # Exact accepted school owner + complete rejected English name; body only.
++ source_by_id={para.paragraph_id:para.zh_critical for para in source_paragraphs}
++ for number,seg in enumerate(document['segments'],1):
++  match=re.search(r'\bHeavenly\s+Fortune\s+School\b',seg['en'],re.IGNORECASE)
++  if match is None:continue
++  anchors=[pid for pid in seg['source_paragraph_ids'] if '天运宗' in source_by_id[pid]]
++  if anchors:
++   raise ValueError(
++    f"Tianyun-School regression: {document['source_unit_id']} segment {number} "
++    f"({', '.join(anchors)}): source contains 天运宗 but English uses {match.group()!r}; "
++    "return to the original producer for Tianyun School. No automatic replacement.")
++
++def _tianyunzi_regression_preflight(document, source_paragraphs):
++ # Only source-local personal uses with no other 天运 owner/sense in the segment.
++ # Mixed person/place/school segments deliberately remain outside this guard.
++ source_by_id={para.paragraph_id:para.zh_critical for para in source_paragraphs}
++ for number,seg in enumerate(document['segments'],1):
++  texts=[source_by_id[pid] for pid in seg['source_paragraph_ids']]
++  anchors=[pid for pid in seg['source_paragraph_ids'] if '天运子' in source_by_id[pid]]
++  joined='\n'.join(texts)
++  # Avoid treating school followers / descendants / similar noun extensions as a person.
++  if (not anchors or '天运' in joined.replace('天运子','')
++      or re.search(r'天运子[弟孙女嗣民侄]',joined)):continue
++  match=re.search(r'\bHeavenly\s+Fortune\b(?!\s+(?:Planet|School)\b)',seg['en'],re.IGNORECASE)
++  if match is None:continue
++  raise ValueError(
++   f"Tianyunzi regression: {document['source_unit_id']} segment {number} "
++   f"({', '.join(anchors)}): the segment's 天运 source is personal 天运子 only, "
++   f"but English uses {match.group()!r} without a Planet/School head; "
++   "return to the original producer for Tianyunzi. No automatic replacement.")
++
+ root=Path.cwd();sys.path.insert(0,str(root))
+ from scripts import novel_pipeline as p
+ import jsonschema
+@@ -75,6 +107,8 @@
+  _storage_pouch_regression_preflight(d,source)
+  _thunder_immortal_hall_regression_preflight(d,source)
+  _thunder_immortal_realm_regression_preflight(d,source)
++ _tianyun_school_regression_preflight(d,source)
++ _tianyunzi_regression_preflight(d,source)
+ for rec in spec['units']:
+  sid=rec['id']; t=root/'translation/en/units'/(sid+'.json')
+  assert not t.exists() and not any(r['source_unit_id']==sid for r in rows)
+@@ -88,6 +122,8 @@
+  _storage_pouch_regression_preflight(d,source)
+  _thunder_immortal_hall_regression_preflight(d,source)
+  _thunder_immortal_realm_regression_preflight(d,source)
++ _tianyun_school_regression_preflight(d,source)
++ _tianyunzi_regression_preflight(d,source)
+  label=str(u.declared_start) if u.declared_start==u.declared_end else f'{u.declared_start}-{u.declared_end}'
+  if u.declared_occurrence>1:label+='#'+str(u.declared_occurrence)
+  added.append(dict(zip(head,[sid,u.volume_id,label,'draft',u.critical_sha256,datetime.now(timezone.utc).isoformat(),rec['notes']])))

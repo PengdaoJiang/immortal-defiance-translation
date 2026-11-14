@@ -1,0 +1,26 @@
+# V08 SU907–914 — production notes
+
+作者：`/root/complete_su219_221_drafts`，Astra/xhigh。正式意向：`data/editorial/m5/local-20261029/v08-907-914/production-notes.md`。本版本只冻结实际完成的SU907，不预签后七章。M5 draft，不是整章approved或M6。冻结UTC：2026-10-29T23:43:48Z。
+
+## 输入与范围
+
+本人已完整读907–914共452个生成中文段、8题及906P40–51接缝；已核本批正式缺稿。沿`docs/workflow/translation-production.md`现合同。源为`data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`（SHA BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD）、`source-units-8E0A7047DCB2.jsonl`（8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141）及对应`zh-critical-B180D6461297.txt`。未使用既有英译，未改中文或正式仓。
+
+## SU907 — The Green Jade Slip，59段
+
+本人已逐段完整中文对回并连续英语顺读题名和全59段；既有validator仓外validation-only通过。源SHA 1F3C79F7A16842D62EFEA1FF17AEAD5374F68F3B9068D600EFE8D273826607E9。P59的音面转写为本职普通应用，不冒独立新命名接受。
+
+- 本批实际读当前完整P/A所需item/selection/promotion与原用途：PERSONS33 Lieyunzi／`M3-persons-20261007-complete/current-decisions.md:34`；TITLES310 Ancestor Shengong／AY原producer257及最终item296，保复姓、不并Shengong Hu；ART199 voice-transmitting stone／W三自然包142，P28只有远程所见不认证会面；ART202 Sky-Towering Timber／AY恢复自然包332，短the great timber、非活树断言；SPECIES25 Moongazer／原decisions-inherited36；ORG41 Zhan clan；PLACES70 Luotian Star Domain；0080/201 Xu Ting。当前各自最终A继承全部原条件，本次不声称这些A曾审907完整新句。
+- CULTURE147古神之语已实读当前P/A与原`M3-cultural-20261011-complete/P-BL-producer.md:93`、`P-BL-use-decisions.md:102`的use43/44：先难明，后908P1才给整句意义。P59取“Xun yun gou!”保荀／芸／岣三音节的普通拼音声音，不按汉字义拆译，也不把下一章长句逐词配给三音；这不建立古神语言字母表、语法或说者族籍。根有限技术未取现成完整音串不是全史无证，本职未因此增新称名审批。
+- TITLES54封仙已实读当前P/A与原AH producer218：Immortal Investiture Contest用于封仙之战，非本场星域战争。Zhengpin Thunder Immortal、Xu Mu、Donglin Planet、Qingshui、Xueshenzi、Nirvana Glimpsing/Yang-Substance Stage及元力primal power沿本人已读未变根；元神original spirit与神识spiritual consciousness等不以流畅旧形替换现准。P11/12人数与境阶陈述按源保留，不自行拉平。
+- P14三春／九秋只作春秋花卉美貌比况。实际查教育部《重编国语辞典修订本》[三春](https://dict.revised.moe.edu.tw/dictView.jsp?ID=144757&la=1&powerMode=0)与[九秋](https://dict.revised.moe.edu.tw/dictView.jsp?ID=92090&la=0&powerMode=0)（2026-10-29），分别有春季三月、秋季九十日的季节义；译spring peach blossom / autumn chrysanthemums，不改成三年九年，不认证直接文学出处。P15源锈着据花纹衣摆作embroidered普通语境取读，中文未校；三千青丝按惯用发意不造发丝实数。
+- 保三位未名人物的外貌逐层展示，不提前借908身份；原“此物”仍Moongazer而非新species。P3猜测说者不变已证，P48三人评价未写王林实际晋同阶；P53–59巨兽识人、失控到玉简碎音的时序不提前解释。
+
+## SU908 — Jixiantian，54段
+
+冻结UTC：2026-10-29T23:47:54Z。本人已完成全部54段中文对回、连续英语顺读，validation-only通过。新增此一章完成事实，旧907前缀不动；源SHA D1F188A0934E4359D03766A35D4290EC6D359AE1A7768DDFF2AA06A086E7448A。
+
+- 新实际核当前PERSONS38/39/40/27/28/29完整选择、owner及最终A，沿原inherited-decisions19/20/135/137与current-decisions29–30：Demonic Venerable Heisha、Jixiantian、Yao Venerable Yunlong、Chongxuanzi、the Blood Ancestor和Xueshenzi不并根。Jixiantian整体不造Ji姓；P30/35外观像女子、P36敌方讥语、P50叙述身体判断各保声源和时序，不把敌方侮语当自我身份、不提前填she/he。
+- P42源明血祖，正文原称面译the Blood Ancestor；邻P18/21/26是Xueshenzi。当前两条准根明确不同人物，根有界核未取该锚改字处分。本职忠实保这可译张力，不改为Xueshenzi，不据此宣布两人相同或另证血祖活身到场：**SU908P42 reads 血祖 (the Blood Ancestor), whereas the surrounding account names 血神子 (Xueshenzi) as Heisha's opponent. The draft retains the local wording without resolving the discrepancy, merging the two figures, or certifying the Blood Ancestor's physical presence.**
+- ART71/73当前P/A与AY原artifact-naming277/376已读：Battle-Character Scrolls为战字图，Eighteen Luofu集体/球体分层；毁一球后十七依实数，不另造器名。TITLES233/234及AY原producer111–112/341保Alliance Venerable与Four Venerables的当地职/组关系，不提前引用916解释或固定全联盟只有四人。CULTURE71及BZ原producer83的Dao-intent，不并神识/新魂体。TECH13/dispositions15 teleportation此处仅速度比拟。0079当前33/35/37/38末A为Nirvana Shattering、Nirvana Clarity、Early Nirvana Glimpsing与阶段构式；本章只实际用所需境内early/middle，不借旧净化译名回潮。
+- P1承907原语言声源，给出完整信息而非三音字对字词典。雨之下界是说者世界指向，译Rain's lower realm；未把送肉身／脱困承诺写成已实现。P24新晋不用新增任命者；P38–46肉身/元神分层、伤亡即时性与血球增势均保。P48冰川巨剑是显象比况不添剑器；P51临战誓言与死后血水修辞不当未来客观结果。

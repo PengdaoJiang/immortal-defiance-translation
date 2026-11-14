@@ -1,0 +1,238 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,30 +8,41 @@
+ def safe(s):
+  p=PurePosixPath(s);assert not p.is_absolute() and all(x not in ('','.','..') for x in s.split('/')) and '\\' not in s,s
+  return s
+-parser=argparse.ArgumentParser(description='Sixteenth one-shot WIP consolidation using only the previous verified standalone base plus its four new deltas; never the retired 21 chain.')
+-parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--snapshot-sha256',required=True,help='Exact root-frozen current snapshot tool hash; scope remains entirely its existing selected_files/stable_read');args=parser.parse_args()
+-TARGET=args.target;TREE=args.tree
++parser=argparse.ArgumentParser(description='Seventeenth one-shot WIP consolidation using only the previous verified standalone base plus its four new deltas; never the retired 21 chain.')
++parser.add_argument('--inputs-json',type=Path,required=True);parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True,help='Root-chosen YYYYMMDD-HHMMSS output label, not an inferred formal boundary');parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--snapshot-sha256',required=True,help='Exact root-frozen current snapshot tool hash; scope remains entirely its existing selected_files/stable_read');args=parser.parse_args()
++TARGET=args.target;TREE=args.tree;OUT=args.output_dir
++assert OUT.is_dir() and not OUT.is_symlink() and OUT.resolve().is_relative_to(WORKSPACE) and not OUT.resolve().is_relative_to(REPO),'Output must be an existing explicit workspace backup directory outside canonical repo'
++assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
++source_dir=Path(__file__).resolve().parent
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-SUMMARY=OUT/'WIP-consolidation-sixteenth-summary-20261030.json'
+-assert not SUMMARY.exists(),'Refusing existing sixteenth summary; never overwrite older round or candidate'
++SUMMARY=OUT/f'WIP-consolidation-seventeenth-summary-{args.stamp}.json'
++assert not SUMMARY.exists(),'Refusing existing seventeenth summary; never overwrite older round or candidate'
+ started=now();assert git('rev-parse','HEAD').decode().strip()==TARGET
+ assert git('rev-parse',TARGET+'^{tree}').decode().strip()==TREE
+-input_specs=[('[historical staging path omitted]', '1XQ2C8Wen-zm2i575vqMtZGYGq-5x1eEr', 'aa917a9ec9ce7835d2b328a17424681c802eae908aa38f24cc4910e5d187a0d9'), ('[historical staging path omitted]', 'private-drive-8b8539a5050dc04b4e', 'aca82ecd0ec31d13a6bdd69d8e762a4b97a82644a502d9aee85f1af8edda13de'), ('[historical staging path omitted]', '14yziQizIAoB6kRrEd4RHcy1URHrnQERA', '526399ac082b881955e1095b2bb68ea8c962115c407ce8eae8eaa834d4932c17'), ('[historical staging path omitted]', '1xDuKeDErcv-wLbeBaQlo8HwP78eZZ6Ul', 'dc71243ea9e6d4a49bd7d3a4e10b737fda8623a612621fa20721138769ef497d'), ('[historical staging path omitted]', '16YbQklieCNBz5suw5AUSbuT8QP2r3Cdj', 'eab60b9d3566b79ed59fb501791ae1918df804a278ed0ee7d8710e99e453462a')]
++input_config=json.loads(args.inputs_json.read_bytes());assert input_config['schema']=='immortal-defiance-consolidation-inputs-v1'
++input_rows=input_config['archives'];assert input_rows and len(input_rows)<=9
++assert len({r['path'] for r in input_rows})==len(input_rows) and len({r['drive_id'] for r in input_rows})==len(input_rows)
++for row in input_rows:
++ assert Path(row['path']).is_absolute() and row['drive_id'] and re.fullmatch('[0-9a-f]{64}',row['sha256']) and type(row['bytes']) is int and row['bytes']>0
++input_specs=[(r['path'],r['drive_id'],r['sha256']) for r in input_rows]
+ archives=[Path(path) for path,_,_ in input_specs]
+ 
+-latest={};prior={};history={};inputs=[]
++latest={};prior={};history={};inputs=[];inherited_gitrefs={}
+ for archive in archives:
+- raw=archive.read_bytes();ah=sha(raw);ix=archives.index(archive);assert ah==input_specs[ix][2],archive
++ raw=archive.read_bytes();ah=sha(raw);ix=archives.index(archive);assert ah==input_specs[ix][2] and len(raw)==input_rows[ix]['bytes'],archive
+  with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as t:
+   meta=json.load(t.extractfile('RESTORE-WIP.json'));assert (meta.get('required_wip_base') is None and meta.get('required_wip_deltas')==[]) if ix==0 else (meta.get('required_wip_base')==input_specs[0][1] and meta.get('required_wip_deltas')==[z[1] for z in input_specs[1:ix]]),archive
+-  expected={r['path']:r for r in meta['files']};members={m.name:m for m in t.getmembers()};assert len(members)==len(t.getmembers())
++  for ref in meta.get('necessary_git_inputs',[]):
++   key=(ref['commit_oid'],ref['path']);assert key not in inherited_gitrefs or inherited_gitrefs[key]==ref;inherited_gitrefs[key]=ref
++  expected={r['path']:r for r in meta['files']};assert len(expected)==len(meta['files'])
++  members={m.name:m for m in t.getmembers()};assert len(members)==len(t.getmembers())
+   assert set(members)==set(expected)|{'RESTORE-WIP.json'},(archive,set(members)-set(expected))
+   for name,row in expected.items():
+    safe(name);m=members[name];assert m.isfile();b=t.extractfile(m).read();h=sha(b);assert len(b)==row['bytes'] and h.lower()==row['sha256'].lower(),(archive,name)
+    entry={'bytes':b,'sha256':h,'origin':{'kind':'prior-wip','archive':archive.name,'archive_sha256':ah,'source_path':name,'original_entry':row}}
+    history.setdefault(name,{})[h]=entry;latest[name]=entry
+- inputs.append({'path':str(archive),'name':archive.name,'bytes':len(raw),'sha256':ah,'drive_id':input_specs[ix][1],'files':len(expected),'captured_at_utc':meta.get('created_utc',meta.get('captured_at_utc',''))})
+-print('BASE_PLUS_FOUR_DELTAS_VERIFIED',len(archives),'unique_paths',len(latest),flush=True)
++ inputs.append({'path':str(archive),'name':archive.name,'bytes':len(raw),'sha256':ah,'drive_id':input_specs[ix][1],'drive_locator_kind':input_rows[ix].get('drive_locator_kind','tar-gz'),'files':len(expected),'captured_at_utc':meta.get('created_utc',meta.get('captured_at_utc',''))})
++print('EXPLICIT_STANDALONE_BASE_PLUS_DELTAS_VERIFIED',len(archives),'unique_paths',len(latest),flush=True)
+ # Delegate scope AND secure stable reads to the current repaired existing tool.
+ snapshot_path=Path('[historical staging path omitted]');snapshot_sha=sha(snapshot_path.read_bytes())
+ assert re.fullmatch('[0-9a-f]{64}',args.snapshot_sha256) and snapshot_sha==args.snapshot_sha256,'Current snapshot tool differs from exact root-frozen boundary'
+@@ -39,9 +50,9 @@
+ # Finite one-shot utility-source additions only. Existing scope and stable-read
+ # implementations are unchanged; these exact files are declared to their existing
+ # RECOVERY_FILES allowlist, not scanned through a broader backup/temp directory.
+-BACKUP_SOURCE_NAMES=('consolidate_m5_wip_sixteenth_20261030.py', 'verify_consolidated_wip_sixteenth_20261030.py', 'build_m5_cumulative_sixteenth_20261030.py', 'verify-cumulative-sixteenth-20261030.py')
+-backup_source_files={'tools/backup/'+name:OUT/name for name in BACKUP_SOURCE_NAMES}
+-assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact sixteenth utility sources before capture'
++BACKUP_SOURCE_NAMES=('consolidate_m5_wip_seventeenth_20261030.py', 'verify_consolidated_wip_seventeenth_20261030.py', 'build_m5_cumulative_seventeenth_20261030.py', 'verify-cumulative-seventeenth-20261030.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_seventeenth_candidate.py', 'audit_wip_input_preservation.py')
++backup_source_files={'tools/backup/'+name:source_dir/name for name in BACKUP_SOURCE_NAMES}
++assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact seventeenth utility sources before capture'
+ snapshot.RECOVERY_FILES.update(backup_source_files)
+ scanned_dirs=[];unstable=[];gone=[];captured_stats={};live_paths={};excluded=[]
+ def snapstat(st):return {'device':st.st_dev,'inode':st.st_ino,'mode':st.st_mode,'bytes':st.st_size,'mtime_ns':st.st_mtime_ns,'ctime_ns':st.st_ctime_ns}
+@@ -102,15 +113,21 @@
+ # Only these exact Git inputs are required externally; the target carries their bodies/history.
+ deps=['AGENTS.md','docs/workflow/continuation-20260919.md','data/source/baseline.json','仙逆.txt','data/editorial/patches.json','data/source/history/source-units-8E0A7047DCB2.jsonl','data/source/history/paragraphs-BFB1F7BD9B4C.jsonl','data/source/history/zh-critical-B180D6461297.txt','scripts/novel_pipeline.py','scripts/editorial_delta.py','scripts/project_paths.py','scripts/pipeline_governance.py','data/editorial/pilot-approval.json','data/editorial/style-freeze.json','data/editorial/translation-work-packages.json','data/governance/task-receipts.tsv','data/nomenclature/items.tsv','data/nomenclature/forms.tsv']
+ gitrefs=[]
++# Retain and actually read every prior required historical Git byte reference.
++for ref in inherited_gitrefs.values():
++ commit=ref['commit_oid'];assert re.fullmatch('[0-9a-f]{40}',commit);safe(ref['path']);git('merge-base','--is-ancestor',commit,TARGET)
++ b=git('show',commit+':'+ref['path']);oid=git('rev-parse',commit+':'+ref['path']).decode().strip()
++ assert len(b)==ref['bytes'] and sha(b)==ref['sha256'].lower() and oid==ref['git_blob_oid'];gitrefs.append(ref)
+ for path in deps:
+  b=git('show',TARGET+':'+path);oid=git('rev-parse',TARGET+':'+path).decode().strip();gitrefs.append({'path':path,'commit_oid':TARGET,'git_blob_oid':oid,'bytes':len(b),'sha256':sha(b),'not_duplicated_in_wip':True})
++gitrefs=list({(r['commit_oid'],r['path']):r for r in gitrefs}.values())
+ files=[]
+ for name,e in sorted(latest.items()):files.append({'path':name,'bytes':len(e['bytes']),'sha256':e['sha256'],'provenance':e['origin']})
+ meta={'schema_version':1,'scope_and_stable_read_tool':{'path':str(snapshot_path),'sha256':snapshot_sha,'uses_current_selected_files_and_stable_read':True,'exact_one_shot_backup_source_additions':{k:str(v) for k,v in backup_source_files.items()}},'state':'Self-contained consolidated WIP/candidates, not formal delivery or literary acceptance. Unpack ONLY into a separate scratch directory. Never overlay an active formal repo automatically.','formal_base':TARGET,'formal_tree':TREE,'required_wip_base':None,'required_wip_deltas':[],'created_utc':now(),'collection_started_utc':started,'file_capture_started_utc':enumeration_start,'file_capture_finished_utc':ended,'terminal_inventory_utc':last_inventory_utc,'per_file_capture_not_atomic_global_instant':True,'restoration':'Restore original e237 complete Git baseline (its 17 binary transport parts plus historical LFS archive) and the single new cumulative bundle. Extract this tar into a separate scratch directory; verify every files[] member SHA/bytes. Main candidate paths retain their workspace-relative names; repo-wip/ is later uncommitted material, not part of formal_base; prior-wip/ preserves older different bytes at the same candidate path; tools/ holds only project-specific temporary tools. Read actual role scopes and frozen judgments, do not treat candidates as accepted. No earlier WIP tar is required.','input_archives':inputs,'scanned_project_directories':scanned_dirs,'initial_live_file_count':len(initial),'added_in_terminal_inventory':len(added),'preserved_prior_same_path_versions':len(prior),'files':files,'necessary_git_inputs':gitrefs,'unstable_not_included':unstable,'vanished_or_deleted':gone,'changed_after_capture_newer_bytes_not_included':after,'excluded_unrelated_paths':excluded,'explicit_exclusions':'No home directories, credentials, .aws/.codex/.orbit-os configuration, unrelated downloads, original .git, whole repo clone or build tree. No suffix/source-name/1MB filtering within selected candidate and preparation directories. Selected source excerpts are retained when they are unique input files; full canonical source/norms are exact target Git references, not duplicated as an engineering tree.','legacy_reference_limit':'Frozen literary/provenance bytes are unchanged. This transport does not regenerate retired build paths or recursively re-adjudicate old embedded references; their supplied Git history and existing exact readers remain available.'}
+ assert git('rev-parse','HEAD').decode().strip()==TARGET,'HEAD changed during capture; do not label WIP with old target'
+-raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S');dest=OUT/f'immortal-defiance-wip-consolidated-sixteenth-{TARGET[:8]}-{stamp}.tar.gz'
+-assert not dest.exists(),'Refusing existing sixteenth archive'
+-manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing sixteenth manifest'
++raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-seventeenth-{TARGET[:8]}-{stamp}.tar.gz'
++assert not dest.exists(),'Refusing existing seventeenth archive'
++manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing seventeenth manifest'
+ with tarfile.open(dest,'w:gz',compresslevel=6) as t:
+  for name,e in sorted(latest.items()):
+   ti=tarfile.TarInfo(name);ti.size=len(e['bytes']);ti.mode=0o600;t.addfile(ti,io.BytesIO(e['bytes']))
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,8 +1,13 @@
+ from pathlib import Path,PurePosixPath
+ import tarfile,hashlib,json,os,subprocess,io,datetime,re,argparse
+ B=Path('[historical staging path omitted]')
+-parser=argparse.ArgumentParser(description='Independently expand and verify the sixteenth standalone WIP and every old unique byte version.');parser.add_argument('--summary',type=Path,default=B/'WIP-consolidation-sixteenth-summary-20261030.json');args=parser.parse_args()
+-summary=json.loads(args.summary.read_bytes());archive=Path(summary['path']);TARGET=summary['formal_base'];DEST=Path('[historical staging path omitted]'+TARGET[:8]+'-sixteenth');GIT=Path('[historical staging path omitted]'+TARGET[:8]+'-sixteenth.git');REPORT=B/('VERIFY-wip-consolidated-'+TARGET[:8]+'-sixteenth-20261030.json');assert not REPORT.exists(),'Refusing existing sixteenth verification report';assert not DEST.exists();DEST.mkdir()
++parser=argparse.ArgumentParser(description='Independently expand seventeenth standalone WIP and its exact historical Git references; no retired WIP archive is read.')
++parser.add_argument('--summary',type=Path,required=True);parser.add_argument('--dest',type=Path,required=True);parser.add_argument('--git-dir',type=Path,required=True);parser.add_argument('--report',type=Path,required=True);args=parser.parse_args()
++summary=json.loads(args.summary.read_bytes());archive=Path(summary['path']);TARGET=summary['formal_base'];DEST=args.dest;GIT=args.git_dir;REPORT=args.report
++WORKSPACE=B.parent;CANONICAL=WORKSPACE/'immortal-defiance-translation'
++for p in (DEST,GIT,REPORT):assert p.is_absolute() and p.resolve().is_relative_to(WORKSPACE) and not p.resolve().is_relative_to(CANONICAL)
++assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing seventeenth report';assert not DEST.exists();DEST.mkdir()
++
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ raw=archive.read_bytes();assert sha(raw)==summary['sha256'] and len(raw)==summary['bytes'];data_index={};orig_index={}
+ with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as t:
+@@ -16,17 +21,13 @@
+   row=rows[m.name];assert len(b)==row['bytes'] and sha(b)==row['sha256'];assert sha(p.read_bytes())==row['sha256'];data_index[m.name]=row['sha256']
+   origin=row['provenance']
+   if origin['kind']=='prior-wip':orig_index[(origin['source_path'],row['sha256'])]=m.name
+-old_members=0
+-for ar in meta['input_archives']:
+- old=Path(ar['path']);b=old.read_bytes();assert sha(b)==ar['sha256'] and len(b)==ar['bytes']
+- with tarfile.open(fileobj=io.BytesIO(b),mode='r:gz') as t:
+-  m=json.load(t.extractfile('RESTORE-WIP.json'))
+-  for row in m['files']:
+-   h=row['sha256'].lower();path=row['path'];assert data_index.get(path)==h or (path,h) in orig_index,('OLD_UNIQUE_VERSION_LOST',ar['name'],path,h);old_members+=1
++# Independent restoration uses only this new archive and the new isolated bare.
++# Run audit_wip_input_preservation.py separately against authoritative old inputs.
++
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_OPTIONAL_LOCKS='0')
+ assert subprocess.check_output(['git','-C',str(GIT),'rev-parse','HEAD'],env=ENV).decode().strip()==TARGET
+ for row in meta['necessary_git_inputs']:
+- b=subprocess.check_output(['git','-C',str(GIT),'show',TARGET+':'+row['path']],env=ENV);assert len(b)==row['bytes'] and sha(b)==row['sha256'];oid=subprocess.check_output(['git','-C',str(GIT),'rev-parse',TARGET+':'+row['path']],env=ENV).decode().strip();assert oid==row['git_blob_oid']
++ commit=row['commit_oid'];b=subprocess.check_output(['git','-C',str(GIT),'show',commit+':'+row['path']],env=ENV);assert len(b)==row['bytes'] and sha(b)==row['sha256'];oid=subprocess.check_output(['git','-C',str(GIT),'rev-parse',commit+':'+row['path']],env=ENV).decode().strip();assert oid==row['git_blob_oid']
+ repo_rows=[r for r in meta['files'] if r['path'].startswith('repo-wip/')]
+-report={'archive':str(archive),'archive_sha256':summary['sha256'],'archive_bytes':len(raw),'independent_expand_path':str(DEST),'formal_git_target':TARGET,'all_data_members_read_written_rehashed':len(rows),'total_tar_members_with_manifest':len(ms),'data_member_bytes':sum(r['bytes'] for r in meta['files']),'all_members_regular_files_no_hardlinks_or_symlinks':True,'old_archives_verified':len(meta['input_archives']),'old_member_instances_all_byte_versions_preserved':old_members,'necessary_git_references_read_from_new_independent_bare':len(meta['necessary_git_inputs']),'no_earlier_wip_needed':True,'prior_same_path_versions_retained':meta['preserved_prior_same_path_versions'],'candidate_directories':len(meta['scanned_project_directories']),'repo_wip_members':len(repo_rows),'retained_repo_wip_history_is_not_formal_checkpoint_or_auto_overlay':True,'capture_started_utc':meta['file_capture_started_utc'],'capture_finished_utc':meta['file_capture_finished_utc'],'unstable_not_included':meta['unstable_not_included'],'changed_after_capture_at_end':meta['changed_after_capture_newer_bytes_not_included'],'vanished_or_deleted':meta['vanished_or_deleted'],'excluded_unrelated_paths':meta['excluded_unrelated_paths'],'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'limits':'Transport/content recovery only, not literary approval or restoration of running processes. Exact canonical Git dependencies verified; old signed embedded retired build references are not regenerated or globally re-resolved.'}
++report={'archive':str(archive),'archive_sha256':summary['sha256'],'archive_bytes':len(raw),'independent_expand_path':str(DEST),'formal_git_target':TARGET,'all_data_members_read_written_rehashed':len(rows),'total_tar_members_with_manifest':len(ms),'data_member_bytes':sum(r['bytes'] for r in meta['files']),'all_members_regular_files_no_hardlinks_or_symlinks':True,'old_archives_externally_read':0,'old_input_preservation_audit':'not performed in pure recovery; separate explicit audit script required','necessary_git_references_read_from_new_independent_bare':len(meta['necessary_git_inputs']),'no_earlier_wip_needed':True,'necessary_git_input_commits':sorted({r['commit_oid'] for r in meta['necessary_git_inputs']}),'prior_same_path_versions_retained':meta['preserved_prior_same_path_versions'],'candidate_directories':len(meta['scanned_project_directories']),'repo_wip_members':len(repo_rows),'retained_repo_wip_history_is_not_formal_checkpoint_or_auto_overlay':True,'capture_started_utc':meta['file_capture_started_utc'],'capture_finished_utc':meta['file_capture_finished_utc'],'unstable_not_included':meta['unstable_not_included'],'changed_after_capture_at_end':meta['changed_after_capture_newer_bytes_not_included'],'vanished_or_deleted':meta['vanished_or_deleted'],'excluded_unrelated_paths':meta['excluded_unrelated_paths'],'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'limits':'Transport/content recovery only, not literary approval or restoration of running processes. Exact canonical Git dependencies verified; old signed embedded retired build references are not regenerated or globally re-resolved.'}
+ p=REPORT;p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False,indent=2))
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -3,13 +3,15 @@
+ B=Path('[historical staging path omitted]')
+ R=B.parent/'immortal-defiance-translation'
+ BASE='e237f01bb8ce60911514b29dbae5487f9e495177'
+-parser=argparse.ArgumentParser(description='Build one sixteenth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
+-TARGET=args.target;TREE=args.tree
++parser=argparse.ArgumentParser(description='Build one seventeenth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
++TARGET=args.target;TREE=args.tree;B=args.output_dir
++assert B.is_dir() and not B.is_symlink() and B.resolve().is_relative_to(R.parent) and not B.resolve().is_relative_to(R)
++assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-DEST=B/'immortal-defiance-cumulative-e237f01b-sixteenth-20261030.bundle'
+-REPORT=B/'BUILD-cumulative-sixteenth-20261030.json'
+-LOG=B/'BUILD-cumulative-sixteenth-20261030.log'
+-assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing sixteenth output'
++DEST=B/f'immortal-defiance-cumulative-e237f01b-seventeenth-{args.stamp}.bundle'
++REPORT=B/f'BUILD-cumulative-seventeenth-{args.stamp}.json'
++LOG=B/f'BUILD-cumulative-seventeenth-{args.stamp}.log'
++assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing seventeenth output'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+ ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def git(*args):return subprocess.check_output(['git','-C',str(R),*args],env=ENV,stderr=subprocess.PIPE)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -2,10 +2,13 @@
+ import os,subprocess,hashlib,json,struct,time,csv,io,tarfile,argparse
+ BASE=Path('[historical staging path omitted]');INITIAL='e237f01bb8ce60911514b29dbae5487f9e495177'
+ parser=argparse.ArgumentParser(description='Verify exactly original baseline plus one new cumulative bundle in one empty independent bare.')
+-parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--drafts',type=int,required=True);parser.add_argument('--paragraphs',type=int,required=True);parser.add_argument('--produced',type=int,required=True);parser.add_argument('--increment',type=Path,required=True);args=parser.parse_args()
++parser.add_argument('--dest',type=Path,required=True);parser.add_argument('--report',type=Path,required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--drafts',type=int,required=True);parser.add_argument('--paragraphs',type=int,required=True);parser.add_argument('--produced',type=int,required=True);parser.add_argument('--increment',type=Path,required=True);args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree
+-FULL=BASE/'transfer/immortal-defiance-e237f01b.bundle';INC=args.increment;DEST=Path('[historical staging path omitted]'+TARGET[:8]+'-sixteenth.git')
+-REPORT=Path('[historical staging path omitted]')/('VERIFY-cumulative-'+TARGET[:8]+'-sixteenth-20261030.json');assert not REPORT.exists(),'Refusing existing sixteenth verification report'
++FULL=BASE/'transfer/immortal-defiance-e237f01b.bundle';INC=args.increment;DEST=args.dest
++REPORT=args.report;WORKSPACE=Path('[historical staging path omitted]');CANONICAL=WORKSPACE/'immortal-defiance-translation'
++assert DEST.is_absolute() and DEST.resolve().is_relative_to(WORKSPACE) and not DEST.resolve().is_relative_to(CANONICAL),'Restore destination must be a NEW workspace path outside canonical repo'
++assert REPORT.is_absolute() and REPORT.parent.is_dir() and REPORT.resolve().is_relative_to(WORKSPACE) and not REPORT.resolve().is_relative_to(CANONICAL)
++assert not REPORT.exists(),'Refusing existing seventeenth verification report'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_OPTIONAL_LOCKS='0')
+ def git(*args):return subprocess.check_output(['git',*map(str,args)],env=ENV,stderr=subprocess.PIPE)
+ def g(*args):return git('-C',DEST,*args)
+--- [historical staging path omitted] (v1 observed source SHA256 ef13d6b4f2fbf50aba0043650001d0d7b588f7ff4316a210bb6e241398dcaf64)
++++ [historical staging path omitted]
+@@ -37,6 +37,7 @@
+  'recovery-candidates/workspace/v09-1323-1330-resumed':WORKSPACE/'v09-1323-1330-resumed',
+ }
+ RECOVERY_FILES={
++ 'tools/backup/archive_transport.py':Path(__file__).resolve().with_name('archive_transport.py'),
+  'tools/backup/report_m5_readonly_workspace.py':Path('[historical staging path omitted]'),
+  'recovery-candidates/tmp/1334-mouth-control-C.md':Path('[historical staging path omitted]'),
+  'recovery-candidates/tmp/1326-1329-surfaces-C-confirmation.md':Path('[historical staging path omitted]'),
+@@ -93,22 +94,38 @@
+ 
+ def main():
+  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stamp');parser.add_argument('--formal-base',required=True)
+- parser.add_argument('--base',type=Path,default=NEW_BASE);parser.add_argument('--base-drive-id',default=NEW_BASE_ID);parser.add_argument('--base-sha256',default=NEW_BASE_SHA)
++ parser.add_argument('--base-transport-manifest',nargs=2,metavar=('MANIFEST_PATH','MANIFEST_SHA256'),help='Optional locked logical-archive transport manifest whose Drive ID is --base-drive-id; --base remains whole tar.gz');parser.add_argument('--base',type=Path,default=NEW_BASE);parser.add_argument('--base-drive-id',default=NEW_BASE_ID);parser.add_argument('--base-sha256',default=NEW_BASE_SHA)
+  parser.add_argument('--parent-delta',nargs=2,action='append',default=[],metavar=('PATH','DRIVE_ID'));parser.add_argument('--check-only',action='store_true');args=parser.parse_args()
++ if args.base_transport_manifest and (not args.base_drive_id or args.base_drive_id.strip()!=args.base_drive_id):raise RuntimeError('Logical manifest Drive ID must be nonempty and have no surrounding whitespace')
+  if not args.check_only and not re.fullmatch(r'[0-9]{8}-[0-9]{4,6}',args.stamp):raise RuntimeError('Snapshot stamp must be YYYYMMDD-HHMM[SS]')
+  if len(args.parent_delta)>=8:raise RuntimeError('Eight small deltas reached: consolidate again before adding another; do not extend a retired chain')
+  if git('rev-parse','HEAD').decode().strip()!=args.formal_base:raise RuntimeError('Actual formal HEAD differs from supplied boundary')
+- started=now();old={};parents=[];seen=[]
++ started=now();old={};parents=[];seen=[];base_transport=None
+  for i,(path,drive_id) in enumerate([(args.base,args.base_drive_id),*[(Path(p),d) for p,d in args.parent_delta]]):
+   path=Path(path);raw=path.read_bytes();h=sha(raw)
+   if i==0 and h.lower()!=args.base_sha256.lower():raise RuntimeError('Standalone base hash differs')
++  if i==0 and args.base_transport_manifest:
++   manifest_path,manifest_sha=args.base_transport_manifest;manifest_raw=Path(manifest_path).read_bytes()
++   if not re.fullmatch('[0-9a-f]{64}',manifest_sha) or sha(manifest_raw)!=manifest_sha:raise RuntimeError('Locked base transport manifest hash differs')
++   # Deploy this single locked helper beside the actual script; never depend on
++   # prep paths, cwd, PYTHONPATH or an already-imported same-name module.
++   helper_path=Path(__file__).resolve().with_name('archive_transport.py');helper_raw=helper_path.read_bytes()
++   if sha(helper_raw)!='8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332':raise RuntimeError('Adjacent archive_transport.py differs from the locked reviewed helper')
++   helper_namespace={'__name__':'_m5_archive_transport','__file__':str(helper_path)};exec(compile(helper_raw,str(helper_path),'exec'),helper_namespace)
++   transport=helper_namespace['validate_manifest'](json.loads(manifest_raw));logical=transport['logical_archive']
++   if args.base_drive_id=='private-drive-d04869628d218070c2':raise RuntimeError('Supply the newly uploaded logical manifest Drive ID, not the old sixteenth tar Drive ID')
++   if transport.get('schema')!='immortal-defiance-archive-transport-v1' or logical['name']!=path.name or logical['bytes']!=len(raw) or logical['sha256']!=h:raise RuntimeError('Transport manifest does not describe the complete --base tar.gz')
++   if not all(isinstance(r.get('drive_id'),str) and r['drive_id'] for r in transport['transport_files']):raise RuntimeError('Base transport manifest still has missing remote file IDs')
++   if args.base_drive_id in [r['drive_id'] for r in transport['transport_files']]:raise RuntimeError('Logical base ID must be the manifest Drive ID, not any transport file/part ID')
++   base_transport={'drive_id':args.base_drive_id,'locator_kind':'archive-transport-manifest-v1','manifest_sha256':manifest_sha,'manifest_bytes':len(manifest_raw),'logical_archive':logical,'transport_files':transport['transport_files']}
++
+   with tarfile.open(fileobj=io.BytesIO(raw)) as t:
+    meta=json.load(t.extractfile('RESTORE-WIP.json'))
+    if i==0:
+     if meta.get('required_wip_base') is not None or meta.get('required_wip_deltas')!=[]:raise RuntimeError('Base is not self-contained; refusing retired WIP chain')
+    elif meta.get('required_wip_base')!=args.base_drive_id or meta.get('required_wip_deltas')!=seen:raise RuntimeError('Parent delta belongs to a different or incomplete new-base chain')
+    for row in meta['files']:old[row['path']]={'sha256':row['sha256'].lower(),'archive':path,'bytes':row['bytes']}
+-  parents.append({'path':str(path),'drive_id':drive_id,'bytes':len(raw),'sha256':h})
++  parents.append({'path':str(path),'drive_id':drive_id,'drive_locator_kind':'archive-transport-manifest-v1' if i==0 and base_transport else 'tar-gz','bytes':len(raw),'sha256':h})
+   if i:seen.append(drive_id)
+  payloads={};files=[];capture={};initial=selected_files()
+  for rel,p in sorted(initial.items()):
+@@ -122,7 +139,7 @@
+  ended=now();after=[{'path':p,'newer_state_not_included':True} for p,s in capture.items() if not Path(p).exists() or signature(Path(p))!=tuple(s)]
+  new=[{'path':str(p),'newer_file_not_included':True} for rel,p in selected_files().items() if rel not in initial]
+  if git('rev-parse','HEAD').decode().strip()!=args.formal_base:raise RuntimeError('Formal HEAD changed during capture; choose a fresh exact boundary')
+- meta={'state':'Small WIP delta on verified standalone base, not formal or accepted. Extract base then these explicitly listed NEW deltas into separate scratch; never overwrite an active formal repo.','required_wip_base':args.base_drive_id,'required_wip_deltas':seen,'parent_archives':parents,'formal_base':args.formal_base,'created_utc':now(),'collection_started_utc':started,'file_capture_finished_utc':ended,'per_file_capture_not_atomic_global_instant':True,'files':files,'changed_after_capture_not_included':after,'new_after_inventory_not_included':new,'small_delta_number_after_standalone_base':len(seen)+1,'consolidate_after_this_delta':len(seen)+1>=8,'rolling_policy':'Consolidate at each safe volume delivery or when eight new small increments are reached, whichever comes first; no timer. Never append the old 21 WIP archives.','filters':'No suffix, source-name or 1MB filter within selected project directories. Old shared/repo-wip keys are stable. New recovery directories and files are exact allowlists under recovery-candidates/ or recovery-evidence/; no broad /tmp or workspace scan, hidden home/config directories or unrelated downloads.', 'canonical_repo':str(REPO), 'new_recovery_roots':{k:str(v) for k,v in RECOVERY_DIRS.items()}, 'new_recovery_files':{k:str(v) for k,v in RECOVERY_FILES.items()}}
++ meta={'state':'Small WIP delta on verified standalone base, not formal or accepted. Extract base then these explicitly listed NEW deltas into separate scratch; never overwrite an active formal repo.','required_wip_base':args.base_drive_id,'required_wip_base_locator_kind':'archive-transport-manifest-v1' if base_transport else 'tar-gz','base_transport_manifest':base_transport,'required_wip_deltas':seen,'parent_archives':parents,'formal_base':args.formal_base,'created_utc':now(),'collection_started_utc':started,'file_capture_finished_utc':ended,'per_file_capture_not_atomic_global_instant':True,'files':files,'changed_after_capture_not_included':after,'new_after_inventory_not_included':new,'small_delta_number_after_standalone_base':len(seen)+1,'consolidate_after_this_delta':len(seen)+1>=8,'rolling_policy':'Consolidate at each safe volume delivery or when eight new small increments are reached, whichever comes first; no timer. Never append the old 21 WIP archives.','filters':'No suffix, source-name or 1MB filter within selected project directories. Old shared/repo-wip keys are stable. New recovery directories and files are exact allowlists under recovery-candidates/ or recovery-evidence/; no broad /tmp or workspace scan, hidden home/config directories or unrelated downloads.', 'canonical_repo':str(REPO), 'new_recovery_roots':{k:str(v) for k,v in RECOVERY_DIRS.items()}, 'new_recovery_files':{k:str(v) for k,v in RECOVERY_FILES.items()}}
+  dest=OUT/('immortal-defiance-wip-delta-'+args.stamp+'.tar.gz')
+  if args.check_only:print(json.dumps({'check_only':True,'base':parents[0],'required_wip_deltas':seen,'would_write_members':len(files),'scope_files_examined':len(initial),'after_capture_changes':after,'new_after_inventory':new,'formal_base':args.formal_base}));return
+  if dest.exists():raise RuntimeError('Refusing to overwrite existing backup: '+str(dest))

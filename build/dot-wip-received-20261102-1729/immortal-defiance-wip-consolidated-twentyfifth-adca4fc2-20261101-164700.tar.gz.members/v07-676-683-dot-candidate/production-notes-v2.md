@@ -1,0 +1,42 @@
+# V07 SU676–683 — M5 production notes
+
+Actual producer: `/root/complete_su220_draft`; dispatcher-selected Astra/xhigh. Formal destination: `data/editorial/m5/local-20261029/v07-676-683/production-notes.md`. Root alone installs and registers. Complete drafts are not approved translations.
+
+## SU676 — Departure
+
+I personally read all 472 effective Chinese paragraphs of SU676–683 and the necessary SU675P53–59 transition, checked the current M5 production contract and V07 plan, and verified that these eight formal drafts were absent at entry. This installment delivers only SU676: all 73 paragraphs were compared against the generated Chinese and then read continuously in English. Later chapters are not counted as completed.
+
+The unchanged source originals are `data/source/history/zh-critical-B180D6461297.txt`, `paragraphs-BFB1F7BD9B4C.jsonl`, and `source-units-8E0A7047DCB2.jsonl`. The existing critical-unit reader verified SU676's source hash `F16000C0932A976BD2C2C75099A420DAA68A5A6962321B0EE8ACB3A8CB12336B`, all 73 paragraph hashes and their exact order. Declared chapter 691, title 离去, is retained as Departure; no Chinese, boundary or source metadata was changed.
+
+### Necessary actual consumption
+
+- Current 0080.next-locals P/A3, 62, 159 and 224 were read for Liu Mei, Wang Ping, Sun Tai and Zhou Ruotong. P `D72F27F656EFB435A9371730016CECBD140B9347A391718214B20D3D5803F692` and the effective dot A `90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4` are accessed through their existing domain reader/A. The full Wang Ping original at `data/nomenclature/batches/attempts/M3-N2N4-0080-20261007-bounded/original-evidence/01a11438-38e4-70f3-97a4-b78922e15bee/remaining-originals/item-decisions-53F5ED65DA6B.jsonl` L61 was actually read: P37 self-reference is I; P42/P58 are Ping'er. The same original's L155/L220 preserve Sun Tai and Zhou Ruotong's specific identities and disclosure limits; the second Zhou daughter is not named before P70.
+- I read the full recent `v07-660-667/local-issues-02/adjudication/adjudication.md` under `data/editorial/m5/local-20261029/` (11553 B, SHA `6A5AF931BE525E0F79FA2E012BA45A1878EE3EB223EF95D6FE13303939FB5662`) and its three complete Li'er/Ping'er P carriers. Its local affectionate-name sequence and non-merger limits are inherited; it did not review this chapter's new English. No other character's Li'er is imported.
+- Current PLACES.m5-three-existing P/A81 and 308, plus the full retained W producer L422–423 and use-review L579, were read for Moonset Village and the neighboring Qilian Peak/Mount Qilian. The W originals remain `data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/{producer.md,use-review.md}` (respectively `B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE`, `C4F6AFC44A94F82CDCBAD9AC9F37DE137ABEC9AFE9FC8DB787684464444F8A9B`). This is not Wang Lin's own childhood village; the peaceful name is not an omen of catastrophe. W L321 retains the long Immortal Realm of Rain form.
+- `M3-abilities-20261007-complete/producer-inherited.md` L404, L592, L612 and especially L662 were actually consumed for the death-qi/ordinary death atmosphere boundary and the exact 674–681 uses. Sun Tai's qi dispersing does not mean revival; the child's immortals' spells do not assert a formal immortal-art category. The unchanged supernatural-power root is applied at P26. Other unchanged ordinary components follow this producer's previously consumed valid rules, not a new claim of reading every old use map.
+
+### Literary decisions and retained tensions
+
+Death, the empty grave and the ashes in the storage pouch remain distinct. The sworn-grandson relationship is chosen kinship, not biological descent; no oath ceremony or legal adoption procedure is added. The father's calm, concealed grief and firm prohibition remain distinct from the son's submission. The narration's assertion that he is not dictatorial is not silently rewritten to agree with his subsequent refusal. The source's age/time tension is retained: sixteen, a year after the death, repeated sixteen-year retrospects, then three years since the death and nineteen. I do not normalize that chronology or import the later explanation of Wang Ping's condition. Three or four in every ten neighbors, four years of shortened life and nineteen village years remain explicit.
+
+The carved Sun Tai is a likeness, not the elder revived; the son's partial success in catching his spirit is not a numerical cultivation level. Neighbors' Brother Wang/Brother Zhou are familiar social address, not a new blood relationship. The girl's heartbreak is presented through the source's seeming/hearing image; Wang Ping's probable non-return is not made certain. The title and closing dialogue continue directly into SU677 without predicting the later reunion.
+
+### Freeze and actual checks
+
+Existing validation-only QA: 73/73 nonempty mapped paragraphs, translated title, zero errors and zero warnings. Full source-pair self-check and continuous English reading are complete. No active local literary hold affects SU676. Bounded source questions in later units are being handled separately and are not cleared by this handoff.
+
+Frozen 2026-10-29T14:40:00Z:
+- `translation/en/units/SU-000676.json`: 21043 B, SHA `F018B16A949DADDF79F5ED30C80ADCFDC76F1A1E7C743CE646ECE9AAF8CBF78E`.
+
+## SU679 — Never Again
+
+All 41 source paragraphs were personally compared with the complete English draft, followed by a continuous English reading. The existing critical-unit reader and validation-only QA confirm source hash `48F0C8CA4ADD6235BDBB03892D55AAB45B45F9E26FC2D0B175D048B0AABAF19E`, exact paragraph order, 41/41 nonempty mappings, a translated title, and zero errors/warnings. No local hold affects this unit; the six separately proposed source questions in SU677/678/681/682/683 remain pending.
+
+For this scene I actually consumed current PERSONS P/A26 and `M3-persons-20261007-complete/inherited-decisions.md` L134 for Qingyi: the whole name is not divided into an invented surname and given name, and the developing attraction is not turned into an existing marriage. Current PLACES P/A82/310 and the retained W producer L424/L426 distinguish Qishui City and Quiet Elegance House. Wang Ping/Ping'er and the earlier valid naming limits remain as above. Current 0079 P/A0–4/19 and CULTURE P/A18/47 were read for the necessary realm and qi roots; the already consumed valid Dao-intent and Tripod-Questioning rules are unchanged. The full ABILITIES original L662 explicitly preserves this scene's absence of a Dao art, supernatural power or immortal power, despite the observers' overwhelming impression. Heavenly Dao/Dao of Heaven follow their actual use boundary rather than Heaven's Will.
+
+Grandmaster Sun is a contextual lineage address for 师祖; Uncle carries the clan-generation address 族叔 without inventing a precise paternal-brother pedigree. Master follows the full retained AH producer L272 (`data/nomenclature/batches/attempts/M3-titles-20261007-local-issues/original-evidence/01a1148f-9ada-7e61-858b-cb220212e74a/producer.md`, SHA `4511FF606C1F70447404C362745BE24123BAC49F63520D3991898E769EA39134`). These ordinary grammatical applications are not claims that a new independent terminology item or these complete sentences were previously adjudicated. In particular, the unrelated 始师 entry is not invoked for 师祖.
+
+The young man remains a mortal; the two possible explanations of his standing remain alternatives. The observers' inability to detect Wang Lin's power does not mean he has lost it. The elder's core qi, the medicine slowing its loss, and the temporary seal are distinct. The two middle-stage elders and the leading elder at great perfection of the late Primordial Infant stage are not promoted to Spirit Transformation. The latter's one foot in that stage and his comprehension of the Heavenly Dao remain developmental. Wang Lin's step strikes immediately; his final warning is slow and controlled. His hundred-year protection promise does not turn into unrestricted patronage. Attraction, shyness, the father's teasing and the withheld truth continue into the next chapter without anticipating its disclosure.
+
+Frozen 2026-10-29T15:02:30Z after the completed source-pair and continuous-English self-checks:
+- `translation/en/units/SU-000679.json`: 13171 B, SHA `BD531623BB30571060435112998A2E199371D404B555F664341D3EBAF931F9CF`.

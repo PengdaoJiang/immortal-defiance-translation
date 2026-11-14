@@ -1,0 +1,179 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -3,15 +3,15 @@
+ B=Path('[historical staging path omitted]')
+ R=B.parent/'immortal-defiance-translation'
+ BASE='e237f01bb8ce60911514b29dbae5487f9e495177'
+-parser=argparse.ArgumentParser(description='Build one seventeenth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
++parser=argparse.ArgumentParser(description='Build one eighteenth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;B=args.output_dir
+ assert B.is_dir() and not B.is_symlink() and B.resolve().is_relative_to(R.parent) and not B.resolve().is_relative_to(R)
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-DEST=B/f'immortal-defiance-cumulative-e237f01b-seventeenth-{args.stamp}.bundle'
+-REPORT=B/f'BUILD-cumulative-seventeenth-{args.stamp}.json'
+-LOG=B/f'BUILD-cumulative-seventeenth-{args.stamp}.log'
+-assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing seventeenth output'
++DEST=B/f'immortal-defiance-cumulative-e237f01b-eighteenth-{args.stamp}.bundle'
++REPORT=B/f'BUILD-cumulative-eighteenth-{args.stamp}.json'
++LOG=B/f'BUILD-cumulative-eighteenth-{args.stamp}.log'
++assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing eighteenth output'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+ ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def git(*args):return subprocess.check_output(['git','-C',str(R),*args],env=ENV,stderr=subprocess.PIPE)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,15 +8,15 @@
+ def safe(s):
+  p=PurePosixPath(s);assert not p.is_absolute() and all(x not in ('','.','..') for x in s.split('/')) and '\\' not in s,s
+  return s
+-parser=argparse.ArgumentParser(description='Seventeenth one-shot WIP consolidation using only the previous verified standalone base plus its four new deltas; never the retired 21 chain.')
++parser=argparse.ArgumentParser(description='Eighteenth one-shot WIP consolidation using only the previous verified standalone base plus its three new deltas; never the retired 21 chain.')
+ parser.add_argument('--inputs-json',type=Path,required=True);parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True,help='Root-chosen YYYYMMDD-HHMMSS output label, not an inferred formal boundary');parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--snapshot-sha256',required=True,help='Exact root-frozen current snapshot tool hash; scope remains entirely its existing selected_files/stable_read');args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;OUT=args.output_dir
+ assert OUT.is_dir() and not OUT.is_symlink() and OUT.resolve().is_relative_to(WORKSPACE) and not OUT.resolve().is_relative_to(REPO),'Output must be an existing explicit workspace backup directory outside canonical repo'
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ source_dir=Path(__file__).resolve().parent
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-SUMMARY=OUT/f'WIP-consolidation-seventeenth-summary-{args.stamp}.json'
+-assert not SUMMARY.exists(),'Refusing existing seventeenth summary; never overwrite older round or candidate'
++SUMMARY=OUT/f'WIP-consolidation-eighteenth-summary-{args.stamp}.json'
++assert not SUMMARY.exists(),'Refusing existing eighteenth summary; never overwrite older round or candidate'
+ started=now();assert git('rev-parse','HEAD').decode().strip()==TARGET
+ assert git('rev-parse',TARGET+'^{tree}').decode().strip()==TREE
+ input_config=json.loads(args.inputs_json.read_bytes());assert input_config['schema']=='immortal-defiance-consolidation-inputs-v1'
+@@ -50,9 +50,9 @@
+ # Finite one-shot utility-source additions only. Existing scope and stable-read
+ # implementations are unchanged; these exact files are declared to their existing
+ # RECOVERY_FILES allowlist, not scanned through a broader backup/temp directory.
+-BACKUP_SOURCE_NAMES=('consolidate_m5_wip_seventeenth_20261030.py', 'verify_consolidated_wip_seventeenth_20261030.py', 'build_m5_cumulative_seventeenth_20261030.py', 'verify-cumulative-seventeenth-20261030.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_seventeenth_candidate.py', 'audit_wip_input_preservation.py')
++BACKUP_SOURCE_NAMES=('consolidate_m5_wip_eighteenth_20261031.py', 'verify_consolidated_wip_eighteenth_20261031.py', 'build_m5_cumulative_eighteenth_20261031.py', 'verify-cumulative-eighteenth-20261031.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_eighteenth_candidate.py', 'audit_wip_input_preservation.py')
+ backup_source_files={'tools/backup/'+name:source_dir/name for name in BACKUP_SOURCE_NAMES}
+-assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact seventeenth utility sources before capture'
++assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact eighteenth utility sources before capture'
+ snapshot.RECOVERY_FILES.update(backup_source_files)
+ scanned_dirs=[];unstable=[];gone=[];captured_stats={};live_paths={};excluded=[]
+ def snapstat(st):return {'device':st.st_dev,'inode':st.st_ino,'mode':st.st_mode,'bytes':st.st_size,'mtime_ns':st.st_mtime_ns,'ctime_ns':st.st_ctime_ns}
+@@ -125,9 +125,9 @@
+ for name,e in sorted(latest.items()):files.append({'path':name,'bytes':len(e['bytes']),'sha256':e['sha256'],'provenance':e['origin']})
+ meta={'schema_version':1,'scope_and_stable_read_tool':{'path':str(snapshot_path),'sha256':snapshot_sha,'uses_current_selected_files_and_stable_read':True,'exact_one_shot_backup_source_additions':{k:str(v) for k,v in backup_source_files.items()}},'state':'Self-contained consolidated WIP/candidates, not formal delivery or literary acceptance. Unpack ONLY into a separate scratch directory. Never overlay an active formal repo automatically.','formal_base':TARGET,'formal_tree':TREE,'required_wip_base':None,'required_wip_deltas':[],'created_utc':now(),'collection_started_utc':started,'file_capture_started_utc':enumeration_start,'file_capture_finished_utc':ended,'terminal_inventory_utc':last_inventory_utc,'per_file_capture_not_atomic_global_instant':True,'restoration':'Restore original e237 complete Git baseline (its 17 binary transport parts plus historical LFS archive) and the single new cumulative bundle. Extract this tar into a separate scratch directory; verify every files[] member SHA/bytes. Main candidate paths retain their workspace-relative names; repo-wip/ is later uncommitted material, not part of formal_base; prior-wip/ preserves older different bytes at the same candidate path; tools/ holds only project-specific temporary tools. Read actual role scopes and frozen judgments, do not treat candidates as accepted. No earlier WIP tar is required.','input_archives':inputs,'scanned_project_directories':scanned_dirs,'initial_live_file_count':len(initial),'added_in_terminal_inventory':len(added),'preserved_prior_same_path_versions':len(prior),'files':files,'necessary_git_inputs':gitrefs,'unstable_not_included':unstable,'vanished_or_deleted':gone,'changed_after_capture_newer_bytes_not_included':after,'excluded_unrelated_paths':excluded,'explicit_exclusions':'No home directories, credentials, .aws/.codex/.orbit-os configuration, unrelated downloads, original .git, whole repo clone or build tree. No suffix/source-name/1MB filtering within selected candidate and preparation directories. Selected source excerpts are retained when they are unique input files; full canonical source/norms are exact target Git references, not duplicated as an engineering tree.','legacy_reference_limit':'Frozen literary/provenance bytes are unchanged. This transport does not regenerate retired build paths or recursively re-adjudicate old embedded references; their supplied Git history and existing exact readers remain available.'}
+ assert git('rev-parse','HEAD').decode().strip()==TARGET,'HEAD changed during capture; do not label WIP with old target'
+-raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-seventeenth-{TARGET[:8]}-{stamp}.tar.gz'
+-assert not dest.exists(),'Refusing existing seventeenth archive'
+-manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing seventeenth manifest'
++raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-eighteenth-{TARGET[:8]}-{stamp}.tar.gz'
++assert not dest.exists(),'Refusing existing eighteenth archive'
++manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing eighteenth manifest'
+ with tarfile.open(dest,'w:gz',compresslevel=6) as t:
+  for name,e in sorted(latest.items()):
+   ti=tarfile.TarInfo(name);ti.size=len(e['bytes']);ti.mode=0o600;t.addfile(ti,io.BytesIO(e['bytes']))
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,7 +8,7 @@
+ REPORT=args.report;WORKSPACE=Path('[historical staging path omitted]');CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ assert DEST.is_absolute() and DEST.resolve().is_relative_to(WORKSPACE) and not DEST.resolve().is_relative_to(CANONICAL),'Restore destination must be a NEW workspace path outside canonical repo'
+ assert REPORT.is_absolute() and REPORT.parent.is_dir() and REPORT.resolve().is_relative_to(WORKSPACE) and not REPORT.resolve().is_relative_to(CANONICAL)
+-assert not REPORT.exists(),'Refusing existing seventeenth verification report'
++assert not REPORT.exists(),'Refusing existing eighteenth verification report'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_OPTIONAL_LOCKS='0')
+ def git(*args):return subprocess.check_output(['git',*map(str,args)],env=ENV,stderr=subprocess.PIPE)
+ def g(*args):return git('-C',DEST,*args)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,12 +1,12 @@
+ from pathlib import Path,PurePosixPath
+ import tarfile,hashlib,json,os,subprocess,io,datetime,re,argparse
+ B=Path('[historical staging path omitted]')
+-parser=argparse.ArgumentParser(description='Independently expand seventeenth standalone WIP and its exact historical Git references; no retired WIP archive is read.')
++parser=argparse.ArgumentParser(description='Independently expand eighteenth standalone WIP and its exact historical Git references; no retired WIP archive is read.')
+ parser.add_argument('--summary',type=Path,required=True);parser.add_argument('--dest',type=Path,required=True);parser.add_argument('--git-dir',type=Path,required=True);parser.add_argument('--report',type=Path,required=True);args=parser.parse_args()
+ summary=json.loads(args.summary.read_bytes());archive=Path(summary['path']);TARGET=summary['formal_base'];DEST=args.dest;GIT=args.git_dir;REPORT=args.report
+ WORKSPACE=B.parent;CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ for p in (DEST,GIT,REPORT):assert p.is_absolute() and p.resolve().is_relative_to(WORKSPACE) and not p.resolve().is_relative_to(CANONICAL)
+-assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing seventeenth report';assert not DEST.exists();DEST.mkdir()
++assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing eighteenth report';assert not DEST.exists();DEST.mkdir()
+ 
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ raw=archive.read_bytes();assert sha(raw)==summary['sha256'] and len(raw)==summary['bytes'];data_index={};orig_index={}
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -31,11 +31,11 @@
+ 
+ def static_checks():
+     comparisons = [
+-        (B/'consolidate_m5_wip_sixteenth_20261030.py',HERE/'consolidate_m5_wip_seventeenth_20261030.py',('now','sha','git','safe','snapstat','readstable','capture','selection')),
+-        (B/'build_m5_cumulative_sixteenth_20261030.py',HERE/'build_m5_cumulative_seventeenth_20261030.py',('git','now')),
+-        (B/'verify-cumulative-sixteenth-20261030.py',HERE/'verify-cumulative-seventeenth-20261030.py',('git','g','sha','header','blob')),
+-        (B/'verify_consolidated_wip_sixteenth_20261030.py',HERE/'verify_consolidated_wip_seventeenth_20261030.py',('sha',)),
+-        (Path('[historical staging path omitted]'),HERE/'snapshot_m5_wip_workspace_seventeenth_candidate.py',('allowed_source','sha','now','signature','stable_read','git','selected_files')),
++        (HERE.parent/'seventeenth-backup-prep'/'consolidate_m5_wip_seventeenth_20261030.py',HERE/'consolidate_m5_wip_eighteenth_20261031.py',('now','sha','git','safe','snapstat','readstable','capture','selection')),
++        (HERE.parent/'seventeenth-backup-prep'/'build_m5_cumulative_seventeenth_20261030.py',HERE/'build_m5_cumulative_eighteenth_20261031.py',('git','now')),
++        (HERE.parent/'seventeenth-backup-prep'/'verify-cumulative-seventeenth-20261030.py',HERE/'verify-cumulative-eighteenth-20261031.py',('git','g','sha','header','blob')),
++        (HERE.parent/'seventeenth-backup-prep'/'verify_consolidated_wip_seventeenth_20261030.py',HERE/'verify_consolidated_wip_eighteenth_20261031.py',('sha',)),
++        (Path('[historical staging path omitted]'),HERE/'snapshot_m5_wip_workspace_eighteenth_candidate.py',('allowed_source','sha','now','signature','stable_read','git','selected_files')),
+     ]
+     result=[]
+     for old,new,names in comparisons:
+@@ -137,7 +137,7 @@
+ 
+ def git_and_preservation_tests(dest):
+     results=[];repo,git,env,old,target,tree,refs=synthetic_git(dest)
+-    builder=load_ast(HERE/'consolidate_m5_wip_seventeenth_20261030.py')
++    builder=load_ast(HERE/'consolidate_m5_wip_eighteenth_20261031.py')
+     safe=function_nodes(builder)['safe'];values={'Path':Path,'PurePosixPath':__import__('pathlib').PurePosixPath,'tarfile':tarfile,'json':json,'hashlib':hashlib,'io':io,'re':__import__('re'),'sha':sha,'git':git}
+     exec_node(safe,values)
+     # Authoritative synthetic old inputs have three successive versions at one
+@@ -165,7 +165,7 @@
+     assert git('show',target+':same.txt')!=git('show',old+':same.txt')
+     expect_failure('old-TARGET-only-same-path-different-bytes',lambda:(_ for _ in ()).throw(AssertionError()) if sha(git('show',target+':same.txt'))!=refs[0]['sha256'] else None,results)
+     expect_failure('old-TARGET-only-deleted-at-target',lambda:git('show',target+':deleted.txt'),results)
+-    verifier=load_ast(HERE/'verify_consolidated_wip_seventeenth_20261030.py')
++    verifier=load_ast(HERE/'verify_consolidated_wip_eighteenth_20261031.py')
+     loop=next(n for n in verifier.body if isinstance(n,ast.For) and ast.unparse(n.iter)=="meta['necessary_git_inputs']")
+     exec_node(loop,{'meta':{'necessary_git_inputs':refs},'GIT':repo,'TARGET':target,'subprocess':subprocess,'ENV':env,'sha':sha})
+     results.append({'case':'new-reader-exact-historical-commit','historical_same_path_differs_at_target':True,'historical_path_missing_at_target':True,'inherited_refs':len(values['gitrefs']),'both_refs_passed':True})
+@@ -189,7 +189,7 @@
+     pure_tar=dest/'pure-standalone.tar.gz';add_tar(pure_tar,{name:e['bytes'] for name,e in data.items()},pure_meta)
+     pure_summary=dest/'pure-summary.json';write_json(pure_summary,{**summary,'path':str(pure_tar),'sha256':sha(pure_tar.read_bytes()),'bytes':pure_tar.stat().st_size,'manifest_sha256':sha(json.dumps(pure_meta).encode())})
+     report=dest/'pure-restore-report.json'
+-    subprocess.run([sys.executable,str(HERE/'verify_consolidated_wip_seventeenth_20261030.py'),'--summary',str(pure_summary),'--dest',str(dest/'pure-expanded'),'--git-dir',str(repo),'--report',str(report)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
++    subprocess.run([sys.executable,str(HERE/'verify_consolidated_wip_eighteenth_20261031.py'),'--summary',str(pure_summary),'--dest',str(dest/'pure-expanded'),'--git-dir',str(repo),'--report',str(report)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+     parsed=json.loads(report.read_bytes());assert parsed['old_archives_externally_read']==0 and parsed['necessary_git_references_read_from_new_independent_bare']==2
+     results.append({'case':'full-pure-WIP-verifier-with-old-paths-unavailable','all_members':parsed['all_data_members_read_written_rehashed'],'historical_refs':2,'retired_archives_read':0,'passed':True})
+     # Execute only the candidate snapshot main with synthetic Git and an EMPTY
+@@ -199,7 +199,7 @@
+     for r in completed['transport_files']:r['drive_id']='synthetic-whole-tar-drive-id'
+     completed_path=dest/'base-transport-complete.json';write_json(completed_path,completed)
+     completed_sha=sha(completed_path.read_bytes())
+-    module_spec=importlib.util.spec_from_file_location('synthetic_snapshot_candidate',HERE/'snapshot_m5_wip_workspace_seventeenth_candidate.py')
++    module_spec=importlib.util.spec_from_file_location('synthetic_snapshot_candidate',HERE/'snapshot_m5_wip_workspace_eighteenth_candidate.py')
+     module=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(module)
+     module.OUT=dest/'synthetic-deltas';module.OUT.mkdir()
+     calls={'git':0,'selection':0}
+@@ -224,7 +224,7 @@
+     assert delta_meta['parent_archives'][0]['drive_locator_kind']=='archive-transport-manifest-v1'
+     results.append({'case':'logical-manifest-opaque-base-ID','mocked_synthetic_empty_selection_only':True,'manifest_ID_not_part_ID':True,'whole_tar_sha_retained':True,'passed':True})
+     expect_failure('reject-part-ID-as-logical-base',lambda:invoke_snapshot('synthetic-whole-tar-drive-id',completed_path,completed_sha),results)
+-    expect_failure('reject-unchanged-sixteenth-default-as-new-manifest-ID',lambda:invoke_snapshot(module.NEW_BASE_ID,completed_path,completed_sha),results)
++    expect_failure('reject-old-sixteenth-tar-ID-as-new-manifest-ID',lambda:invoke_snapshot('private-drive-d04869628d218070c2',completed_path,completed_sha),results)
+     expect_failure('reject-incomplete-remote-locator-manifest',lambda:invoke_snapshot('synthetic-logical-manifest-drive-id',logical_manifest,sha(logical_manifest.read_bytes())),results)
+     expect_failure('reject-tampered-logical-manifest-lock',lambda:invoke_snapshot('synthetic-logical-manifest-drive-id',completed_path,'0'*64),results)
+     for label,invalid_id in [('empty',''),('space',' '),('whitespace',' \t\n'),('leading-space',' synthetic-id'),('trailing-space','synthetic-id ')]:
+@@ -292,7 +292,7 @@
+ '''
+     for mode in ('complete','missing-helper','tampered-helper','legacy-default'):
+         d=root/mode;d.mkdir()
+-        shutil.copyfile(HERE/'snapshot_m5_wip_workspace_seventeenth_candidate.py',d/'snapshot_m5_wip_workspace_candidate.py')
++        shutil.copyfile(HERE/'snapshot_m5_wip_workspace_eighteenth_candidate.py',d/'snapshot_m5_wip_workspace_candidate.py')
+         if mode in ('complete','tampered-helper'):
+             helper=(HERE/'archive_transport.py').read_bytes()
+             (d/'archive_transport.py').write_bytes(helper+(b'\n# synthetic tamper\n' if mode=='tampered-helper' else b''))
+@@ -309,7 +309,7 @@
+     dest=args.dest
+     assert dest.is_absolute() and dest.parent==HERE and not dest.exists()
+     dest.mkdir();(dest/'transport').mkdir();(dest/'git-and-wip').mkdir()
+-    report={'synthetic_only':True,'retained_test_directory':str(dest),'static':static_checks(),'transport':transport_tests(dest/'transport'),'git_and_byte_preservation':git_and_preservation_tests(dest/'git-and-wip'),'limits':'No actual seventeenth capture, actual cumulative generation, real baseline/LFS recovery, current formal HEAD capture, upload, remote audit, or default change was performed.'}
++    report={'synthetic_only':True,'retained_test_directory':str(dest),'static':static_checks(),'transport':transport_tests(dest/'transport'),'git_and_byte_preservation':git_and_preservation_tests(dest/'git-and-wip'),'limits':'No actual eighteenth capture, actual cumulative generation, real baseline/LFS recovery, current formal HEAD capture, upload, remote audit, or default change was performed.'}
+     write_json(dest/'REPORT.json',report)
+     print(json.dumps({'report':str(dest/'REPORT.json'),'transport_cases':len(report['transport']),'git_and_preservation_cases':len(report['git_and_byte_preservation']),'passed':True},indent=2))
+ 

@@ -1,0 +1,23 @@
+# Twentysecond independently verified recovery checkpoint
+
+Formal target 9c092b8fd08882443bf3c8d002154580efe1d4b7; tree96a96afc9507f8f5168241297d155b3ba3a42edf. 1616 complete draft units /94559 source paragraphs;11/14 M5 packages produced including TR-V10 RCP-20261101-0001. No accepted translation or M5 completion. Later work is not included in these checkpoint counts.
+
+Private Drive folderprivate-drive-e1183a6a53f816037b; sharing unchanged. Original full Git baselinee237f01bb8ce60911514b29dbae5487f9e495177 and original historical LFS remain required: full SHA25650f060b2e0332cfaec3a6fa23fa301a57db4daa369f8597b982407ff3f5240fe; historical LFS archive SHA25622d127301f236b7a9821170f5ab7c67d182d2bbf1a3a267186d6e2aa3d3d837b. Use original full plus only this new cumulative, not previous cumulatives or small Git increments.
+
+Cumulative immortal-defiance-cumulative-e237f01b-twentysecond-20261101-064600.bundle:29207209 bytes; SHA2561e1138dab238361f5d518681051fe7126f42926dad716c8d4fe663c49cacc53b; Drive1xt4iWGj4FDtX-biHSCw4wZpF3QvHf66x. Actual remote raw downloaded and byte-compared.
+
+Standalone WIP immortal-defiance-wip-consolidated-twentysecond-9c092b8f-20261101-064600.tar.gz:59845713 bytes; SHA25696ced984ada1e8c08ac9ed02cde208ba523e6af408e016f98e60f5b4a331b0c4. Logical completed transport manifest same whole name+.complete.transport.json:2192 bytes; SHA2560e827a114f8f9cbad770bef4bb2c1698cdb264d3febb3565f50532c2fd79e0d4; Driveprivate-drive-7c3557839857a3df28. This logical locator, not part001, is the new required_wip_base. Completed manifest remote raw bytes match.
+
+Ordered binary parts:
+- immortal-defiance-wip-consolidated-twentysecond-9c092b8f-20261101-064600.tar.gz.part001: 16777216 bytes; SHA256afa93f35b05673a5b9b3bd7a2913ebbe9fa3421a4e0d8e759430e53b54f1532a; Drive1lQXNAZ0CcH7adYvJzYnlkNsY36qnttpA.
+- immortal-defiance-wip-consolidated-twentysecond-9c092b8f-20261101-064600.tar.gz.part002: 16777216 bytes; SHA256c0d8be2ff6711f279545e90e302e963a23ce1a1732161edecbc421f06e401d36; Drive12ND-2bBd1gIhkkfpoLN5D5sZxIsVciiC.
+- immortal-defiance-wip-consolidated-twentysecond-9c092b8f-20261101-064600.tar.gz.part003: 16777216 bytes; SHA2564acdd8cad64b788010885d41b0827161b036f0bc6bd742165b1052402496664b; Drive14XmpdMo4OAXFWxYvU4GEWKDIHZU-CCVR.
+- immortal-defiance-wip-consolidated-twentysecond-9c092b8f-20261101-064600.tar.gz.part004: 9514065 bytes; SHA25610630fa3a84a5b9a5b01eecfecb334e608140747f0edf13414dbd957c28a79e2; Drive1qXz47R-PJWbVJRZvzLHPh6_FhpmSTs3P.
+
+All four actual returned remote binaries raw-downloaded and byte-compared; a new download-only directory contained only the downloaded parts, downloaded manifest and downloaded cumulative. Ordered assembly verified whole size/hash; no local original whole or old WIP supplied gaps. Parts are slices, not independent tar files.
+
+Actual new empty bare restored original full plus only the new cumulative; exact target/tree/tag, content/history, three historical LFS objects, fsck, no alternates/hardlinks/active-repo objects all passed. A second new empty bare used only the downloaded cumulative plus original full and passed independently. Pure standalone local and remote-reconstructed WIP restores each verified11326 data members/247259716 bytes,126 exact historical commit:path references and32 retained prior same-path versions, with zero externally read old WIP archives. Separate preservation audit independently read all six twentyfirst+five authoritative archives and proved all11193 old member byte versions retained. Those six archives are no longer restoration dependencies, but remain retained.
+
+Capture collection began2026-11-01T06:46:06.275580Z; files captured06:46:10.561635–06:46:17.972541Z. Unstable/changed-after/vanished lists empty. Per-file capture, not a global atomic instant; subsequent work requires later increments. Process state and literary acceptance are not certified or restored.
+
+Local proof files: WIP-consolidation-twentysecond-summary-20261101-064600.json; WIP-consolidation-twentysecond-remote-summary-20261101-064600.json; VERIFY-cumulative-twentysecond-20261101-064600.json; VERIFY-cumulative-remote-twentysecond-20261101-064600.json; VERIFY-wip-consolidated-twentysecond-20261101-064600.json; VERIFY-wip-remote-twentysecond-20261101-064600.json; AUDIT-wip-old-byte-preservation-twentysecond-20261101-064600.json. Independent candidate audit retained separately; actual execution proofs are not replaced by test results. Keep all old archives. Switch default only after this receipt itself is uploaded and raw-verified. Fixed05:30 report baseline remains1604/93883; no check snapshot replaces it.

@@ -1,0 +1,7 @@
+# SU1254 actual author stop — 2026-10-30 15:56 UTC
+
+Original author dot /root/draft_su270_277_scenes. All 52 generated Chinese paragraphs compared against the full English work text; separate continuous English reading completed. P2/P6 remain subject to the frozen four-source P and independent C/A. No full unit frozen or delivered.
+
+During source comparison retained immediacy of P26 shriek, all centipede counts/results, P24–25 conditional stage effects, P31–34 merging/vanishing versus still-felt presence, P35–38 centuries of external artifact-spirit formation, P42 half-breath, and speaker-limited P47 inside-the-pendant claim. Corrected self-addresses to actual 0080 exact-scope D0429/D0430 (1254P51 I, Little Xu / P52 I, your Grandpa Xu), personally decoded from the final 0080-scope record 11. Current item/A10 personally read. No honorific kinship assertion.
+
+P19 source 那玉佩的刘金彪 kept as broad association “Liu Jinbiao, with the pendant,” not silently asserting a physical location. P26 数百数千万斤 read as an abbreviated shared 万 unit: millions or tens of millions of jin; explicit unquantified superhuman comparison remains hypothetical, not a measured cart weight. P36 把八只 retained all eight without inventing a new actor. P37 outside-source artifact spirits not the pendant’s intrinsic spirit. The exact P2/P6 accepted carrier and original full mandatory notes must physically enter segment.notes after genuine A.

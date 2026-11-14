@@ -1,0 +1,419 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -3,15 +3,15 @@
+ B=Path('[historical staging path omitted]')
+ R=B.parent/'immortal-defiance-translation'
+ BASE='e237f01bb8ce60911514b29dbae5487f9e495177'
+-parser=argparse.ArgumentParser(description='Build one twentyfirst cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
++parser=argparse.ArgumentParser(description='Build one twentysecond cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;B=args.output_dir
+ assert B.is_dir() and not B.is_symlink() and B.resolve().is_relative_to(R.parent) and not B.resolve().is_relative_to(R)
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-DEST=B/f'immortal-defiance-cumulative-e237f01b-twentyfirst-{args.stamp}.bundle'
+-REPORT=B/f'BUILD-cumulative-twentyfirst-{args.stamp}.json'
+-LOG=B/f'BUILD-cumulative-twentyfirst-{args.stamp}.log'
+-assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing twentyfirst output'
++DEST=B/f'immortal-defiance-cumulative-e237f01b-twentysecond-{args.stamp}.bundle'
++REPORT=B/f'BUILD-cumulative-twentysecond-{args.stamp}.json'
++LOG=B/f'BUILD-cumulative-twentysecond-{args.stamp}.log'
++assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing twentysecond output'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+ ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def git(*args):return subprocess.check_output(['git','-C',str(R),*args],env=ENV,stderr=subprocess.PIPE)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,19 +8,19 @@
+ def safe(s):
+  p=PurePosixPath(s);assert not p.is_absolute() and all(x not in ('','.','..') for x in s.split('/')) and '\\' not in s,s
+  return s
+-parser=argparse.ArgumentParser(description='Twentyfirst one-shot WIP consolidation using only the previous verified standalone base plus its eight new deltas; never the retired 21 chain.')
++parser=argparse.ArgumentParser(description='Twentysecond one-shot WIP consolidation using only the previous verified standalone base plus its five actual post21 deltas; never retired chains.')
+ parser.add_argument('--inputs-json',type=Path,required=True);parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True,help='Root-chosen YYYYMMDD-HHMMSS output label, not an inferred formal boundary');parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--snapshot-sha256',required=True,help='Exact root-frozen current snapshot tool hash; scope remains entirely its existing selected_files/stable_read');args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;OUT=args.output_dir
+ assert OUT.is_dir() and not OUT.is_symlink() and OUT.resolve().is_relative_to(WORKSPACE) and not OUT.resolve().is_relative_to(REPO),'Output must be an existing explicit workspace backup directory outside canonical repo'
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ source_dir=Path(__file__).resolve().parent
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-SUMMARY=OUT/f'WIP-consolidation-twentyfirst-summary-{args.stamp}.json'
+-assert not SUMMARY.exists(),'Refusing existing twentyfirst summary; never overwrite older round or candidate'
++SUMMARY=OUT/f'WIP-consolidation-twentysecond-summary-{args.stamp}.json'
++assert not SUMMARY.exists(),'Refusing existing twentysecond summary; never overwrite older round or candidate'
+ started=now();assert git('rev-parse','HEAD').decode().strip()==TARGET
+ assert git('rev-parse',TARGET+'^{tree}').decode().strip()==TREE
+ input_config=json.loads(args.inputs_json.read_bytes());assert input_config['schema']=='immortal-defiance-consolidation-inputs-v1'
+-input_rows=input_config['archives'];assert input_rows and len(input_rows)<=9
++input_rows=input_config['archives'];assert len(input_rows)==6
+ assert len({r['path'] for r in input_rows})==len(input_rows) and len({r['drive_id'] for r in input_rows})==len(input_rows)
+ for row in input_rows:
+  assert Path(row['path']).is_absolute() and row['drive_id'] and re.fullmatch('[0-9a-f]{64}',row['sha256']) and type(row['bytes']) is int and row['bytes']>0
+@@ -50,9 +50,9 @@
+ # Finite one-shot utility-source additions only. Existing scope and stable-read
+ # implementations are unchanged; these exact files are declared to their existing
+ # RECOVERY_FILES allowlist, not scanned through a broader backup/temp directory.
+-BACKUP_SOURCE_NAMES=('consolidate_m5_wip_twentyfirst_20261031.py', 'verify_consolidated_wip_twentyfirst_20261031.py', 'build_m5_cumulative_twentyfirst_20261031.py', 'verify-cumulative-twentyfirst-20261031.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_twentyfirst_candidate.py', 'audit_wip_input_preservation.py')
++BACKUP_SOURCE_NAMES=('consolidate_m5_wip_twentysecond_20261101.py', 'verify_consolidated_wip_twentysecond_20261101.py', 'build_m5_cumulative_twentysecond_20261101.py', 'verify-cumulative-twentysecond-20261101.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_twentysecond_candidate.py', 'audit_wip_input_preservation.py')
+ backup_source_files={'tools/backup/'+name:source_dir/name for name in BACKUP_SOURCE_NAMES}
+-assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact twentyfirst utility sources before capture'
++assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact twentysecond utility sources before capture'
+ snapshot.RECOVERY_FILES.update(backup_source_files)
+ scanned_dirs=[];unstable=[];gone=[];captured_stats={};live_paths={};excluded=[]
+ def snapstat(st):return {'device':st.st_dev,'inode':st.st_ino,'mode':st.st_mode,'bytes':st.st_size,'mtime_ns':st.st_mtime_ns,'ctime_ns':st.st_ctime_ns}
+@@ -125,9 +125,9 @@
+ for name,e in sorted(latest.items()):files.append({'path':name,'bytes':len(e['bytes']),'sha256':e['sha256'],'provenance':e['origin']})
+ meta={'schema_version':1,'scope_and_stable_read_tool':{'path':str(snapshot_path),'sha256':snapshot_sha,'uses_current_selected_files_and_stable_read':True,'exact_one_shot_backup_source_additions':{k:str(v) for k,v in backup_source_files.items()}},'state':'Self-contained consolidated WIP/candidates, not formal delivery or literary acceptance. Unpack ONLY into a separate scratch directory. Never overlay an active formal repo automatically.','formal_base':TARGET,'formal_tree':TREE,'required_wip_base':None,'required_wip_deltas':[],'created_utc':now(),'collection_started_utc':started,'file_capture_started_utc':enumeration_start,'file_capture_finished_utc':ended,'terminal_inventory_utc':last_inventory_utc,'per_file_capture_not_atomic_global_instant':True,'restoration':'Restore original e237 complete Git baseline (its 17 binary transport parts plus historical LFS archive) and the single new cumulative bundle. Extract this tar into a separate scratch directory; verify every files[] member SHA/bytes. Main candidate paths retain their workspace-relative names; repo-wip/ is later uncommitted material, not part of formal_base; prior-wip/ preserves older different bytes at the same candidate path; tools/ holds only project-specific temporary tools. Read actual role scopes and frozen judgments, do not treat candidates as accepted. No earlier WIP tar is required.','input_archives':inputs,'scanned_project_directories':scanned_dirs,'initial_live_file_count':len(initial),'added_in_terminal_inventory':len(added),'preserved_prior_same_path_versions':len(prior),'files':files,'necessary_git_inputs':gitrefs,'unstable_not_included':unstable,'vanished_or_deleted':gone,'changed_after_capture_newer_bytes_not_included':after,'excluded_unrelated_paths':excluded,'explicit_exclusions':'No home directories, credentials, .aws/.codex/.orbit-os configuration, unrelated downloads, original .git, whole repo clone or build tree. No suffix/source-name/1MB filtering within selected candidate and preparation directories. Selected source excerpts are retained when they are unique input files; full canonical source/norms are exact target Git references, not duplicated as an engineering tree.','legacy_reference_limit':'Frozen literary/provenance bytes are unchanged. This transport does not regenerate retired build paths or recursively re-adjudicate old embedded references; their supplied Git history and existing exact readers remain available.'}
+ assert git('rev-parse','HEAD').decode().strip()==TARGET,'HEAD changed during capture; do not label WIP with old target'
+-raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-twentyfirst-{TARGET[:8]}-{stamp}.tar.gz'
+-assert not dest.exists(),'Refusing existing twentyfirst archive'
+-manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing twentyfirst manifest'
++raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-twentysecond-{TARGET[:8]}-{stamp}.tar.gz'
++assert not dest.exists(),'Refusing existing twentysecond archive'
++manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing twentysecond manifest'
+ with tarfile.open(dest,'w:gz',compresslevel=6) as t:
+  for name,e in sorted(latest.items()):
+   ti=tarfile.TarInfo(name);ti.size=len(e['bytes']);ti.mode=0o600;t.addfile(ti,io.BytesIO(e['bytes']))
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -8,7 +8,7 @@
+ REPORT=args.report;WORKSPACE=Path('[historical staging path omitted]');CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ assert DEST.is_absolute() and DEST.resolve().is_relative_to(WORKSPACE) and not DEST.resolve().is_relative_to(CANONICAL),'Restore destination must be a NEW workspace path outside canonical repo'
+ assert REPORT.is_absolute() and REPORT.parent.is_dir() and REPORT.resolve().is_relative_to(WORKSPACE) and not REPORT.resolve().is_relative_to(CANONICAL)
+-assert not REPORT.exists(),'Refusing existing twentyfirst verification report'
++assert not REPORT.exists(),'Refusing existing twentysecond verification report'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_OPTIONAL_LOCKS='0')
+ def git(*args):return subprocess.check_output(['git',*map(str,args)],env=ENV,stderr=subprocess.PIPE)
+ def g(*args):return git('-C',DEST,*args)
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,12 +1,12 @@
+ from pathlib import Path,PurePosixPath
+ import tarfile,hashlib,json,os,subprocess,io,datetime,re,argparse
+ B=Path('[historical staging path omitted]')
+-parser=argparse.ArgumentParser(description='Independently expand twentyfirst standalone WIP and its exact historical Git references; no retired WIP archive is read.')
++parser=argparse.ArgumentParser(description='Independently expand twentysecond standalone WIP and its exact historical Git references; no retired WIP archive is read.')
+ parser.add_argument('--summary',type=Path,required=True);parser.add_argument('--dest',type=Path,required=True);parser.add_argument('--git-dir',type=Path,required=True);parser.add_argument('--report',type=Path,required=True);args=parser.parse_args()
+ summary=json.loads(args.summary.read_bytes());archive=Path(summary['path']);TARGET=summary['formal_base'];DEST=args.dest;GIT=args.git_dir;REPORT=args.report
+ WORKSPACE=B.parent;CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ for p in (DEST,GIT,REPORT):assert p.is_absolute() and p.resolve().is_relative_to(WORKSPACE) and not p.resolve().is_relative_to(CANONICAL)
+-assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing twentyfirst report';assert not DEST.exists();DEST.mkdir()
++assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing twentysecond report';assert not DEST.exists();DEST.mkdir()
+ 
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ raw=archive.read_bytes();assert sha(raw)==summary['sha256'] and len(raw)==summary['bytes'];data_index={};orig_index={}
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -31,11 +31,11 @@
+ 
+ def static_checks():
+     comparisons = [
+-        (HERE.parent/'twentieth-backup-prep'/'consolidate_m5_wip_twentieth_20261031.py',HERE/'consolidate_m5_wip_twentyfirst_20261031.py',('now','sha','git','safe','snapstat','readstable','capture','selection')),
+-        (HERE.parent/'twentieth-backup-prep'/'build_m5_cumulative_twentieth_20261031.py',HERE/'build_m5_cumulative_twentyfirst_20261031.py',('git','now')),
+-        (HERE.parent/'twentieth-backup-prep'/'verify-cumulative-twentieth-20261031.py',HERE/'verify-cumulative-twentyfirst-20261031.py',('git','g','sha','header','blob')),
+-        (HERE.parent/'twentieth-backup-prep'/'verify_consolidated_wip_twentieth_20261031.py',HERE/'verify_consolidated_wip_twentyfirst_20261031.py',('sha',)),
+-        (Path('[historical staging path omitted]'),HERE/'snapshot_m5_wip_workspace_twentyfirst_candidate.py',('allowed_source','sha','now','signature','stable_read','git','selected_files')),
++        (HERE.parent/'twentyfirst-backup-prep'/'consolidate_m5_wip_twentyfirst_20261031.py',HERE/'consolidate_m5_wip_twentysecond_20261101.py',('now','sha','git','safe','snapstat','readstable','capture','selection')),
++        (HERE.parent/'twentyfirst-backup-prep'/'build_m5_cumulative_twentyfirst_20261031.py',HERE/'build_m5_cumulative_twentysecond_20261101.py',('git','now')),
++        (HERE.parent/'twentyfirst-backup-prep'/'verify-cumulative-twentyfirst-20261031.py',HERE/'verify-cumulative-twentysecond-20261101.py',('git','g','sha','header','blob')),
++        (HERE.parent/'twentyfirst-backup-prep'/'verify_consolidated_wip_twentyfirst_20261031.py',HERE/'verify_consolidated_wip_twentysecond_20261101.py',('sha',)),
++        (Path('[historical staging path omitted]'),HERE/'snapshot_m5_wip_workspace_twentysecond_candidate.py',('allowed_source','sha','now','signature','stable_read','git','selected_files')),
+     ]
+     result=[]
+     for old,new,names in comparisons:
+@@ -57,6 +57,22 @@
+     return {'comparisons':result,'history_preservation_loop_AST_unchanged':True,'thin_pack_construction_AST_unchanged':True,'current_capture_three_base_defaults_not_changed':True,'no_builder_executed_against_formal_repo':True}
+ 
+ 
++def production_policy_metadata_tests():
++    """No large payloads: production constants and threshold manifests only."""
++    assert (transport.LIMIT,transport.PART_BYTES)==(33554432,16777216)
++    results=[]
++    for size in (33554431,33554432,33554433):
++        split=size>=transport.LIMIT
++        lengths=[min(transport.PART_BYTES,size-i*transport.PART_BYTES) for i in range((size+transport.PART_BYTES-1)//transport.PART_BYTES)] if split else [size]
++        meta={'schema':transport.SCHEMA,'mode':'binary-parts' if split else 'single-file','logical_archive':{'name':'metadata-only.bin','bytes':size,'sha256':'0'*64},'materialization_limit_bytes':transport.LIMIT,'part_bytes':transport.PART_BYTES,'transport_files':[{'index':i,'name':'metadata-only.bin'+(f'.part{i:03d}' if split else ''),'bytes':length,'sha256':'0'*64} for i,length in enumerate(lengths,1)]}
++        transport.validate_manifest(meta)
++        results.append({'case':'production-policy-metadata-'+str(size),'parts':len(lengths),'metadata_only_no_large_payload':True})
++        if size==33554432:
++            bad=copy.deepcopy(meta);bad['mode']='single-file'
++            expect_failure('production-exact32-unsplit-metadata-rejected',lambda:transport.validate_manifest(bad),results)
++    return results
++
++
+ def generate_binary(path,size):
+     with path.open('xb') as out:
+         i=0
+@@ -67,7 +83,7 @@
+ 
+ def transport_tests(dest):
+     results=[]
+-    for label,size,expected_mode,count in [('small',8193,'single-file',1),('exact32',32*1024*1024,'binary-parts',2),('large33',33*1024*1024+17,'binary-parts',3)]:
++    for label,size,expected_mode,count in [('small',8193,'single-file',1),('exact32',transport.LIMIT,'binary-parts',2),('large33',transport.LIMIT+transport.PART_BYTES//16+17,'binary-parts',3)]:
+         d=dest/label;d.mkdir();archive=d/'synthetic.bin';manifest=d/'transport.json'
+         generate_binary(archive,size)
+         info=transport.prepare(archive,manifest)
+@@ -137,27 +153,32 @@
+ 
+ def git_and_preservation_tests(dest):
+     results=[];repo,git,env,old,target,tree,refs=synthetic_git(dest)
+-    builder=load_ast(HERE/'consolidate_m5_wip_twentyfirst_20261031.py')
++    builder=load_ast(HERE/'consolidate_m5_wip_twentysecond_20261101.py')
+     safe=function_nodes(builder)['safe'];values={'Path':Path,'PurePosixPath':__import__('pathlib').PurePosixPath,'tarfile':tarfile,'json':json,'hashlib':hashlib,'io':io,'re':__import__('re'),'sha':sha,'git':git}
+     exec_node(safe,values)
+     # Authoritative synthetic old inputs have three successive versions at one
+     # path and two other unique paths. Each exact old member must survive.
+     inputs=[];base_id='synthetic-base-id'
+-    for index,body in enumerate((b'version-ONE',b'version-TWO',b'version-THREE')):
++    for index,body in enumerate((b'version-ONE',b'version-TWO',b'version-THREE',b'version-FOUR',b'version-FIVE',b'version-SIX')):
+         payloads={'candidate/frozen.txt':body}
+         if index==0:payloads['candidate/base-only.txt']=b'unique base member'
+         if index==1:payloads['candidate/delta-only.txt']=b'unique delta member'
+         rows=[{'path':name,'bytes':len(data),'sha256':sha(data)} for name,data in payloads.items()]
+-        meta={'formal_base':old,'required_wip_base':None if index==0 else base_id,'required_wip_deltas':[] if index<2 else ['synthetic-delta-1'],'files':rows,'necessary_git_inputs':refs if index==0 else []}
++        meta={'formal_base':old,'required_wip_base':None if index==0 else base_id,'required_wip_deltas':['synthetic-delta-'+str(j) for j in range(1,index)],'files':rows,'necessary_git_inputs':refs if index==0 else []}
+         archive=dest/f'fixture-{index}-20261030-{index:04d}.tar.gz';add_tar(archive,payloads,meta)
+         inputs.append({'path':str(archive),'drive_id':base_id if index==0 else 'synthetic-delta-'+str(index),'sha256':sha(archive.read_bytes()),'bytes':archive.stat().st_size})
+     config=dest/'authoritative-inputs.json';write_json(config,{'schema':'immortal-defiance-consolidation-inputs-v1','archives':inputs})
++    count_gate=next(n for n in builder.body if isinstance(n,ast.Assert) and ast.unparse(n.test)=='len(input_rows) == 6')
++    exec_node(count_gate,{'input_rows':inputs})
++    results.append({'case':'exact-six-input-count-gate','base_plus_five_accepted':True})
++    for count in (5,7):
++        expect_failure('reject-input-count-'+str(count),lambda count=count:exec_node(count_gate,{'input_rows':[None]*count}),results)
+     values.update(archives=[Path(r['path']) for r in inputs],input_specs=[(r['path'],r['drive_id'],r['sha256']) for r in inputs],input_rows=inputs,latest={},prior={},history={},inputs=[],inherited_gitrefs={})
+     input_loop=next(n for n in builder.body if isinstance(n,ast.For) and isinstance(n.target,ast.Name) and n.target.id=='archive')
+     exec_node(input_loop,values)
+     assert len(values['inherited_gitrefs'])==2 and {r['commit_oid'] for r in values['inherited_gitrefs'].values()}=={old}
+     history_loop=next(n for n in builder.body if isinstance(n,ast.For) and ast.unparse(n.iter)=='history.items()');exec_node(history_loop,values);values['latest'].update(values['prior'])
+-    assert len(values['prior'])==2
++    assert len(values['prior'])==5
+     values.update(TARGET=target,gitrefs=[])
+     refs_loop=next(n for n in builder.body if isinstance(n,ast.For) and ast.unparse(n.iter)=='inherited_gitrefs.values()');exec_node(refs_loop,values)
+     assert values['gitrefs']==refs
+@@ -165,7 +186,7 @@
+     assert git('show',target+':same.txt')!=git('show',old+':same.txt')
+     expect_failure('old-TARGET-only-same-path-different-bytes',lambda:(_ for _ in ()).throw(AssertionError()) if sha(git('show',target+':same.txt'))!=refs[0]['sha256'] else None,results)
+     expect_failure('old-TARGET-only-deleted-at-target',lambda:git('show',target+':deleted.txt'),results)
+-    verifier=load_ast(HERE/'verify_consolidated_wip_twentyfirst_20261031.py')
++    verifier=load_ast(HERE/'verify_consolidated_wip_twentysecond_20261101.py')
+     loop=next(n for n in verifier.body if isinstance(n,ast.For) and ast.unparse(n.iter)=="meta['necessary_git_inputs']")
+     exec_node(loop,{'meta':{'necessary_git_inputs':refs},'GIT':repo,'TARGET':target,'subprocess':subprocess,'ENV':env,'sha':sha})
+     results.append({'case':'new-reader-exact-historical-commit','historical_same_path_differs_at_target':True,'historical_path_missing_at_target':True,'inherited_refs':len(values['gitrefs']),'both_refs_passed':True})
+@@ -174,8 +195,8 @@
+     new_tar=dest/'new-synthetic.tar.gz';add_tar(new_tar,{name:e['bytes'] for name,e in data.items()},meta)
+     summary={'path':str(new_tar),'sha256':sha(new_tar.read_bytes()),'bytes':new_tar.stat().st_size,'formal_base':target,'manifest_sha256':sha(json.dumps(meta).encode())}
+     summary_path=dest/'summary.json';write_json(summary_path,summary)
+-    audit=preservation.audit(summary_path,config);assert audit['old_member_instances_all_byte_versions_preserved']==5
+-    results.append({'case':'exact-input-loop-and-history-loop','old_member_instances':5,'prior_versions':2,'independent_old-authority-audit_passed':True})
++    audit=preservation.audit(summary_path,config);assert audit['old_member_instances_all_byte_versions_preserved']==8
++    results.append({'case':'exact-input-loop-and-history-loop','old_member_instances':8,'prior_versions':5,'independent_old-authority-audit_passed':True})
+     # Deliberately omit one old byte version; independent old authority must catch
+     # this even if the new tar and all its own rows/hashes are self-consistent.
+     lost=next(iter(values['prior']));bad_meta=copy.deepcopy(meta);bad_meta['files']=[r for r in files if r['path']!=lost]
+@@ -189,7 +210,7 @@
+     pure_tar=dest/'pure-standalone.tar.gz';add_tar(pure_tar,{name:e['bytes'] for name,e in data.items()},pure_meta)
+     pure_summary=dest/'pure-summary.json';write_json(pure_summary,{**summary,'path':str(pure_tar),'sha256':sha(pure_tar.read_bytes()),'bytes':pure_tar.stat().st_size,'manifest_sha256':sha(json.dumps(pure_meta).encode())})
+     report=dest/'pure-restore-report.json'
+-    subprocess.run([sys.executable,str(HERE/'verify_consolidated_wip_twentyfirst_20261031.py'),'--summary',str(pure_summary),'--dest',str(dest/'pure-expanded'),'--git-dir',str(repo),'--report',str(report)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
++    subprocess.run([sys.executable,str(HERE/'verify_consolidated_wip_twentysecond_20261101.py'),'--summary',str(pure_summary),'--dest',str(dest/'pure-expanded'),'--git-dir',str(repo),'--report',str(report)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+     parsed=json.loads(report.read_bytes());assert parsed['old_archives_externally_read']==0 and parsed['necessary_git_references_read_from_new_independent_bare']==2
+     results.append({'case':'full-pure-WIP-verifier-with-old-paths-unavailable','all_members':parsed['all_data_members_read_written_rehashed'],'historical_refs':2,'retired_archives_read':0,'passed':True})
+     # Execute only the candidate snapshot main with synthetic Git and an EMPTY
+@@ -199,7 +220,7 @@
+     for r in completed['transport_files']:r['drive_id']='synthetic-whole-tar-drive-id'
+     completed_path=dest/'base-transport-complete.json';write_json(completed_path,completed)
+     completed_sha=sha(completed_path.read_bytes())
+-    module_spec=importlib.util.spec_from_file_location('synthetic_snapshot_candidate',HERE/'snapshot_m5_wip_workspace_twentyfirst_candidate.py')
++    module_spec=importlib.util.spec_from_file_location('synthetic_snapshot_candidate',HERE/'snapshot_m5_wip_workspace_twentysecond_candidate.py')
+     module=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(module)
+     module.OUT=dest/'synthetic-deltas';module.OUT.mkdir()
+     calls={'git':0,'selection':0}
+@@ -292,7 +313,7 @@
+ '''
+     for mode in ('complete','missing-helper','tampered-helper','legacy-default'):
+         d=root/mode;d.mkdir()
+-        shutil.copyfile(HERE/'snapshot_m5_wip_workspace_twentyfirst_candidate.py',d/'snapshot_m5_wip_workspace_candidate.py')
++        shutil.copyfile(HERE/'snapshot_m5_wip_workspace_twentysecond_candidate.py',d/'snapshot_m5_wip_workspace_candidate.py')
+         if mode in ('complete','tampered-helper'):
+             helper=(HERE/'archive_transport.py').read_bytes()
+             (d/'archive_transport.py').write_bytes(helper+(b'\n# synthetic tamper\n' if mode=='tampered-helper' else b''))
+@@ -305,11 +326,18 @@
+ 
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dest',type=Path,required=True);args=p.parse_args()
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dest',type=Path,required=True);p.add_argument('--small-fixtures',action='store_true',help='Use 32KiB/16KiB test-only transport limits; production limits stay unchanged; avoid large actual fixtures');args=p.parse_args()
+     dest=args.dest
+     assert dest.is_absolute() and dest.parent==HERE and not dest.exists()
+     dest.mkdir();(dest/'transport').mkdir();(dest/'git-and-wip').mkdir()
+-    report={'synthetic_only':True,'retained_test_directory':str(dest),'static':static_checks(),'transport':transport_tests(dest/'transport'),'git_and_byte_preservation':git_and_preservation_tests(dest/'git-and-wip'),'limits':'No actual twentyfirst capture, actual cumulative generation, real baseline/LFS recovery, current formal HEAD capture, upload, remote audit, or default change was performed.'}
++    static=static_checks()
++    policy_metadata=production_policy_metadata_tests()
++    original_policy=(transport.LIMIT,transport.PART_BYTES,transport.BLOCK)
++    assert original_policy[:2]==(33554432,16777216)
++    if args.small_fixtures:transport.LIMIT,transport.PART_BYTES,transport.BLOCK=32768,16384,1024
++    try:transport_results=transport_tests(dest/'transport')
++    finally:transport.LIMIT,transport.PART_BYTES,transport.BLOCK=original_policy
++    report={'synthetic_only':True,'retained_test_directory':str(dest),'small_fixture_policy_only':args.small_fixtures,'production_transport_policy':{'limit':33554432,'part_bytes':16777216,'unchanged':True,'actual_32MiB_payloads_exercised_in_this_run':not args.small_fixtures},'static':static,'production_policy_metadata_cases':policy_metadata,'transport':transport_results,'git_and_byte_preservation':git_and_preservation_tests(dest/'git-and-wip'),'limits':'No actual twentysecond capture, actual cumulative generation, real baseline/LFS recovery, current formal HEAD capture, upload, remote audit, or default change was performed.'}
+     write_json(dest/'REPORT.json',report)
+     print(json.dumps({'report':str(dest/'REPORT.json'),'transport_cases':len(report['transport']),'git_and_preservation_cases':len(report['git_and_byte_preservation']),'passed':True},indent=2))
+ 
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,31 +1,64 @@
+-"""Read-only bounded metadata check; writes only one new report in this prep directory."""
++"""Read-only input/scope preflight. No actual consolidation or restoration.
++
++Default is metadata/whole-input byte locks and current scope only. --target,
++--tree, --drafts, --paragraphs and --produced together also verify a root-chosen
++fixed formal boundary. Canonical source bodies are not read by this preflight.
++"""
+ from pathlib import Path
+-import argparse,hashlib,json,tarfile,re,subprocess,os,importlib.util,datetime,sys,ast
++import argparse, ast, datetime, hashlib, importlib.util, json, os, re, subprocess, sys, tarfile
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent;WORKSPACE=HERE.parent;REPO=WORKSPACE/'immortal-defiance-translation';B=WORKSPACE/'backups'
+-ROOT_RECEIPT_DRIVE_ID='private-drive-c78a9aa2ff53011b87'
+-TARGET='9535519f4662a8b0ed9fc13d52676fdba4ee27c0';TREE='c07c9db12976d9fb1e5527257589effef9e70cff'
+-EXPECTED_DRAFTS=1587;EXPECTED_PARAGRAPHS=92846;EXPECTED_PRODUCED=10
+-EIGHTH_RECEIPT_NAME='RESTORE-increment-9535519f-20261031-1937.md';EIGHTH_RECEIPT_BYTES=1802;EIGHTH_RECEIPT_SHA256='b8b160f2038d2e52831992ed7ae728830e4caa63bd911f678dcce5b6d758ae2a'
++CONFIG_SHA256='365bde1547b87babda34b8c5b0eee2d61408221d7d761ff888b543ed27816b51'
++COMPLETED_SHA256='0ca5ca20d788bb2685a41dd9f60b55216c18b38fd8f781b2ae21cb1d8ffff502';COMPLETED_BYTES=2170
++REFERENCE_SHA256='ce50d1803f269d61f33d289738410bcd23e3272472c8dc761a39aa5d8cbbf1f9';REFERENCE_BYTES=55664
++SCOPE_CORRECTIONS=[]
++ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def sha(b):return hashlib.sha256(b).hexdigest()
+-ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+-def git(*args):return subprocess.check_output(['git','-C',str(REPO),*args],env=ENV)
++def file_sha(p):
++ h=hashlib.sha256()
++ with p.open('rb') as f:
++  while b:=f.read(1024*1024):h.update(b)
++ return h.hexdigest()
++def git(*a):return subprocess.check_output(['git','-C',str(REPO),*a],env=ENV)
++def load_module(path,label):
++ spec=importlib.util.spec_from_file_location(label,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
++def functions(raw):return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)}
++def verify_scope_subset(actual,reference):
++ assert functions(actual.read_bytes())==functions(reference.read_bytes()),'Snapshot runtime function change needs separate review; never overwrite actual with reference'
++ m=load_module(actual,'actual_snapshot_metadata');r=load_module(reference,'reference_snapshot_metadata')
++ for k,v in r.RECOVERY_DIRS.items():
++  actual_path=m.RECOVERY_DIRS.get(k)
++  if actual_path==v:continue
++  assert k=='recovery-candidates/workspace/review-1619-artifacts' and v==WORKSPACE/'review-1619-artifacts' and actual_path==REPO/'review-1619-artifacts',('Inherited recovery directory lost',k)
++  assert not v.exists() and not v.is_symlink() and actual_path.is_dir() and not actual_path.is_symlink() and (actual_path/'C.md').is_file() and not (actual_path/'C.md').is_symlink(),('Exact root-authorized nonexistent-to-real 1619 correction not valid',k)
++  record={'key':k,'old_nonexistent_path':str(v),'corrected_existing_path':str(actual_path),'required_actual_file':'C.md','root_authorized_exact_address_correction_not_scope_drop':True}
++  if record not in SCOPE_CORRECTIONS:SCOPE_CORRECTIONS.append(record)
++ for k,v in r.RECOVERY_FILES.items():
++  wanted=actual.resolve().with_name('archive_transport.py') if k=='tools/backup/archive_transport.py' else v
++  assert m.RECOVERY_FILES.get(k)==wanted,('Inherited exact recovery file lost',k)
++ return m,r
++
+ def main():
+- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path,required=True);args=p.parse_args();assert args.report.parent==HERE and not args.report.exists()
+- assert ROOT_RECEIPT_DRIVE_ID and not ROOT_RECEIPT_DRIVE_ID.startswith('PENDING_'), 'Root eighth metadata finalization still pending'
+- assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE), 'Root fixed formal boundary still pending'
+- assert all(type(n) is int and n>0 for n in (EXPECTED_DRAFTS,EXPECTED_PARAGRAPHS,EXPECTED_PRODUCED,EIGHTH_RECEIPT_BYTES)) and re.fullmatch('[0-9a-f]{64}',EIGHTH_RECEIPT_SHA256) and not EIGHTH_RECEIPT_NAME.startswith('PENDING_'), 'Root actual counts/receipt bindings still pending'
+- assert git('rev-parse','HEAD').decode().strip()==TARGET and git('rev-parse',TARGET+'^{tree}').decode().strip()==TREE
+- config=HERE/'inputs-twentieth-plus-eight.json';raw=config.read_bytes();rows=json.loads(raw)['archives'];assert len(rows)==9
+- completed=Path(rows[0]['path']+'.complete.transport.json');completed_raw=completed.read_bytes();assert len(completed_raw)==1903 and sha(completed_raw)=='335666f472f781590f4d8ad9f696cb6a1297d9be3b76002d672ca3f44f1bb563'
++ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path,required=True)
++ for name,typ in (('target',str),('tree',str),('drafts',int),('paragraphs',int),('produced',int)):p.add_argument('--'+name,type=typ)
++ args=p.parse_args();assert args.report.is_absolute() and args.report.parent==HERE and not args.report.exists()
++ formal=[args.target,args.tree,args.drafts,args.paragraphs,args.produced];assert all(v is None for v in formal) or all(v is not None for v in formal),'Supply all five explicit fixed-boundary arguments or none'
++ if args.target:
++  assert re.fullmatch('[0-9a-f]{40}',args.target) and re.fullmatch('[0-9a-f]{40}',args.tree)
++  assert git('rev-parse','HEAD').decode().strip()==args.target and git('rev-parse',args.target+'^{tree}').decode().strip()==args.tree
++  assert args.target!='0687e7ed78b05914664e76310a97cc5262cdab78','Last backed-up HEAD is not new safe-delivery target'
++  git('merge-base','--is-ancestor','0687e7ed78b05914664e76310a97cc5262cdab78',args.target)
++ config=HERE/'inputs-twentyfirst-plus-five.json';raw=config.read_bytes();assert sha(raw)==CONFIG_SHA256
++ data=json.loads(raw);assert data['schema']=='immortal-defiance-consolidation-inputs-v1';rows=data['archives'];assert len(rows)==6
++ completed=Path(rows[0]['path']+'.complete.transport.json');completed_raw=completed.read_bytes();assert len(completed_raw)==COMPLETED_BYTES and sha(completed_raw)==COMPLETED_SHA256
+  import archive_transport
+- trans=archive_transport.validate_manifest(json.loads(completed_raw));logical=trans['logical_archive'];assert logical=={'name':Path(rows[0]['path']).name,'bytes':rows[0]['bytes'],'sha256':rows[0]['sha256']}
+- assert all(r.get('drive_id') for r in trans['transport_files']) and rows[0]['drive_id'] not in [r['drive_id'] for r in trans['transport_files']]
++ transport=archive_transport.validate_manifest(json.loads(completed_raw));logical=transport['logical_archive'];assert logical=={'name':Path(rows[0]['path']).name,'bytes':rows[0]['bytes'],'sha256':rows[0]['sha256']}
++ assert all(r.get('drive_id') for r in transport['transport_files']) and rows[0]['drive_id'] not in [r['drive_id'] for r in transport['transport_files']]
+  latest={};history={};refs={};inputs=[];instances=0
+  for ix,row in enumerate(rows):
+-  path=Path(row['path']);assert path.stat().st_size==row['bytes']
++  path=Path(row['path']);assert path.is_file() and not path.is_symlink() and path.stat().st_size==row['bytes'] and file_sha(path)==row['sha256']
+   if ix==0:
+-   sidecar=B/(path.name.removesuffix('.tar.gz')+'-manifest.json');source_summary=json.loads((B/'WIP-consolidation-twentieth-summary-20261031-165900.json').read_bytes());meta_raw=sidecar.read_bytes();assert sha(meta_raw)==source_summary['manifest_sha256'] and len(meta_raw)==source_summary['manifest_bytes'];meta=json.loads(meta_raw)
++   sidecar=B/(path.name.removesuffix('.tar.gz')+'-manifest.json');summary=json.loads((B/'WIP-consolidation-twentyfirst-summary-20261031-195500.json').read_bytes());meta_raw=sidecar.read_bytes();assert sha(meta_raw)==summary['manifest_sha256'] and len(meta_raw)==summary['manifest_bytes'];meta=json.loads(meta_raw)
+   else:
+    with tarfile.open(path,'r:gz') as t:meta=json.load(t.extractfile('RESTORE-WIP.json'))
+   assert meta.get('required_wip_base')==(None if ix==0 else rows[0]['drive_id']) and meta.get('required_wip_deltas')==[r['drive_id'] for r in rows[1:ix]]
+@@ -34,45 +67,46 @@
+    bt=meta['base_transport_manifest'];assert bt['drive_id']==rows[0]['drive_id'] and bt['manifest_sha256']==sha(completed_raw) and bt['manifest_bytes']==len(completed_raw) and bt['logical_archive']==logical
+    assert len(meta['parent_archives'])==ix
+    for a,b in zip(meta['parent_archives'],rows[:ix]):
+-    assert all(a[k]==b[k] for k in ('path','drive_id','drive_locator_kind','bytes','sha256'))
++    assert all(a[k]==b[k] for k in ('drive_id','drive_locator_kind','bytes','sha256'))
++    assert a['path'] in (b['path'],os.path.relpath(b['path'],REPO)),('Parent path must be exact absolute or exact canonical-repo-relative alias',a['path'],b['path'])
+   seen=set()
+   for f in meta['files']:
+-   name=f['path'];assert name not in seen;seen.add(name);instances+=1
+-   history.setdefault(name,{})[f['sha256'].lower()]={'archive':path.name,'row':f};latest[name]=f['sha256'].lower()
++   name=f['path'];assert name not in seen;seen.add(name);instances+=1;history.setdefault(name,{})[f['sha256'].lower()]={'archive':path.name,'row':f};latest[name]=f['sha256'].lower()
+   for ref in meta.get('necessary_git_inputs',[]):
+    key=(ref['commit_oid'],ref['path']);assert key not in refs or refs[key]==ref;refs[key]=ref
+-  inputs.append({'path':str(path),'bytes':path.stat().st_size,'root_preverified_whole_sha256':row['sha256'],'drive_id':row['drive_id'],'drive_locator_kind':row['drive_locator_kind'],'manifest_data_members':len(meta['files']),'formal_base':meta['formal_base'],'lineage_verified_from_actual_manifest':True,'whole_archive_and_payload_not_rehashed_again':True})
++  inputs.append({'path':str(path),'bytes':row['bytes'],'sha256':row['sha256'],'whole_input_rehashed':True,'drive_id':row['drive_id'],'drive_locator_kind':row['drive_locator_kind'],'manifest_data_members':len(meta['files']),'formal_base':meta['formal_base'],'lineage_verified_from_actual_manifest':True,'payload_members_not_rehashed_or_extracted':True})
+  prior={}
+  for name,versions in history.items():
+   for h,origin in versions.items():
+    if h==latest[name]:continue
+    stamp=re.search(r'(2026\d{4}-\d{4})',origin['archive'])[1];dest='prior-wip/'+stamp+'/'+name
+    assert dest not in latest and dest not in prior,(dest,name,h);prior[dest]={'source_path':name,'sha256':h,'archive':origin['archive']}
+- snapshot=Path('[historical staging path omitted]');reference=HERE/'snapshot_m5_wip_workspace_twentyfirst_candidate.py';snapshot_raw=snapshot.read_bytes();reference_raw=reference.read_bytes()
+- assert len(reference_raw)==41510 and sha(reference_raw)=='fd5418b1eb5fa6ffdd9daf538fe0cbbb9946cd3c2add7c711f43b0a7a78ff8bf'
+- # Reuse twentieth independent-audit reference-subset / unchanged-function checks:
+- # root may append exact current scope; never replace its actual tool with this reference.
+- functions=lambda raw:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)}
+- assert functions(snapshot_raw)==functions(reference_raw)
+- spec=importlib.util.spec_from_file_location('current_snapshot_readonly_metadata',snapshot);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+- refspec=importlib.util.spec_from_file_location('immutable_snapshot_reference',reference);refmodule=importlib.util.module_from_spec(refspec);refspec.loader.exec_module(refmodule)
+- assert all(module.RECOVERY_DIRS.get(k)==v for k,v in refmodule.RECOVERY_DIRS.items())
+- for key,value in refmodule.RECOVERY_FILES.items():
+-  expected=snapshot.resolve().with_name('archive_transport.py') if key=='tools/backup/archive_transport.py' else value
+-  assert module.RECOVERY_FILES.get(key)==expected,(key,value)
+- selection=module.selected_files()
+- roots={}
++ snapshot=Path('[historical staging path omitted]');reference=HERE/'snapshot_m5_wip_workspace_twentysecond_candidate.py';snapshot_raw=snapshot.read_bytes();reference_raw=reference.read_bytes();assert len(reference_raw)==REFERENCE_BYTES and sha(reference_raw)==REFERENCE_SHA256
++ # Both inherited 21 roots/files and the newest selected actual scope stay subsets.
++ verify_scope_subset(snapshot,WORKSPACE/'twentyfirst-backup-prep/snapshot_m5_wip_workspace_twentyfirst_candidate.py')
++ module,refmodule=verify_scope_subset(snapshot,reference)
++ for correction in SCOPE_CORRECTIONS:assert not any(name.startswith(correction['key']+'/') for name in latest),'Address correction must not mask any old archive members'
++ selection=module.selected_files();roots={}
+  for prefix,d in module.RECOVERY_DIRS.items():
++  assert not d.absolute().is_relative_to(HERE),'Never scan this whole preparation/fixture tree'
+   allfiles={prefix+'/'+f.relative_to(d).as_posix():f for f in d.rglob('*') if f.is_file()} if d.is_dir() else {}
+   assert all(selection.get(k)==v for k,v in allfiles.items()),d;roots[prefix]={'path':str(d),'regular_files_selected':len(allfiles)}
+- for name in ('v10-1516-1523-resumed','v10-1524-1531-resumed','v10-1532-1539-resumed','v10-1540-1547-resumed','v10-1548-1555-resumed','v10-1556-1563-resumed','v10-1564-1571-resumed','v10-1572-1579-resumed','v10-1580-1587-resumed','v10-1588-1595-resumed','v10-1596-1603-resumed','review-1580-source-surfaces','review-1583-1584-earth-god'):
+-  assert 'recovery-candidates/workspace/'+name in roots and roots['recovery-candidates/workspace/'+name]['regular_files_selected']>0
+- assert not any(f.absolute().is_relative_to(HERE) for f in selection.values())
+- paths=[s for s in git('ls-tree','-r','--name-only',TARGET,'--','translation/en/units').decode().splitlines() if s.endswith('.json')];assert len(paths)==EXPECTED_DRAFTS
+- units={u['source_unit_id']:u for u in map(json.loads,git('show',TARGET+':data/source/history/source-units-8E0A7047DCB2.jsonl').splitlines())};paragraphs=sum(units[Path(s).stem]['paragraph_count'] for s in paths);assert paragraphs==EXPECTED_PARAGRAPHS
+- packages=json.loads(git('show',TARGET+':data/editorial/translation-work-packages.json'))['packages'];produced=[x['scope_id'] for x in packages if x['m5']['status']=='produced'];assert len(produced)==EXPECTED_PRODUCED and len(packages)==14 and all(x['m6']['status']=='not-started' for x in packages)
+- receipt=B/EIGHTH_RECEIPT_NAME;receipt_raw=receipt.read_bytes();assert len(receipt_raw)==EIGHTH_RECEIPT_BYTES and sha(receipt_raw)==EIGHTH_RECEIPT_SHA256
+- assert git('rev-parse','HEAD').decode().strip()==TARGET and snapshot.read_bytes()==snapshot_raw
+- result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'target':TARGET,'tree':TREE,'draft_files':len(paths),'source_paragraphs_sum_from_pinned_units_not_body_reaudit':paragraphs,'m5_produced':produced,'m5_not_completed':True,'m6_all_not_started':True,'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'remote_part_ids_complete':True,'logical_id_not_part_id':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_scope_preserved_as_subset':True,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'prep_fixture_directory_not_selected':True},'final_eighth_receipt':{'path':str(receipt),'bytes':len(receipt_raw),'sha256':sha(receipt_raw),'root_preverified_drive_id':ROOT_RECEIPT_DRIVE_ID},'no_real_backup_restore_or_remote_operation':True}
+- args.report.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'report':str(args.report),'config_sha256':sha(raw),'selected_files':len(selection),'history_plan':result['input_history_metadata_plan'],'passed':True},indent=2))
++ prep_keys={k:str(v) for k,v in selection.items() if v.absolute().is_relative_to(HERE)}
++ allow=HERE/'ROOT-ALLOWLIST.json'
++ approved=json.loads(allow.read_bytes())['exact_RECOVERY_FILES_additions'] if allow.exists() else {}
++ assert all(approved.get(k)==v for k,v in prep_keys.items()),'Only reviewed exact prep additions; never add entire preparation/fixtures'
++ boundary=json.loads((HERE/'ROOT-EXECUTION-BOUNDARY.json').read_bytes());receipts=[]
++ for row in boundary['actual_receipt_locks']:
++  path=Path(row['path']);b=path.read_bytes();assert len(b)==row['bytes'] and sha(b)==row['sha256'];receipts.append(row)
++ counts=None
++ if args.target:
++  paths=[s for s in git('ls-tree','-r','--name-only',args.target,'--','translation/en/units').decode().splitlines() if s.endswith('.json')];assert len(paths)==args.drafts
++  units={u['source_unit_id']:u for u in map(json.loads,git('show',args.target+':data/source/history/source-units-8E0A7047DCB2.jsonl').splitlines())};paragraphs=sum(units[Path(s).stem]['paragraph_count'] for s in paths);assert paragraphs==args.paragraphs
++  packages=json.loads(git('show',args.target+':data/editorial/translation-work-packages.json'))['packages'];produced=[x['scope_id'] for x in packages if x['m5']['status']=='produced'];assert len(produced)==args.produced and len(packages)==14 and all(x['m6']['status']=='not-started' for x in packages)
++  counts={'target':args.target,'tree':args.tree,'drafts':len(paths),'source_paragraphs_sum_from_pinned_units_not_body_reaudit':paragraphs,'produced':produced,'m5_not_completed':True,'m6_all_not_started':True}
++  assert git('rev-parse','HEAD').decode().strip()==args.target
++ assert snapshot.read_bytes()==snapshot_raw,'Actual snapshot changed during observation; retain failed remnants and rerun new report'
++ result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'root_confirmed_safe_delivery_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'no_real_backup_restore_or_remote_operation':True}
++ with args.report.open('x') as out:json.dump(result,out,indent=2);out.write('\n')
++ print(json.dumps({'report':str(args.report),'config_sha256':sha(raw),'selected_files':len(selection),'history_plan':result['input_history_metadata_plan'],'fixed_formal_boundary_checked':counts,'passed':True},indent=2))
+ if __name__=='__main__':main()

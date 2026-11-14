@@ -1,0 +1,18 @@
+# 第十九独立恢复备份：已核回执
+
+固定正式Git 2ed2fe9c4c0dcf152d56b14e70e365c4804e1db1，tree 66ca594dbcf725b1192ddadad454cb4838b13276：1520完整draft／89080源段、M5 10/14 produced，非accepted，M5 PROJECT未完、M6全未启动。WIP含实际捕获时已保存的后续工作，不冒均已提交或已审。
+
+Git cumulative：immortal-defiance-cumulative-e237f01b-nineteenth-20261031-140100.bundle，24247905 B，SHA256 8d5948795a4cc7deabfd6f1c09a32c2cf72199a713a8983af95676d5a34a3252。Drive [private-drive-link] 。远端raw下载与完整本地原字节核同。
+
+WIP完整原包：immortal-defiance-wip-consolidated-nineteenth-2ed2fe9c-20261031-140100.tar.gz，44219433 B，SHA256 3b13f56cc5af8690711346c373f3da28a5da05d0bbba50fc252ae9d95f584ed3。完整原包保留，传输为三有序二进制片，part不是可单独解压的tar：
+1. part001，16777216 B，SHA256 cafb1c2052070ec086e723382b2d42be6129b13a3c8a473257caeed0af30252f，Driveprivate-drive-412402f6bcb0f2a6f1。
+2. part002，16777216 B，SHA256 35699df3da4bfb776ff86f7e2de23bcda7b1f1597e0255500a807f38ed557101，Driveprivate-drive-62cd72bdefd6d1759a。
+3. part003，10665001 B，SHA256 0642d988c77b5327a10dc7723f6d6356ae040652cd44cad7242d7c121ac87b10，Driveprivate-drive-4acd38c43133de0119。
+
+逻辑completed manifest：同完整包名+.complete.transport.json，1907 B，SHA256 1a60afed1490a53ff3424324fbd65929fc9a0d843bf560bf0962f2cde0ffa4d2，Drive [private-drive-link] 。该ID为逻辑base，不是part；manifest远端raw核同，三片各远端raw核同，并在仅远端片+远端manifest的新目录按序重组，完整长度/SHA核同。
+
+真正独立Git恢复：新空bare只原e237完整基底+本单一累计，508 commits、HEAD/tree/tag/正文源覆盖/历史输入/三历史LFS原字节/fsck全核。无活动objects/alternates/hardlinks、无旧小Git增量补件。原完整bundle1098196619 B/SHA256 50f060b2e0332cfaec3a6fa23fa301a57db4daa369f8597b982407ff3f5240fe，历史LFS归档SHA256 22d127301f236b7a9821170f5ab7c67d182d2bbf1a3a267186d6e2aa3d3d837b；沿原授权私有转移底座，不需重复上传。
+
+真正独立WIP恢复：本地新完整包与仅远端片重组完整包各在独立空目录实际全展开9097数据成员并逐件长度/SHA核合，72必要Git引用在新bare中回读、70同路径旧版本保全；两次恢复均读取旧WIP档案0件。另分离旧权威字节审计确读第十八+八小增量9包，9011旧member实例全部字节版本保留，不是恢复依赖。恢复绝不覆盖活动repo，候选不变accepted。
+
+捕获14:01:11.816339–14:01:13.929062 UTC，逐文件非全局原子，unstable/changed/vanished为空；collection起14:01:08.379083。后续14:03后审裁和新稿须另增量，不冒入本包。保留第十八、八小增量及所有更早档案不删。新独立WIP无需十八或其八增量补洞。只有本回执上传/远端raw核同后才切现行工具默认base到本逻辑manifest。

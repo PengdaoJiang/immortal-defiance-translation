@@ -1,0 +1,1836 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+-"""V09-only mechanical preview; no receipt, execute, repo write or literary authorship.
+-Inventory may be partial. prepare-manifest fails until all 345 FORMAL drafts exist.
++"""V10-only mechanical preview; no receipt, execute, repo write or literary authorship.
++Inventory may be partial. prepare-manifest fails until all 136 FORMAL drafts exist.
+ Root must supply the real volume producer; actual P freezes only after own work.
+ """
+ from pathlib import Path
+@@ -12,6 +12,7 @@
+ # Existing native primitives are external read-only code, never copied or repaired.
+ # Lock every explicit transitive import BEFORE executing the inherited V05 module.
+ REUSE_DEPENDENCIES = {'[historical staging path omitted]': ('F219CACA7F175FE47F889F5FBB707ACDE52F31B5E7CB3193E3A7E4078AD51977', 30817), '[historical staging path omitted]': ('328FA05B4B4A74204D326338809234C233EA331D7E8EB7AB2C7C512660CEF025', 16085), '[historical staging path omitted]': ('2C227B51978216498091D7B79DDA53054B4A53F089BE72DE5C54A60E121971FF', 19476), '[historical staging path omitted]': ('1E2441E96D96158D973D1E8CC1948CE1432274D04EFE2A8D14EB8FF8A2F33268', 23668), '[historical staging path omitted]': ('9C8DA4C4849A9E9EF580007B2E905C3AF199F345AE322C241B2ACE3F1A0A1F6E', 28878), '[historical staging path omitted]': ('E9A9F37A53A2182BE306F43FF32FAAEFC30060B5181F1FBF357C2429F8578BA8', 15239)}
++PIPELINE_DEPENDENCIES = {'scripts/novel_pipeline.py': ('67DC5192E24FA3C4DD36B78FC2E50A0B98BBB9F66805DF6A2D9D7E6014EA00C5', 1368420), 'scripts/project_paths.py': ('BDA9C55599E3B10F3590084E856627E49C0EBBCBFC21D1311C36513BF400ECAC', 6758), 'scripts/m3_m2_validation_reuse.py': ('7371C008EE54368C613066842DB8E0884A27A2425C738E7B736B01480623112B', 18171), 'scripts/pipeline_governance.py': ('62E58F463C382A6FF59A622EC8A40BEB81B566677CC05F21099C834856981E38', 55170), 'scripts/m2_recall_projection.py': ('42F9E5F309BBD15ACB0762E40E909F45B63D1EF78827BCC16FD361F20662BFF0', 25843)}
+ def verify_code_dependencies():
+  for path,expected in REUSE_DEPENDENCIES.items():
+   raw=Path(path).read_bytes()
+@@ -21,28 +22,585 @@
+ spec=importlib.util.spec_from_file_location('existing_v05_readonly_primitives','[historical staging path omitted]');v5=importlib.util.module_from_spec(spec);spec.loader.exec_module(v5)
+ verify_code_dependencies()
+ v=v5.v;require=v.require;digest=v.digest
+-IDS=[f'SU-{n:06d}' for n in range(1123,1468)];SCOPE='TR-V09';TEMPLATE=v5.TEMPLATE
+-MECHANICAL_PREPARER='/root/repair_v09_package_reader'
++def import_locked_pipeline(root):
++ for path,expected in PIPELINE_DEPENDENCIES.items():
++  raw=(root/path).read_bytes()
++  require((digest(raw),len(raw))==expected,'Exact native pipeline dependency changed: '+path)
++ p=v.import_pipeline(root)
++ for path,expected in PIPELINE_DEPENDENCIES.items():
++  raw=(root/path).read_bytes()
++  require((digest(raw),len(raw))==expected,'Native pipeline changed during import: '+path)
++ return p
++IDS=[f'SU-{n:06d}' for n in range(1468,1604)];SCOPE='TR-V10';TEMPLATE=v5.TEMPLATE
++MECHANICAL_PREPARER='/root/prepare_v10_package_layout'
+ DEFAULT_DOMAIN=None  # Only root may select the actual final volume producer/domain.
+ TASK_PATTERN=r'/root/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*'
+-# These are existing compatibility interfaces, not a relocation or acceptance table.
+-SUCCESSOR_NOTE_SCOPES={
+- 'production-resumption-notes.md':{1310,1312,1313},
+- 'production-resumption-20261030.md':{1318,1322},
+- 'resumed-production-notes.md':{1329,1330},
+- 'production-current-forms-01.md':set(range(1339,1343)),
+-}
++EXPECTED_UNITS=136;EXPECTED_PARAGRAPHS=8010;EXPECTED_TITLES=136
++ACTUAL_PRODUCER='/root/resume_1307_1314_drafts'
++DOMAIN='data/editorial/m5/local-20261031/v10-1596-1603/volume-input-manifest.json'
++# Concrete new findings are still with their original chapter authors. Do not
++# freeze a complete-looking population before these exact current edges exist.
++FINAL_LOCAL_BINDINGS = [{'path': 'data/editorial/m5/local-20261031/v10-1500-1507/local-issues/producer/1505-1506-nether-beast-spelling-successor.md',
++  'bytes': 10118,
++  'sha256': 'FDACECE24D69994291FE5134E73FE6E89E4EA02CF64168F9195097908E4C4EB2'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1500-1507/technical/1505-1506-nether-beast-exact-spans.json',
++  'bytes': 8410,
++  'sha256': '2D52D5E05B8DE07F4050BF6C5539DC3D3AA6D3E955481F514EC66148CFCF683C'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1500-1507/technical/1505-1506-nether-beast-qa.json',
++  'bytes': 864,
++  'sha256': '2AA3E46771221EA8F93979F80D56DEF75081C2A25B857A4428B5DAF25A72463A'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1508-1515/production-current-forms-02.md',
++  'bytes': 4989,
++  'sha256': '1FD903BB8335173B68732F0555D70D9AC064B2E1696A56FD45156FEB08D6D068'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1508-1515/current-forms-02/correction.jsonl',
++  'bytes': 1037,
++  'sha256': '3D3176A2BE702741661742D7149841258237F7F98D900478409A784F171412BA'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/local-issues/producer/1523-nether-beast-spelling-successor.json',
++  'bytes': 18480,
++  'sha256': '84588DB4B96572EE72AC2262F4D7E6C5D54F9C661C7089463047AA8FE75D7F0C'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/producer-scoped-qa-1523-nether-beast-successor.json',
++  'bytes': 2053,
++  'sha256': '69E6B9A7472B37AF4EE8775355557972791F7B25B8D0E795B4EC714CB218B2C3'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/local-issues/producer/1516-cloud-sea-successor.json',
++  'bytes': 8964,
++  'sha256': '15C4730A46219531F505A6A0A9F25B7605FF203F9BAFCCB23F7ACC1036AB91EE'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/producer-scoped-qa-1516-cloud-sea-successor.json',
++  'bytes': 1919,
++  'sha256': 'B4E0542D11223EFAA813B1610F40108A0DCCF3FDCF3CAA47E1C36152D5A0C114'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1548-1555/local-issues/producer/1548-black-tortoise-successor.json',
++  'bytes': 13618,
++  'sha256': '30D32EF82690993542EA21EDDF00743936DBD57E6182A5A93DFF5E8232FF62D3'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1548-1555/producer-scoped-qa-1548-black-tortoise-successor.json',
++  'bytes': 1927,
++  'sha256': '6D6E7A2681E4F95C696C9EE154301AD42C2FD0E287C12F706CEE07A9BC6B1601'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1564-1571/local-issues/producer/1569-planet-name-successor.md',
++  'bytes': 10094,
++  'sha256': '1BC71E853697389EEF96797556A1B525311B333120511028EF3E0BDAC7F53892'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1564-1571/technical/1569-planet-exact-spans.json',
++  'bytes': 16173,
++  'sha256': '888E6F20AEB4A7DC4455D117B2AE96D009F7A16E9F8CD1BEBF3DAEAF086A85C8'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1564-1571/technical/1569-planet-candidate-qa.json',
++  'bytes': 546,
++  'sha256': 'DC1625EDC438E68CC8E426A4AF9273644CE72C60879ADF1076690F944E4A4C4D'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1572-1579/local-issues/producer/1572-1579-spelling-successors.json',
++  'bytes': 18564,
++  'sha256': '572D791621D1D7A3290E933A2D60B05C42ED99A31CDB001D5ABDAFE8FAD2DF28'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1572-1579/producer-scoped-qa-1572-1579-spelling-successors.json',
++  'bytes': 4358,
++  'sha256': '4B0C7560D7ED9DA71F2C1ED36C58E56E7D6C1C864DD61C28EDDFD82D88A88CAF'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1596-1603/local-issues/producer/1598-shichen-successor.json',
++  'bytes': 13763,
++  'sha256': '1A9448043082D954371BC8A20F4F33703E26C678623AD5F237AD2E95F6D1A198'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1596-1603/producer-scoped-qa-1598-shichen-successor.json',
++  'bytes': 2632,
++  'sha256': 'AF821E48CC865D55249E882FF24F1648160C8A82C5ABA5F8E8022720CB9127D2'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1524-1531/local-issues/producer/1529-1531-source-title-citation-clarification.md',
++  'bytes': 3857,
++  'sha256': 'C8534EF9B9972D291283D7112180C22C3708A40C15EEC5441F502810F6165BBC'}]
++FINAL_CANONICAL_BINDINGS = [{'path': 'data/editorial/m5/local-20261031/v10-1500-1507/production-notes.md',
++  'bytes': 99473,
++  'sha256': '12ECFF24A1E341057109EFA20521FBBBF39EE37628F7B16AFC79EC82E805F8E6'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/production-notes.md',
++  'bytes': 88650,
++  'sha256': '8A243D3D4381D077D593890ACE6077DEB532C30850DD6075C328E54B1D327F7E'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1548-1555/production-notes.md',
++  'bytes': 98102,
++  'sha256': '006819F43A1C3A7165DB33F47F23E5DD051FE7966A2BD20ADF5CC22538BDD1AF'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1564-1571/production-notes.md',
++  'bytes': 157261,
++  'sha256': '6EAA517AC00696673652BDE1A4CC5D774B2F8CD1491D69DA73BCF8CE68C4A2AE'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1572-1579/production-notes.md',
++  'bytes': 84347,
++  'sha256': '5D9237E41112B31C341B6041F115743A35ED69515F796B3C13E32F2A7ED60A34'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1596-1603/production-notes.md',
++  'bytes': 108139,
++  'sha256': '183BC3E782A5EA84B68EE96822551E6F3470354261D9772CFD27E167B2634A36'}]
++FINAL_NOTES_PREFIXES = [{'path': 'data/editorial/m5/local-20261031/v10-1500-1507/production-notes.md',
++  'bytes': 96460,
++  'sha256': '2912B913D6D7B0E4F55F67584D695DFB3A6E1581D2C9231B4D101144674291A9'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/production-notes.md',
++  'bytes': 78765,
++  'sha256': 'D096D630DE54D0F5462B8E2056304B176EDAFAB589D7C09B339E2C950E638116'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1548-1555/production-notes.md',
++  'bytes': 91778,
++  'sha256': 'FB69BF277A5C88B85E9ED1CA2037D0D9270BFB19DC1CA37B0BB87428D2B19E10'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1564-1571/production-notes.md',
++  'bytes': 154293,
++  'sha256': '69B9C03CC8A7C42AC23DC15239870CC27E8F0C6A22498E66408ED49695CBEA71'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1572-1579/production-notes.md',
++  'bytes': 78269,
++  'sha256': '9C8EB44F8568083AD173942D6EEB4525B4864354BE6C3133AA4E171045632E87'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1596-1603/production-notes.md',
++  'bytes': 101748,
++  'sha256': '3C5CA0E9FF874CBC5F00D92A73798476803FBC0853CB15F234A722071B4EB7D3'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1516-1523/production-notes.md',
++  'bytes': 84153,
++  'sha256': 'A6815BEE86AA35D49F0A10A1959F183315575044B32A9ADD19B6EE77E7AA3B60'}]
++FINAL_NAMED_ROOT_INPUTS = [{'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022.producer.reading.json',
++  'bytes': 240478,
++  'sha256': '92A87563ADF92B4A0600B480D780B8EC95A7A82904797683EACBA09166AB6CFA'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022-counter/counter-review.json',
++  'bytes': 93187,
++  'sha256': 'B3A7FFB171DF74CD1463E5AA26AC5072F4BC0B59396096AE2E93DF5ABC387FC8'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022-adjudication/adjudication.json',
++  'bytes': 258349,
++  'sha256': '08F7F6E7EA0B4FA00451AD6FDBAD33327E58A9F2DCD24119BE523A776787E8BA'},
++ {'path': 'data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md',
++  'bytes': 114646,
++  'sha256': 'B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE'},
++ {'path': 'data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/adjudication.md',
++  'bytes': 22621,
++  'sha256': '4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022.producer.reading.json',
++  'bytes': 1947311,
++  'sha256': '5B4B5D773860E527B2348423C178DB64E519071D25EBA6F76B37E3E8CD8CFF06'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022-counter/counter-review.json',
++  'bytes': 31097,
++  'sha256': '075E52C8D4C69802E9A17C3A20EE564223F5D7FB514A665C2436A9B1402B6087'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022-adjudication/adjudication.json',
++  'bytes': 78387,
++  'sha256': '3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-inherited.md',
++  'bytes': 42619,
++  'sha256': '51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/producer-inherited.md',
++  'bytes': 122921,
++  'sha256': '0675DAA0D930A61DE68C9A5A44572EE26EA183FA0EECF186445315A24001674A'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/adjudication.md',
++  'bytes': 6654,
++  'sha256': '0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/conditional-forms-and-local-limits.jsonl',
++  'bytes': 0,
++  'sha256': 'E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1540-1547/local-issues/producer/1542-1544-four-symbols-P.md',
++  'bytes': 16521,
++  'sha256': '91E2894497A1FFE61B97CDC3A0FFAB3A272C24DFD007F40EE37B161C8A32D335'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1540-1547/local-issues/counter-review/1542-1544-four-symbols-C.md',
++  'bytes': 16630,
++  'sha256': '2D5E129878A70444440F4AA2EE1238E745F9566F4D60D6DB80454F07D0143001'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1540-1547/local-issues/adjudication/1542-1544-four-symbols-P2-A.md',
++  'bytes': 23737,
++  'sha256': 'EC2FAEF1B1C4E608C249E4B7F31D0281B3D60DB2E042D4626272ACF84978D4E2'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1540-1547/production-notes.md',
++  'bytes': 99455,
++  'sha256': '7404C8D2DCDE549C2E677DEA31FFC7B85F4EDD87B5D1027FA60ED7772423CB51'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-MEASURES.cultural-20261022.producer.json',
++  'bytes': 606711,
++  'sha256': '3379C1C3F4013FFBB4216F15731018200F7FB9C9D6988F051D33559843B2625B'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-MEASURES.cultural-20261022-counter/counter-review.json',
++  'bytes': 9442,
++  'sha256': '16CF6D566DDFF55D9E6BEAB1B562CB50378CBA9DB4D9761C4B73A98DA2D27D53'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-MEASURES.cultural-20261022-adjudication/adjudication.json',
++  'bytes': 18106,
++  'sha256': '2BB806B41EF8574183924C3AD7A47E0E3C4FFD25B6EE949EB1369694750248D0'},
++ {'path': 'data/nomenclature/batches/attempts/M3-measures-20261007-complete/adjudication.md',
++  'bytes': 5712,
++  'sha256': 'EBDE8B591C8C3389D6E35003532A67C6E5880C37B0329E7B279A579CE4CEF885'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-MEASURES.final-m2-20261015/complete-package-condition-carriers.jsonl',
++  'bytes': 998720,
++  'sha256': 'F201626BAD551F07CD935015E04F5E37D1BCAAE1163A9FC858C8055BBE984C81'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-CULTURE.cultural-20261022.producer.reading.json',
++  'bytes': 1659486,
++  'sha256': 'BE1F82187D184280A685CB1043C979A839CD8EE9A74D4774943546A29EEF4511'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-CULTURE.cultural-20261022-adjudication/adjudication.json',
++  'bytes': 147054,
++  'sha256': 'EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C'},
++ {'path': 'data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BZ-producer.md',
++  'bytes': 33245,
++  'sha256': '16596B0CB965E5DC203183CBB178064FB729C4FE20CE4A480D69A80D00E2AAD9'},
++ {'path': 'data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-CU-item-index.tsv',
++  'bytes': 267502,
++  'sha256': 'C0FE404AF887B498C69B32543EEB2C51A53573EC4A3910496240C6EC5364C280'},
++ {'path': 'data/nomenclature/batches/attempts/M3-cultural-20261011-complete/adjudication.md',
++  'bytes': 13044,
++  'sha256': '0C955D9F32300971225CB56BFA9E8208F5C65E215AD555D58B334A9341FDA2C3'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/producer.md',
++  'bytes': 48814,
++  'sha256': '255F004B32CFEE16D723A1C519B2563B5FA4DAC5A4479F22C7F098F5AF9A32E7'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-final.md',
++  'bytes': 15082,
++  'sha256': 'F900FFF6F16BAD9AB62E6704F70FDA6BA412D1BD3E40E478A51DF4BBFF9958E8'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/item-review.md',
++  'bytes': 18507,
++  'sha256': '2E89571B087B709F6C7D985E1411031CD2911DAA973B5EAE32DEB429BF0057BA'},
++ {'path': 'data/nomenclature/batches/attempts/M3-species-20261007-complete/counter-review.md',
++  'bytes': 11809,
++  'sha256': '22856D944FEF458D0A556DECB885F96486E06B5E94A029DE3AE1321655D7FE1A'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022.producer.reading.json',
++  'bytes': 272961,
++  'sha256': 'C8F7D232A69BEBBAAEEB4FDFC2072E744BAB5ABA860C585DC509BA3A45A696D4'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022-counter/counter-review.json',
++  'bytes': 123083,
++  'sha256': '6CA67EBC9D670DCCDD7CB3A8A11109795530CE91A52836616FAEEAA2465BDBF1'},
++ {'path': 'data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022-adjudication/adjudication.json',
++  'bytes': 305580,
++  'sha256': 'CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1524-1531/production-notes.md',
++  'bytes': 89591,
++  'sha256': 'B79643EEF9B5E9DAE7990E479ED9F6B84045B1FFDC010F55A42FB9F0AC9A0962'}]
++FINAL_PROTECTED_UNCHANGED = [{'path': 'translation/en/units/SU-001529.json',
++  'bytes': 17114,
++  'sha256': '42A04F96F30E6A53BC13D48368A1F8334F0DA9EE4085F6DDB7C8E3FE627E5935'},
++ {'path': 'translation/en/units/SU-001531.json',
++  'bytes': 18016,
++  'sha256': '09F0E5DC347A0A8311CB2DA96E027BF204C63D8DCCA98FBBB7E9118EFCD8F1C5'},
++ {'path': 'data/editorial/m5/local-20261031/v10-1508-1515/production-SU-001510.md',
++  'bytes': 17323,
++  'sha256': '9C5CD70CC3C15439E1901C9D4E788DDAF6A99B194FE9C87498058A437DC25F39'}]
++FINAL_REVISION_RECIPES = [{'source_unit_id': 'SU-001505',
++  'producer_task_id': '/root/resume_1331_1338_drafts',
++  'old': {'bytes': 19542, 'sha256': 'B5A36BA91F97958AA93FA15462E28A0485071C6B2E07DD083D28A02980D97EFA'},
++  'new': {'bytes': 19544, 'sha256': '136B33CF154FCFE46F7A2CE06D22F79D29F191395AAE2158C802B85F4D4E0987'},
++  'changed_fields': [{'field': 'segments[0].en',
++                      'old': 'Meanwhile, the netherbeast stood with all its fur bristling, roaring furiously '
++                             'at the cultivators ahead as though it could hardly wait to charge them.',
++                      'new': 'Meanwhile, the nether beast stood with all its fur bristling, roaring furiously '
++                             'at the cultivators ahead as though it could hardly wait to charge them.'},
++                     {'field': 'segments[53].en',
++                      'old': 'Just then, the frightened, aggrieved netherbeast came rushing back to his side. '
++                             'Its eyes brimmed with grievance, as though reproaching him for leaving so '
++                             "abruptly and giving it a fright it still hadn't recovered from.",
++                      'new': 'Just then, the frightened, aggrieved nether beast came rushing back to his side. '
++                             'Its eyes brimmed with grievance, as though reproaching him for leaving so '
++                             "abruptly and giving it a fright it still hadn't recovered from."}],
++  'raw_spans': [{'old_offset': 391, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 16511, 'old': 'netherbeast', 'new': 'nether beast'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1500-1507/technical/1505-1506-nether-beast-exact-spans.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1500-1507/local-issues/producer/1505-1506-nether-beast-spelling-successor.md',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1500-1507/technical/1505-1506-nether-beast-qa.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001506',
++  'producer_task_id': '/root/resume_1331_1338_drafts',
++  'old': {'bytes': 23318, 'sha256': '83A5E5A1411C47B4C8B62158D94FE9060BB861062A31F43F251ECE138D821D9F'},
++  'new': {'bytes': 23320, 'sha256': '9F855510A56A602F0CF590ADF16862F80C27976DBE929BC572F57663BE4DE33F'},
++  'changed_fields': [{'field': 'segments[15].en',
++                      'old': '“This netherbeast is somewhat different from what I remember. It swallowed that '
++                             "golden storm. I hope you'll watch it closely. The golden bell was clearly sent "
++                             'by the Ancient Immortal Domain in preparation for this war, yet Shuidaozi ruined '
++                             'it!”',
++                      'new': '“This nether beast is somewhat different from what I remember. It swallowed that '
++                             "golden storm. I hope you'll watch it closely. The golden bell was clearly sent "
++                             'by the Ancient Immortal Domain in preparation for this war, yet Shuidaozi ruined '
++                             'it!”'},
++                     {'field': 'segments[19].en',
++                      'old': 'Wang Lin clasped his hands to them all. He looked up at Mu Bingmei, meditating '
++                             'with closed eyes within the illusory sky, then looked away. He put away the '
++                             'netherbeast, Lingdong, and Zhou Jin, took his leave, and departed.',
++                      'new': 'Wang Lin clasped his hands to them all. He looked up at Mu Bingmei, meditating '
++                             'with closed eyes within the illusory sky, then looked away. He put away the '
++                             'nether beast, Lingdong, and Zhou Jin, took his leave, and departed.'}],
++  'raw_spans': [{'old_offset': 5263, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 6806, 'old': 'netherbeast', 'new': 'nether beast'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1500-1507/technical/1505-1506-nether-beast-exact-spans.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1500-1507/local-issues/producer/1505-1506-nether-beast-spelling-successor.md',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1500-1507/technical/1505-1506-nether-beast-qa.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001510',
++  'producer_task_id': '/root/resume_1315_1322_drafts',
++  'old': {'bytes': 19616, 'sha256': '83BDDDD34824735509E66C1C5982268F00F02130AB40108407C5C37C1E84A0FE'},
++  'new': {'bytes': 19611, 'sha256': '8FE760500A45AC210A1C57ACEFFAB1A446CEFBB65F1683EB4E59A18191CA28CF'},
++  'changed_fields': [{'field': 'segments[8].en',
++                      'old': "Clad in red, Hongshanzi wore an exceedingly grave expression. Shuidaozi's golden "
++                             'storm had brought an unforeseen turn to the war. Though the Netherworld Beast '
++                             'had ultimately swallowed it, Hongshanzi had long since prepared himself to fight '
++                             'to the death!',
++                      'new': "Clad in red, Hongshanzi wore an exceedingly grave expression. Shuidaozi's golden "
++                             'storm had brought an unforeseen turn to the war. Though the nether beast had '
++                             'ultimately swallowed it, Hongshanzi had long since prepared himself to fight to '
++                             'the death!'}],
++  'raw_spans': [{'old_offset': 2855,
++                 'old': "Clad in red, Hongshanzi wore an exceedingly grave expression. Shuidaozi's golden "
++                        'storm had brought an unforeseen turn to the war. Though the Netherworld Beast had '
++                        'ultimately swallowed it, Hongshanzi had long since prepared himself to fight to the '
++                        'death!',
++                 'new': "Clad in red, Hongshanzi wore an exceedingly grave expression. Shuidaozi's golden "
++                        'storm had brought an unforeseen turn to the war. Though the nether beast had '
++                        'ultimately swallowed it, Hongshanzi had long since prepared himself to fight to the '
++                        'death!'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1508-1515/current-forms-02/correction.jsonl',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1508-1515/production-current-forms-02.md',
++  'qa_path': None,
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001516',
++  'producer_task_id': '/root/resume_1323_1330_drafts',
++  'old': {'bytes': 18828, 'sha256': '5ABD8475D1070E7CBFF8C449DE81A99273C13E2FF78EEA84DD60FF5D9591F92A'},
++  'new': {'bytes': 18824, 'sha256': '805516012C8746A35EAB67A8E10B9B63966D782D39C1CCFCD637FDF7B0B04985'},
++  'changed_fields': [{'field': 'segments[8].en',
++                      'old': 'Amid the grievous losses the Sea of Clouds cultivators had suffered, this was '
++                             'life blazing at its most brilliant.',
++                      'new': 'Amid the grievous losses the Cloud Sea cultivators had suffered, this was life '
++                             'blazing at its most brilliant.'}],
++  'raw_spans': [{'old_offset': 3343, 'old': 'Sea of Clouds', 'new': 'Cloud Sea'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1516-1523/local-issues/producer/1516-cloud-sea-successor.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1516-1523/local-issues/producer/1516-cloud-sea-successor.json',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1516-1523/producer-scoped-qa-1516-cloud-sea-successor.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001523',
++  'producer_task_id': '/root/resume_1323_1330_drafts',
++  'old': {'bytes': 18818, 'sha256': '9EAFCEEC05135E348A8B2BDE8ED3864EA893FA4A51ABC1604F395538A409F6F7'},
++  'new': {'bytes': 18825, 'sha256': '66DFF67BF44CD990F9FED5E8DCAD6545CBA170E5405F556FD9B007EA61DEB57B'},
++  'changed_fields': [{'field': 'chapter_title_en',
++                      'old': 'The Netherbeast Awakens',
++                      'new': 'The Nether Beast Awakens'},
++                     {'field': 'segments[37].en',
++                      'old': 'But at that moment, the netherbeast, which had slept ever since swallowing the '
++                             'golden storm, felt the same pain strike its sleeping mind through its life-bond '
++                             'with Wang Lin. Under that agony, it suddenly awoke!',
++                      'new': 'But at that moment, the nether beast, which had slept ever since swallowing the '
++                             'golden storm, felt the same pain strike its sleeping mind through its life-bond '
++                             'with Wang Lin. Under that agony, it suddenly awoke!'},
++                     {'field': 'segments[38].en',
++                      'old': 'The instant it woke, a dark light flew from Wang Lin’s body. At first it was '
++                             'small, but in the blink of an eye it expanded without limit. The netherbeast’s '
++                             'enormous body appeared amid the chaotic, collapsing stars!',
++                      'new': 'The instant it woke, a dark light flew from Wang Lin’s body. At first it was '
++                             'small, but in the blink of an eye it expanded without limit. The nether beast’s '
++                             'enormous body appeared amid the chaotic, collapsing stars!'},
++                     {'field': 'segments[39].en',
++                      'old': 'In the terrible pain flooding its mind, the netherbeast seemed to forget its '
++                             'fear. It gave a low, heaven-shaking roar and threw its closed mouth wide open. '
++                             'Not to swallow—but to release a torrent of golden light with its roar!',
++                      'new': 'In the terrible pain flooding its mind, the nether beast seemed to forget its '
++                             'fear. It gave a low, heaven-shaking roar and threw its closed mouth wide open. '
++                             'Not to swallow—but to release a torrent of golden light with its roar!'},
++                     {'field': 'segments[41].en',
++                      'old': 'It spat out the storm it had swallowed but not yet had time to digest. From '
++                             'afar, nothing could be seen in this region of space but rapidly spreading gold. '
++                             'As the netherbeast kept spewing, the entire golden storm roared forth, rushing '
++                             'straight toward the Great Realm-Sealing Formation!',
++                      'new': 'It spat out the storm it had swallowed but not yet had time to digest. From '
++                             'afar, nothing could be seen in this region of space but rapidly spreading gold. '
++                             'As the nether beast kept spewing, the entire golden storm roared forth, rushing '
++                             'straight toward the Great Realm-Sealing Formation!'},
++                     {'field': 'segments[42].en',
++                      'old': 'The storm was powerful enough to destroy a star domain. Few could withstand it. '
++                             'Outside the sealing formation, even the Ruling Venerable’s expression changed '
++                             'drastically at the sight. When he saw the netherbeast, his eyes bulged with '
++                             'excitement and horror!',
++                      'new': 'The storm was powerful enough to destroy a star domain. Few could withstand it. '
++                             'Outside the sealing formation, even the Ruling Venerable’s expression changed '
++                             'drastically at the sight. When he saw the nether beast, his eyes bulged with '
++                             'excitement and horror!'},
++                     {'field': 'segments[53].en',
++                      'old': 'After spitting out the golden storm, the netherbeast opened its mouth just as '
++                             'the destructive shock swept toward it. It swallowed Wang Lin and the bow '
++                             'together, then dissolved, shrank to a mustard seed, and vanished.',
++                      'new': 'After spitting out the golden storm, the nether beast opened its mouth just as '
++                             'the destructive shock swept toward it. It swallowed Wang Lin and the bow '
++                             'together, then dissolved, shrank to a mustard seed, and vanished.'}],
++  'raw_spans': [{'old_offset': 202, 'old': 'Netherbeast', 'new': 'Nether Beast'},
++                {'old_offset': 12411, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 12882, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 13141, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 13787, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 14252, 'old': 'netherbeast', 'new': 'nether beast'},
++                {'old_offset': 17897, 'old': 'netherbeast', 'new': 'nether beast'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1516-1523/local-issues/producer/1523-nether-beast-spelling-successor.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1516-1523/local-issues/producer/1523-nether-beast-spelling-successor.json',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1516-1523/producer-scoped-qa-1523-nether-beast-successor.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001548',
++  'producer_task_id': '/root/resume_1323_1330_drafts',
++  'old': {'bytes': 18192, 'sha256': '3389DB2B4A97B647F1644E996A45BACA538BE7DE1A00EA3BADF03B568C749017'},
++  'new': {'bytes': 18196, 'sha256': 'D18E757B0F4480296B538FFC34DB76D06D75A7413C5E4187985E9EDCDB06EC33'},
++  'changed_fields': [{'field': 'segments[5].en',
++                      'old': 'The peak bearing Qingshui floated in midair, separate from the seven-colored '
++                             'forefinger. As his soul was freed from the Dark Warrior, the finger had slowly '
++                             'faded from the Seven-Hued Realm.',
++                      'new': 'The peak bearing Qingshui floated in midair, separate from the seven-colored '
++                             'forefinger. As his soul was freed from the Black Tortoise, the finger had slowly '
++                             'faded from the Seven-Hued Realm.'},
++                     {'field': 'segments[24].en',
++                      'old': "When the petrified Dark Warrior's back had broken and a hundred thousand spikes "
++                             "had pierced him, Wang Lin had used the Light-Form Shield and Ancient God's "
++                             'Protection. It had all been hidden amid the sky-filling spikes, invisible to '
++                             'anyone outside.',
++                      'new': "When the petrified Black Tortoise's back had broken and a hundred thousand "
++                             'spikes had pierced him, Wang Lin had used the Light-Form Shield and Ancient '
++                             "God's Protection. It had all been hidden amid the sky-filling spikes, invisible "
++                             'to anyone outside.'}],
++  'raw_spans': [{'old_offset': 1953, 'old': 'Dark Warrior', 'new': 'Black Tortoise'},
++                {'old_offset': 8455, 'old': 'Dark Warrior', 'new': 'Black Tortoise'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1548-1555/local-issues/producer/1548-black-tortoise-successor.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1548-1555/local-issues/producer/1548-black-tortoise-successor.json',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1548-1555/producer-scoped-qa-1548-black-tortoise-successor.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001569',
++  'producer_task_id': '/root/resume_1331_1338_drafts',
++  'old': {'bytes': 20571, 'sha256': 'BA2F7F5062F4CEE7A65CE200A097860CAC81298D9C71C497F2698363AC930956'},
++  'new': {'bytes': 20751, 'sha256': '0F7B98735D36EACF18B6845845F66F728783007DA32149CE76AB3061474F246E'},
++  'changed_fields': [{'field': 'segments[0].en',
++                      'old': 'Beyond Suzaku, space was no longer darkness pricked with brilliant stars. Blue '
++                             'light suffused it, turning it wholly blue!',
++                      'new': 'Beyond Vermilion Bird Planet, space was no longer darkness pricked with '
++                             'brilliant stars. Blue light suffused it, turning it wholly blue!'},
++                     {'field': 'segments[2].en',
++                      'old': 'Or rather, a sky had appeared beyond Suzaku!',
++                      'new': 'Or rather, a sky had appeared beyond Vermilion Bird Planet!'},
++                     {'field': 'segments[3].en',
++                      'old': 'It should have been impossible, yet it had suddenly become real. Where was the '
++                             'starfield beyond Suzaku now? An astonishing Dao art seemed to have enveloped the '
++                             'entire planet, dragging it out of the Inner Realm and into a world of '
++                             'unimaginable vastness!',
++                      'new': 'It should have been impossible, yet it had suddenly become real. Where was the '
++                             'starfield beyond Vermilion Bird Planet now? An astonishing Dao art seemed to '
++                             'have enveloped the entire planet, dragging it out of the Inner Realm and into a '
++                             'world of unimaginable vastness!'},
++                     {'field': 'segments[5].en',
++                      'old': 'Within this blue world lay nothingness, save for a single cultivation planet '
++                             'between heaven and earth. That planet was Suzaku.',
++                      'new': 'Within this blue world lay nothingness, save for a single cultivation planet '
++                             'between heaven and earth. That planet was Vermilion Bird Planet.'},
++                     {'field': 'segments[6].en',
++                      'old': "Wang Lin's expression changed abruptly. An icy light blazed in his eyes. The "
++                             'instant his spiritual consciousness swept across Suzaku, his face darkened '
++                             'further. At that moment, his spiritual consciousness could find not a single '
++                             'living thing on the planet!',
++                      'new': "Wang Lin's expression changed abruptly. An icy light blazed in his eyes. The "
++                             'instant his spiritual consciousness swept across Vermilion Bird Planet, his face '
++                             'darkened further. At that moment, his spiritual consciousness could find not a '
++                             'single living thing on the planet!'},
++                     {'field': 'segments[7].en',
++                      'old': 'Not only cultivators and mortals, but even plants and beasts had vanished '
++                             'utterly, as though they had evaporated. It seemed that Wang Lin alone remained '
++                             'on all of Suzaku!',
++                      'new': 'Not only cultivators and mortals, but even plants and beasts had vanished '
++                             'utterly, as though they had evaporated. It seemed that Wang Lin alone remained '
++                             'on all of Vermilion Bird Planet!'},
++                     {'field': 'segments[8].en',
++                      'old': 'The living things on Suzaku had not died. Nor had they disappeared. It was Wang '
++                             'Lin who had disappeared!',
++                      'new': 'The living things on Vermilion Bird Planet had not died. Nor had they '
++                             'disappeared. It was Wang Lin who had disappeared!'},
++                     {'field': 'segments[9].en',
++                      'old': 'Suzaku remained where it was, in the starfield of the Inner Realm. Its countless '
++                             'living creatures went about their everyday affairs. Zhou Wutai still sat on the '
++                             'vermilion bird statue, drinking in silence. The many cultivators were still '
++                             "caught up in their excitement at the Venerable's return.",
++                      'new': 'Vermilion Bird Planet remained where it was, in the starfield of the Inner '
++                             'Realm. Its countless living creatures went about their everyday affairs. Zhou '
++                             'Wutai still sat on the vermilion bird statue, drinking in silence. The many '
++                             "cultivators were still caught up in their excitement at the Venerable's return."},
++                     {'field': 'segments[11].en',
++                      'old': 'It was as though a mirror had reflected Suzaku, dividing it into two. One '
++                             'remained in the Inner Realm, whole and unchanged. The other held no living '
++                             'creatures. In its deathly stillness, only Wang Lin remained, within that immense '
++                             'world.',
++                      'new': 'It was as though a mirror had reflected Vermilion Bird Planet, dividing it into '
++                             'two. One remained in the Inner Realm, whole and unchanged. The other held no '
++                             'living creatures. In its deathly stillness, only Wang Lin remained, within that '
++                             'immense world.'},
++                     {'field': 'segments[14].en',
++                      'old': 'Such a Dao art could rival the workings of creation! His face grim, Wang Lin '
++                             'stepped forward into the rolling clouds, pierced them like a sharp sword, and '
++                             'emerged from this divided-off Suzaku!',
++                      'new': 'Such a Dao art could rival the workings of creation! His face grim, Wang Lin '
++                             'stepped forward into the rolling clouds, pierced them like a sharp sword, and '
++                             'emerged from this divided-off Vermilion Bird Planet!'},
++                     {'field': 'segments[15].en',
++                      'old': 'As he emerged, the boundless blue radiance surged up blindingly from the world '
++                             'outside Suzaku, as though it could penetrate all emptiness.',
++                      'new': 'As he emerged, the boundless blue radiance surged up blindingly from the world '
++                             'outside Vermilion Bird Planet, as though it could penetrate all emptiness.'},
++                     {'field': 'segments[16].en',
++                      'old': 'He stood within that world, with the deathly silent Suzaku behind him. Before '
++                             'him stretched a vastness whose limits neither his eyes nor his spiritual '
++                             'consciousness could reach. It seemed truly boundless!',
++                      'new': 'He stood within that world, with the deathly silent Vermilion Bird Planet behind '
++                             'him. Before him stretched a vastness whose limits neither his eyes nor his '
++                             'spiritual consciousness could reach. It seemed truly boundless!'}],
++  'raw_spans': [{'old_offset': 407, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 865, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 1109, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 1727, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 2001, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 2435, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 2604, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 2828, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 3600, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 4601, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 4836, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'},
++                {'old_offset': 5080, 'old': 'Suzaku', 'new': 'Vermilion Bird Planet'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1564-1571/technical/1569-planet-exact-spans.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1564-1571/local-issues/producer/1569-planet-name-successor.md',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1564-1571/technical/1569-planet-candidate-qa.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001572',
++  'producer_task_id': '/root/resume_1323_1330_drafts',
++  'old': {'bytes': 19417, 'sha256': 'AD5C3980E8AF6C65A3AE55345E379976DB84B9F8D496A61436ED8E0D721D06A0'},
++  'new': {'bytes': 19418, 'sha256': 'A26A592B6A58CE00914F17AEE533B9BCE8E0A639E0300634877E1BE01D512075'},
++  'changed_fields': [{'field': 'segments[10].en',
++                      'old': 'He had tried the teleportation jade slip the mysterious woman had given him, '
++                             'hoping to reach the rift in the Cloud Sea, but it had no effect here. He had '
++                             'tried to summon the netherbeast. That too had failed. A power he could not break '
++                             'pervaded this sealed place, cutting off even his connection to the beast.',
++                      'new': 'He had tried the teleportation jade slip the mysterious woman had given him, '
++                             'hoping to reach the rift in the Cloud Sea, but it had no effect here. He had '
++                             'tried to summon the nether beast. That too had failed. A power he could not '
++                             'break pervaded this sealed place, cutting off even his connection to the '
++                             'beast.'}],
++  'raw_spans': [{'old_offset': 3702, 'old': '', 'new': ' '}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1572-1579/local-issues/producer/1572-1579-spelling-successors.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1572-1579/local-issues/producer/1572-1579-spelling-successors.json',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1572-1579/producer-scoped-qa-1572-1579-spelling-successors.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001579',
++  'producer_task_id': '/root/resume_1323_1330_drafts',
++  'old': {'bytes': 14578, 'sha256': 'B2C27FE3DA89AF79F9EBF5373CA68E7FB98F28D43253AF6B0182322098CC69C8'},
++  'new': {'bytes': 14578, 'sha256': '2457955A1B3A211ADCC43870FC141E994021F2A118B4A0D1D914C7AE16303E44'},
++  'changed_fields': [{'field': 'segments[35].en',
++                      'old': 'Three Dao Fruits flew out. He drew them toward him, and they shrank into three '
++                             'streaks of light, carrying a vast, unimaginable welter of disparate Dao intents '
++                             'into his mouth.',
++                      'new': 'Three Dao Fruits flew out. He drew them toward him, and they shrank into three '
++                             'streaks of light, carrying a vast, unimaginable welter of disparate Dao-intents '
++                             'into his mouth.'}],
++  'raw_spans': [{'old_offset': 11442, 'old': ' ', 'new': '-'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1572-1579/local-issues/producer/1572-1579-spelling-successors.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1572-1579/local-issues/producer/1572-1579-spelling-successors.json',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1572-1579/producer-scoped-qa-1572-1579-spelling-successors.json',
++  'net_new_source_paragraphs': 0},
++ {'source_unit_id': 'SU-001598',
++  'producer_task_id': '/root/resume_1323_1330_drafts',
++  'old': {'bytes': 18586, 'sha256': 'D439DB1E687715F0E5E52B55BAC5960154F0F4F139BAA83B54AACA5B10A38C28'},
++  'new': {'bytes': 18586, 'sha256': 'C974918532B87B083407894ABF50853F00591292C52E1E53565D04B9011C3490'},
++  'changed_fields': [{'field': 'segments[0].en',
++                      'old': 'Two hours later, the illusory scene slowly faded before the people on the '
++                             "merchant ship, faded from Wang Lin's eyes. The mortal sailors fell silent, each "
++                             'still shaken.',
++                      'new': 'A shichen later, the illusory scene slowly faded before the people on the '
++                             "merchant ship, faded from Wang Lin's eyes. The mortal sailors fell silent, each "
++                             'still shaken.'}],
++  'raw_spans': [{'old_offset': 367, 'old': 'Two hours', 'new': 'A shichen'}],
++  'proof_path': 'data/editorial/m5/local-20261031/v10-1596-1603/local-issues/producer/1598-shichen-successor.json',
++  'explanation_path': 'data/editorial/m5/local-20261031/v10-1596-1603/local-issues/producer/1598-shichen-successor.json',
++  'qa_path': 'data/editorial/m5/local-20261031/v10-1596-1603/producer-scoped-qa-1598-shichen-successor.json',
++  'net_new_source_paragraphs': 0}]
++# Root identified necessary1470 note/1471 wording successors after the current
++# snapshot. Until their exact retained direct interfaces are supplied, final
++# preparation must not silently freeze the older complete-looking population.
++CURRENT_REQUIRED_SUCCESSOR_BINDINGS=(
++ {'path':'data/editorial/m5/local-20261031/v10-1468-1475/production-notes.md','bytes':65433,'sha256':'6AD9CDBD96567EF75D86E2B4F33434EDB0A7684E51F87464E095448C525E636F'},
++ {'path':'data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1470-note-identity-clarification.json','bytes':5278,'sha256':'ABFD8545A1064754E0D4972BAF8BB86729E77C2E332D9EA180F67DDD7077FD10'},
++ {'path':'data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1471-glimpsing-successor.json','bytes':8946,'sha256':'0779F7E71D0E7CBC190B95340099401D48ACA7C107789BE8E66CFA41EF38DB04'},
++ {'path':'data/editorial/m5/local-20261031/v10-1468-1475/producer-scoped-qa-1471-glimpsing-successor.json','bytes':2135,'sha256':'9247A9900083D64A5F10845DFEB2AB06A7ADCD9C906DFC6C7E481C7624FC7C15'},
++)
++# Exact observed allocation/author contract; no history or alias discovery.
+ def batch_for_unit(uid):
+- require(uid in IDS,'Unit outside exact V09 scope '+str(uid))
+- n=int(uid[3:])
+- # The actual last allocation is NINE units, 1459--1467, not 1459--1466+1467.
+- lo=1123+((n-1123)//8)*8 if n<1459 else 1459
+- return lo,min(lo+7,1467) if n<1459 else 1467
++ require(uid in IDS,'Unit outside exact V10 scope '+str(uid))
++ lo=1468+((int(uid[3:])-1468)//8)*8
++ return lo,lo+7
++
++def expected_author(uid):
++ lo,_=batch_for_unit(uid)
++ if lo in (1476,1508,1532,1556,1580):return '/root/resume_1315_1322_drafts'
++ if lo in (1484,1500,1524,1540,1564,1588):return '/root/resume_1331_1338_drafts'
++ return '/root/resume_1323_1330_drafts'
+ 
+ def owner_for_notes(inputs,path):
+  raw=inputs.read(path);lines=raw.decode('utf-8').splitlines();declarations=[]
+  header=lines[:next((i for i,line in enumerate(lines) if line.startswith('## ')),len(lines))]
+- label=r'(?:Original body author|task_id|Actual (?:literary )?(?:producer(?: task_id)?|author|task)|Producer|Author|P|作者|实际作者|真实作者|真实\s*producer|接续制作／自核)'
++ label=r'(?:Original body author|task_id|Actual (?:(?:original|continuing) )?(?:literary )?(?:producer(?: task_id)?|author|task)|Producer|Author|P|作者|实际作者|真实(?:原)?作者|实际\s*P|真实\s*producer|接续制作／自核)'
+  pattern=re.compile(r'^'+label+r'(?:\s*[:：]\s*|\s+)(?:(?:\*\*)?dot(?:\*\*)?,?\s*)?`?('+TASK_PATTERN+r')`?(?=$|[\s.,;:。；，])',re.I)
+  for n,line in enumerate(lines,1):
+   if line.startswith('## '):break
+@@ -67,40 +625,37 @@
+  require(digest(raw)=='F066D51B08B8F746810217B14F5CFCFA835C372DC7A317DE5137A4CE81E973FA','Retained TR-META manifest changed')
+  inputs.check(meta['output']);doc=json.loads(inputs.read(meta['output']['path']))
+  require(doc['status']=='draft','Inherited metadata is no longer the locked M5 draft')
+- source=[x for x in meta['source_metadata']['items'] if x['source_id']=='V09-H']
+- target=[x for x in doc['segments'] if 'V09-H' in x['source_ids']]
+- require(len(source)==len(target)==1 and target[0]['source_ids']==['V09-H'] and target[0]['en'].strip(),'Missing/ambiguous V09 metadata mapping')
+- require(source[0]['zh_critical']=='第九卷 '+units['SU-001123']['volume_title_zh']
+-         and digest(source[0]['zh_critical'].encode())==source[0]['critical_sha256'],'V09 generated heading/source hash mismatch')
+- require(len({units[x]['volume_title_zh'] for x in IDS})==1,'V09 unit volume-title drift')
++ source=[x for x in meta['source_metadata']['items'] if x['source_id']=='V10-H']
++ target=[x for x in doc['segments'] if 'V10-H' in x['source_ids']]
++ require(len(source)==len(target)==1 and target[0]['source_ids']==['V10-H'] and target[0]['en'].strip(),'Missing/ambiguous V10 metadata mapping')
++ require(source[0]['zh_critical']=='第十卷 '+units['SU-001468']['volume_title_zh']
++         and digest(source[0]['zh_critical'].encode())==source[0]['critical_sha256'],'V10 generated heading/source hash mismatch')
++ require(len({units[x]['volume_title_zh'] for x in IDS})==1,'V10 unit volume-title drift')
+  return {'manifest':{'path':manifest_path,'sha256':digest(raw),'bytes':len(raw)},'output':meta['output'],
+          'source':source[0],'target':target[0],'status':doc['status'],
+          'boundary':'Existing TR-META draft/producer inherited unchanged; no new title translation or metadata approval.'}
+ 
+ def notes_for_unit(inputs,uid,saved=None):
++ """Only required current edges from exact first line; later history is inert."""
+  lo,hi=batch_for_unit(uid);n=int(uid[3:])
+- # Absent prose has no saved dependency and confers no production attribution.
+- if saved is None:return None
+- require(isinstance(saved,str),'Unexpected V09 notes edge '+uid)
+- first=saved.partition('\n')[0]
+- prefix='M5 producer rationale: '
+- edge=first[len(prefix):] if first.startswith(prefix) else first
+- pattern=rf'data/editorial/m5/local-[0-9]{{8}}/v09-{lo}-{hi}/([^/]+[.]md)'
+- match=re.fullmatch(pattern,edge)
+- require(match,'Unexpected V09 notes edge '+uid)
+- name=match.group(1)
+- single=re.fullmatch(r'production-SU(?:-([0-9]{6})|([0-9]{4}))(?:-R([1-9][0-9]*))?[.]md',name)
+- allowed=(name=='production-notes.md' or
+-          name in SUCCESSOR_NOTE_SCOPES and n in SUCCESSOR_NOTE_SCOPES[name] or
+-          single is not None and int(single.group(1) or single.group(2))==n)
+- require(allowed,'Wrong unit or unsupported V09 production-note filename '+uid)
+- require(inputs.path(edge).is_file(),'Formal unit refers to absent production notes '+uid)
+- # A predecessor and successor in ONE domain are legal. The SAME selected
+- # basename in two dated batch domains is ambiguous and must not be guessed.
+- matches=sorted(inputs.root.glob(f'data/editorial/m5/local-*/v09-{lo}-{hi}/{name}'))
+- require(len(matches)==1 and matches[0].relative_to(inputs.root).as_posix()==edge,
+-         'Multiple or mismatched current note domains for '+uid)
+- return edge
++ if saved is None:return []
++ require(isinstance(saved,str),'Unexpected V10 notes edge '+uid)
++ first=saved.partition('\n')[0];prefix='M5 producer rationale: '
++ first=first[len(prefix):] if first.startswith(prefix) else first
++ edges=first.split('; ')
++ expected_multi=n in (1556,1557)
++ require(len(edges)==(2 if expected_multi else 1) and len(set(edges))==len(edges),'Wrong number/duplicate V10 first-note edges '+uid)
++ for index,edge in enumerate(edges):
++  inputs.path(edge)
++  match=re.fullmatch(rf'data/editorial/m5/local-20261031/v10-{lo}-{hi}/([^/]+[.]md)',edge)
++  require(match,'Unexpected V10 notes edge '+uid)
++  name=match.group(1)
++  expected=f'production-{uid}.md'
++  if expected_multi:
++   require(name==(expected if index==0 else 'production-current-forms-01.md'),'Wrong unit/current-forms edge order '+uid)
++  else:require(name in ('production-notes.md',expected),'Wrong unit or unsupported V10 production-note filename '+uid)
++  require(inputs.path(edge).is_file(),'Formal unit refers to absent production notes '+uid)
++ return edges
+ 
+ def evidence_lines(inputs,path,fragments):
+  raw=inputs.read(path);lines=raw.decode('utf-8').splitlines();selected=[]
+@@ -110,151 +665,261 @@
+   selected.extend(found)
+  return {'path':path,'sha256':digest(raw),'bytes':len(raw),'declarations_as_saved':selected}
+ 
+-def responsibility_for_unit(inputs,uid,note,owner,paragraph_count):
+- """Transcribe explicit existing responsibility; no literary adjudication/read claim.
+- Base paragraph allocations are disjoint. Bounded edits are CONTRIBUTIONS, not
+- claims to have freshly translated every word of the affected source paragraph.
+- """
+- n=int(uid[3:]);current=owner['notes_producer_task_id'];base=current
+- evidence=[];contributions=[];exceptions={}
+- domain=Path(note).parent.as_posix()
+- if n in (1310,1312,1313):
+-  base='/root/draft_su228_230_scenes'
+-  ev=evidence_lines(inputs,note,['The actual predecessor /root/draft_su228_230_scenes retains authorship',
+-       'My new contribution is these two local clothing restorations' if n==1310 else
+-       'No English or segment note is changed from the 55-paragraph inherited working original.' if n==1312 else
+-       'This was an unfrozen full draft by the predecessor, without a saved completed full self-check.'])
+-  evidence.append(ev)
+-  changed={1310:[40,43],1312:[],1313:[24,27,41,44]}[n]
+-  contributions.append({'task_id':current,'kind':'declared bounded amendments / assembly and source-A consumption',
+-      'affected_source_paragraph_ids':[f'{uid}-P{x:04d}' for x in changed],
+-      'boundary':'Only listed paragraph locations are new amendment locations; full existing declaration governs actual reading/checking limits. Empty locations do not mean no assembly work.'})
+-  retained=owner_for_notes(inputs,domain+'/production-notes.md')
+-  require(retained['notes_producer_task_id']==base,'Explicit predecessor producer differs')
+-  evidence.append(retained)
+- elif n in (1318,1322):
+-  base='/root/complete_su219_221_drafts'
+-  evidence.append(evidence_lines(inputs,note,['原英文作者、原已完成自核及两项局部 P 均为 `/root/complete_su219_221_drafts`',
+-      '保留原英文作者责任，新增修订仅1318P1与1322P45']))
+-  contributions.append({'task_id':current,'kind':'declared bounded clause amendment and resumed checks/assembly',
+-      'affected_source_paragraph_ids':[f'{uid}-P{1 if n==1318 else 45:04d}'],
+-      'boundary':'Exact full saved declaration retains predecessor checks versus new reading; no whole-paragraph ownership transfer.'})
+-  retained=owner_for_notes(inputs,domain+'/production-notes.md')
+-  require(retained['notes_producer_task_id']==base,'Explicit predecessor producer differs')
+-  evidence.append(retained)
+- elif 1323<=n<=1330:
+-  resumed=domain+'/resumed-production-notes.md';resumed_owner=owner_for_notes(inputs,resumed)
+-  successor=resumed_owner['notes_producer_task_id']
+-  evidence.append(evidence_lines(inputs,resumed,["The original producer `/root/complete_su220_draft` wrote SU1323–1328",
+-      "My new literary production is 105 paragraphs:"]))
+-  require(successor=='/root/resume_1323_1330_drafts','Unexpected declared resumption responsibility')
+-  if n<=1328:
+-   require(base=='/root/complete_su220_draft','Original six-unit producer differs')
+-   for proof_name in ('delta-proof.json','heavenly-dao-delta-proof.json'):
+-    path=domain+'/naming-successor/producer/'+proof_name;raw=inputs.read(path);proof=json.loads(raw)
+-    require(proof['actual_local_revision_producer_task_id']==successor and
+-        proof['original_whole_chapter_producer_task_id']==base,'Explicit delta responsibility differs')
+-    selected=[row for row in proof['units'] if row['unit']==uid];require(len(selected)==1,'Delta proof unit missing/ambiguous')
+-    anchors=[p for change in selected[0]['changes'] for p in change['source_paragraph_ids']]
+-    contributions.append({'task_id':successor,'kind':'declared exact name-span successor, not whole-paragraph authorship',
+-       'affected_source_paragraph_ids':sorted(set(anchors)),
+-       'evidence':{'path':path,'sha256':digest(raw),'bytes':len(raw),'unit_record_as_saved':selected[0]}})
+-   # Current saved first edge remains the original notes; this separate current
+-   # contributor is evidenced by exact domain originals, never a later-edge fix.
+-   current=successor
+-  elif n==1329:
+-   exceptions[3]='/root/complete_su220_draft'
+-   retained=owner_for_notes(inputs,domain+'/production-notes.md')
+-   require(retained['notes_producer_task_id']==exceptions[3],'Inherited P3 producer differs')
+-   evidence.append(retained)
+- if n in (1339,1340,1341,1342):
+-  evidence.append(evidence_lines(inputs,note,['原四章完整逐段中英自核及另轮连续英语阅读有效，责任仍为本人']))
+-  old={1339:'production-SU-001339.md',1340:'production-SU-001340-1341.md',1341:'production-SU-001340-1341.md',1342:'production-SU-001342.md'}[n]
+-  retained=owner_for_notes(inputs,domain+'/'+old)
+-  require(retained['notes_producer_task_id']==base,'Retained prior selfcheck producer differs')
+-  evidence.append(retained)
+- if n in (1380,1381):
+-  evidence.append(evidence_lines(inputs,note,['Earlier complete production notes']))
+-  retained=owner_for_notes(inputs,domain+f'/production-SU{n}.md')
+-  require(retained['notes_producer_task_id']==base,'Retained prior production producer differs')
+-  evidence.append(retained)
+- groups=defaultdict(list)
+- for i in range(1,paragraph_count+1):groups[exceptions.get(i,base)].append(f'{uid}-P{i:04d}')
+- return {'base_producer_task_id':base,'current_production_task_id':current,
+-    'base_source_paragraph_groups':[{'task_id':task,'source_paragraph_ids':ids,'paragraphs':len(ids)} for task,ids in groups.items()],
+-    'bounded_revision_contributions':contributions,'explicit_responsibility_evidence':evidence,
+-    'boundary':'Transcription of exact retained declarations only. Base source paragraphs counted once; local amendments/assembly do not transfer all paragraph authorship. Actual P must consume full evidence and confirm its own real work; no independent literary acceptance or newly completed reading is asserted.'}
++def required_current_successors(inputs,documents):
++ """Exact root-identified direct current edges, never recursive history parsing."""
++ for binding in CURRENT_REQUIRED_SUCCESSOR_BINDINGS:inputs.check(binding)
++ note_binding,clar_binding,delta_binding,qa_binding=CURRENT_REQUIRED_SUCCESSOR_BINDINGS
++ note_raw=inputs.read(note_binding['path'])
++ require(digest(note_raw[:60271])=='8A2B4AFB41BE1AA68704D3EFFED78DC7E146F4E1E0EEC800D74BA1A93D9B6790','Original60271-byte notes prefix changed')
++ clar=json.loads(inputs.read(clar_binding['path']));delta=json.loads(inputs.read(delta_binding['path']));qa=json.loads(inputs.read(qa_binding['path']))
++ author='/root/resume_1323_1330_drafts'
++ for doc,binding in ((clar,clar_binding),(delta,delta_binding),(qa,qa_binding)):
++  require(doc['producer_task_id']==author and doc['formal_target']==binding['path'],'Exact current successor original author/target differs')
++ require(clar['original_notes']['locked_prefix']=={'bytes':60271,'sha256':'8A2B4AFB41BE1AA68704D3EFFED78DC7E146F4E1E0EEC800D74BA1A93D9B6790'} and clar['original_notes']['path']==note_binding['path'],'Clarification predecessor notes differs')
++ require(note_raw.decode().splitlines()[187]==clar['original_notes']['exact_original_line'],'Original signed clarification line not retained')
++ inputs.check(clar['formal_1470_unchanged'])
++ for anchor in clar['exact_anchors']:
++  selected=[x for x in documents['SU-001470']['segments'] if x['source_paragraph_ids']==[anchor['source']['paragraph_id']]]
++  require(selected==[anchor['existing_formal_segment']],'1470 unchanged carrier/note differs')
++ root_inputs=delta['inputs']
++ require(len(root_inputs)==4,'Unexpected narrow successor current-root direct input count')
++ for binding in root_inputs:inputs.check(binding)
++ require(qa['raw_proof']=={'formal_path':delta_binding['path'],'bytes':delta_binding['bytes'],'sha256':delta_binding['sha256']},'1471 QA direct proof binding differs')
++ require(qa['candidate']['sha256']==delta['new_complete_candidate']['sha256'] and qa['candidate']['bytes']==delta['new_complete_candidate']['bytes'],'1471 QA proposed exact carrier differs')
++ require(qa['native_report']['valid'] and not qa['native_report']['errors'] and not qa['native_report']['warnings'],'1471 saved narrow QA invalid')
++ # validation-only report flags do not adjudicate actual user authorization.
++ require(qa['native_report']['validation_only'] is True,'1471 saved narrow QA mode differs')
++ raw=inputs.read('translation/en/units/SU-001471.json');sha=digest(raw)
++ old,new=delta['old_complete_candidate'],delta['new_complete_candidate']
++ require((sha,len(raw)) in ((old['sha256'],old['bytes']),(new['sha256'],new['bytes'])),'1471 current bytes are neither exact predecessor nor offered successor')
++ applied=(sha,len(raw))==(new['sha256'],new['bytes'])
++ offset=delta['raw_single_span']['old_offset_zero_based_bytes']
++ if applied:
++  require(raw[offset:offset+3]==b'ing','1471 successor exact raw span differs')
++  old_raw=raw[:offset]+b'e'+raw[offset+3:]
++  require((digest(old_raw),len(old_raw))==(old['sha256'],old['bytes']),'1471 successor changes protected bytes beyond exact raw span')
++ else:
++  require(raw[offset:offset+1]==b'e','1471 predecessor exact raw span differs')
++  new_raw=raw[:offset]+b'ing'+raw[offset+1:]
++  require((digest(new_raw),len(new_raw))==(new['sha256'],new['bytes']),'1471 offered successor reconstruction differs')
++ doc=documents['SU-001471'];segment=doc['segments'][18]
++ require(segment['source_paragraph_ids']==['SU-001471-P0019'] and 'notes' not in segment and segment['en']==delta['new_complete_en' if applied else 'old_complete_en'],'1471 complete carrier/note state differs')
++ require(doc['notes']=='M5 producer rationale: '+note_binding['path'],'1471 original first notes edge changed')
++ return {'bindings':list(CURRENT_REQUIRED_SUCCESSOR_BINDINGS),'accepted_root_direct_inputs':root_inputs,
++  'original_notes_prefix':clar['original_notes']['locked_prefix'],'producer_task_id':author,
++  '1470_rationale_only':{'evidence':clar_binding,'kind_as_saved':clar['kind'],'source_anchor_context':['SU-001470-P0015','SU-001470-P0019'],'body_changed':False},
++  '1471_bounded_span':{'evidence':delta_binding,'qa_evidence':qa_binding,'kind_as_saved':delta['kind'],'source_paragraph_ids':['SU-001471-P0019'],'current_formal_successor_bytes_applied':applied,'old_formal_identity':old,'new_formal_identity':new},
++  'pending_formal_successor_source_unit_ids':[] if applied else ['SU-001471'],
++  'boundary':'Exact signed necessary current interfaces only. Old note prefix and original author retained;1470 changes rationale only;1471 changes one author-owned span, not whole-chapter authorship. Offered/applied byte state is not a claim of author confirmation, literary acceptance or user authorization. Pinned historical uses and arbitrary body addresses are not live runtime dependencies.'}
++
++def require_final_successor_state(current):
++ require(not current['pending_formal_successor_source_unit_ids'],'1471 exact required successor not formally applied; no final V10 preparation')
++
++def _final_field(document,field):
++ if field=='chapter_title_en':return document['chapter_title_en']
++ match=re.fullmatch(r'segments\[([0-9]+)\][.]en',field)
++ require(match,'Unexpected exact final changed field')
++ return document['segments'][int(match.group(1))]['en']
++
++def validate_final_recipe(inputs,recipe):
++ uid=recipe['source_unit_id'];require(recipe['producer_task_id']==expected_author(uid),'Exact successor original author mismatch '+uid)
++ path=f'translation/en/units/{uid}.json';raw=inputs.read(path);doc=json.loads(raw)
++ require((digest(raw),len(raw))==(recipe['new']['sha256'],recipe['new']['bytes']),'Final exact current JSON differs '+uid)
++ for change in recipe['changed_fields']:require(_final_field(doc,change['field'])==change['new'],'Complete changed carrier differs '+uid)
++ spans=recipe['raw_spans'];require(spans==sorted(spans,key=lambda s:s['old_offset']),'Final raw spans not in source byte order')
++ previous_end=0;old_raw=raw;delta=0
++ # New offsets include length deltas from all preceding old-coordinate spans.
++ located=[]
++ for span in spans:
++  old=span['old'].encode();new=span['new'].encode();offset=span['old_offset']
++  require(offset>=previous_end,'Overlapping exact final raw spans '+uid);previous_end=offset+len(old)
++  new_offset=offset+delta;require(raw[new_offset:new_offset+len(new)]==new,'Exact current raw span differs '+uid)
++  located.append((new_offset,old,new));delta+=len(new)-len(old)
++ for offset,old,new in reversed(located):old_raw=old_raw[:offset]+old+old_raw[offset+len(new):]
++ require((digest(old_raw),len(old_raw))==(recipe['old']['sha256'],recipe['old']['bytes']),'Protected bytes changed outside exact declared spans '+uid)
++ old_doc=json.loads(old_raw)
++ for change in recipe['changed_fields']:require(_final_field(old_doc,change['field'])==change['old'],'Complete predecessor carrier differs '+uid)
++ require(doc['notes']==old_doc['notes'],'Original first notes pointer changed '+uid)
++ if recipe['qa_path']:
++  saved=json.loads(inputs.read(recipe['qa_path']));report=saved.get('native_report',saved)
++  rows=[x for x in report['files'] if x['source_unit_id']==uid]
++  require(len(rows)==1 and rows[0]['status']=='draft' and rows[0]['segments']==len(doc['segments']) and rows[0]['complete_source_coverage'] and rows[0]['empty_english_segments']==0 and rows[0]['title_translated'],'Exact saved narrow QA population differs '+uid)
++  candidates=saved.get('candidates',[saved['candidate']] if 'candidate' in saved else [])
++  if candidates:require(any((c['sha256'],c['bytes'])==(recipe['new']['sha256'],recipe['new']['bytes']) for c in candidates),'Exact saved narrow QA carrier hash differs '+uid)
++ return {'task_id':recipe['producer_task_id'],'kind':'Exact original-author bounded current-root successor, no whole-chapter reauthorship',
++  'affected_source_paragraph_ids':[f"{uid}-P{int(re.fullmatch(r'segments\[([0-9]+)\][.]en',x['field']).group(1))+1:04d}" for x in recipe['changed_fields'] if x['field']!='chapter_title_en'],
++  'chapter_title_changed':any(x['field']=='chapter_title_en' for x in recipe['changed_fields']),
++  'evidence':next(x for x in FINAL_LOCAL_BINDINGS if x['path']==recipe['proof_path']),
++  'explanation':next(x for x in FINAL_LOCAL_BINDINGS if x['path']==recipe['explanation_path']),
++  'qa':next((x for x in FINAL_LOCAL_BINDINGS if x['path']==recipe['qa_path']),None),
++  'old_full_json':recipe['old'],'new_full_json':recipe['new'],'exact_raw_span_count':len(spans),'net_new_source_paragraphs':0,
++  'boundary':'Exact frozen proof transcribed and inversely reconstructed; all unlisted raw bytes including annotations and first note edge retained. Original personal readings/conditions remain with original task, not tool author/root/volume P.'}
++
++def final_current_successors(inputs):
++ for binding in FINAL_LOCAL_BINDINGS+FINAL_CANONICAL_BINDINGS+FINAL_NAMED_ROOT_INPUTS+FINAL_PROTECTED_UNCHANGED:inputs.check(binding)
++ for binding in FINAL_NOTES_PREFIXES:
++  raw=inputs.read(binding['path']);require(digest(raw[:binding['bytes']])==binding['sha256'],'Previously signed note prefix changed '+binding['path'])
++ for binding in FINAL_CANONICAL_BINDINGS:
++  signer=owner_for_notes(inputs,binding['path'])['notes_producer_task_id']
++  batch=int(Path(binding['path']).parent.name.split('-')[1]);require(signer==expected_author(f'SU-{batch:06d}'),'Final canonical original signer differs')
++ # Only explicit selected role headers are authorship; no arbitrary name mining.
++ for name,expected in (
++  ('1505-1506-nether-beast-spelling-successor.md','/root/resume_1331_1338_drafts'),
++  ('1569-planet-name-successor.md','/root/resume_1331_1338_drafts'),
++  ('production-current-forms-02.md','/root/resume_1315_1322_drafts'),
++  ('1529-1531-source-title-citation-clarification.md','/root/resume_1331_1338_drafts')):
++  binding=next(x for x in FINAL_LOCAL_BINDINGS if Path(x['path']).name==name)
++  require(owner_for_notes(inputs,binding['path'])['notes_producer_task_id']==expected,'Final thin explanation author differs')
++ for binding in FINAL_LOCAL_BINDINGS:
++  if binding['path'].endswith('.json'):
++   record=json.loads(inputs.read(binding['path']))
++   for role_field in ('producer_task_id','actual_producer_task_id','actual_producer'):
++    if role_field in record:
++     batch=int(Path(binding['path']).parts[4].split('-')[1]);require(record[role_field]==expected_author(f'SU-{batch:06d}'),'Final proof/QA declared original author differs')
++   report=record.get('native_report',record if 'translation_files' in record else None)
++   if report:require(report['valid'] and not report['errors'] and not report['warnings'] and report['validation_only'] is True,'Final saved narrow native QA invalid')
++ per_unit={recipe['source_unit_id']:validate_final_recipe(inputs,recipe) for recipe in FINAL_REVISION_RECIPES}
++ require(len(per_unit)==10,'Expected ten additional exact successors plus existing1471')
++ return {'bindings':FINAL_LOCAL_BINDINGS,'canonical_bindings':FINAL_CANONICAL_BINDINGS,'retained_notes_prefixes':FINAL_NOTES_PREFIXES,
++  'named_current_root_inputs':FINAL_NAMED_ROOT_INPUTS,'protected_unchanged':FINAL_PROTECTED_UNCHANGED,'per_unit':per_unit,
++  'citation_only_clarification':next(x for x in FINAL_LOCAL_BINDINGS if '1529-1531-source-title' in x['path']),
++  'net_new_source_paragraphs':0,'boundary':'Bounded final actual-layout input checks only, not a lifecycle registry, literary judgment or new reading. Existing1471 plus these ten full current JSONs are protected.1529/1531 clarification changes neither title/prose nor canonical note bytes. No bookboy,1581 rationale or1569封尊 arbitrary blocker is introduced; no global/history/alias scan.'}
++
++def responsibility_for_unit(inputs,uid,edges,owners,paragraph_count,document,supplementary=None):
++ base=owners[edges[0]]['notes_producer_task_id']
++ require(base==expected_author(uid),'Original V10 author differs from exact allocated responsibility '+uid)
++ evidence=[owners[e] for e in edges];contributions=[]
++ if len(edges)==2:
++  successor=owners[edges[1]]['notes_producer_task_id']
++  require(successor==base,'Current forms original author responsibility differs '+uid)
++  path=str(Path(edges[1]).parent/'current-forms-01/corrections.jsonl');raw=inputs.read(path)
++  require((digest(raw),len(raw))==('A473C72907AD7B00999ED192A439081F1E7F719E99147D30640A41F88F247C52',7047),'Exact retained current-forms delta changed')
++  rows=[json.loads(line) for line in raw.splitlines()]
++  expected={'SU-001556':[45,50,53,54,55,56],'SU-001557':[6,43,47]}
++  require(len(rows)==9 and all([int(x['source_paragraph_id'].split('-P')[1]) for x in rows if x['source_unit_id']==u]==ps for u,ps in expected.items()),'Current forms exact delta anchors/order differ')
++  selected=[x for x in rows if x['source_unit_id']==uid]
++  for row in selected:
++   require(digest(row['old_en'].encode())==row['old_en_sha256'] and digest(row['new_en'].encode())==row['new_en_sha256'],'Current forms string hashes differ')
++   segments=[x for x in document['segments'] if row['source_paragraph_id'] in x['source_paragraph_ids']]
++   require(len(segments)==1 and segments[0]['source_paragraph_ids']==[row['source_paragraph_id']] and segments[0]['en']==row['new_en'],'Current forms target carrier differs '+uid)
++  contributions.append({'task_id':successor,'kind':'declared current-root restoration / separate ordinary wording; no whole-chapter reauthorship',
++      'affected_source_paragraph_ids':[x['source_paragraph_id'] for x in selected],
++      'evidence':{'path':path,'sha256':digest(raw),'bytes':len(raw),'unit_records_as_saved':selected},
++      'boundary':'Full signed successor governs nine bounded changes; original notes and valid full checks remain unchanged. Mechanical transcription, not a literary judgment.'})
++ if supplementary and uid in ('SU-001470','SU-001471'):
++  record=supplementary['1470_rationale_only' if uid=='SU-001470' else '1471_bounded_span']
++  require(supplementary['producer_task_id']==base,'Narrow successor original author differs')
++  evidence.append(record['evidence'])
++  if 'qa_evidence' in record:evidence.append(record['qa_evidence'])
++  contributions.append({'task_id':base,'kind':record['kind_as_saved'],
++   'affected_source_paragraph_ids':record.get('source_paragraph_ids',[]),
++   'evidence':record['evidence'],
++   'current_formal_successor_bytes_applied':record.get('current_formal_successor_bytes_applied'),
++   'boundary':'1470 rationale-only clarification does not change any target paragraph;1471 exact single-span accepted-root restoration retains original chapter author. Full signed record governs conditions, not this mechanical transcription.'})
++ return {'base_producer_task_id':base,'current_production_task_id':owners[edges[-1]]['notes_producer_task_id'],
++  'base_source_paragraph_groups':[{'task_id':base,'source_paragraph_ids':[f'{uid}-P{i:04d}' for i in range(1,paragraph_count+1)],'paragraphs':paragraph_count}],
++  'bounded_revision_contributions':contributions,'explicit_responsibility_evidence':evidence,
++  'required_first_note_paths':edges,
++  'boundary':'Base chapter author retained. Required current note edges and any declared bounded successor are distinct. Full locked original notes preserve all local P/C/A conditions and responsibility; no recursive path mining, literary acceptance or fresh-read claim.'}
+ 
+ def inventory(root):
+- inputs=v.Inputs(root)
+- template=json.loads(inputs.read(TEMPLATE))
++ inputs=v.Inputs(root);template=json.loads(inputs.read(TEMPLATE))
+  source_binding=next(x for x in template['inputs'] if x['path']==v.UNITS);inputs.check(source_binding)
+- units={r['source_unit_id']:r for r in map(json.loads,inputs.read(v.UNITS).splitlines())}
++ source_rows=[json.loads(line) for line in inputs.read(v.UNITS).splitlines()]
++ require([x['source_unit_id'] for x in source_rows if x['source_unit_id'] in IDS]==IDS,'V10 retained source order differs')
++ units={r['source_unit_id']:r for r in source_rows}
+  plan_raw=inputs.read('data/editorial/translation-volume-plan.tsv')
+  plan=[r for r in csv.DictReader(io.StringIO(plan_raw.decode()),delimiter='\t') if r['checkpoint_id']==SCOPE]
+  require(len(plan)==1 and plan[0]['first_source_unit']==IDS[0] and plan[0]['last_source_unit']==IDS[-1]
+-         and int(plan[0]['expected_units'])==345 and int(plan[0]['expected_paragraphs'])==19134,'Current V09 volume-plan boundary differs')
+- with inputs.path('data/alignment/status.tsv').open(encoding='utf-8',newline='') as handle:
+-  selected_rows=[r for r in csv.DictReader(handle,delimiter='\t') if r['source_unit_id'] in IDS]
+- require(len(selected_rows)==len({r['source_unit_id'] for r in selected_rows}),'Duplicate V09 status row')
++   and int(plan[0]['expected_units'])==136 and int(plan[0]['expected_paragraphs'])==8010,'Current V10 volume-plan boundary differs')
++ with inputs.path('data/alignment/status.tsv').open(encoding='utf-8',newline='') as h:
++  selected_rows=[r for r in csv.DictReader(h,delimiter='\t') if r['source_unit_id'] in IDS]
++ require(len(selected_rows)==len({r['source_unit_id'] for r in selected_rows}),'Duplicate V10 status row')
+  status={r['source_unit_id']:r for r in selected_rows};files=[];notes={};groups=defaultdict(list)
++ successor_documents={uid:json.loads(inputs.read(f'translation/en/units/{uid}.json')) for uid in ('SU-001470','SU-001471')}
++ supplementary=required_current_successors(inputs,successor_documents)
++ final_current=final_current_successors(inputs)
+  for uid in IDS:
+   path=f'translation/en/units/{uid}.json';present=inputs.path(path).is_file();u=units[uid]
+-  row={'source_unit_id':uid,'path':path,'installed':present,'paragraph_count':u['paragraph_count'],
+-       'source_critical_sha256':u['critical_sha256'],'has_source_title':bool(u['title_zh']),'status_row':status.get(uid)}
+-  saved=None
++  row={'source_unit_id':uid,'path':path,'installed':present,'paragraph_count':u['paragraph_count'],'source_critical_sha256':u['critical_sha256'],'has_source_title':bool(u['title_zh']),'status_row':status.get(uid)}
++  saved=None;doc=None
+   if present:
+-   raw=inputs.read(path);d=json.loads(raw);saved=d.get('notes')
+-   row.update(sha256=digest(raw),bytes=len(raw),saved_status=d.get('status'),saved_notes=saved)
+-   require(d['source_unit_id']==uid and d['source_critical_sha256']==u['critical_sha256'],'Unit identity/source mismatch '+uid)
+-   require(isinstance(saved,str) and saved,'Formal V09 unit missing its production-notes pointer '+uid)
+-  note=notes_for_unit(inputs,uid,saved)
+-  if note and note not in notes:notes[note]=owner_for_notes(inputs,note)
+-  responsibility=responsibility_for_unit(inputs,uid,note,notes[note],u['paragraph_count']) if note else None
+-  row.update(expected_notes_path=note,
+-      original_author_task_id=responsibility['base_producer_task_id'] if responsibility else None,
+-      notes_producer_task_id=notes[note]['notes_producer_task_id'] if note else None,
+-      production_responsibility=responsibility)
++   raw=inputs.read(path);doc=json.loads(raw);saved=doc.get('notes')
++   row.update(sha256=digest(raw),bytes=len(raw),saved_status=doc.get('status'),saved_notes=saved)
++   require(doc['source_unit_id']==uid and doc['source_critical_sha256']==u['critical_sha256'],'Unit identity/source mismatch '+uid)
++   require(isinstance(saved,str) and saved,'Formal V10 unit missing production-notes pointer '+uid)
++  edges=notes_for_unit(inputs,uid,saved)
++  for edge in edges:
++   if edge not in notes:notes[edge]=owner_for_notes(inputs,edge)
++  rr=responsibility_for_unit(inputs,uid,edges,notes,u['paragraph_count'],doc,supplementary) if edges else None
++  if rr and uid in final_current['per_unit']:
++   contribution=final_current['per_unit'][uid]
++   require(rr['base_producer_task_id']==contribution['task_id'],'Final bounded successor cannot reassign original chapter author')
++   rr['bounded_revision_contributions'].append(contribution)
++  if rr and uid in ('SU-001529','SU-001531'):
++   rr['explicit_responsibility_evidence'].append(final_current['citation_only_clarification'])
++  row.update(expected_notes_paths=edges,expected_notes_path=edges[0] if edges else None,
++    original_author_task_id=rr['base_producer_task_id'] if rr else None,notes_producer_task_ids=[notes[e]['notes_producer_task_id'] for e in edges],production_responsibility=rr)
+   files.append(row);groups[row['original_author_task_id']].append(row)
+- metadata=volume_metadata(inputs,units)
+  paragraph_authors=defaultdict(list)
+  for row in files:
+   if row['production_responsibility']:
+-   for group in row['production_responsibility']['base_source_paragraph_groups']:
+-    paragraph_authors[group['task_id']].extend(group['source_paragraph_ids'])
+- require(len([p for ids in paragraph_authors.values() for p in ids])==len({p for ids in paragraph_authors.values() for p in ids})==sum(x['paragraph_count'] for x in files if x['installed']),'Duplicate or incomplete installed source paragraph attribution')
+- result={'artifact':'TR-V09 UNFROZEN mechanical preparation, NOT final input manifest',
+-  'prepared_at_utc':datetime.now(timezone.utc).isoformat(),'mechanical_preparer_task_id':MECHANICAL_PREPARER,'scope_id':SCOPE,'expected_units':345,'expected_paragraphs':19134,
+-  'expected_titles':343,'source_units_without_titles':[x['source_unit_id'] for x in files if not x['has_source_title']],'source_units_binding':source_binding,'volume_plan_row':plan[0],
+-  'formal_draft_units':sum(x['installed'] for x in files),'saved_status_counts':{s:sum(x.get('saved_status')==s for x in files) for s in sorted({x.get('saved_status') for x in files if x['installed']})},
++   for g in row['production_responsibility']['base_source_paragraph_groups']:paragraph_authors[g['task_id']].extend(g['source_paragraph_ids'])
++ installed_paragraphs=sum(x['paragraph_count'] for x in files if x['installed'])
++ flat=[p for ids in paragraph_authors.values() for p in ids]
++ require(len(flat)==len(set(flat))==installed_paragraphs,'Duplicate/incomplete installed paragraph attribution')
++ result={'artifact':'TR-V10 UNFROZEN presence/responsibility inventory, NOT complete QA or final input manifest',
++  'prepared_at_utc':datetime.now(timezone.utc).isoformat(),'mechanical_preparer_task_id':MECHANICAL_PREPARER,'designated_volume_producer_task_id':ACTUAL_PRODUCER,
++  'current_required_successors':supplementary,'pending_formal_successor_source_unit_ids':supplementary['pending_formal_successor_source_unit_ids'],
++  'final_current_successors':final_current,'final_preparation_state':'Final specific interfaces mechanically bound; actual full prepare/installer and separate independent audit NOT run by this task',
++  'scope_id':SCOPE,'expected_units':136,'expected_paragraphs':8010,'expected_titles':136,'source_units_without_titles':[x['source_unit_id'] for x in files if not x['has_source_title']],
++  'source_units_binding':source_binding,'volume_plan_row':plan[0],'formal_draft_units':sum(x['installed'] for x in files),
++  'saved_status_counts':{s:sum(x.get('saved_status')==s for x in files) for s in sorted({x.get('saved_status') for x in files if x['installed']})},
+   'missing_formal_source_unit_ids':[x['source_unit_id'] for x in files if not x['installed']],
+-  'expected_paragraphs_checked':sum(x['paragraph_count'] for x in files),
+-  'installed_source_paragraphs':sum(x['paragraph_count'] for x in files if x['installed']),
+-  'unknown_original_author_source_unit_ids':[x['source_unit_id'] for x in files if x['original_author_task_id'] is None],
+-  'files':files,'original_source_paragraph_author_groups':[{'task_id':task,'source_paragraph_ids':ids,'paragraphs':len(ids)} for task,ids in paragraph_authors.items()],'primary_unit_group_boundary':'original_author_groups is a disjoint BASE/PRIMARY UNIT COVERAGE navigation, not exclusive prose authorship. original_source_paragraph_author_groups is the disjoint base-paragraph responsibility partition; per-unit contributions preserve bounded modifications without ownership transfer.','volume_metadata_input':metadata,'production_notes_inputs':list(notes.values()),
+-  'original_author_groups':[{'task_id':a,'source_unit_ids':[x['source_unit_id'] for x in rs],'units':len(rs),
+-   'paragraphs':sum(x['paragraph_count'] for x in rs),'installed_units':sum(x['installed'] for x in rs),
+-   'installed_paragraphs':sum(x['paragraph_count'] for x in rs if x['installed']),
+-   'evidence_notes_paths':sorted({x['expected_notes_path'] for x in rs if x['expected_notes_path']})} for a,rs in groups.items()],
+-  'notes_reader_boundary':'Mechanical first-line exact compatibility extraction of the existing first-line production-note dependency only; complete saved notes remain unchanged. This reader makes no literary acceptance judgment about appended annotations.',
+-  'boundary':'Point-in-time presence/source-identity inventory, not complete scoped QA/freeze or literary P. Original authors retained only where current notes identify them; absent future notes leave authorship unknown. Candidate/local A availability never completes missing formal units. Root has not assigned the volume producer through this tool.'}
+- require(len(files)==345 and result['expected_paragraphs_checked']==19134
+-         and sum(x['has_source_title'] for x in files)==343
+-         and result['source_units_without_titles']==['SU-001361','SU-001378'],'V09 source denominator/title mismatch')
++  'expected_paragraphs_checked':sum(x['paragraph_count'] for x in files),'installed_source_paragraphs':installed_paragraphs,
++  'unknown_original_author_source_unit_ids':[x['source_unit_id'] for x in files if x['original_author_task_id'] is None],'files':files,
++  'original_source_paragraph_author_groups':[{'task_id':a,'source_paragraph_ids':ids,'paragraphs':len(ids)} for a,ids in paragraph_authors.items()],
++  'volume_metadata_input':volume_metadata(inputs,units),'production_notes_inputs':list(notes.values()),
++  'original_author_groups':[{'task_id':a,'source_unit_ids':[x['source_unit_id'] for x in rs],'units':len(rs),'paragraphs':sum(x['paragraph_count'] for x in rs),'installed_units':sum(x['installed'] for x in rs),'installed_paragraphs':sum(x['paragraph_count'] for x in rs if x['installed']),'evidence_notes_paths':sorted({e for x in rs for e in x['expected_notes_paths']})} for a,rs in groups.items()],
++  'notes_reader_boundary':'Only exact saved first-line current edges. All complete notes retained unchanged. Historical body addresses are provenance, not recursively required runtime dependencies.',
++  'boundary':'Point-in-time presence/source-identity/explicit responsibility inventory only. Missing units stay unattributed and incomplete; candidate/local A cannot supply absent formal drafts. Mechanical preparer is not literary P; root alone writes/allocates/commits. Validation-only false formal-entry flag is not a statement about user authorization.'}
++ require(len(files)==136 and result['expected_paragraphs_checked']==8010 and sum(x['has_source_title'] for x in files)==136 and result['source_units_without_titles']==[],'V10 source denominator/title mismatch')
+  verify_code_dependencies();inputs.verify();return result
+ 
+ def selected_status(inputs):
+  with inputs.path('data/alignment/status.tsv').open(encoding='utf-8',newline='') as f:
+   reader=csv.DictReader(f,delimiter='\t');header=reader.fieldnames;rows=[r for r in reader if r['source_unit_id'] in IDS]
+- require(len(rows)==345 and len({r['source_unit_id'] for r in rows})==345,'V09 ledger coverage/uniqueness differs');rows.sort(key=lambda r:IDS.index(r['source_unit_id']));out=io.StringIO(newline='');w=csv.DictWriter(out,fieldnames=header,delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(rows);return out.getvalue().encode()
++ require(len(rows)==136 and len({r['source_unit_id'] for r in rows})==136,'V10 ledger coverage/uniqueness differs');rows.sort(key=lambda r:IDS.index(r['source_unit_id']));out=io.StringIO(newline='');w=csv.DictWriter(out,fieldnames=header,delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(rows);return out.getvalue().encode()
++
++def scoped_source_contract(p,units,paragraphs):
++ require([x.source_unit_id for x in units]==IDS,'Retained V10 source order differs')
++ require(len(paragraphs)==EXPECTED_PARAGRAPHS and sum(bool(x.title_zh) for x in units)==EXPECTED_TITLES,'V10 source paragraph/title denominator differs')
++ for unit in units:
++  own=[x for x in paragraphs if x.source_unit_id==unit.source_unit_id]
++  require([x.paragraph_id for x in own]==[f'{unit.source_unit_id}-P{n:04d}' for n in range(1,unit.paragraph_count+1)],'Retained V10 paragraph count/order differs: '+unit.source_unit_id)
++  require(all(p.sha256_text(x.zh_critical)==x.critical_sha256 for x in own),'Retained V10 paragraph content/hash differs: '+unit.source_unit_id)
++
++def scoped_target_validation(p,corpus,scope,translation_dir,status_path,documents):
++ require(scope=={'scope_id':SCOPE,'kind':'volume','volume_id':'V10','source_unit_ids':IDS},'Exact native V10 scope differs')
++ require([x.get('source_unit_id') for x in documents]==IDS,'V10 subject documents must be exact source order')
++ require(all(doc.get('source_critical_sha256')==unit.critical_sha256 for doc,unit in zip(documents,corpus.units)),'V10 target source hash differs')
++ report=p.validate_translation_units(corpus,translation_dir=p.Path(translation_dir),status_path=p.Path(status_path),formal_entry_authorized=False,validation_only=True)
++ require(report['valid'] and not report['warnings'],'Actual V10 unit validator: '+repr(report['errors']+report['warnings']))
++ require(report['translation_files']==EXPECTED_UNITS and report['status_counts']=={'draft':EXPECTED_UNITS},'V10 draft population differs')
++ require(sum(x['source_paragraphs_covered'] for x in report['files'])==EXPECTED_PARAGRAPHS and all(x['complete_source_coverage'] and not x['empty_english_segments'] and x['title_translated'] for x in report['files']),'V10 incomplete paragraph/title coverage')
++ subject=p.translation_work_package_subject_sha256(milestone_id='M5',scope=scope,documents=documents)
++ return report,subject
+ 
+ def content_candidate(root, temp, producer, domain_path):
+-    p, inputs = v.import_pipeline(root), v.Inputs(root)
+-    require(re.fullmatch(r'/root/[A-Za-z0-9_/-]+', producer or ''), 'Root must supply an actual canonical producer task ID')
++    p, inputs = import_locked_pipeline(root), v.Inputs(root)
++    require(producer==ACTUAL_PRODUCER, 'Root-designated true V10 volume producer differs; mechanical preparer is not P')
+     inputs.path(domain_path)
+-    require(re.fullmatch(r'data/editorial/m5/local-[0-9]{8}/v09-[0-9]+-[0-9]+/volume-input-manifest(?:-[a-z0-9]+)?[.]json',domain_path),'Root must supply a current V09 domain manifest path')
++    require(domain_path==DOMAIN,'Root must supply exact retained V10 manifest domain')
+     missing = [x for x in IDS if not inputs.path(f'translation/en/units/{x}.json').is_file()]
+-    require(not missing, 'V09 incomplete: missing formal units ' + ', '.join(missing))
++    require(not missing, 'V10 incomplete: missing formal units ' + ', '.join(missing))
++    current=required_current_successors(inputs,{uid:json.loads(inputs.read(f'translation/en/units/{uid}.json')) for uid in ('SU-001470','SU-001471')})
++    require_final_successor_state(current)
++    final_current_successors(inputs)
+     template = json.loads(inputs.read(TEMPLATE))
+     bindings = []
+     for old in template['inputs']:
+@@ -271,7 +936,7 @@
+             'Current M4 pilot/style are not approved/frozen')
+     all_units = [p.SourceUnit(**json.loads(line)) for line in inputs.path(v.UNITS).open(encoding='utf-8')]
+     units = [x for x in all_units if x.source_unit_id in IDS]
+-    require([x.source_unit_id for x in units] == IDS, 'Retained V09 source order differs')
++    require([x.source_unit_id for x in units] == IDS, 'Retained V10 source order differs')
+     paragraphs, all_refs = [], []
+     with inputs.path(v.PARAS).open(encoding='utf-8') as handle:
+         for line in handle:
+@@ -283,36 +948,24 @@
+                 paragraphs.append(paragraph); all_refs.append(paragraph)
+             else:
+                 all_refs.append(SimpleNamespace(source_unit_id=row['source_unit_id']))
+-    for unit in units:
+-        own = [x for x in paragraphs if x.source_unit_id == unit.source_unit_id]
+-        require([x.paragraph_id for x in own] == [f'{unit.source_unit_id}-P{n:04d}' for n in range(1, unit.paragraph_count+1)],
+-                'Retained V09 paragraph count/order differs: ' + unit.source_unit_id)
+-    require(len(paragraphs) == 19134 and sum(bool(x.title_zh) for x in units) == 343,
+-            'V09 expected 19134 paragraphs/343 required titles (SU1361 and SU1378 have no source titles)')
++    scoped_source_contract(p,units,paragraphs)
+     corpus = p.Corpus(volumes=[], units=units, paragraphs=paragraphs, paratext_paragraphs=[], coverage={})
+     plan_corpus = p.Corpus(volumes=[], units=all_units, paragraphs=all_refs, paratext_paragraphs=[], coverage={})
+     plan = p.validate_translation_volume_plan(plan_corpus)
+     require(plan['valid'], 'Actual volume-plan validator: ' + repr(plan['errors']))
+     scope = next(x for x in p.translation_work_package_scopes(plan, {'items': []}) if x['scope_id'] == SCOPE)
+-    status = selected_status(inputs); status_path = temp / 'v09-status.tsv'; status_path.write_bytes(status)
+-    selected = temp / 'v09-units'; selected.mkdir()
++    status = selected_status(inputs); status_path = temp / 'v10-status.tsv'; status_path.write_bytes(status)
++    selected = temp / 'v10-units'; selected.mkdir()
+     documents, files = [], []
+     for unit in units:
+         path = f'translation/en/units/{unit.source_unit_id}.json'; raw = inputs.read(path); doc = json.loads(raw)
+-        require(doc['source_critical_sha256'] == unit.critical_sha256, 'V09 unit source hash differs: ' + path)
++        require(doc['source_critical_sha256'] == unit.critical_sha256, 'V10 unit source hash differs: ' + path)
+         documents.append(doc)
+         files.append({'path': path, 'sha256': digest(raw), 'bytes': len(raw),
+                       'source_critical_sha256': unit.critical_sha256, 'paragraph_count': unit.paragraph_count,
+                       'production_notes_pointer_as_saved': doc.get('notes', '')})
+         (selected / (unit.source_unit_id + '.json')).symlink_to(inputs.path(path))
+-    report = p.validate_translation_units(corpus, translation_dir=p.Path(selected), status_path=p.Path(status_path),
+-                                         formal_entry_authorized=False, validation_only=True)
+-    require(report['valid'] and not report['warnings'], 'Actual V09 unit validator: ' + repr(report['errors'] + report['warnings']))
+-    require(report['translation_files'] == 345 and report['status_counts'] == {'draft':345}, 'V09 draft population differs')
+-    require(sum(x['source_paragraphs_covered'] for x in report['files']) == 19134
+-            and all(x['complete_source_coverage'] and not x['empty_english_segments'] and (x['title_translated'] or not next(u for u in units if u.source_unit_id==x['source_unit_id']).title_zh) for x in report['files']),
+-            'V09 incomplete paragraph/title coverage')
+-    subject = p.translation_work_package_subject_sha256(milestone_id='M5', scope=scope, documents=documents)
++    report,subject=scoped_target_validation(p,corpus,scope,selected,status_path,documents)
+     inv=inventory(root);counts={x['source_unit_id']:x['paragraph_count'] for x in inv['files']}
+     for binding in inv['production_notes_inputs']:inputs.check(binding)
+     for row in inv['files']:
+@@ -321,23 +974,23 @@
+             for binding in responsibility['explicit_responsibility_evidence']:inputs.check(binding)
+             for contribution in responsibility['bounded_revision_contributions']:
+                 if 'evidence' in contribution:inputs.check(contribution['evidence'])
+-    require(not inv['unknown_original_author_source_unit_ids'],'Final V09 authorship notes still absent')
++    require(not inv['unknown_original_author_source_unit_ids'],'Final V10 authorship notes still absent')
+     for row in (inv['volume_metadata_input']['manifest'],inv['volume_metadata_input']['output']):inputs.check(row)
+     direct=[x['source_unit_id'] for x in inv['files'] if all(g['task_id']==producer for g in x['production_responsibility']['base_source_paragraph_groups'])];inherited=[x for x in IDS if x not in direct]
+     direct_paragraphs=[p for g in inv['original_source_paragraph_author_groups'] if g['task_id']==producer for p in g['source_paragraph_ids']]
+     inherited_paragraphs=[p for g in inv['original_source_paragraph_author_groups'] if g['task_id']!=producer for p in g['source_paragraph_ids']]
+     groups=[x for x in inv['original_author_groups'] if x['task_id']!=producer]
+-    manifest={'schema_version':1,'artifact':'TR-V09 M5 exact volume input preparation','prepared_by':MECHANICAL_PREPARER,'mechanical_preparer_task_id':MECHANICAL_PREPARER,'prepared_at_utc':datetime.now(timezone.utc).isoformat(),'proposed_domain_path':domain_path,'scope':scope,'m5_subject_sha256':subject,'subject_method':'scripts/novel_pipeline.py::translation_work_package_subject_sha256(M5, exact scope, 345 actual documents in source order)','summary':{'expected_units':345,'formal_draft_units':345,'expected_paragraphs':19134,'covered_paragraphs':19134,'nonempty_english_segments':sum(x['nonempty_english_segments'] for x in report['files']),'required_chapter_titles':343,'source_units_without_titles':inv['source_units_without_titles'],'required_chapter_titles_present':True},'inputs':bindings,'files':files,'scoped_status_evidence':{'source_path':'data/alignment/status.tsv','selected_rows':345,'selection':'V09 source-order rows; original header; UTF-8/LF TSV','selected_tsv_sha256':digest(status),'selected_tsv_bytes':len(status)},'volume_metadata_input':inv['volume_metadata_input'],'production_responsibility':{'producer_task_id_supplied_by_root':producer,'direct_production_source_unit_ids':direct,'direct_units':len(direct),'direct_paragraphs':len(direct_paragraphs),'direct_source_paragraph_ids':direct_paragraphs,'inherited_source_unit_ids':inherited,'inherited_units':len(inherited),'inherited_paragraphs':len(inherited_paragraphs),'inherited_source_paragraph_ids':inherited_paragraphs,'base_source_paragraph_author_groups':inv['original_source_paragraph_author_groups'],'inherited_author_groups':groups,'original_author_groups':inv['original_author_groups'],'production_notes_inputs':inv['production_notes_inputs'],'per_unit_responsibility':[{'source_unit_id':x['source_unit_id'],**x['production_responsibility']} for x in inv['files']],'boundary':'Mechanical base-unit authorship partition only; mixed and local contributions remain explicitly in per_unit_responsibility, so whole-unit count is NOT exclusive authorship. Actual volume P must supply own real reading/judgment/freeze. No claim of full-volume personal translation or reread; no reclassification of partial successors as whole authorship. Unit partition means wholly direct base paragraphs versus not-wholly-direct; paragraph partition is independent and exact, including mixed SU1329.'},'metadata_boundary':'TR-META and existing V01–V08 controls/receipts remain untouched; no old-volume unit QA invoked.','limits':'External mechanical candidate only; not literary P, receipt allocation, formal acceptance/installation, M5 PROJECT or M6/M7.'}
+-    require(len(direct)+len(inherited)==345 and set(direct).isdisjoint(inherited),'V09 authorship partition mismatch');inputs.verify();require(selected_status(inputs)==status,'V09 ledger drift during preparation');return p,inputs,corpus,plan,report,selected,status,manifest
++    manifest={'schema_version':1,'artifact':'TR-V10 M5 exact volume input preparation','prepared_by':MECHANICAL_PREPARER,'mechanical_preparer_task_id':MECHANICAL_PREPARER,'prepared_at_utc':datetime.now(timezone.utc).isoformat(),'proposed_domain_path':domain_path,'scope':scope,'m5_subject_sha256':subject,'subject_method':'scripts/novel_pipeline.py::translation_work_package_subject_sha256(M5, exact scope, 136 actual documents in source order)','summary':{'expected_units':136,'formal_draft_units':136,'expected_paragraphs':8010,'covered_paragraphs':8010,'nonempty_english_segments':sum(x['nonempty_english_segments'] for x in report['files']),'required_chapter_titles':136,'source_units_without_titles':inv['source_units_without_titles'],'required_chapter_titles_present':True},'inputs':bindings,'files':files,'scoped_status_evidence':{'source_path':'data/alignment/status.tsv','selected_rows':136,'selection':'V10 source-order rows; original header; UTF-8/LF TSV','selected_tsv_sha256':digest(status),'selected_tsv_bytes':len(status)},'volume_metadata_input':inv['volume_metadata_input'],'current_required_successors':inv['current_required_successors'],'final_current_successors':inv['final_current_successors'],'production_responsibility':{'producer_task_id_supplied_by_root':producer,'direct_production_source_unit_ids':direct,'direct_units':len(direct),'direct_paragraphs':len(direct_paragraphs),'direct_source_paragraph_ids':direct_paragraphs,'inherited_source_unit_ids':inherited,'inherited_units':len(inherited),'inherited_paragraphs':len(inherited_paragraphs),'inherited_source_paragraph_ids':inherited_paragraphs,'base_source_paragraph_author_groups':inv['original_source_paragraph_author_groups'],'inherited_author_groups':groups,'original_author_groups':inv['original_author_groups'],'production_notes_inputs':inv['production_notes_inputs'],'per_unit_responsibility':[{'source_unit_id':x['source_unit_id'],**x['production_responsibility']} for x in inv['files']],'boundary':'Mechanical base-unit authorship partition only; mixed and local contributions remain explicitly in per_unit_responsibility, so whole-unit count is NOT exclusive authorship. Actual volume P must supply own real reading/judgment/freeze. No claim of personal whole-volume translation or reread; bounded amendments do not transfer base authorship.'},'metadata_boundary':'TR-META and existing V01–V09 controls/receipts remain untouched; no old-volume unit QA invoked.','limits':'External mechanical candidate only; not literary P, receipt allocation, formal acceptance/installation, M5 PROJECT or M6/M7.'}
++    require(len(direct)+len(inherited)==136 and set(direct).isdisjoint(inherited),'V10 authorship partition mismatch');inputs.verify();import_locked_pipeline(root);require(selected_status(inputs)==status,'V10 ledger drift during preparation');return p,inputs,corpus,plan,report,selected,status,manifest
+ 
+ def main():
+  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--repo',required=True);parser.add_argument('--output');parser.add_argument('--prepare-manifest',action='store_true');parser.add_argument('--producer-task-id');parser.add_argument('--input-manifest-path',default=DEFAULT_DOMAIN);args=parser.parse_args();root=Path(args.repo).resolve()
+  if args.prepare_manifest:
+   require(args.producer_task_id and args.input_manifest_path and args.output,'Prepare requires root-supplied actual producer, exact domain path and external output')
+-  with tempfile.TemporaryDirectory(prefix='v09-input-preview-') as td:result=content_candidate(root,Path(td),args.producer_task_id,args.input_manifest_path)[-1]
++  with tempfile.TemporaryDirectory(prefix='v10-input-preview-') as td:result=content_candidate(root,Path(td),args.producer_task_id,args.input_manifest_path)[-1]
+  else:result=inventory(root)
+  raw=(json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode()
+  if args.output:
+   out=Path(args.output).resolve();require(not out.is_relative_to(root),'Output must remain outside formal repo');out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(raw)
+- print(json.dumps({'prepared_manifest':bool(args.prepare_manifest),'output':args.output,'bytes':len(raw),'sha256':digest(raw),'expected_units':345,'expected_paragraphs':19134,'formal_units':result.get('formal_draft_units',345),'missing':result.get('missing_formal_source_unit_ids',[]),'subject_sha256':result.get('m5_subject_sha256'),'no_formal_write_or_receipt':True}))
++ print(json.dumps({'prepared_manifest':bool(args.prepare_manifest),'output':args.output,'bytes':len(raw),'sha256':digest(raw),'expected_units':136,'expected_paragraphs':8010,'formal_units':result.get('formal_draft_units',136),'missing':result.get('missing_formal_source_unit_ids',[]),'subject_sha256':result.get('m5_subject_sha256'),'no_formal_write_or_receipt':True}))
+ if __name__=='__main__':main()
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+-"""Root-only narrow TR-V09 M5 producer reception. Default is read-only preflight.
+-
+-Reuses V09 scoped native QA and V05's native receipt assembler/atomic writer.
++"""Root-only narrow TR-V10 M5 producer reception. Default is read-only preflight.
++
++Reuses V10 scoped native QA and V05's native receipt assembler/atomic writer.
+ Only explicit --execute installs registry+control. Requires root-supplied real
+ P dossier/freeze/unused receipt ID; never invents them. No Git, ID allocation, old-volume
+ unit QA, M6/PROJECT acceptance, prose writes, or historical build replay.
+@@ -14,21 +14,21 @@
+ from pathlib import Path
+ sys.dont_write_bytecode = True
+ 
+-PREVIEW = Path(__file__).resolve().with_name('preview_v09_m5_inputs.py')
+-PREVIEW_SHA = '0F24CBE7FA3058F8E42E7029E4E1B517F49F7BF015CB82FAE35A1FC3FA526F32'
++PREVIEW = Path(__file__).resolve().with_name('preview_v10_m5_inputs_final.py')
++PREVIEW_SHA = '3DADFD2A59F7A288993656DE4843CB808080279980B08E2DF948133D40CA5F6B'
+ import hashlib
+ if hashlib.sha256(PREVIEW.read_bytes()).hexdigest().upper() != PREVIEW_SHA:
+-    raise RuntimeError('Exact V09 scoped preview dependency changed')
+-spec = importlib.util.spec_from_file_location('v09_content_primitives', PREVIEW)
++    raise RuntimeError('Exact V10 scoped preview dependency changed')
++spec = importlib.util.spec_from_file_location('v10_content_primitives', PREVIEW)
+ q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+ v, require, digest = q.v, q.require, q.digest
+-SCOPE = 'TR-V09'
++SCOPE = 'TR-V10'
+ PRODUCER = None  # Root supplies the actual later P; not assigned by preparation.
+ MANIFEST = None  # Root/P bind the actual retained domain path at freeze.
+ MANIFEST_SHA = None  # Bound only from actual root/P freeze arguments, not during preparation.
+ SUBJECT = None  # Recovered from the actual SHA-bound final manifest at intake.
+ DOSSIER = None
+-MANIFEST_KEYS = q.v5.MANIFEST_KEYS + ('volume_metadata_input',)
++MANIFEST_KEYS = q.v5.MANIFEST_KEYS + ('volume_metadata_input','current_required_successors','final_current_successors')
+ PRIOR = json.loads(r'''[
+   {
+     "scope_id": "TR-V01",
+@@ -226,6 +226,28 @@
+       "status": "completed",
+       "created_at": "2026-10-30T12:30:23Z",
+       "notes": "Actual TR-V08 M5 producer;248 draft units/13911 paragraphs; direct72/4115 inherited176/9796; original authors retained; not M6/PROJECT acceptance."
++    }
++  },
++  {
++    "scope_id": "TR-V09",
++    "manifest_path": "data/editorial/m5/local-20261030/v09-1459-1467/volume-input-manifest-r3.json",
++    "manifest_sha256": "155AA26C7A8B5BC35C34E93095181A5C2E2A8059E34CB1A330DBFB65C187BD27",
++    "manifest_bytes": 2344337,
++    "subject_sha256": "162FF3757F3254F51A2996394F59BA90338A9A5AA47386526B9DF54B38BCAA84",
++    "receipt": {
++      "receipt_id": "RCP-20261031-0001",
++      "task_id": "/root/resume_1307_1314_drafts",
++      "role": "producer",
++      "stage": "M5",
++      "scope_id": "TR-V09",
++      "input_sha256": "155AA26C7A8B5BC35C34E93095181A5C2E2A8059E34CB1A330DBFB65C187BD27",
++      "output_path": "data/editorial/m5/local-20261030/v09-1459-1467/volume-producer-dossier.md",
++      "output_sha256": "CBC6B50B9A5FC84811865B0ED29FA0CCD1D7AF603174A98B06A8CD2C75844818",
++      "review_of_receipt_id": "",
++      "context_policy": "full-context",
++      "status": "completed",
++      "created_at": "2026-10-31T08:40:12Z",
++      "notes": "Actual TR-V09 M5 producer;345 draft units/19134 paragraphs; direct34/1887 inherited311/17247; original authors retained; not M6/PROJECT acceptance."
+     }
+   }
+ ]''')
+@@ -239,9 +261,9 @@
+ STAGE_KEYS = {'status','producer_receipt_id','review_receipt_id','adjudication_receipt_id','dossier_path','updated_at','notes'}
+ 
+ def frozen_arguments(args):
+-    require(re.fullmatch(r'/root/[A-Za-z0-9_/-]+',args.producer_task_id or ''),'Root must supply actual canonical volume P identity')
+-    require(re.fullmatch(r'data/editorial/m5/local-[0-9]{8}/v09-[0-9]+-[0-9]+/volume-input-manifest(?:-[a-z0-9]+)?[.]json',args.input_manifest_path or ''),'Root must bind current retained V09 domain manifest')
+-    require(args.dossier_path==str(Path(args.input_manifest_path).parent/'volume-producer-dossier.md'),'Real V09 literary dossier must use same formal volume/local domain')
++    require(args.producer_task_id==q.ACTUAL_PRODUCER,'True V10 volume P differs from root designation')
++    require(args.input_manifest_path==q.DOMAIN,'Root must bind exact retained V10 manifest domain')
++    require(args.dossier_path==str(Path(args.input_manifest_path).parent/'volume-producer-dossier.md'),'Real V10 literary dossier must use same formal volume/local domain')
+     for name in ('input_sha256','dossier_sha256'):
+         require(re.fullmatch(r'[A-F0-9]{64}', getattr(args,name) or ''), 'Malformed frozen --'+name.replace('_','-'))
+     require(re.fullmatch(r'RCP-[0-9]{8}-[0-9]{4}',args.receipt_id or ''), 'Malformed real root-allocated receipt ID')
+@@ -280,16 +302,16 @@
+ def candidate_control(before, args, responsibility):
+     candidate=deepcopy(before); row=next(x for x in candidate['packages'] if x['scope_id']==SCOPE)
+     row['m5'].update(status='produced',producer_receipt_id=args.receipt_id,dossier_path=args.dossier_path,updated_at=args.confirmed_at,
+-        notes=f"Actual volume producer completed; exact345-unit draft/19134 paragraphs only; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; no M6 or whole-book M5 acceptance.")
++        notes=f"Actual volume producer completed; exact136-unit draft/8010 paragraphs only; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; no M6 or whole-book M5 acceptance.")
+     require([x for x in candidate['packages'] if x['scope_id']!=SCOPE]==[x for x in before['packages'] if x['scope_id']!=SCOPE], 'Other package control changed')
+-    require(row['m6']==next(x for x in before['packages'] if x['scope_id']==SCOPE)['m6'], 'V09 M6 changed')
++    require(row['m6']==next(x for x in before['packages'] if x['scope_id']==SCOPE)['m6'], 'V10 M6 changed')
+     return candidate
+ 
+ def no_duplicate(registry_raw, control, receipt_id):
+     rows=list(csv.DictReader(io.StringIO(registry_raw.decode('utf-8')),delimiter='\t'))
+     require(receipt_id not in {x['receipt_id'] for x in rows}, 'Root receipt ID is already registered')
+-    require(not any(x['stage']=='M5' and x['scope_id']==SCOPE and x['role']=='producer' for x in rows), 'V09 producer already registered')
+-    require(next(x for x in control['packages'] if x['scope_id']==SCOPE)['m5']['status']=='not-started', 'V09 already active; no replacement/force mode')
++    require(not any(x['stage']=='M5' and x['scope_id']==SCOPE and x['role']=='producer' for x in rows), 'V10 producer already registered')
++    require(next(x for x in control['packages'] if x['scope_id']==SCOPE)['m5']['status']=='not-started', 'V10 already active; no replacement/force mode')
+     return rows
+ 
+ def preserved_inputs(p, inputs, control, registry_rows, plan):
+@@ -327,6 +349,15 @@
+         require(report['valid'], 'Native scoped M5 receipt: '+scope_id+' '+repr(report['errors']))
+     return receipts
+ 
++def compare_frozen_manifest(inputs,args,generated):
++    raw=inputs.read(args.input_manifest_path)
++    require(digest(raw)==args.input_sha256,'Frozen final manifest SHA differs')
++    manifest=json.loads(raw)
++    require(manifest['proposed_domain_path']==args.input_manifest_path,'Retained final manifest domain differs')
++    for key in MANIFEST_KEYS:
++        require(manifest[key]==generated[key],'Frozen final manifest differs from actual V10 state: '+key)
++    return manifest
++
+ def main():
+     global MANIFEST_SHA, SUBJECT, PRODUCER, MANIFEST, DOSSIER
+     parser=argparse.ArgumentParser(description=__doc__)
+@@ -338,23 +369,22 @@
+     parser.add_argument('--dossier-sha256',required=True)
+     parser.add_argument('--confirmed-at',required=True,help='Actual P UTC freeze, not tool time')
+     parser.add_argument('--receipt-id',required=True,help='Unused real ID separately allocated by root')
++    parser.add_argument('--executor-task-id',help='Explicit actual executor declaration; execute is reserved to /root')
+     parser.add_argument('--execute',action='store_true',help='Root-only explicit atomic registry/control transaction')
+-    args=parser.parse_args();frozen_arguments(args);root=Path(args.repo).resolve()
++    args=parser.parse_args();require(not args.execute or args.executor_task_id=='/root','Only declared actual /root executor may execute; no helper formal writes');frozen_arguments(args);root=Path(args.repo).resolve()
+     PRODUCER,MANIFEST,DOSSIER=args.producer_task_id,args.input_manifest_path,args.dossier_path
+     MANIFEST_SHA = args.input_sha256
+     actual_manifest = (root / MANIFEST).read_bytes()
+     require(digest(actual_manifest) == MANIFEST_SHA, 'Actual final manifest differs from real root/P freeze')
+     SUBJECT = json.loads(actual_manifest)['m5_subject_sha256']
+     require(re.fullmatch(r'[A-F0-9]{64}', SUBJECT or ''), 'Malformed actual manifest subject')
+-    with tempfile.TemporaryDirectory(prefix='v09-root-candidate-') as directory:
++    with tempfile.TemporaryDirectory(prefix='v10-root-candidate-') as directory:
+         temp=Path(directory)
+         p,inputs,corpus,plan,qa,selected,status_raw,generated=q.content_candidate(root,temp,PRODUCER,args.input_manifest_path)
+-        require(generated['m5_subject_sha256']==SUBJECT,'Actual current V09 subject drift')
++        require(generated['m5_subject_sha256']==SUBJECT,'Actual current V10 subject drift')
+         responsibility=generated['production_responsibility']
+-        require(responsibility['direct_units']+responsibility['inherited_units']==345 and responsibility['direct_paragraphs']+responsibility['inherited_paragraphs']==19134,'Real P direct/inherited partition differs')
+-        raw=inputs.read(args.input_manifest_path);require(digest(raw)==args.input_sha256,'Frozen final manifest SHA differs');manifest=json.loads(raw)
+-        require(manifest['proposed_domain_path']==MANIFEST,'Retained final manifest domain differs')
+-        for key in MANIFEST_KEYS: require(manifest[key]==generated[key],'Frozen final manifest differs from actual V09 state: '+key)
++        require(responsibility['direct_units']+responsibility['inherited_units']==136 and responsibility['direct_paragraphs']+responsibility['inherited_paragraphs']==8010,'Real P direct/inherited partition differs')
++        manifest=compare_frozen_manifest(inputs,args,generated)
+         frozen_dossier(p,inputs,args,SUBJECT)
+         before_registry=(root/v.REGISTRY).read_bytes();before_control=(root/v.CONTROL).read_bytes();control=json.loads(before_control)
+         old_rows=no_duplicate(before_registry,control,args.receipt_id)
+@@ -362,7 +392,7 @@
+         receipt={'receipt_id':args.receipt_id,'task_id':args.producer_task_id,'role':'producer','stage':'M5','scope_id':SCOPE,
+             'input_sha256':args.input_sha256,'output_path':args.dossier_path,'output_sha256':args.dossier_sha256,
+             'review_of_receipt_id':'','context_policy':'full-context','status':'completed','created_at':args.confirmed_at,
+-            'notes':f"Actual TR-V09 M5 producer;345 draft units/19134 paragraphs; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; not M6/PROJECT acceptance."}
++            'notes':f"Actual TR-V10 M5 producer;136 draft units/8010 paragraphs; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; not M6/PROJECT acceptance."}
+         incoming=temp/'incoming.tsv';incoming.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER,[receipt]),encoding='utf-8',newline='')
+         candidate_registry=temp/'registry.tsv';candidate_registry.write_bytes(before_registry)
+         appended=p.assemble_task_receipts(p.Path(incoming),registry_path=p.Path(candidate_registry))
+@@ -374,14 +404,14 @@
+         payloads={p.Path(root/v.REGISTRY):new_registry,p.Path(root/v.CONTROL):candidate_raw}
+         require(p._prepare_install_evidence_handoff(payloads,None) is None,'Unexpected retired alias handoff')
+         def verify_inputs():
+-            q.verify_code_dependencies();inputs.verify();require(q.selected_status(inputs)==status_raw,'V09 selected ledger drift')
++            q.verify_code_dependencies();q.import_locked_pipeline(root);inputs.verify();require(q.selected_status(inputs)==status_raw,'V10 selected ledger drift')
+         verify_inputs();require((root/v.REGISTRY).read_bytes()==before_registry and (root/v.CONTROL).read_bytes()==before_control,'Formal registry/control drift')
+-        summary={'executed':bool(args.execute),'scope_id':SCOPE,'units':345,'paragraphs':19134,'required_titles':343,
++        summary={'executed':bool(args.execute),'actual_executor_task_id_declared':args.executor_task_id,'tooling_author_task_id':q.MECHANICAL_PREPARER,'actual_volume_producer_task_id':args.producer_task_id,'scope_id':SCOPE,'units':136,'paragraphs':8010,'required_titles':136,
+             'm5_subject_sha256':SUBJECT,'manifest_sha256':args.input_sha256,'receipt_id':args.receipt_id,
+             'direct_units':responsibility['direct_units'],'direct_paragraphs':responsibility['direct_paragraphs'],'inherited_units':responsibility['inherited_units'],'inherited_paragraphs':responsibility['inherited_paragraphs'],
+-            'preserved_produced_scopes':list(PRESERVED),'m5_produced_packages':10,'m5_complete':False,'m6_complete':False,
++            'preserved_produced_scopes':list(PRESERVED),'m5_produced_packages':11,'m5_complete':False,'m6_complete':False,
+             'm6_reviewed_packages':0,'m6_approved_packages':0,
+-            'validation_scope':'Native V09 unit QA + native ten selected producer receipts; exact nine prior receipt/manifest/dossier preservation. No old unit QA or all-volume package QA asserted.',
++            'validation_scope':'Native V10 unit QA + native eleven selected producer receipts; exact ten prior receipt/manifest/dossier preservation. No old unit QA or all-volume package QA asserted.',
+             'registry_sha256':digest(new_registry),'control_sha256':digest(candidate_raw)}
+         if args.execute:
+             def verify():
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,190 +1,322 @@
+ #!/usr/bin/env python3
+-"""Narrow mechanical checks only; never content_candidate, installer main or receipt assembly."""
++"""Bounded V10 technical fixtures and read-only current inventory, never production.
++Synthetic English/dossiers/receipt dictionaries exist only in deleted local
++fixtures; they are not translations, literary evidence, formal receipts or IDs.
++"""
+ from pathlib import Path
+-from datetime import datetime, timezone
+-import argparse, ast, csv, hashlib, importlib.util, io, json, subprocess, sys, tempfile
+-sys.dont_write_bytecode = True
+-C = Path(__file__).resolve().parent
++from datetime import datetime,timezone
++from types import SimpleNamespace
++from copy import deepcopy
++from dataclasses import replace
++from unittest.mock import patch
++import argparse,ast,csv,hashlib,importlib.util,io,json,subprocess,sys,tempfile
++sys.dont_write_bytecode=True
++C=Path(__file__).resolve().parent
+ 
+ def identity(path):
+-    raw = path.read_bytes()
+-    return {'path':str(path), 'sha256':hashlib.sha256(raw).hexdigest().upper(), 'bytes':len(raw)}
+-
+-def load(name, path):
+-    spec = importlib.util.spec_from_file_location(name, path)
+-    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+-    return module
++ raw=path.read_bytes();return {'path':str(path),'sha256':hashlib.sha256(raw).hexdigest().upper(),'bytes':len(raw)}
++def load(name,path):
++ spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+ 
+ def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--repo', required=True)
+-    args = parser.parse_args(); root = Path(args.repo).resolve()
+-    code = [C/'preview_v09_m5_inputs.py', C/'install_v09_m5_producer.py']
+-    before = {name:(root/name).read_bytes() for name in (
+-        'data/governance/task-receipts.tsv', 'data/editorial/translation-work-packages.json',
+-        'data/editorial/full-draft-approval.json', 'schemas/translation-unit.schema.json',
+-        'translation/en/units/SU-001167.json', 'translation/en/units/SU-001166.json')}
+-    for file in code:
+-        compile(file.read_bytes(), str(file), 'exec')
+-        help_run = subprocess.run([sys.executable, '-B', str(file), '--help'], capture_output=True, text=True, check=True)
+-        assert 'usage:' in help_run.stdout
+-    m = load('v09_preparation_check', code[1]); q = m.q
+-    assert m.PRODUCER is m.MANIFEST is m.MANIFEST_SHA is m.SUBJECT is m.DOSSIER is None
+-    p = q.v.import_pipeline(root); inputs = q.v.Inputs(root)
+-    rows = list(csv.DictReader(io.StringIO(before[q.v.REGISTRY].decode()), delimiter='\t'))
+-    control = json.loads(before[q.v.CONTROL])
+-    units = [json.loads(line) for line in inputs.read(q.v.UNITS).splitlines()]
+-    unit_map = {u['source_unit_id']:u for u in units}
+-    # Scope membership only; no source-paragraph/content QA or whole build.
+-    plan_rows = list(csv.DictReader(io.StringIO(inputs.read('data/editorial/translation-volume-plan.tsv').decode()), delimiter='\t'))
+-    plan = {'rows':[{**r, 'source_unit_ids':[u['source_unit_id'] for u in units if u['volume_id']==r['volume_id']]} for r in plan_rows]}
+-    scopes = m.preserved_inputs(p, inputs, control, rows, plan)
+-    m.control_shape(control, scopes, set(m.PRESERVED))
+-    selected = [r['receipt']['receipt_id'] for r in m.PRIOR]
+-    receipts = p._pipeline_governance.validate_selected_task_receipts(selected, workspace_root=p.Path(root), byte_reader=inputs.read)
+-    assert receipts['valid'] and set(receipts['validated_output_receipt_ids'])==set(selected), receipts['errors']
+-    for bound in m.PRIOR:
+-        stage = next(r for r in control['packages'] if r['scope_id']==bound['scope_id'])['m5']
+-        report = p.validate_codex_artifact_receipts(stage, receipts, stage='M5', scope_id=bound['scope_id'], producer_required=True, subject_sha256=bound['subject_sha256'])
+-        assert report['valid'], report['errors']
+-    assert len(m.PRIOR)==9 and m.PRIOR[-1]['scope_id']=='TR-V08'
+-    inventory = json.loads((C/'inventory-unfrozen.json').read_bytes())
+-    note_cases=[]
+-    def passed(name,**extra):note_cases.append({'case':name,'passed':True,**extra})
+-    def rejects(name,call):
+-        try:call()
+-        except (RuntimeError,ValueError):passed(name,rejected=True);return
+-        raise AssertionError('Accepted invalid input: '+name)
+-    for uid in ('SU-001166','SU-001167','SU-001310','SU-001318','SU-001329','SU-001339','SU-001343','SU-001355','SU-001380','SU-001460'):
+-        path=f'translation/en/units/{uid}.json';raw=(root/path).read_bytes();doc=json.loads(raw)
+-        saved=doc['notes'];saved_bytes=saved.encode();edge=q.notes_for_unit(inputs,uid,saved)
+-        assert saved.encode()==saved_bytes
+-        snap=next(x for x in inventory['files'] if x['source_unit_id']==uid)
+-        assert snap['saved_notes']==saved and snap['sha256']==q.digest(raw)
+-        passed('actual '+uid,edge=edge,saved_notes_sha256=q.digest(saved_bytes))
+-    for row in inventory['files']:
+-        if row['installed']:
+-            raw=(root/row['path']).read_bytes()
+-            assert q.digest(raw)==row['sha256'] and json.loads(raw)['notes']==row['saved_notes']
+-            before[row['path']]=raw
+-    good='data/editorial/m5/local-20261030/v09-1163-1170/production-notes.md'
+-    saved=json.loads(before['translation/en/units/SU-001167.json'])['notes']
+-    assert '\n\n' in saved
+-    for name,value,uid in [
+-        ('wrong first batch, correct later',good.replace('1163-1170','1171-1178')+'\n'+good,'SU-001167'),
+-        ('wrong filename unit','data/editorial/m5/local-20261030/v09-1307-1314/production-SU1314.md','SU-001310'),
+-        ('wrong successor unit','data/editorial/m5/local-20261030/v09-1307-1314/production-resumption-notes.md','SU-001311'),
+-        ('wrong volume',good.replace('/v09-','/v08-'),'SU-001167'),
+-        ('arbitrary batch',good.replace('1163-1170','1160-1170'),'SU-001167'),
+-        ('path traversal',good.replace('/production-notes.md','/../v09-1163-1170/production-notes.md'),'SU-001167'),
+-        ('traversal after md',good+'/../production-notes.md','SU-001167'),
+-        ('backslash',good.replace('/production-notes','\\production-notes'),'SU-001167'),
+-        ('leading whitespace',' '+good,'SU-001167'),
+-        ('trailing whitespace',good+' ','SU-001167'),
+-        ('absolute path',str(root/good),'SU-001167'),
+-        ('nonstring',{'notes':good},'SU-001167'),
+-        ('out of V09',good,'SU-001101'),
+-        ('unknown edge prefix','Producer rationale: '+good,'SU-001167'),
+-        ('wrong nine-unit tail','data/editorial/m5/local-20261030/v09-1459-1466/production-SU1460.md','SU-001460'),
+-        ('wrong one-unit tail','data/editorial/m5/local-20261030/v09-1467-1467/production-SU1467.md','SU-001467'),
+-    ]: rejects(name,lambda value=value,uid=uid:q.notes_for_unit(inputs,uid,value))
+-    assert q.notes_for_unit(inputs,'SU-001467',None) is None
+-    passed('missing formal unit does not infer writer from neighboring notes')
+-    with tempfile.TemporaryDirectory(prefix='notes-fixture-',dir=C) as directory:
+-        fixture=Path(directory);fi=q.v.Inputs(fixture)
+-        rejects('selected file missing',lambda:q.notes_for_unit(fi,'SU-001167',good+'\n'+good))
+-        fp=fixture/good;fp.parent.mkdir(parents=True);fp.write_text('Producer: `/root/fixture_author`.\n')
+-        extra=saved+'\n\n  Additional entire existing annotation. /root/not_a_producer  \n'
+-        assert q.notes_for_unit(fi,'SU-001167',extra)==good and extra.encode()==(saved+'\n\n  Additional entire existing annotation. /root/not_a_producer  \n').encode()
+-        passed('complete additional annotation retained verbatim')
+-        fp2=fixture/good.replace('local-20261030','local-20261031');fp2.parent.mkdir(parents=True);fp2.write_bytes(fp.read_bytes())
+-        rejects('ambiguous dated selected basename',lambda:q.notes_for_unit(fi,'SU-001167',good))
+-        fp2.unlink()
+-        op='data/editorial/m5/local-20261030/v09-1163-1170/owner-test.md';owner=fixture/op
+-        owner.write_text('# No author\n\nRoot /root/not_an_author dispatches; /root/reviewer read it.\n')
+-        rejects('arbitrary root mention is NOT authorship',lambda:q.owner_for_notes(q.v.Inputs(fixture),op))
+-        owner.write_text('# Header\n\ntask_id: /root/fixture_author\nrole: producer\nstage: M5\nProducer: /root/conflicting_author\n')
+-        rejects('conflicting explicit authors',lambda:q.owner_for_notes(q.v.Inputs(fixture),op))
+-        owner.write_text('# Header\n\ntask_id: /root/fixture_author\nrole: counter-reviewer\nstage: M5\n')
+-        rejects('wrong declared role',lambda:q.owner_for_notes(q.v.Inputs(fixture),op))
+-        owner.write_text('# Header\n\ntask_id: /root/fixture_author\nrole: producer\nstage: M6\n')
+-        rejects('wrong declared stage',lambda:q.owner_for_notes(q.v.Inputs(fixture),op))
+-        owner.write_text('# Header\n\nActual producer: `/root/fixture_author`. Predecessor /root/someone_else retains the base.\n')
+-        assert q.owner_for_notes(q.v.Inputs(fixture),op)['notes_producer_task_id']=='/root/fixture_author'
+-        passed('explicit signer versus other named predecessor')
+-        owner.write_text('# Header\n\nProducer: /not_root/invalid\nActual producer: `/root/fixture_author`.\n')
+-        rejects('malformed explicit author cannot be skipped for a later name',lambda:q.owner_for_notes(q.v.Inputs(fixture),op))
+-        owner.write_text('# Header\n\ntask_id: /root/fixture_author\nrole: producer\nstage: M5\nformal_target: data/editorial/m5/local-20261030/v09-1171-1178/owner-test.md\n')
+-        rejects('wrong explicit formal domain',lambda:q.owner_for_notes(q.v.Inputs(fixture),op))
+-        owner.write_text('# Header\n\ntask_id: /root/fixture_author\nrole: producer\nstage: M5\nformal_target: '+op+'\n')
+-        assert q.owner_for_notes(q.v.Inputs(fixture),op)['notes_producer_task_id']=='/root/fixture_author'
+-        passed('exact explicit structured domain')
+-        # Valid nine-unit tail at 1467 cannot be misread as a new singleton batch.
+-        tail='data/editorial/m5/local-20261030/v09-1459-1467/production-SU1467.md';tp=fixture/tail;tp.parent.mkdir(parents=True);tp.write_text('Actual producer: `/root/fixture_author`.\n')
+-        assert q.notes_for_unit(q.v.Inputs(fixture),'SU-001467',tail)==tail
+-        passed('ninth unit in actual tail domain')
+-        # Selected explicit path is still first line even when appended text cites alternatives.
+-        assert q.notes_for_unit(q.v.Inputs(fixture),'SU-001467',tail+'\n'+good)==tail
+-        passed('never replace first edge with later path')
+-    with tempfile.TemporaryDirectory(prefix='code-lock-fixture-',dir=C) as directory:
+-        fixture=Path(directory)
+-        (fixture/code[1].name).write_bytes(code[1].read_bytes())
+-        (fixture/code[0].name).write_bytes(code[0].read_bytes()+b'\n# deliberate fixture tamper\n')
+-        rejected=subprocess.run([sys.executable,'-B',str(fixture/code[1].name),'--help'],capture_output=True,text=True)
+-        assert rejected.returncode!=0 and 'Exact V09 scoped preview dependency changed' in rejected.stderr
+-        passed('installer rejects altered exact preview bytes before import')
+-    deps=dict(q.REUSE_DEPENDENCIES);key=next(iter(deps));q.REUSE_DEPENDENCIES[key]=('0'*64,deps[key][1])
+-    rejects('inherited-code lock mismatch fails before use',q.verify_code_dependencies)
+-    q.REUSE_DEPENDENCIES=deps;q.verify_code_dependencies()
+-    for uid,base,current in [
+-        ('SU-001310','/root/draft_su228_230_scenes','/root/resume_1307_1314_drafts'),
+-        ('SU-001312','/root/draft_su228_230_scenes','/root/resume_1307_1314_drafts'),
+-        ('SU-001313','/root/draft_su228_230_scenes','/root/resume_1307_1314_drafts'),
+-        ('SU-001318','/root/complete_su219_221_drafts','/root/resume_1315_1322_drafts'),
+-        ('SU-001322','/root/complete_su219_221_drafts','/root/resume_1315_1322_drafts'),
+-        ('SU-001323','/root/complete_su220_draft','/root/resume_1323_1330_drafts'),
+-    ]:
+-        row=next(x for x in inventory['files'] if x['source_unit_id']==uid);rr=row['production_responsibility']
+-        assert rr['base_producer_task_id']==base and rr['current_production_task_id']==current
+-        assert sum(g['paragraphs'] for g in rr['base_source_paragraph_groups'])==row['paragraph_count']
+-        passed('actual distinct inherited base/current '+uid)
+-    r1329=next(x for x in inventory['files'] if x['source_unit_id']=='SU-001329')['production_responsibility']
+-    pg={x['task_id']:x for x in r1329['base_source_paragraph_groups']}
+-    assert pg['/root/complete_su220_draft']['source_paragraph_ids']==['SU-001329-P0003']
+-    assert pg['/root/resume_1323_1330_drafts']['paragraphs']==54
+-    allids=[p for g in inventory['original_source_paragraph_author_groups'] for p in g['source_paragraph_ids']]
+-    assert len(allids)==len(set(allids))==inventory['installed_source_paragraphs']
+-    passed('1329 inherited P3/new54 and nonduplicated installed paragraph allocation')
+-    # Check that native reception mechanisms and unchanged preservation functions
+-    # remain inherited; this does not execute them or create test receipts.
+-    old = ast.parse(Path('[historical staging path omitted]').read_bytes())
+-    new = ast.parse(code[1].read_bytes())
+-    oldf = {n.name:n for n in old.body if isinstance(n, ast.FunctionDef)}
+-    newf = {n.name:n for n in new.body if isinstance(n, ast.FunctionDef)}
+-    inherited = ['frozen_dossier','control_shape','preserved_inputs','validate_scoped_receipts']
+-    assert all(ast.dump(oldf[k])==ast.dump(newf[k]) for k in inherited)
+-    source = code[1].read_text()
+-    for name in ('assemble_task_receipts','_atomic_replace_file_set','_prepare_install_evidence_handoff','verify_inputs','validate_scoped_receipts'):
+-        assert name in source
+-    assert 'validate_translation_units' in code[0].read_text() and 'translation_work_package_subject_sha256' in code[0].read_text()
+-    inputs.verify()
+-    assert all((root/name).read_bytes()==raw for name,raw in before.items())
+-    inventory = json.loads((C/'inventory-unfrozen.json').read_bytes())
+-    assert inventory['expected_units']==345 and inventory['expected_paragraphs']==19134 and inventory['expected_titles']==343
+-    assert inventory['source_units_without_titles']==['SU-001361','SU-001378']
+-    assert q.batch_for_unit('SU-001467')==(1459,1467)
+-    result = {'checked_at_utc':datetime.now(timezone.utc).isoformat(), 'scope':'V09 mechanical preparation only',
+-        'syntax_import_help':True, 'retained_produced_scopes':list(m.PRESERVED), 'retained_selected_receipts_valid':True,
+-        'preserved_bindings':m.PRIOR, 'unchanged_inherited_function_asts':inherited, 'notes_cases':note_cases,
+-        'metadata':inventory['volume_metadata_input'], 'current_inventory_time':inventory['prepared_at_utc'],
+-        'inventory_formal_units':inventory['formal_draft_units'], 'inventory_formal_source_paragraphs':inventory['installed_source_paragraphs'],
+-        'snapshot_formal_unit_bytes_and_controls_unchanged':True,'inventory_missing':inventory['missing_formal_source_unit_ids'],'source_paragraph_attribution_unique':True,
+-        'not_run':['prepare-manifest','content_candidate','installer main/default preflight','receipt assembler','execute/atomic installation','full-volume literary/unit QA','build','ID allocation','Git write','upload'],
+-        'boundary':'First-line existing dependency and exact declared responsibility only; no literary decision on appended notes or author reading/writing claims. No real volume P/domain/freeze/receipt is assigned here.'}
+-    out = C/'technical-checks.json'; out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+-    dependencies=[Path('[historical staging path omitted]')/f for f in ('install_v05_m5_producer.py','install_v01_m5_producer.py','install_v02_m5_producer.py','install_v03_m5_producer.py','install_v04_m5_producer.py','install_metadata_m5_producer.py')]
+-    identities={'candidate_code':[identity(f) for f in code+[Path(__file__).resolve()]], 'reuse_dependencies':[identity(f) for f in dependencies], 'checks':identity(out)}
+-    (C/'candidate-code-identities.json').write_text(json.dumps(identities,ensure_ascii=False,indent=2)+'\n')
+-    print(json.dumps({'passed':True,'notes_cases':len(note_cases),'preserved_produced':len(m.PRIOR),'inventory_units':inventory['formal_draft_units'],'inventory_paragraphs':inventory['installed_source_paragraphs'],'checks':identity(out)}))
+-
+-if __name__=='__main__': main()
++ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',required=True);args=ap.parse_args();root=Path(args.repo).resolve()
++ checks=[]
++ def passed(name,**extra):checks.append({'case':name,'passed':True,**extra})
++ def rejects(name,call,contains=None):
++  try:call()
++  except (RuntimeError,ValueError,AssertionError) as e:
++   if contains:assert contains in str(e),(name,str(e))
++   passed(name,rejected=True,message=str(e)[:400]);return
++  raise AssertionError('Invalid input accepted: '+name)
++ code=[C/'preview_v10_m5_inputs_final.py',C/'install_v10_m5_producer_final.py',Path(__file__).resolve()]
++ for f in code:
++  compile(f.read_bytes(),str(f),'exec')
++  assert 'usage:' in subprocess.run([sys.executable,'-B',str(f),'--help'],capture_output=True,text=True,check=True).stdout
++ passed('all three syntax/help/import paths')
++ m=load('v10_preparation_installer_test',code[1]);q=m.q;p=q.import_locked_pipeline(root)
++ assert m.PRODUCER is m.MANIFEST is m.MANIFEST_SHA is m.SUBJECT is m.DOSSIER is None
++ assert q.MECHANICAL_PREPARER=='/root/prepare_v10_package_layout' and q.ACTUAL_PRODUCER=='/root/resume_1307_1314_drafts'
++ passed('tool author and true volume P distinct; no frozen P facts assigned')
++ inputs=q.v.Inputs(root)
++ protected_names={q.v.REGISTRY,q.v.CONTROL,'data/editorial/full-draft-approval.json','schemas/translation-unit.schema.json'}
++ for prior in m.PRIOR:
++  protected_names.update((prior['manifest_path'],prior['receipt']['output_path']))
++ protected_names.update(x['path'] for x in m.PRIOR_LITERARY)
++ # All old formal prose is protected, but never re-QA'd or reread for literature.
++ protected_names.update(f'translation/en/units/SU-{n:06d}.json' for n in range(1,1468))
++ protected_names.update(x['path'] for x in q.FINAL_LOCAL_BINDINGS+q.FINAL_CANONICAL_BINDINGS+q.FINAL_NAMED_ROOT_INPUTS+q.FINAL_PROTECTED_UNCHANGED)
++ protected_names.update(f'translation/en/units/SU-{n:06d}.json' for n in range(1468,1604))
++ before={name:identity(root/name) for name in sorted(protected_names)}
++ structure_identities=json.loads((C/'candidate-code-identities.json').read_bytes())
++ structure_files={row['path']:row for row in structure_identities['artifacts']}
++ structure_files[str(C/'candidate-code-identities.json')]=identity(C/'candidate-code-identities.json')
++ assert all(identity(Path(path))==row for path,row in structure_files.items())
++ old_preparation={str(path):identity(path) for base in ('v09-package-current-layout-20261031','v09-package-layout-audit-20261031') for path in (root.parent/base).iterdir() if path.is_file()}
++ units_raw=[json.loads(line) for line in inputs.read(q.v.UNITS).splitlines()]
++ all_units=[p.SourceUnit(**x) for x in units_raw];units=[u for u in all_units if u.source_unit_id in q.IDS]
++ paragraphs=[];refs=[]
++ with inputs.path(q.v.PARAS).open(encoding='utf-8') as handle:
++  for line in handle:
++   row=json.loads(line)
++   if row['source_unit_id'] in q.IDS:
++    para=p.Paragraph(**row);paragraphs.append(para);refs.append(para)
++   else:refs.append(SimpleNamespace(source_unit_id=row['source_unit_id']))
++ q.scoped_source_contract(p,units,paragraphs)
++ corpus=p.Corpus(volumes=[],units=units,paragraphs=paragraphs,paratext_paragraphs=[],coverage={})
++ plan_corpus=p.Corpus(volumes=[],units=all_units,paragraphs=refs,paratext_paragraphs=[],coverage={})
++ plan=p.validate_translation_volume_plan(plan_corpus);assert plan['valid'],plan['errors']
++ scope=next(s for s in p.translation_work_package_scopes(plan,{'items':[]}) if s['scope_id']==q.SCOPE)
++ assert scope['source_unit_ids']==q.IDS and len(units)==136 and len(paragraphs)==8010 and all(u.title_zh for u in units)
++ passed('actual native volume-plan then work-package scope; 136/8010/136 exact source contract')
++ rejects('wrong retained source order',lambda:q.scoped_source_contract(p,[units[1],units[0]]+units[2:],paragraphs))
++ rejects('wrong retained paragraph order',lambda:q.scoped_source_contract(p,units,[paragraphs[1],paragraphs[0]]+paragraphs[2:]))
++ rejects('missing retained source paragraph',lambda:q.scoped_source_contract(p,units,paragraphs[:-1]))
++ rejects('bad retained paragraph hash',lambda:q.scoped_source_contract(p,units,[replace(paragraphs[0],critical_sha256='0'*64)]+paragraphs[1:]))
++ rejects('wrong V10 required source-title denominator',lambda:q.scoped_source_contract(p,[replace(units[0],title_zh='')]+units[1:],paragraphs))
++ registry=(root/q.v.REGISTRY).read_bytes();control=json.loads((root/q.v.CONTROL).read_bytes())
++ rows=list(csv.DictReader(io.StringIO(registry.decode()),delimiter='\t'))
++ scopes=m.preserved_inputs(p,inputs,control,rows,plan);m.control_shape(control,scopes,set(m.PRESERVED))
++ assert len(m.PRIOR)==10 and 'TR-V09' in m.PRESERVED
++ selected=[r['receipt']['receipt_id'] for r in m.PRIOR]
++ receipts=p._pipeline_governance.validate_selected_task_receipts(selected,workspace_root=p.Path(root),byte_reader=inputs.read)
++ assert receipts['valid'],receipts['errors']
++ for bound in m.PRIOR:
++  stage=next(r for r in control['packages'] if r['scope_id']==bound['scope_id'])['m5']
++  result=p.validate_codex_artifact_receipts(stage,receipts,stage='M5',scope_id=bound['scope_id'],producer_required=True,subject_sha256=bound['subject_sha256'])
++  assert result['valid'],result['errors']
++ passed('ten exact prior producer bindings/native selected receipts; all fourteen M6 rows inactive')
++ inv=q.inventory(root)
++ (C/'FINAL-inventory-unfrozen.json').write_text(json.dumps(inv,ensure_ascii=False,indent=2)+'\n')
++ for uid in ('SU-001468','SU-001476','SU-001513','SU-001532','SU-001556','SU-001557','SU-001583','SU-001600'):
++  row=next(x for x in inv['files'] if x['source_unit_id']==uid)
++  if not row['installed']:continue
++  saved=row['saved_notes'];edges=q.notes_for_unit(inputs,uid,saved)
++  assert edges==row['expected_notes_paths'] and json.loads((root/row['path']).read_bytes())['notes']==saved
++  assert row['original_author_task_id']==q.expected_author(uid)
++  passed('actual current first-edge interface '+uid,paths=edges,original_author=row['original_author_task_id'])
++ flat=[s for g in inv['original_source_paragraph_author_groups'] for s in g['source_paragraph_ids']]
++ assert len(flat)==len(set(flat))==inv['installed_source_paragraphs']
++ assert all(r['original_author_task_id']!=q.MECHANICAL_PREPARER for r in inv['files'])
++ for uid,n in [('SU-001556',6),('SU-001557',3)]:
++  rr=next(x for x in inv['files'] if x['source_unit_id']==uid)['production_responsibility']
++  assert len(rr['required_first_note_paths'])==2 and len(rr['bounded_revision_contributions'][0]['affected_source_paragraph_ids'])==n
++  assert rr['base_producer_task_id']==rr['bounded_revision_contributions'][0]['task_id']=='/root/resume_1315_1322_drafts'
++ passed('disjoint base paragraph authorship, original1556/57 retained plus bounded6/3 current-forms contributions')
++ with tempfile.TemporaryDirectory(prefix='v10-fixture-',dir=C) as td:
++  f=Path(td);fi=q.v.Inputs(f)
++  good='data/editorial/m5/local-20261031/v10-1468-1475/production-notes.md'
++  fp=f/good;fp.parent.mkdir(parents=True);fp.write_text('Actual producer: `/root/resume_1323_1330_drafts`.\n\n## Body\n/root/irrelevant_history\n')
++  assert q.notes_for_unit(fi,'SU-001468',good+'\nHistorical nonexistent/path.md /root/not_author')==[good]
++  assert q.owner_for_notes(fi,good)['notes_producer_task_id']=='/root/resume_1323_1330_drafts'
++  passed('later arbitrary historical address inert; initial author not body name')
++  for name,value,uid in [
++   ('wrong batch with good later line',good.replace('1468-1475','1476-1483')+'\n'+good,'SU-001468'),
++   ('wrong volume',good.replace('/v10-','/v09-'),'SU-001468'),
++   ('wrong exact date',good.replace('20261031','20261101'),'SU-001468'),
++   ('wrong unit filename',good.replace('production-notes.md','production-SU-001469.md'),'SU-001468'),
++   ('unsupported revision filename',good.replace('production-notes.md','production-SU-001468-R2.md'),'SU-001468'),
++   ('traversal',good.replace('/production-notes.md','/../production-notes.md'),'SU-001468'),
++   ('absolute',str(f/good),'SU-001468'),
++   ('backslash',good.replace('/production-notes','\\production-notes'),'SU-001468'),
++   ('leading whitespace',' '+good,'SU-001468'),('trailing whitespace',good+' ','SU-001468'),
++   ('CRLF first edge',good+'\r\nLater','SU-001468'),('nonstring',{},'SU-001468'),
++   ('outside V10',good,'SU-001467'),('unknown prefix','Producer rationale: '+good,'SU-001468'),
++   ('extra semicolon edge',good+'; '+good,'SU-001468')]:rejects(name,lambda value=value,uid=uid:q.notes_for_unit(fi,uid,value))
++  assert q.notes_for_unit(fi,'SU-001589',None)==[]
++  passed('absent prose remains unassigned, not inferred from neighboring notes')
++  multi='data/editorial/m5/local-20261031/v10-1556-1563/production-SU-001556.md';succ=multi.replace('production-SU-001556.md','production-current-forms-01.md')
++  for path in (multi,succ):(f/path).parent.mkdir(parents=True,exist_ok=True);(f/path).write_text('真实原作者 `/root/resume_1315_1322_drafts`。\n')
++  assert q.notes_for_unit(fi,'SU-001556',multi+'; '+succ)==[multi,succ]
++  passed('both necessary1556 first-line edges read in preserved order')
++  for name,value in [('missing second necessary edge',multi),('swapped required edges',succ+'; '+multi),('duplicate first edge',multi+'; '+multi),('third edge',multi+'; '+succ+'; '+good),('semicolon without exact separator',multi+';'+succ),('wrong chapter second edge',multi+'; '+succ.replace('1556-1563','1548-1555'))]:rejects(name,lambda value=value:q.notes_for_unit(fi,'SU-001556',value))
++  (f/succ).unlink();rejects('missing necessary second-edge file',lambda:q.notes_for_unit(q.v.Inputs(f),'SU-001556',multi+'; '+succ))
++  (f/good).unlink();(f/good).symlink_to(root/q.v.UNITS);rejects('symlink escape',lambda:q.notes_for_unit(q.v.Inputs(f),'SU-001468',good));(f/good).unlink()
++  op='owner.md';owner=f/op
++  for name,text in [
++   ('arbitrary name not authorship','# No declaration\nRoot /root/dispatch_owner reads.\n'),
++   ('malformed explicit owner','Producer: /not_root/invalid\nActual producer: /root/okay\n'),
++   ('conflicting explicit owners','Actual producer: /root/first\nAuthor: /root/second\n'),
++   ('wrong structured role','task_id: /root/test_author\nrole: counter-reviewer\nstage: M5\nformal_target: owner.md\n'),
++   ('wrong structured stage','task_id: /root/test_author\nrole: producer\nstage: M6\nformal_target: owner.md\n'),
++   ('wrong structured target','task_id: /root/test_author\nrole: producer\nstage: M5\nformal_target: wrong.md\n')]:
++   owner.write_text(text);rejects(name,lambda:q.owner_for_notes(q.v.Inputs(f),op))
++  wrong_owner={'notes_producer_task_id':'/root/not_allocated_author'}
++  rejects('wrong original chapter author cannot be silently reassigned',lambda:q.responsibility_for_unit(fi,'SU-001468',[good],{good:wrong_owner},62,{}))
++  owner.write_text('task_id: /root/test_author\nrole: producer\nstage: M5\nformal_target: owner.md\n\n## Body\nAuthor: /root/not_owner\n')
++  assert q.owner_for_notes(q.v.Inputs(f),op)['notes_producer_task_id']=='/root/test_author';passed('exact structured initial owner accepted')
++  lock=q.v.Inputs(f);lock.read(op);owner.write_text(owner.read_text()+'new drift\n');rejects('stale read-set input',lock.verify)
++  # Missing-formal guard executes before any input template read. This fixture
++  # deliberately contains no prose at all; it cannot manufacture missing units.
++  with patch.object(q,'import_locked_pipeline',return_value=p):rejects('content candidate refuses missing formal units',lambda:q.content_candidate(f,f,q.ACTUAL_PRODUCER,q.DOMAIN),'missing formal units')
++  rejects('mechanical preparer cannot be volume P',lambda:q.content_candidate(root,f,q.MECHANICAL_PREPARER,q.DOMAIN),'true V10 volume producer')
++  rejects('wrong formal manifest domain',lambda:q.content_candidate(root,f,q.ACTUAL_PRODUCER,q.DOMAIN.replace('20261031','20261101')),'exact retained V10')
++  # Exact two root-identified current successors, without whole/history replay.
++  successor_fixture=f/'current-successors';successor_fixture.mkdir()
++  current=inv['current_required_successors']
++  direct=current['bindings']+current['accepted_root_direct_inputs']
++  direct=direct+[{'path':f'translation/en/units/{uid}.json'} for uid in ('SU-001470','SU-001471')]
++  for binding in direct:
++   target=successor_fixture/binding['path'];target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((root/binding['path']).read_bytes())
++  def successor_docs():return {uid:json.loads((successor_fixture/f'translation/en/units/{uid}.json').read_bytes()) for uid in ('SU-001470','SU-001471')}
++  current=q.required_current_successors(q.v.Inputs(successor_fixture),successor_docs())
++  cp=successor_fixture/'translation/en/units/SU-001471.json';actual=cp.read_bytes();offset=5922
++  if current['1471_bounded_span']['current_formal_successor_bytes_applied']:
++   new_raw=actual;old_raw=actual[:offset]+b'e'+actual[offset+3:]
++  else:old_raw=actual;new_raw=actual[:offset]+b'ing'+actual[offset+1:]
++  cp.write_bytes(old_raw);old_state=q.required_current_successors(q.v.Inputs(successor_fixture),successor_docs())
++  assert old_state['pending_formal_successor_source_unit_ids']==['SU-001471']
++  rejects('all136 present still cannot freeze unapplied1471 successor',lambda:q.require_final_successor_state(old_state),'not formally applied')
++  cp.write_bytes(new_raw);new_state=q.required_current_successors(q.v.Inputs(successor_fixture),successor_docs());q.require_final_successor_state(new_state)
++  assert new_state['1470_rationale_only']['body_changed'] is False
++  passed('exact1470 rationale-only and1471 raw single-span successor, original note prefix and author retained; no historical pinned address required')
++  cp.write_bytes(new_raw+b' ');rejects('1471 protected byte outside span changed',lambda:q.required_current_successors(q.v.Inputs(successor_fixture),successor_docs()));cp.write_bytes(new_raw)
++  for binding in current['bindings']+current['accepted_root_direct_inputs']:
++   target=successor_fixture/binding['path'];original=target.read_bytes();target.write_bytes(original+b' ')
++   rejects('stale necessary current successor/root edge '+Path(binding['path']).name,lambda:q.required_current_successors(q.v.Inputs(successor_fixture),successor_docs()))
++   target.write_bytes(original)
++  c1470=successor_fixture/'translation/en/units/SU-001470.json';original=c1470.read_bytes();c1470.write_bytes(original+b' ')
++  rejects('1470 clarification cannot silently change protected prose',lambda:q.required_current_successors(q.v.Inputs(successor_fixture),successor_docs()));c1470.write_bytes(original)
++  wrong=deepcopy(new_state);wrong['producer_task_id']=q.MECHANICAL_PREPARER
++  row=next(x for x in inv['files'] if x['source_unit_id']=='SU-001471');owners={binding['path']:binding for binding in inv['production_notes_inputs']}
++  rejects('narrow successor cannot transfer original author to mechanical task',lambda:q.responsibility_for_unit(inputs,'SU-001471',row['expected_notes_paths'],owners,60,successor_docs()['SU-001471'],wrong))
++  # Final exact current interfaces, not a production manifest/preflight.
++  final=inv['final_current_successors'];assert len(final['per_unit'])==10
++  all_changed={'SU-001471'}|set(final['per_unit'])
++  assert all_changed=={f'SU-{n:06d}' for n in (1471,1505,1506,1510,1516,1523,1548,1569,1572,1579,1598)}
++  for uid,r in final['per_unit'].items():
++   assert r['task_id']==q.expected_author(uid) and r['task_id'] not in (q.ACTUAL_PRODUCER,q.MECHANICAL_PREPARER,'/root')
++   assert r['net_new_source_paragraphs']==0
++  assert final['per_unit']['SU-001523']['chapter_title_changed'] is True
++  assert final['per_unit']['SU-001569']['exact_raw_span_count']==12
++  passed('all eleven exact replacements preserve three original chapter authors, title1523 and twelve1569 spans; zero new coverage')
++  ff=f/'final-current';ff.mkdir()
++  fixed=q.FINAL_LOCAL_BINDINGS+q.FINAL_CANONICAL_BINDINGS+q.FINAL_NAMED_ROOT_INPUTS+q.FINAL_PROTECTED_UNCHANGED
++  for binding in fixed+[{'path':f'translation/en/units/{uid}.json'} for uid in final['per_unit']]:
++   path=ff/binding['path'];path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((root/binding['path']).read_bytes())
++  result=q.final_current_successors(q.v.Inputs(ff));assert result==final
++  passed('exact final current reader succeeds from bounded necessary originals only, no historical addresses')
++  for recipe in q.FINAL_REVISION_RECIPES:
++   uid=recipe['source_unit_id'];path=ff/f'translation/en/units/{uid}.json';raw=path.read_bytes()
++   # Reconstruct exact predecessor in memory; never write missing formal prose.
++   old=raw;delta=0;located=[]
++   for span in recipe['raw_spans']:
++    prior_span=span['old'].encode();next_span=span['new'].encode();located.append((span['old_offset']+delta,prior_span,next_span));delta+=len(next_span)-len(prior_span)
++   for offset,prior_span,next_span in reversed(located):old=old[:offset]+prior_span+old[offset+len(next_span):]
++   assert q.digest(old)==recipe['old']['sha256'] and len(old)==recipe['old']['bytes']
++   path.write_bytes(old);rejects('old complete predecessor cannot count as final '+uid,lambda recipe=recipe:q.validate_final_recipe(q.v.Inputs(ff),recipe));path.write_bytes(raw)
++   path.write_bytes(raw+b' ');rejects('protected extra byte rejects '+uid,lambda recipe=recipe:q.validate_final_recipe(q.v.Inputs(ff),recipe));path.write_bytes(raw)
++   bad=deepcopy(recipe);bad['producer_task_id']=q.MECHANICAL_PREPARER;rejects('precise final author rejects reassignment '+uid,lambda bad=bad:q.validate_final_recipe(q.v.Inputs(ff),bad))
++   bad=deepcopy(recipe);bad['raw_spans'][0]['old_offset']+=1;rejects('bad exact raw coordinate '+uid,lambda bad=bad:q.validate_final_recipe(q.v.Inputs(ff),bad))
++   bad=deepcopy(recipe);bad['changed_fields'][0]['new']+='tampered';rejects('bad complete changed carrier '+uid,lambda bad=bad:q.validate_final_recipe(q.v.Inputs(ff),bad))
++  for binding in fixed:
++   path=ff/binding['path'];raw=path.read_bytes();path.write_bytes(raw+b' ')
++   rejects('stale final necessary edge '+Path(binding['path']).name,lambda:q.final_current_successors(q.v.Inputs(ff)));path.write_bytes(raw)
++  # Prefix protection still applies independently of the full current lock.
++  binding=q.FINAL_CANONICAL_BINDINGS[0];path=ff/binding['path'];raw=path.read_bytes();changed=b'X'+raw[1:];path.write_bytes(changed)
++  replacement=[{**x,'sha256':q.digest(changed)} if x['path']==binding['path'] else x for x in q.FINAL_CANONICAL_BINDINGS]
++  with patch.object(q,'FINAL_CANONICAL_BINDINGS',replacement):rejects('original signed prefix cannot be replaced even under a refreshed full-note lock',lambda:q.final_current_successors(q.v.Inputs(ff)))
++  path.write_bytes(raw)
++  for uid in ('SU-001529','SU-001531'):
++   r=next(x for x in inv['files'] if x['source_unit_id']==uid)
++   assert any('1529-1531-source-title' in b['path'] for b in r['production_responsibility']['explicit_responsibility_evidence'])
++   assert not any(c.get('chapter_title_changed') for c in r['production_responsibility']['bounded_revision_contributions'])
++  passed('citation-only1529/1531 retains current prose/title/original notes; no fabricated bookboy,1581 or1569封尊 blockers')
++  # Real native scoped validator/subject API on explicitly synthetic136/8010.
++  selected=f/'synthetic-units';selected.mkdir();status_path=f/'synthetic-status.tsv'
++  documents=[]
++  for unit in units:
++   doc={'schema_version':1,'source_unit_id':unit.source_unit_id,'source_critical_sha256':unit.critical_sha256,'status':'draft','chapter_title_en':'SYNTHETIC TEST TITLE — NOT A TRANSLATION','notes':'SYNTHETIC FIXTURE ONLY',
++    'segments':[{'target_segment_id':f'{unit.source_unit_id}-T{i:04d}','source_paragraph_ids':[f'{unit.source_unit_id}-P{i:04d}'],'en':'SYNTHETIC TEST TEXT — NOT A TRANSLATION.'} for i in range(1,unit.paragraph_count+1)]}
++   documents.append(doc);(selected/(unit.source_unit_id+'.json')).write_text(json.dumps(doc))
++  header=['source_unit_id','volume_id','declared_chapter','translation_status','source_critical_sha256','updated_at','notes']
++  status_rows=[{'source_unit_id':u.source_unit_id,'volume_id':u.volume_id,'declared_chapter':u.declared_start,'translation_status':'draft','source_critical_sha256':u.critical_sha256,'updated_at':'','notes':'SYNTHETIC FIXTURE ONLY'} for u in units]
++  def write_status(rows=status_rows):
++   o=io.StringIO(newline='');w=csv.DictWriter(o,fieldnames=header,delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(rows);status_path.write_text(o.getvalue())
++  def write_doc(index,doc): (selected/(documents[index]['source_unit_id']+'.json')).write_text(json.dumps(doc))
++  write_status()
++  with patch.object(p,'validate_translation_units',wraps=p.validate_translation_units) as native,patch.object(p,'translation_work_package_subject_sha256',wraps=p.translation_work_package_subject_sha256) as subject_native:
++   qa,subject=q.scoped_target_validation(p,corpus,scope,selected,status_path,documents)
++   assert native.call_args.kwargs['formal_entry_authorized'] is False and native.call_args.kwargs['validation_only'] is True
++   assert subject_native.call_args.kwargs['milestone_id']=='M5' and subject_native.call_args.kwargs['documents']==documents
++  passed('synthetic136/8010/136 actual native scoped QA and source-order M5 subject; exact validation-only flags',synthetic_subject=subject)
++  for name,change in [
++   ('target bad source hash',lambda d:d.update(source_critical_sha256='0'*64)),
++   ('target stale status',lambda d:d.update(status='stale')),
++   ('target pilot status',lambda d:d.update(status='pilot-draft')),
++   ('target review status forbidden by exact draft contract',lambda d:d.update(status='review')),
++   ('target missing title',lambda d:d.update(chapter_title_en='')),
++   ('target empty English',lambda d:d['segments'][0].update(en='  ')),
++   ('target missing paragraph',lambda d:d['segments'].pop()),
++   ('target unknown paragraph',lambda d:d['segments'][0].update(source_paragraph_ids=['SU-001468-P9999'])),
++   ('target reverse source alignment',lambda d:d['segments'][0].update(source_paragraph_ids=['SU-001468-P0002','SU-001468-P0001']))]:
++   changed=deepcopy(documents);change(changed[0]);write_doc(0,changed[0]);rejects(name,lambda:q.scoped_target_validation(p,corpus,scope,selected,status_path,changed));write_doc(0,documents[0])
++  rejects('subject wrong document order',lambda:q.scoped_target_validation(p,corpus,scope,selected,status_path,[documents[1],documents[0]]+documents[2:]))
++  rejects('wrong target scope',lambda:q.scoped_target_validation(p,corpus,{**scope,'scope_id':'TR-V09'},selected,status_path,documents))
++  for name,change in [('stale ledger hash',lambda r:r[0].update(source_critical_sha256='0'*64)),('ledger status mismatch',lambda r:r[0].update(translation_status='stale')),('duplicate ledger row',lambda r:r.append(r[0])),('missing ledger row',lambda r:r.pop())]:
++   sr=deepcopy(status_rows);change(sr);write_status(sr);rejects(name,lambda:q.scoped_target_validation(p,corpus,scope,selected,status_path,documents));write_status()
++  missing=selected/(documents[-1]['source_unit_id']+'.json');saved=missing.read_bytes();missing.unlink();rejects('native scoped missing translation file',lambda:q.scoped_target_validation(p,corpus,scope,selected,status_path,documents));missing.write_bytes(saved)
++  # Actual source-plan validator rejects a wrong discrete denominator.
++  plan_path=f/'synthetic-plan.tsv';plan_raw=(root/'data/editorial/translation-volume-plan.tsv').read_text();plan_path.write_text(plan_raw.replace('\t136\t8010\t','\t136\t8009\t'))
++  with patch.object(p,'TRANSLATION_VOLUME_PLAN_PATH',p.Path(plan_path)):
++   badplan=p.validate_translation_volume_plan(plan_corpus);assert not badplan['valid'] and any('expected_paragraphs' in x for x in badplan['errors'])
++  passed('actual native plan rejects wrong V10 paragraph denominator')
++  # Frozen-manifest comparator is exactly the installer's production path.
++  generated={k:{'SYNTHETIC':k} for k in m.MANIFEST_KEYS};generated['proposed_domain_path']=q.DOMAIN
++  target=f/q.DOMAIN;target.parent.mkdir(parents=True);raw=(json.dumps(generated)+'\n').encode();target.write_bytes(raw)
++  frozen=SimpleNamespace(input_manifest_path=q.DOMAIN,input_sha256=q.digest(raw))
++  assert m.compare_frozen_manifest(q.v.Inputs(f),frozen,generated)==generated
++  for key in m.MANIFEST_KEYS:
++   changed=deepcopy(generated);changed[key]={'STALE':key};rejects('frozen manifest rejects changed '+key,lambda changed=changed:m.compare_frozen_manifest(q.v.Inputs(f),frozen,changed))
++  target.write_bytes(raw+b' ');rejects('frozen manifest SHA drift',lambda:m.compare_frozen_manifest(q.v.Inputs(f),frozen,generated));target.write_bytes(raw)
++  # No formal ID allocation: this deliberately synthetic dictionary is never assembled.
++  args0=SimpleNamespace(producer_task_id=q.ACTUAL_PRODUCER,input_manifest_path=q.DOMAIN,dossier_path=str(Path(q.DOMAIN).parent/'volume-producer-dossier.md'),input_sha256='A'*64,dossier_sha256='B'*64,receipt_id='RCP-20000101-9999',confirmed_at='2000-01-01T00:00:00Z')
++  m.frozen_arguments(args0)
++  for key,value in [('producer_task_id',q.MECHANICAL_PREPARER),('dossier_path','wrong.md'),('input_sha256','bad'),('receipt_id','not-a-receipt'),('confirmed_at','2999-01-01T00:00:00Z')]:
++   aa=deepcopy(args0);setattr(aa,key,value);rejects('frozen arguments wrong '+key,lambda aa=aa:m.frozen_arguments(aa))
++  rejects('duplicate registered receipt',lambda:m.no_duplicate(registry,control,m.PRIOR[0]['receipt']['receipt_id']))
++  active=deepcopy(control);next(x for x in active['packages'] if x['scope_id']==q.SCOPE)['m5']['status']='produced';rejects('existing V10 produced control cannot be overwritten',lambda:m.no_duplicate(registry,active,args0.receipt_id))
++  resp={'direct_units':0,'direct_paragraphs':0,'inherited_units':136,'inherited_paragraphs':8010};candidate=m.candidate_control(control,args0,resp)
++  assert [x for x in candidate['packages'] if x['scope_id']!=q.SCOPE]==[x for x in control['packages'] if x['scope_id']!=q.SCOPE]
++  assert next(x for x in candidate['packages'] if x['scope_id']==q.SCOPE)['m6']==next(x for x in control['packages'] if x['scope_id']==q.SCOPE)['m6']
++  m.control_shape(candidate,scopes,set(m.PRESERVED)|{q.SCOPE});passed('candidate control alters only V10 M5; inherited136/8010 and all other package/M6 facts retained')
++  # Native transactional installation exercised ONLY on disposable fixture files.
++  a=f/'atomic-a';b=f/'atomic-b';new=f/'atomic-new';a.write_bytes(b'old-a');b.write_bytes(b'old-b')
++  payloads={p.Path(a):b'new-a',p.Path(b):b'new-b',p.Path(new):b'new-created'}
++  def fail_verify():raise RuntimeError('SYNTHETIC post-install verifier failure')
++  rejects('native transaction verifier failure',lambda:p._atomic_replace_file_set(payloads,verify=fail_verify))
++  assert a.read_bytes()==b'old-a' and b.read_bytes()==b'old-b' and not new.exists();passed('native rollback restores both originals and removes newly created file')
++  actual_replace=p.os.replace;calls=[0]
++  def fail_second(src,dst):
++   calls[0]+=1
++   if calls[0]==2:raise RuntimeError('SYNTHETIC second replace failure')
++   return actual_replace(src,dst)
++  with patch.object(p.os,'replace',side_effect=fail_second):rejects('native transaction partial replace failure',lambda:p._atomic_replace_file_set(payloads))
++  assert a.read_bytes()==b'old-a' and b.read_bytes()==b'old-b' and not new.exists();passed('native rollback after partial replacement restores original bytes')
++  p._atomic_replace_file_set(payloads,verify=lambda:all(path.read_bytes()==body for path,body in payloads.items()))
++  assert all(path.read_bytes()==body for path,body in payloads.items());assert not list(f.glob('.atomic-*'));passed('native transaction success and temporary-file cleanup')
++  # Installer refuses edited sibling BEFORE it can execute dependency code.
++  locked=f/'code-lock';locked.mkdir();(locked/code[1].name).write_bytes(code[1].read_bytes());(locked/code[0].name).write_bytes(code[0].read_bytes()+b'\n# SYNTHETIC tamper\n')
++  result=subprocess.run([sys.executable,'-B',str(locked/code[1].name),'--help'],capture_output=True,text=True)
++  assert result.returncode and 'Exact V10 scoped preview dependency changed' in result.stderr;passed('modified exact sibling preview rejects before import')
++  deps=dict(q.REUSE_DEPENDENCIES);key=next(iter(deps));q.REUSE_DEPENDENCIES[key]=('0'*64,deps[key][1]);rejects('inherited primitive byte lock failure',q.verify_code_dependencies);q.REUSE_DEPENDENCIES=deps
++  deps=dict(q.PIPELINE_DEPENDENCIES);key=next(iter(deps));q.PIPELINE_DEPENDENCIES[key]=('0'*64,deps[key][1]);rejects('native pipeline exact lock failure',lambda:q.import_locked_pipeline(root));q.PIPELINE_DEPENDENCIES=deps
++ # Audited mechanics remain inherited; no generic install or new acceptance path.
++ old_ast=ast.parse((root.parent/'v09-package-current-layout-20261031/install_v09_m5_producer.py').read_bytes());new_ast=ast.parse(code[1].read_bytes())
++ oldf={x.name:x for x in old_ast.body if isinstance(x,ast.FunctionDef)};newf={x.name:x for x in new_ast.body if isinstance(x,ast.FunctionDef)}
++ inherited=['frozen_dossier','control_shape','preserved_inputs','validate_scoped_receipts']
++ assert all(ast.dump(oldf[n])==ast.dump(newf[n]) for n in inherited);passed('four audited native receipt/preservation function ASTs inherited exactly',functions=inherited)
++ q.verify_code_dependencies();q.import_locked_pipeline(root);inputs.verify()
++ assert all(identity(root/name)==raw for name,raw in before.items())
++ assert all(identity(Path(name))==raw for name,raw in old_preparation.items())
++ assert all(identity(Path(path))==row for path,row in structure_files.items())
++ passed('all original structure-stage code, documents, snapshots, diffs and identities unchanged')
++ passed('1467 prior formal unit bytes, prior signed evidence, governance/schema and old prep/audit untouched')
++ result={'checked_at_utc':datetime.now(timezone.utc).isoformat(),'scope':'V10 bounded mechanical candidate, not final production','passed_cases':len(checks),'checks':checks,
++  'current_inventory_time':inv['prepared_at_utc'],'inventory_formal_units':inv['formal_draft_units'],'inventory_paragraphs':inv['installed_source_paragraphs'],'inventory_missing':inv['missing_formal_source_unit_ids'],
++  'exact_source_contract':{'units':136,'paragraphs':8010,'titles':136,'titleless_units':[]},'retained_produced_scopes':list(m.PRESERVED),'protected_before_after':list(before.values()),'original_structure_stage_before_after':list(structure_files.values()),'final_successor_files':sorted(all_changed),
++  'old_preparation_and_audit_before_after':list(old_preparation.values()),'synthetic_native_qa_exercised':True,'synthetic_native_atomic_rollback_exercised':True,
++  'not_run':['actual full V10 content_candidate/prepare-manifest','actual installer main/preflight','actual receipt assembly/registration','formal execute/install','literary rereading/judgment/acceptance','ID allocation','build','Git write','upload','desktop','sharing','M5 PROJECT','M6/M7'],
++  'boundary':'Synthetic fixtures are isolated test bytes, never missing formal production or literary evidence. Current inventory is only observed presence, source identity and explicit responsibility. Formal user authorization is unchanged; validation_only flags control validator interpretation only.'}
++ out=C/'FINAL-technical-checks.json';out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
++ print(json.dumps({'passed':True,'cases':len(checks),'current_inventory_units':inv['formal_draft_units'],'current_inventory_paragraphs':inv['installed_source_paragraphs'],'missing':inv['missing_formal_source_unit_ids'],'checks':identity(out)}))
++if __name__=='__main__':main()

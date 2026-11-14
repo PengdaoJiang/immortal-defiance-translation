@@ -1,0 +1,211 @@
+--- v1/snapshot_m5_wip_workspace_seventeenth_candidate.py
++++ v2/snapshot_m5_wip_workspace_seventeenth_candidate.py
+@@ -37,6 +37,7 @@
+  'recovery-candidates/workspace/v09-1323-1330-resumed':WORKSPACE/'v09-1323-1330-resumed',
+ }
+ RECOVERY_FILES={
++ 'tools/backup/archive_transport.py':Path(__file__).resolve().with_name('archive_transport.py'),
+  'tools/backup/report_m5_readonly_workspace.py':Path('[historical staging path omitted]'),
+  'recovery-candidates/tmp/1334-mouth-control-C.md':Path('[historical staging path omitted]'),
+  'recovery-candidates/tmp/1326-1329-surfaces-C-confirmation.md':Path('[historical staging path omitted]'),
+@@ -95,6 +96,7 @@
+  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stamp');parser.add_argument('--formal-base',required=True)
+  parser.add_argument('--base-transport-manifest',nargs=2,metavar=('MANIFEST_PATH','MANIFEST_SHA256'),help='Optional locked logical-archive transport manifest whose Drive ID is --base-drive-id; --base remains whole tar.gz');parser.add_argument('--base',type=Path,default=NEW_BASE);parser.add_argument('--base-drive-id',default=NEW_BASE_ID);parser.add_argument('--base-sha256',default=NEW_BASE_SHA)
+  parser.add_argument('--parent-delta',nargs=2,action='append',default=[],metavar=('PATH','DRIVE_ID'));parser.add_argument('--check-only',action='store_true');args=parser.parse_args()
++ if args.base_transport_manifest and (not args.base_drive_id or args.base_drive_id.strip()!=args.base_drive_id):raise RuntimeError('Logical manifest Drive ID must be nonempty and have no surrounding whitespace')
+  if not args.check_only and not re.fullmatch(r'[0-9]{8}-[0-9]{4,6}',args.stamp):raise RuntimeError('Snapshot stamp must be YYYYMMDD-HHMM[SS]')
+  if len(args.parent_delta)>=8:raise RuntimeError('Eight small deltas reached: consolidate again before adding another; do not extend a retired chain')
+  if git('rev-parse','HEAD').decode().strip()!=args.formal_base:raise RuntimeError('Actual formal HEAD differs from supplied boundary')
+@@ -105,8 +107,12 @@
+   if i==0 and args.base_transport_manifest:
+    manifest_path,manifest_sha=args.base_transport_manifest;manifest_raw=Path(manifest_path).read_bytes()
+    if not re.fullmatch('[0-9a-f]{64}',manifest_sha) or sha(manifest_raw)!=manifest_sha:raise RuntimeError('Locked base transport manifest hash differs')
+-   from archive_transport import validate_manifest
+-   transport=validate_manifest(json.loads(manifest_raw));logical=transport['logical_archive']
++   # Deploy this single locked helper beside the actual script; never depend on
++   # prep paths, cwd, PYTHONPATH or an already-imported same-name module.
++   helper_path=Path(__file__).resolve().with_name('archive_transport.py');helper_raw=helper_path.read_bytes()
++   if sha(helper_raw)!='8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332':raise RuntimeError('Adjacent archive_transport.py differs from the locked reviewed helper')
++   helper_namespace={'__name__':'_m5_archive_transport','__file__':str(helper_path)};exec(compile(helper_raw,str(helper_path),'exec'),helper_namespace)
++   transport=helper_namespace['validate_manifest'](json.loads(manifest_raw));logical=transport['logical_archive']
+    if args.base_drive_id=='private-drive-d04869628d218070c2':raise RuntimeError('Supply the newly uploaded logical manifest Drive ID, not the old sixteenth tar Drive ID')
+    if transport.get('schema')!='immortal-defiance-archive-transport-v1' or logical['name']!=path.name or logical['bytes']!=len(raw) or logical['sha256']!=h:raise RuntimeError('Transport manifest does not describe the complete --base tar.gz')
+    if not all(isinstance(r.get('drive_id'),str) and r['drive_id'] for r in transport['transport_files']):raise RuntimeError('Base transport manifest still has missing remote file IDs')
+--- v1/test_candidates.py
++++ v2/test_candidates.py
+@@ -202,10 +202,13 @@
+     module_spec=importlib.util.spec_from_file_location('synthetic_snapshot_candidate',HERE/'snapshot_m5_wip_workspace_seventeenth_candidate.py')
+     module=importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(module)
+     module.OUT=dest/'synthetic-deltas';module.OUT.mkdir()
++    calls={'git':0,'selection':0}
+     def fake_git(*args):
++        calls['git']+=1
+         assert args==('rev-parse','HEAD'),'No actual selection or formal-repo operation allowed in synthetic capture'
+         return (target+'\n').encode()
+-    module.git=fake_git;module.selected_files=lambda:{}
++    def empty_selection():calls['selection']+=1;return {}
++    module.git=fake_git;module.selected_files=empty_selection
+     def invoke_snapshot(base_id,manifest_path,manifest_hash,stamp='20261030-221130'):
+         previous=sys.argv
+         sys.argv=['synthetic-only',stamp,'--formal-base',target,'--base',str(new_tar),'--base-drive-id',base_id,'--base-sha256',sha(new_tar.read_bytes()),'--base-transport-manifest',str(manifest_path),manifest_hash]
+@@ -224,6 +227,13 @@
+     expect_failure('reject-unchanged-sixteenth-default-as-new-manifest-ID',lambda:invoke_snapshot(module.NEW_BASE_ID,completed_path,completed_sha),results)
+     expect_failure('reject-incomplete-remote-locator-manifest',lambda:invoke_snapshot('synthetic-logical-manifest-drive-id',logical_manifest,sha(logical_manifest.read_bytes())),results)
+     expect_failure('reject-tampered-logical-manifest-lock',lambda:invoke_snapshot('synthetic-logical-manifest-drive-id',completed_path,'0'*64),results)
++    for label,invalid_id in [('empty',''),('space',' '),('whitespace',' \t\n'),('leading-space',' synthetic-id'),('trailing-space','synthetic-id ')]:
++        before_calls=copy.deepcopy(calls);before_outputs=sorted(module.OUT.iterdir())
++        try:invoke_snapshot(invalid_id,completed_path,completed_sha)
++        except RuntimeError as error:assert str(error)=='Logical manifest Drive ID must be nonempty and have no surrounding whitespace'
++        else:raise AssertionError('Accepted invalid logical ID: '+label)
++        assert calls==before_calls and sorted(module.OUT.iterdir())==before_outputs
++        results.append({'case':'reject-logical-ID-'+label,'before_git_or_selection':True,'before_archive_output':True,'expected_failure':True})
+     # Root will eventually update the three defaults after receiving the actual
+     # manifest ID. That must NOT turn the old-sixteenth guard into a rejection
+     # of the newly installed manifest ID.
+@@ -231,6 +241,66 @@
+     default_update=invoke_snapshot(module.NEW_BASE_ID,completed_path,completed_sha,stamp='20261030-221131')
+     assert default_update['required_wip_base']==module.NEW_BASE_ID
+     results.append({'case':'new-manifest-default-ID-after-root-update','synthetic_only':True,'passed':True})
++    results.extend(deployment_tests(dest,new_tar,completed_path,completed_sha,target))
++    return results
++
++
++def deployment_tests(dest,base,manifest,manifest_sha,target):
++    """Fresh subprocess: current cwd, no PYTHONPATH or prep import dependency."""
++    root=dest/'deployed-script-dir';root.mkdir();results=[]
++    runner=r'''
++from pathlib import Path
++import contextlib,hashlib,importlib.util,io,json,os,sys,tarfile
++script=Path(__file__).with_name('snapshot_m5_wip_workspace_candidate.py')
++base=Path(sys.argv[1]);manifest=Path(sys.argv[2]);manifest_sha=sys.argv[3];target=sys.argv[4];mode=sys.argv[5]
++assert 'PYTHONPATH' not in os.environ
++assert str(Path(sys.argv[6])) not in sys.path, 'Preparation directory must not be on subprocess import path'
++spec=importlib.util.spec_from_file_location('deployed_snapshot_only',script);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++out=script.parent/'deltas';out.mkdir();module.OUT=out
++key='tools/backup/archive_transport.py';helper=script.with_name('archive_transport.py')
++assert module.RECOVERY_FILES[key]==helper.resolve(), 'Finite recovery allowlist must retain the deployed adjacent helper'
++calls={'git':0,'selection':0}
++def git(*args):
++ calls['git']+=1;assert args==('rev-parse','HEAD');return (target+'\n').encode()
++def selected():
++ calls['selection']+=1
++ return {} if mode=='legacy-default' else {key:module.RECOVERY_FILES[key]}
++module.git=git;module.selected_files=selected
++module.NEW_BASE=base;module.NEW_BASE_SHA=hashlib.sha256(base.read_bytes()).hexdigest();module.NEW_BASE_ID='synthetic-direct-whole-tar-ID'
++sys.argv=['synthetic-deployed','20261030-223210','--formal-base',target]
++if mode!='legacy-default':sys.argv+=['--base-drive-id','synthetic-logical-manifest-ID','--base-transport-manifest',str(manifest),manifest_sha]
++try:
++ with contextlib.redirect_stdout(io.StringIO()) as captured:module.main()
++ result=json.loads(captured.getvalue())
++ with tarfile.open(result['path']) as tar:
++  meta=json.load(tar.extractfile('RESTORE-WIP.json'))
++  if mode=='legacy-default':
++   assert meta['required_wip_base']=='synthetic-direct-whole-tar-ID' and meta['required_wip_base_locator_kind']=='tar-gz' and meta['base_transport_manifest'] is None
++  else:
++   assert meta['required_wip_base']=='synthetic-logical-manifest-ID'
++   helper_bytes=tar.extractfile(key).read();assert helper_bytes==helper.read_bytes()
++   assert hashlib.sha256(helper_bytes).hexdigest()=='8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332'
++ report={'case':'deployed-'+mode,'passed':True,'cwd':str(Path.cwd()),'PYTHONPATH_unset':True,'sys_path':sys.path,'prep_not_on_sys_path':True,'deployed_script':str(script),'helper_retained_under_exact_key':mode!='legacy-default','archive':result['path']}
++except (FileNotFoundError,RuntimeError) as error:
++ assert mode in ('missing-helper','tampered-helper'), (mode,str(error))
++ assert calls['selection']==0 and not list(out.iterdir())
++ if mode=='missing-helper':assert isinstance(error,FileNotFoundError) and str(helper) in str(error)
++ else:assert 'differs from the locked reviewed helper' in str(error)
++ report={'case':'deployed-'+mode,'expected_failure':True,'error':str(error),'before_selection_and_output':True,'cwd':str(Path.cwd()),'PYTHONPATH_unset':True,'prep_not_on_sys_path':True}
++else:assert mode in ('complete','legacy-default')
++print(json.dumps(report))
++'''
++    for mode in ('complete','missing-helper','tampered-helper','legacy-default'):
++        d=root/mode;d.mkdir()
++        shutil.copyfile(HERE/'snapshot_m5_wip_workspace_seventeenth_candidate.py',d/'snapshot_m5_wip_workspace_candidate.py')
++        if mode in ('complete','tampered-helper'):
++            helper=(HERE/'archive_transport.py').read_bytes()
++            (d/'archive_transport.py').write_bytes(helper+(b'\n# synthetic tamper\n' if mode=='tampered-helper' else b''))
++        wrapper=d/'deployment_smoke.py';wrapper.write_text(runner)
++        env={k:v for k,v in os.environ.items() if k!='PYTHONPATH'}
++        run=subprocess.run([sys.executable,str(wrapper),str(base),str(manifest),manifest_sha,target,mode,str(HERE)],cwd=WORKSPACE,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
++        result=json.loads(run.stdout);results.append(result)
++        (d/'RESULT.json').write_bytes(run.stdout)
+     return results
+ 
+ 
+--- v1/README.md
++++ v2/README.md
+@@ -15,9 +15,9 @@
+ 4. `verify-cumulative-seventeenth-20261030.py`：内容/历史/LFS/fsck 核保持；新空 bare 和报告位置改为必填 workspace 路径，拒绝正式仓内路径，**不再默认 /tmp**。不冒 LFS checkout。
+ 5. `verify_consolidated_wip_seventeenth_20261030.py`：完整 tar 全成员实际展开、落地重读、无链接和 Git 依赖核保留；纯恢复不读旧 WIP 包。旧包对照另拆 `audit_wip_input_preservation.py`：以 root 单独冻结的权威输入配置及其实际旧 tar 为独立对照，核每个旧 path/hash/bytes 在新 tar 原路径或 `prior-wip` 确实存在，绝不从旧包补出缺内容；不以 builder 自产 inventory 自证。两项都必须 root 实做。
+ 6. `archive_transport.py`：只运输字节，不解 tar、不上传。`size < 33554432` 可单文件；**恰32MiB也分片**。`>=33554432` 保留完整原 tar.gz，另生 `原名.part001...`、每片16MiB（末片不足16MiB）；小 manifest 记全包/每片 bytes+SHA、严格顺序。assemble 仅按清单拼接，整包再次核准后才可解压。缺片/篡改/重复/乱序均拒绝；单片不可当 tar。
+-7. `snapshot_m5_wip_workspace_seventeenth_candidate.py`：现行 capture 的 opt-in 小兼容候选。只在 `main()` 加 `--base-transport-manifest PATH SHA256`、显式 locator-kind 与完整逻辑档案字段；旧三个底座常量原样保留，所有源过滤/稳定读/选取函数 AST 不变。此副本包含准备时的 RECOVERY_DIRS；若 root 之后新增 recovery root，**只将本 diff 的 main 改动合入当时最新现行脚本，不可整文件覆盖掉新增 scope**。依赖同目录 `archive_transport.py`，其路径也应由 root 明确保留。
++7. `snapshot_m5_wip_workspace_seventeenth_candidate.py`：现行 capture 的 opt-in 小兼容候选。仅新增一个准确同目录 helper 的 `RECOVERY_FILES` 项，并在 `main()` 加 `--base-transport-manifest PATH SHA256`、显式 locator-kind 与完整逻辑档案字段；旧三个底座常量原样保留，所有源过滤/稳定读/选取函数 AST 不变。此副本包含准备时的 RECOVERY_DIRS；若 root 之后新增 recovery root，**只将本 diff 的 main 改动及单个 helper allowlist 项合入当时最新现行脚本，不可整文件覆盖掉新增 scope**。运行时按自身 `__file__` 的同目录读取 `archive_transport.py` 并核固定 SHA 后执行，不依赖 prep 绝对路径、cwd、PYTHONPATH 或模块缓存；root须按下节明确同置部署并核锁。
+ 
+-完整差异：`DIFF-core-vs-sixteenth.patch`、`DIFF-new-tools.patch`。逐源 bytes/SHA：`SHA256SUMS.json`。不携带整旧候选目录或新管理系统。
++完整差异：`DIFF-core-vs-sixteenth.patch`、`DIFF-new-tools.patch`。其中capture的原侧使用v1当时观察且已锁的现行源（SHA256 `ef13d6b4f2fbf50aba0043650001d0d7b588f7ff4316a210bb6e241398dcaf64`），不能把它当作之后最新scope的整文件替换。v2采用应审 `DIFF-v2-vs-v1.patch` 的main与单helper项窄变化。逐源 bytes/SHA：`SHA256SUMS.json`。不携带整旧候选目录或新管理系统。
+ 
+ ### 十六 Git 引用风险的准确措辞
+ 
+@@ -25,7 +25,7 @@
+ 
+ ## 已做合成验证
+ 
+-最新完整报告：`synthetic-tests-20261030-2213/REPORT.json`。
++v1原27项报告：`v1/synthetic-tests-20261030-2213/REPORT.json`。v2最新完整报告：`synthetic-tests-v2-20261030-2232/REPORT.json`：原15+12项全部重跑通过，另9项窄补测通过，共36项。
+ 
+ - 15 个 transport 项：8193 B 小包、恰32MiB、33MiB+17B；16MiB片长/顺序；在不含原整包的模拟下载目录精确复原；manifest 锁错、缺清单项/缺实际片、乱序、重复项/索引/远端ID、篡改片/全包SHA、安全路径、拒绝覆盖均实际拒绝。
+ - 12 个 Git/保全/lineage 项：仅本目录新建 synthetic bare；同路径在旧 commit/TARGET 为不同字节；旧路径在 TARGET 被删；继承旧 refs 且新读法都通过。精确执行候选输入/保全 loop，独立权威旧包核5个旧 member/2个同路径旧版本；故意制造新包与自产清单都自洽的漏旧版本，外部审计仍拒绝。
+@@ -111,13 +111,54 @@
+   --base-drive-id "$COMPLETED_MANIFEST_DRIVE_ID" --base-sha256 "$WHOLE_WIP_SHA256" \
+   --base-transport-manifest "$COMPLETED_TRANSPORT_MANIFEST" "$COMPLETED_MANIFEST_SHA256"
+ # 首个新delta不带parent；以后仅显式列出本新base之后所有新parent。
+-# 若现行scope已更新，先只合入本main diff再用最新脚本，不直接用旧scope副本。
++# 若现行scope已更新，先只合入本main与单个helper allowlist diff并按下节同置锁helper，再用最新脚本，不直接用旧scope副本。
+ ```
+ 
+ 若 <32MiB 且 root 选择仍上传单 tar，可沿旧直接 tar ID 语义，不传 manifest 标志，现行三常量仍指整包；生成的本地 transport manifest只是可审运输清单。
++
++
++## v2 独立审计窄修与完整最小部署依赖
++
++原独立审计 `seventeenth-backup-audit/AUDIT.md`（8846 B，SHA256 `9cbbd0ac0721dd05952dd136ff60d6ed89d172e1a9e7f2690e8e5de236185db2`）指出F1缺helper实际部署、F2空逻辑ID。未修改该报告或审计目录。原14个锁定artifact已先按原准确相对路径保存到 `v1/`，连同原 `SHA256SUMS.json` 与 `ARCHIVE-MAP.json`，共188049 B；没有复制大再生fixture。`DIFF-v2-vs-v1.patch` 是本次相对v1的完整窄差异。
++
++**必要运行文件只有实际 snapshot 脚本及其同目录的锁定 `archive_transport.py`。** helper保持原样9520 B / SHA256 `8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332`。main按脚本真实 `__file__` 相邻地址读取它，核上述固定SHA后执行已核字节；不从prep地址或Python搜索路径导入。只在manifest模式需要helper；旧默认单tar模式未改变。
++
++root之后采用时的必要顺序（**这里只是模板，本任务未向真实/tmp部署**）：
++
++1. 保留当时最新现行snapshot的全部 `RECOVERY_DIRS/RECOVERY_FILES`、过滤和稳定读。只合入main窄差异及下述一个allowlist项；不得整文件覆盖历史scope。
++2. 将经锁helper放在**实际脚本旁**，如实际脚本为 `[historical staging path omitted]`，helper就是 `[historical staging path omitted]`。核SHA后才调用manifest模式；不能只合main却漏此文件。
++3. 在实际脚本的 `RECOVERY_FILES` 保留准确项：
++
++```python
++ 'tools/backup/archive_transport.py':Path(__file__).resolve().with_name('archive_transport.py'),
++```
++
++这让以后WIP delta把实际部署helper按固定 `tools/backup/archive_transport.py` 留存。恢复tar的 `tools/backup/` 内snapshot/helper同置后同样可用；不需prep目录。既有standalone builder亦已有限保留同一helper原字节，无须扩大目录扫描。
++
++root未来部署模板（仅安装单helper；不覆盖已有不同文件、不改权限）：
++
++```sh
++python - "$P/archive_transport.py" [historical staging path omitted] <<'PYDEPLOY'
++from pathlib import Path
++import hashlib,sys
++source,dest=map(Path,sys.argv[1:]);raw=source.read_bytes()
++expected='8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332'
++assert len(raw)==9520 and hashlib.sha256(raw).hexdigest()==expected
++if dest.exists():
++    assert dest.is_file() and not dest.is_symlink() and hashlib.sha256(dest.read_bytes()).hexdigest()==expected,'Existing helper differs; inspect, do not overwrite'
++else:
++    with dest.open('xb') as out:out.write(raw)
++assert hashlib.sha256(dest.read_bytes()).hexdigest()==expected
++PYDEPLOY
++# root再合入最新现行脚本的main+一个allowlist项，并重新钉整个现行snapshot SHA。
++```
++
++v2 manifest逻辑ID guard在任何Git调用、选取或归档输出前拒绝空串、纯空白和首尾空白；合法不透明ID不被重写，仍拒旧十六tar ID及任一part ID。root仍须把**实际上传完成版manifest返回**的ID作为逻辑base；代码不能代替远端身份确认，也不向manifest塞自身ID/hash。
++
++新增9项已实际验证：5类无效ID均在Git/selection/output前拒绝；4个干净子进程分别验证同置helper成功、缺helper拒绝、篡改helper拒绝、旧默认单tar无helper仍通过。子进程cwd为 `[historical staging path omitted]`、PYTHONPATH从环境移除，prep不在sys.path；只把snapshot/helper模拟放入本次新fixture的script-dir，模拟新delta内实读helper bytes/SHA与准确恢复键。没有向真实/tmp写入或运行现行生产scope。所有既有27合成也在同次完整报告重跑。
+ 
+ ## 风险与最小下一步
+ 
+ - 源仓持续施工，scope和正式统计可能继续变化；此配置不是未来全部后继包保证。root 捕界前核后继列表与显式 RECOVERY_DIRS，钉当前 capture SHA。
+ - 保留原 fail-closed assert，不以 `python -O` 运行。失败后不能把部分产物当通过；不自动删除/覆盖旧输出，应检查失败原因、换新输出 stamp/目录。分片assemble若中途源变化产生部分输出，也明确不可信，不自动删除。
+-- 下一步是 root/独立技术身份审窄 diff 和本合成证据；通过后 root 选真实固定边界，执行真实建包、纯恢复、独立旧包对照审计、必要分片、远端逐片/整包/member回验，再更新默认和正式回执。这里不代替任何一个真实步骤。
++- 下一步是 root/原独立技术身份再核v2窄diff和本合成证据；未通过前不可采用，通过后 root 选真实固定边界，执行真实建包、纯恢复、独立旧包对照审计、必要分片、远端逐片/整包/member回验，再更新默认和正式回执。这里不代替任何一个真实步骤。

@@ -1,0 +1,77 @@
+{
+  "status": "PASS_EXACT_ALLOWLIST_SUCCESSOR_ONLY_NOT_BACKUP_COMPLETION",
+  "old_exact_entries": 18,
+  "new_exact_entries": 21,
+  "old_original_bytes_preserved": {
+    "path": "[historical staging path omitted]",
+    "bytes": 3587,
+    "sha256": "96232ada558004c8aec2a823f424c9616f21b99f9983862f5c1c8199b53f403a"
+  },
+  "only_scope_additions": {
+    "recovery-evidence/twentythird-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
+    "recovery-evidence/twentythird-backup-prep/CHECK-root-20261101-104600.json": "[historical staging path omitted]",
+    "recovery-evidence/twentythird-backup-prep/CAPACITY-root-20261101-104600.json": "[historical staging path omitted]"
+  },
+  "new_allowlist": {
+    "path": "[historical staging path omitted]",
+    "bytes": 5412,
+    "sha256": "9673b4513f2228646dc927a85c4f9c0df1ef309d55bf0cb228d360ef6e3f6a88"
+  },
+  "old_allowlist_exactly_reconstructed_from_new_by_removing_only_three_literals_and_successor_metadata": true,
+  "new_candidate_SHA256SUMS": {
+    "path": "[historical staging path omitted]",
+    "bytes": 6143,
+    "sha256": "3c68e44d7563e15a06a75f8d8d9a9684f80804c9dcfa7488f215335b82ee2007"
+  },
+  "previous_candidate_SHA256SUMS_exactly_reconstructed_by_only_allowlist_lock_update_and_added_old_copy_lock": true,
+  "all_35_current_locks_verified": true,
+  "runtime_functions_README_inputs_and_prior_tests_unchanged": true,
+  "root_boundary_lock": {
+    "path": "[historical staging path omitted]",
+    "bytes": 3978,
+    "sha256": "8fab64bb4b0d8616f286564c7a27ed1ed2e608fe956a080bc291cfc242faed99",
+    "target": "cc181ec4c5e51e08f30a706c3d78d85c0277479a",
+    "tree": "3d462b48c2d0dba867b3d605c7d5ff86300cbb69",
+    "drafts": 1655,
+    "paragraphs": 96625,
+    "produced": 11
+  },
+  "root_generated_reports_present_at_observation": {
+    "CHECK-root-20261101-104600.json": false,
+    "CAPACITY-root-20261101-104600.json": false
+  },
+  "six_exact_unchanged_gate_cases": [
+    {
+      "case": "old-exact-map-rejects-required-boundary",
+      "expected_acceptance": false,
+      "passed": true
+    },
+    {
+      "case": "new-exact-map-accepts-three-required-literals",
+      "expected_acceptance": true,
+      "passed": true
+    },
+    {
+      "case": "new-exact-map-still-rejects-fourth-unreviewed-file",
+      "expected_acceptance": false,
+      "passed": true
+    },
+    {
+      "case": "all-original-entries-plus-three-accepted",
+      "expected_acceptance": true,
+      "passed": true
+    },
+    {
+      "case": "unchanged-boundary-gate-exact-root-values",
+      "expected_acceptance": true,
+      "passed": true
+    },
+    {
+      "case": "unchanged-boundary-gate-mismatch-rejected",
+      "expected_acceptance": false,
+      "passed": true
+    }
+  ],
+  "no_fabricated_reports_no_full_preflight_or_build_run": true,
+  "root_must_run_actual_preflight_and_capacity_fail_fast_before_production": true
+}

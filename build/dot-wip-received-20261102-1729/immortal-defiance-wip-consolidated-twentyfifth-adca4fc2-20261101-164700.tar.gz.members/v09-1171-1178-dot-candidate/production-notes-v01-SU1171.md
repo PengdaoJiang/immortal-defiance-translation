@@ -1,0 +1,25 @@
+# V09 SU1171–1178 — production notes
+
+作者：`/root/complete_su219_221_drafts`，Astra/xhigh／普通速率。正式说明位置：`data/editorial/m5/local-20261030/v09-1171-1178/production-notes.md`。本版仅冻结实际完成的SU1171，不预签余下七章，不构成整章approved、M6或卷级接受。冻结UTC：2026-10-30T12:41:14Z。
+
+## 输入与实际范围
+
+本批manifest属V09，八章段数57／63／59／52／57／53／56／55，共452段，开工时正式八稿均缺席。本人已实际读全452段、八题和1170P43–64必要尾景；这是源读，不是其余七章已制成。源仍是`data/source/history/`的`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`及`zh-critical-B180D6461297.txt`三有效生成原件，未修改。现行M5合同与本人未变有效风格、准根阅读继承，不重新签旧链。
+
+## SU1171 — 完整57段／题名
+
+逐段中文对回、连续纯英语顺读均已完成；顺读后P19、P26、P54只作自然句法／报话顺序整理，实际局部再次对回。保路径未知、苍松子推断与所述旧游、陈天军凶多吉少而非已证死亡、老妇识阵及能力自述。五步／第六未成、苍松子四加三加一再试九、十步可破不混算；步数不改阵名。身体变年轻仅按眼前表现，不提前解释1176以后母女术法。青衫本场用blue，普通衣着描述，不新增人物号。
+
+### 本批实际消费的准根／用法
+
+- `data/nomenclature/batches/attempts/M3-N2N4-20261011-FORMATIONS.cultural-20261022.producer.reading.json`按其原SHA `4B966005B42AFFB5C3AA978A81526D11F53FECA07288B95F30979192F8F0602B`经现成reader取/item_records/28及当前同stem A28；NOM994 **Nine-Step Heaven-Sealing Formation**。原`M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv`第30行完整1171–72条件已实读：Nine不随十步破阵变Ten，不作九阶升级表。本章题及P39/41依此，原旧A及当前继承不重裁。
+- PERSONS cultural P/A56与58：**Cangsongzi／the Lost Ones**；原`M3-persons-20261007-complete/current-decisions.md`L41、`inherited-decisions.md`L144及`inherited-producer.md`L177/199实读。道号不切姓、不译树龄；P19一个具体者用**a Lost One**，不确证死亡或地理迷路。当前A是完整旧判断继承，不冒其新审本章全句。
+- PLACES m5-three-existing P/A128：**the Seven-Hued Realm**；原`M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md`L124/143完整限制实读，保苍松子自取暂名，不认证真实古名／其他七彩空间同物；普通光仍小写seven-hued。
+- ARTIFACTS m5-eight-source P/A82：**Shenmo Armor**。原`m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md`（SHA `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`）L153的暂说由L161/178明确后继覆盖，保神宗来源标称与王林旧散魔甲后显同物，不并791塔山相似甲。P46神魔甲用已准称面；P57散魔之甲沿本人已读未变3108根及此次L191用**armor of the dispersed demon**，不抹两称面、不新立散魔等级。
+- ORGANIZATIONS cultural P/A74及`M3-organizations-20261007-complete/producer-inherited.md`L129、`item-opinions.tsv`L76：**Beast-Commanding School**，役使不等已驯服，不把所有驭兽人纳门籍。
+
+上列领域路径统一以`data/nomenclature/batches/attempts/`为根；只实际相关记录/原用途被消费，不称重读整包。Nirvana Shattering不加旧连字，supernatural power、primal power、domain及量词等沿本人已读未变准根与本场自然构式。
+
+陈天军按普通已准姓名路线实例写**Chen Tianjun**：必要前源1165P40陈某、P46完整自报、P48陈兄已本人实读，陈姓与天军名可分；不冒另有本句整载体A。端木道友依1168P32/34明确端木姓童子，用**Fellow Daoist Duanmu**，不补八极魔君姓名或并其人。庞姓仍仅Pang，不提前补1174的德才；赵姓仅Zhao。这里没有因缺旧逐句英文新建审裁门槛，也无待处理实质源义hold。后续道经及具体新用途仍按其真实有效条件核，不以本章完成预放行。
+
+本章无另裁mandatory reader-note对象；不把这份制作记录冒作已附读者整注。若后续A要求正文整注，必须在对应JSON的segment.notes实际保全。正式安装／台账／Git仅root；本人冻结此完整JSON及本版说明准确字节。

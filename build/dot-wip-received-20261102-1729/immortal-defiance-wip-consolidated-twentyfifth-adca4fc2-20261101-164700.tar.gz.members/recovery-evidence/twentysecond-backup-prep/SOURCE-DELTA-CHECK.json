@@ -1,0 +1,100 @@
+{
+  "static_checks": {
+    "comparisons": [
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "dd4f4c41b662040068069e4aab64a99ac97af86888904f2198bc5e84e799c095",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "d549e8761862432746713ba84b91cfd39a71f739309f67c15583c62a1fa970cb",
+        "unchanged_function_AST": [
+          "now",
+          "sha",
+          "git",
+          "safe",
+          "snapstat",
+          "readstable",
+          "capture",
+          "selection"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "78b52e448933420b26e552cbbceff07f69b21066e9a7ae7a7f70ac6c857c242a",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "99b30cb33efdc4778e11432b2dbf7f985bef6a93ab89675eec0f3d8a4262f84d",
+        "unchanged_function_AST": [
+          "git",
+          "now"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "13a41e2ef352c5b33b076f22f155d6e3ce1722295fc6958a95a93525061f4cdb",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "3bf6c8c06a688311cd1d51ba657f7da3f2ba72ccfbb0775fe6d99d20962feb8e",
+        "unchanged_function_AST": [
+          "git",
+          "g",
+          "sha",
+          "header",
+          "blob"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "f2270f24a9115e4d60385ee44eb120bcbd4a6f5e0c54223e87fb4b5315f7759e",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "6e7a485d9f2497bdf70477694b0d6ff27c593437130e767962dc8930c29c5c94",
+        "unchanged_function_AST": [
+          "sha"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "06c56f7952f81022acb8ed4ca7e06daccfcb531e743147cac65aa5d8f15dc906",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "ce50d1803f269d61f33d289738410bcd23e3272472c8dc761a39aa5d8cbbf1f9",
+        "unchanged_function_AST": [
+          "allowed_source",
+          "sha",
+          "now",
+          "signature",
+          "stable_read",
+          "git",
+          "selected_files"
+        ]
+      }
+    ],
+    "history_preservation_loop_AST_unchanged": true,
+    "thin_pack_construction_AST_unchanged": true,
+    "current_capture_three_base_defaults_not_changed": true,
+    "no_builder_executed_against_formal_repo": true
+  },
+  "production_policy_metadata_cases": [
+    {
+      "case": "production-policy-metadata-33554431",
+      "parts": 1,
+      "metadata_only_no_large_payload": true
+    },
+    {
+      "case": "production-policy-metadata-33554432",
+      "parts": 2,
+      "metadata_only_no_large_payload": true
+    },
+    {
+      "case": "production-exact32-unsplit-metadata-rejected",
+      "expected_failure": true,
+      "error": "Threshold/mode mismatch (32 MiB itself must be split)"
+    },
+    {
+      "case": "production-policy-metadata-33554433",
+      "parts": 3,
+      "metadata_only_no_large_payload": true
+    }
+  ],
+  "small_synthetic_cases": 39,
+  "all_cases": 43,
+  "transport_helper_and_old_input_auditor_byte_identical": true,
+  "all_candidate_python_sources_compile_without_execution": true,
+  "actual_build_restore_upload_performed": false
+}

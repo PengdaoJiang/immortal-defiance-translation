@@ -1,0 +1,66 @@
+# V06 SU610–617：M5本职生产说明（累计v1）
+
+实际作者 /root/complete_su220_draft；调度Astra/xhigh普通速率，不作内部模型自测声明。正式说明目标 data/editorial/m5/local-20261029/v06-610-617/production-notes.md；root唯一正式安装/Git/登记出口。本次首交SU613完整45段，不把另七章已读/工作稿计交付，不是approved。
+
+## 实际输入与继承
+
+2026-10-29 10:44–10:45 UTC分段完整实读610–617全部464段有效中文及609P45–54必要尾景；八章正式稿当时均不存在。现行docs/workflow/translation-production.md的M5卷级合同、data/editorial/translation-work-packages.json TR-V06实际记录已读。继承本人已实际读的未变M4/本卷声线与准根，不冒邻作者本人阅读。
+
+源原件仍data/source/history/zh-critical-B180D6461297.txt、paragraphs-BFB1F7BD9B4C.jsonl、source-units-8E0A7047DCB2.jsonl，此前本任务核过完整SHA；本章另对当前critical结构、逐段文字及每段SHA实际核同，不恢复旧build。各单元稳定源锚与完整题名分别绑定。
+
+## SU613准用及文学判断
+
+- 本次完整读刚正式接受的data/editorial/m5/local-20261029/v06-594-601/local-issues-01/adjudication/adjudication.md（15424 B，SHA 1A0718AB6A4E1E3558E6A3C9BD304BBB74E6A4F684139D04141D6AAC0F097D4D），与同域P producer/proposals.jsonl Beiluo两完整中英载体。实际继承连续同一古妖的Beiluo整称，不强拆姓、不把古妖族类、血身承载、古魔主人合实体；旧A仅审594/595，不冒已审613新整句。新A中Yao Emperor组件/声源限度亦实际读，当前本章是火妖郡帝者，不并鲲虚或古云沌，不强制全书Yao/Demon军职替换。
+- 实读SPECIES current P/A61及原data/nomenclature/batches/attempts/M3-species-20261007-complete/producer-inherited.md L163–169（SHA 0675DAA0D930A61DE68C9A5A44572EE26EA183FA0EECF186445315A24001674A）：Ancient Yao与血身/残魂/分身分别承载；613P1游魂只是比拟，九者分体背景不把每个都变无关族类。本章Beiluo与敌对当地古妖分开，不补对手人名。
+- 实读ABILITIES原M3-abilities-20261007-complete/producer-inherited.md L640/644/648（SHA F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412，同attempts前缀），保杀心/杀意的心理层与murderous qi／slaughter qi外化。612骸骨death qi灰雾与613明确非雾的杀气不合物；神识为spiritual consciousness，元神original spirit，大神通依既准supernatural powers，不泛换divine sense。
+- Yao-Spirit Lands普通地域接口重新实际读原W M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md L338（SHA B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE）；门/内域不混。Heavenly Yao City、Fire Yao Commandery、Soul-Refining Tribe、Immortal Slaughter Method沿本人本卷实际已读未变根与条件；本段无国名/宗籍改制新结论。
+- 45段完整逐源对回及连续英语顺读于10:55–10:56完成。荒城脚步—封印试探—散兵同现—十万汇聚—百万破幕的声音节奏保留；被教化者为古妖恢复自身妖力之工具，不误作民众自己受益。源P22“五个字”在本句用五词Let the slaughter qi gather!承口令与平缓声口，不另添动作；后数量十万/二十万/十倍/百万都保，不以反复再分作算术修源。P25老祖是族人激动呼称，不认世俗血亲；P6全赴战场的叙述保全量，不自加幸存者。后章十年/本章百年的源张力待各自照面，不以本稿校中文。
+
+## 冻结与剩余范围
+
+SU613 critical SHA 6625948A899DA992C5A1758724F3542C6E8167835D9B9BB9C44CA47AD2E862AE；45/45非空源覆盖、段hash及现成validate_translation_units(validation_only=True)通过，errors/warnings均空。本章无制作hold。610P21、615P20两个真实源义P已另冻交，只有实际对应单元待独立C/A，不能据此阻613；其它单元继续制作/准边消费，不预签全批完成。
+
+本人确认准确JSON及本说明，冻结 2026-10-29T10:58:00Z；候选冻结后不原位覆盖。
+
+
+## 累计v2：SU614完整52段
+
+2026-10-29 11:13完成52段逐源对回，11:14连续英语顺读；本次新增交付SU614，不重签SU613。标题Battle with an Ancient Yao。现成源结构、52段文字/hash、完整映射及validate_translation_units只读验证均通过，零errors/warnings。
+
+本章重新实际读ARTIFACTS current P/A280及原AY artifact-naming.md L191（同v1 attempts域，SHA 5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）：demon armor，需明散魔来源时armor of the dispersed demon。614P19据其对象接口写a dispersed demon serving an Ancient Demon，不把散魔抬为新修炼等级，源本次没有部件数量；披甲不自动证明认主。该件统一demon armor，Devil-Transforming Finger既准术名及其魔气的普通战斗表达不因armor名机械全局改写。PERSONS176当前完整P/A与current-decisions.md L62（SHA 82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）所准Ancient Demon组件不混Ancient Yao，也不提前把本处泛称补塔珈身份。
+
+实际读TECHNIQUES current P/A393及原selections.tsv L395（SHA 8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92），本处Yao Art—Devil Slaying不并后期刀术。道化黄泉/寂灭指/化魔指既准52/61/62及先前完整实际用法不重裁，本处短口令随实际省称，非新术名。定身术已读当前55及原L57，保两次试用后隐匿、保命条件，不认证无限定身。Beiluo及Yao Valley继承已实际消费的准确本地边，原W producer388/use530所限城内谷不校妖古源字。
+
+文学自核保百万多点同时破封、虚影/岩浆天地/血身/残魂承载分层、右手攻击和左手结印、连进十丈/五十丈门槛、七十多万崩而再凝以及对手先轻视后警惕。P3可以说保模态；P41天运子等会动容是反事实比较，不当在场观战。P51古神血与神识联系为对手当时解释，不前灌后章皇族血条件。P2十年与613百年差异照面并透明segment.notes留存，不做源修；九幽在声音比喻中作the nine nether depths，非新增地图实体。方圆百丈保区域、不添radius/每方向等轴。完整稿为draft，无本章新制作hold。
+
+本人确认本次准确JSON与累计说明，冻结2026-10-29T11:14:45Z；v1原字节为完整前缀，旧冻件不覆盖。
+
+
+## 累计v3：SU610完整56段及614注锚后继
+
+SU610于11:16–11:17完成全源对回和连续英语顺读，11:20完整实读本域local-issues/adjudication/adjudication.md（9364 B，SHA 5AE205BBF708E4E5D89D8AE988AA4FD0B6F99A8102ACEDE636BEAD8091FD58E7），接原P610P21准确完整正文及不可删整注。A为/root/adjudicate_m5_local_names，C为/root/review_v04_envoys_and_heads；与本人不同。只接受有据眼部推读，不认证双内唯一缺字；符文、笔尖、眼、身体各光源不机械归眼。615虽同A闭合仍待本职整章完成，不计本次交付。
+
+本章56段/题名Qingshuang、current critical与逐段SHA/映射及现成只读validator已核，零错警。Qingshuang、Qinglin现PERSONS21/23与原current-decisions.md L26–27，Huang Yu现0080/50及原remaining-originals/item-decisions-53F5ED65DA6B.jsonl准确条目均实际读；不拆青姓，不把白衣女尸身份提前到611验证之前。仙帝组件依原AY117/190、ABILITIES686正面用例，P26仅老者惊呼，不认证王林仙帝。Immortal Lord依AH65–69/90–96固定品阶，不因女儿改Lady或强加欧洲爵序。
+
+新消费TECH current3/202及原selections.tsv L5/204，搜魂仅正要实施即撤手，不误写已成功；Heavenly-Devil Voice的不能说谎只依P41本场明说，不升全术无条件担保。ORG145及原producer-inherited257为Lianyu School，保来地被追杀与旧自夸仙界来历不同声源。ART55/133–136/138相关完整原P已读，原AY56/126–127/256/375/421保仙种、仙笔、仙卫、网、鞘对象和取得条件；捆网本场三日失效不是永久无敌。
+
+三才阵实际补读M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv L20/47（49236 B，SHA BB950FEB08F51DF3E605389AD57AAF03CF7B0BB838E9489FF443F10B8E5CEBA7），接current FORMATIONS18/45已准；三剑和十二剑整体不互换，古旧Sword Sovereign接口不覆盖现Lingtianhou/Sword Venerable称面。本章three-stroke rune为一个三划符文，非三个符文。许立国自谦小许子用your little Xu保讨好声口，非新实体；普通道侣写cultivator couple保眷侣关系，不提前云仙合称或本名。子时写the zi hour，不现代钟点化；万丈光辉不另加高度轴。
+
+614此前已冻原稿仅P2的说明参照锚误列613P31/P35，已实际核613P36“百年的滋养”，另冻SU-000614-v2.json（18273 B，SHA A99D4AA49A4DFF7FF5DC2AD0B8F29C004B6FB701345242C9C84F28CCEF308332），仅该注锚句改正；52段正文及题名不动。root已保旧字节并安装v2，本说明v2旧前缀原样保留，不冒原注从未出错，不重复计章。
+
+本人确认准确SU610 JSON与本累计后继，冻结时间：2026-10-29T11:21:18.550622+00:00。本次累计交付610/613/614三完整章；其余按实际进度，不预签。
+
+
+## 累计v4：SU612完整77段
+
+11:23–11:24完成全源逐段对回及连续英语自读。完整题名Emerging from Seclusion，77源锚/文字/hash与current critical结构一致，现成只读validator零错警。此前三章不重签；611虽60段自核已做仍只待洗仙池A，不计本次交付。
+
+本章实际新增依赖消费：v06-538-545/local-issues-01/adjudication/adjudication.md全A（19502 B，SHA 86263525EB0F3CA2FCBFAC2DF78D085E641CD68FF27392F034FB43C70539CA41），同域P中尊兽/尊龙十四完整载体、P2首处不泄身体及P3视线后继、C相应完整处分，明确Exalted Dragon path在已揭身体的既有洞府路径场景可接。612P67为王林返回同处记十一符文，不前灌第十二符所在，不冒旧A审过此完整新句。既准TECH54/A54与原selections.tsv L56（同v3锁）实读后用Greater Transposition，保此术自身远距移位，不把所有日常步法/瞬移归同术。
+
+ORG current57/A57及原M3-organizations-20261007-complete/use-review-inherited.md L420/428/430（SHA 885153DAFBF2338FBEC00BFEBC6DD0BC079E17792135685A710FB1A0B77915F5）、原adjudication.md L25（SHA FF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16）本职实读：P61准确members of the Soul-Refining School，明确这一个早期宗字例外，其他段仍Tribe，不提前986改制，不移给旧宗另owner。P72妖古、P74妖谷按原W388/use530既准Yao Valley城内圣地，不作新源修。
+
+ART原AY128–130完整十二剑/短呼条件实读，P63明确是Zi-Rat/Hai-Pig/Mo-Sheep三兽魂随三剑而出，不写三名弟子复活，也不借剑名当新人物已裁。保末字Mo、不默校未；剑体、兽魂、亥猪死者原神与被擒女子魂各自分层。P4 dispersed demon为已读AY191对象界面继续，不改新境阶。副帅均vice-marshal；雷帅在对话作Thunder Marshal当地缩称，不据此提升实际任职或把雷误加姓名，女子大人按当场敬称，不建立爵位制度。
+
+数十年参悟仍未全掌握、首次全力施术与真正精通分开。二十/再五十多/不足十与近百年依原顺序，不统一算术；仅两郡各十万围攻、另五郡转战、全七郡增援各限域。定字Hold!与一字定音同为一词，先弱声/似时间停滞、再全体冻结、女子三息后逃、剑杀继收魂不省层次。外人无悬念/灭族是误判声源，蛮人贬称不变叙述者民族定论。地面死气雾不并后613杀气；血泥的数千万人与百年保量感，不凭恐惧海喻改成真实洪水。方圆/十里空地不擅添半径、平方里或横跨轴。
+
+本人确认准确SU612及累计说明，冻结：2026-10-29T11:25:40.265494+00:00。累计完成610/612/613/614四章；源疑和姓名局部链只在实际所指范围生效。

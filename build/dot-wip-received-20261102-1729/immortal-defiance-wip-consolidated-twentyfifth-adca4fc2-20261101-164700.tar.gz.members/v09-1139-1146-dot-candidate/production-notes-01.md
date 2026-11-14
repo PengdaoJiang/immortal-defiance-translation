@@ -1,0 +1,43 @@
+# M5 production notes — SU1139–1146
+
+Actual literary author: dot, `/root/draft_su270_277_scenes`, Astra/xhigh/default ordinary. Candidate-only work; root alone installs formal prose and evidence. Intended formal notes: `data/editorial/m5/local-20261030/v09-1139-1146/production-notes.md`. Complete units delivered here are M5 drafts, not independently approved chapters or M6 work.
+
+## Actual startup and source responsibility
+
+I checked all eight formal unit paths were absent, read the applicable AGENTS and V09/M5 contract, read all439 complete generated Chinese paragraphs in SU1139–1146 and the necessary1138P36–49 incoming scene. Counts are55/51/51/72/55/58/40/57. V09's manifest boundary is1123–1467,345 units/19134 paragraphs; this assignment does not extend outside1139–1146. The neighboring author's English is neither prerequisite nor source. This note does not claim all439 English paragraphs have been written or selfchecked: precise completed units are recorded below.
+
+Effective immutable files under `data/source/history/`:
+- `paragraphs-BFB1F7BD9B4C.jsonl`: BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD.
+- `source-units-8E0A7047DCB2.jsonl`: 8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141.
+- `zh-critical-B180D6461297.txt`: B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0.
+
+No Chinese correction, formal registration, independent approval or source patch is performed by this author. Previously consumed unchanged roots remain my own inherited reading, not another worker's claim of reading. New local meaning choices are bounded to their actual carriers; ordinary combinations do not require a previous identical English sentence.
+
+## 1. SU1142 — Escaping the Vortex
+
+All72 paragraphs were individually compared against the full generated Chinese and then continuously read in English. The last two ordinary phrasing refinements were read in place; the final P3 substitution of `immortal abode` for `immortal residence` was checked against P2–4 after consuming the exact current component. Critical SHAFEDBEC975FAEBF3240794E84FF4BCE2E2109673C898B10C93FB22C2479ACD9AC; source-anchor SHAAE08050DC61E12F12F988DBE01831AA1E1A323C2B2DC4C408876475C472FED0C. No actual local hold remains on this unit.
+
+### Actual dependencies and scope
+
+I consumed the complete current selections/owner conditions and matching effective A of TECHNIQUES /65 Scatter Beans into Soldiers, /85 Finger of Heaven's Fortune, /86 Dream Back to Antiquity, /55 Immobilization Art; the applicable /87 Nine Mysterious Transformations of the Vermilion Bird root was already personally consumed, with its actual short form rechecked in `M3-techniques-20261011-delegated-final/dispositions.tsv` L89/L578. The shortened cry in P31 is **The Nine Mysterious Transformations!**, not an invented new technique. The same dispositions at L67/L87–88 preserve the soul/beans relationship, borrowing Tianyunzi's power and the lost shield's protective art. Dispositions SHA12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F; inherited actual A SHA7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6. Current TECHNIQUES.m5-eight-source-20261023 P E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB / A ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959; indices as above. These are inherited lexical/use permissions, not a claim that this whole chapter's English has been independently reviewed.
+
+The soul of Tianyun in P42 is a source-addressed personal short form, not a newly certified cosmic entity. The technique's accepted English remains **Finger of Heaven's Fortune**. Xukongzi and the soul fused from two Tianyunzi clones remain two battle souls: the preceding chapter's wording is not read as all three having fused. My prior PERSONS roots and this batch's necessary original `M3-persons-20261007-complete/inherited-producer.md` L191/L193 preserve that relation and disclosure limit.
+
+The grade is **secondary Emptiness-Nirvana grade**, not a new cultivation realm or the retired Void form. I read the full current0079 /51 P/A and the complete actual1141P50 grade use: `data/nomenclature/history/record-versions/0079-uses/bundle.json`, selected `rework` source SHA BE67D7EF2A7598DEE7A5AFFA8B74A5D3BF3B511CBB75C2B07A8246E392A93621, L7183/L11590. That accepted component applies to this sword's grade; it does not transfer an arrow's owner or object identity. Current0079 cultural P A8FB247C0A65C171992640A70AF2271A1B2372702AF3D19B1AFFDF54E43A088B / A485A43C101921E58CCE3E09941E9F477160824601B32E34DE677650C840C7203. Historical embedded candidate labels do not undo the effective current A.
+
+PLACES /347 and /348 current complete items and A, plus original `M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md` L41 (SHA0B7B4B91B6DCFDEFA6101F369B640BC3F27FB629CCC9A7051EA9CE80C83BF78A), support the ordinary **immortal abode** component in P3. This does not merge the fourth and fifth abodes or create a new global place owner for Qinglin's full phrase. PLACES.m5-three-existing-20261022 P D0792B0B36D25608C3D5231BCB552126C6B3408459702C967A22EC16CCF32948 / A CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10.
+
+CULTURE /22 Origin and /43 Three Impairments were fully consumed here. Original `M3-cultural-20261011-complete/P-BL-producer.md` L293 retains **Three Impairments and Seven Ordeals**, with two/two/three ordeals attached to the successive impairments; it is not ten parallel trials. P-BL producer SHA7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4. The corresponding `M3-cultural-20261011-complete/P-BZ-use-decisions.md` L59/L153 (SHA9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D) preserves the present bodily and spoken claims rather than promoting them into universal laws. Current CULTURE cultural P F450433C557DE1A7D47F39BB46CC0E270A04DEF9629B33D91BDBC809432CD851 / A EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C. Exact original filenames are retained under that domain; I do not replace prior locked originals.
+
+Sun Yun uses the complete current0080 /81 P/A consumed in this batch; current0080 next-locals P D72F27F656EFB435A9371730016CECBD140B9347A391718214B20D3D5803F692 / actual dot-20261028 A90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4. The earlier许芸/孙芸 interface is not turned into two people, and this chapter's plain孙芸 is not a new identity judgment. Existing ordinary roots spiritual consciousness, original spirit, primal power, immortal power, clone/original body, Heaven Defying Bead and Waning Night are inherited from this author's unchanged actual prior consumption; no late knowledge is inserted.
+
+### Literary choices and retained limits
+
+- Nineteen sword strokes, the present cultivation-dependent limit, the nearly sixty percent expenditure, the delay for recovering energy and the subsequent ability to use spiritual-consciousness attacks remain separate. The finite limit is not a statement that the sword is always safe or usable without cost.
+- P36 explicitly destroys both arms of Wang Lin's original spirit; P39 subsequently has him form seals with both hands. Both source statements are retained without inventing a regrowth interval or correcting one away. This is transparent preservation, not a newly selected hidden mechanism.
+- The comparison with the earlier peak original body and the current solitary cultivating clone remains temporal and conditional. Loss of the shield deprives him of its specific life-saving art; no blanket inability to use other Ancient God powers is asserted.
+- The five-day deceptive escape and the separate third day after returning to Moluo are not flattened into a single countdown. The final thread of sword energy is removed at the latter moment.
+- Sun Yun's fear follows her master's rebuke. Her concern that she could be condemned for all time preserves the source's heightened internal perspective, not a narratorial verdict. The master's glance, tone, anger and Sun Yun's fear are carried naturally in their clauses.
+- Source unusual forms are left in Chinese unchanged. English recounts the actual displayed acts and retains repeated speech, doubt, comparison and conditions without substituting a smoother plot.
+
+I confirm and freeze this complete72-segment draft. SU1139/1140/1141 have completed full source comparison and continuous English selfreading but are not delivered here: their actual poison-epithet/Pavilion interfaces remain local. SU1143–1146 are not counted as completed English. Root may install SU1142 independently; this note is not a batch-complete or whole-chapter-approved claim.

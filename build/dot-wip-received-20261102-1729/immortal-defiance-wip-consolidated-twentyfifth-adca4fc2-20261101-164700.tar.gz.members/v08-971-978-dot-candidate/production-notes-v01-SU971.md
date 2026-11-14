@@ -1,0 +1,14 @@
+# SU971–978 M5 production notes
+
+作者 `/root/complete_su219_221_drafts`；正式意向本文件所在域与 `translation/en/units/`，根唯一安装。源/卷合同沿本人v08-939-946准确未变输入：history `zh-critical-B180D6461297.txt`、`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`。本批01:05实际核八稿正式缺席、八题/441段全新中文及970P48–62必要接缝；不是英语已完成。未使用外部英译。以下只签实际完成章，后续累计保此前字节。
+
+## SU971 — The Precious Vase
+
+55段及题名完整制作，01:13逐段中文对回，01:14连续纯英顺读完成。冻结UTC 2026-10-30T01:15:32Z。source SHA `50DE84841C1A5AD49AA5002AE027AEABB075E71BAB6B07C1D66C4EE7CB6BEDC0`；JSON 18219 B / SHA256 `80F1935EABAF52745BBD87B2ADC4F19D4F64DBF8D5296F452434839BC6690CAC`；validation-only零错误。当前仅971完成，余386段未签。稿为draft，非独立全章批准/M6。
+
+本批实际读PERSONS.cultural /46完整当前P/A、原current-decisions.md L37及原最终adjudication.md：Ling'er保儿尾，不并程灵/五行灵；Shuiling/Muling按实际称面与后揭时点，971未倒填Muling。PLACES.m5-three-existing /112完整当前P/A及原AY producer L38：Shuiling Planet是完整星名，不回旧Water-Spirit Planet，也不旁白认证名字传闻。CULTURE.cultural /102完整P/A及原P-BL-producer L338：water spiritual root保资质根，不等水元素种族/植物；这里不擅加pure或单一。准确current原SHA沿上批同家族锁；实际原件均位于data/nomenclature/batches/attempts/，本次没有改表。
+
+原ART W three-natural-packages/artifact-naming.md L559把宝瓶状手印排出实体瓶器同物。此章题The Precious Vase和P54 a precious vase为本职普通形状构式：保宝字的珍贵意味与瓶形，先手势而非真实拿瓶，不加宗教身份/固定法印名或瓶材。971P54胸前双手成形再高举，半跪按972明确单膝的相邻动作写one knee，未提前写气旋成形。器灵沿已准一般构件artifact spirit，另实际复核文化P-BZ-use-decisions L127的该构式；P44仍是王林回答，P45少女否定，不旁白认证其回答。Tusi、Ancient God、Tashan、Soul-Refining School及神识/元神等未变根继承本人已读域；本次另取ORG原producer L165/item-opinions L13核旧宗/后起878分界，不跨并。
+
+开头羞涩邀请、拒绝、塔山伤人/王林疗复和因疑问而应允的动机各自保留，未把好感改为恋情。李慕婉晚年共同日出日落与柳眉相隔不远同看是回忆的让步，不合成第二段共同生活。青年外貌与千余岁实际年龄都在，灵儿自称以英语第一人称自然承气口，长者自称选择性显为this old man，不补姓。鹤作crane普通鸟类/坐骑称法，不凭仙鹤字样新增等阶；青石保blue-green，青丝为dark hair，非机械同色。P35美景永留与P40尚不知奇异状态不前移972境名；P47不是同一巨人的自述、P49不完全相信、P50他当时记忆的空缺及P51荒诞判断都保声源，不拿后章新解反改。P13想到知道/P41那中/P51要顿等清楚语境按自然句法译写，未校中文或新立术名。
+

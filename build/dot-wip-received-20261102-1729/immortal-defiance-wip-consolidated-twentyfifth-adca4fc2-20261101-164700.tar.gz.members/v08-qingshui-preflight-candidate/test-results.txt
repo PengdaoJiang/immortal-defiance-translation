@@ -1,0 +1,22 @@
+AST PASS: five existing guards, verify(), atomic call unchanged; removing one added function and two calls yields the original AST.
+Candidate: 8873 bytes SHA256 0054C4A368F15C437D74B1A6700B744BB66D06EA11D876AE527D7AB529FB1832
+test_01_reject_exact_and_same_segment_multi_paragraph_mapping (__main__.BoundaryTests.test_01_reject_exact_and_same_segment_multi_paragraph_mapping) ... ok
+test_02_reject_case_and_whitespace_variants (__main__.BoundaryTests.test_02_reject_case_and_whitespace_variants) ... ok
+test_03_reject_punctuation_and_possessives (__main__.BoundaryTests.test_03_reject_punctuation_and_possessives) ... ok
+test_04_pass_accepted_joined_root (__main__.BoundaryTests.test_04_pass_accepted_joined_root) ... ok
+test_05_pass_ordinary_clear_water (__main__.BoundaryTests.test_05_pass_ordinary_clear_water) ... ok
+test_06_pass_without_mapped_source_root (__main__.BoundaryTests.test_06_pass_without_mapped_source_root) ... ok
+test_07_pass_cross_segment_and_split_english_tokens (__main__.BoundaryTests.test_07_pass_cross_segment_and_split_english_tokens) ... ok
+test_08_ignore_notes_titles_and_other_fields (__main__.BoundaryTests.test_08_ignore_notes_titles_and_other_fields) ... ok
+test_09_pass_substrings_joined_forms_and_non_pair_tokens (__main__.BoundaryTests.test_09_pass_substrings_joined_forms_and_non_pair_tokens) ... ok
+test_10_pass_other_names_and_water_words (__main__.BoundaryTests.test_10_pass_other_names_and_water_words) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+OK
+Real original REJECT: Qingshui regression: SU-001092 segment 44 (SU-001092-P0044): source contains 清水 but English uses 'Qing Shui'; return to the original producer for the accepted Qingshui root. No automatic replacement.
+Real source P0044: 　　一山二崩，是王林此刻明悟山崩仙术后的极限，相比于清水的六山十二崩，相差不少。清水之山崩，可以毁灭一界，王林虽说做不到这点，但毁灭这些修士，却是可以做到！
+Real source P0044 SHA256: 46CAA98A8EB0E9741EFB304C8B70A3B37A504ECD787E00F8E9101AE432CBE4CF
+Real evidence PASS: 47/47 source mapping; old P0044 exactly two rejected spaced-name hits; r2 accepted; only two original byte spans changed by the producer.
+Formal root tool remains unchanged. Installer top-level body was never executed.

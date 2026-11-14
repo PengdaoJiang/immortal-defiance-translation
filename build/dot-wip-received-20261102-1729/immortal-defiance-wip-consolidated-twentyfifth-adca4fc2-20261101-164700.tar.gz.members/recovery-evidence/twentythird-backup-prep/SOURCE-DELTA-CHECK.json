@@ -1,0 +1,131 @@
+{
+  "static_checks": {
+    "comparisons": [
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "d549e8761862432746713ba84b91cfd39a71f739309f67c15583c62a1fa970cb",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "da8155871687563fc51467df7244ffabd795219673bcde1760c9b737066bc007",
+        "unchanged_function_AST": [
+          "now",
+          "sha",
+          "git",
+          "safe",
+          "snapstat",
+          "readstable",
+          "capture",
+          "selection"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "99b30cb33efdc4778e11432b2dbf7f985bef6a93ab89675eec0f3d8a4262f84d",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "c01468efec6ee27941b5bfe40c2acdcfeb601ef74c666f14656cb3bf0a2831fb",
+        "unchanged_function_AST": [
+          "git",
+          "now"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "3bf6c8c06a688311cd1d51ba657f7da3f2ba72ccfbb0775fe6d99d20962feb8e",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "f061b3e09b4b56f57160e7f10f192fee8a1de1f408dd9b35016adc8704363743",
+        "unchanged_function_AST": [
+          "git",
+          "g",
+          "sha",
+          "header",
+          "blob"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "6e7a485d9f2497bdf70477694b0d6ff27c593437130e767962dc8930c29c5c94",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "e7e2213ad9ef6933aef10b2f4976614ffff3d87a1ea417ad322f1758464bfee8",
+        "unchanged_function_AST": [
+          "sha"
+        ]
+      },
+      {
+        "old": "[historical staging path omitted]",
+        "old_sha256": "a76329ea9cb9b249f652da16c9a6b215cebf12da00b48349b14811f5663c48f5",
+        "candidate": "[historical staging path omitted]",
+        "candidate_sha256": "aca45c56440ab7606d2f67aa88c51603351edd2bf532b9e4868facfe3c75c980",
+        "unchanged_function_AST": [
+          "allowed_source",
+          "sha",
+          "now",
+          "signature",
+          "stable_read",
+          "git",
+          "selected_files"
+        ]
+      }
+    ],
+    "history_preservation_loop_AST_unchanged": true,
+    "thin_pack_construction_AST_unchanged": true,
+    "current_capture_three_base_defaults_not_changed": true,
+    "no_builder_executed_against_formal_repo": true
+  },
+  "production_policy_metadata_cases": [
+    {
+      "case": "production-policy-metadata-33554431",
+      "parts": 1,
+      "metadata_only_no_large_payload": true
+    },
+    {
+      "case": "production-policy-metadata-33554432",
+      "parts": 2,
+      "metadata_only_no_large_payload": true
+    },
+    {
+      "case": "production-exact32-unsplit-metadata-rejected",
+      "expected_failure": true,
+      "error": "Threshold/mode mismatch (32 MiB itself must be split)"
+    },
+    {
+      "case": "production-policy-metadata-33554433",
+      "parts": 3,
+      "metadata_only_no_large_payload": true
+    }
+  ],
+  "small_synthetic_cases": 39,
+  "all_cases": 43,
+  "transport_helper_and_old_input_auditor_byte_identical": true,
+  "all_candidate_python_sources_compile_without_execution": true,
+  "read_only_binding_check": "CHECK-live-additions-20261101-1034.json",
+  "capacity_gate": "BLOCKED_INSUFFICIENT_CAPACITY",
+  "actual_build_restore_upload_or_default_switch_performed": false,
+  "whole_source_normalized_equality_checks": [
+    {
+      "source": "build_m5_cumulative_twentysecond_20261101.py",
+      "candidate": "build_m5_cumulative_twentythird_20261101.py",
+      "whole_source_exact_after_declared_label_and_count_substitutions": true
+    },
+    {
+      "source": "consolidate_m5_wip_twentysecond_20261101.py",
+      "candidate": "consolidate_m5_wip_twentythird_20261101.py",
+      "whole_source_exact_after_declared_label_and_count_substitutions": true
+    },
+    {
+      "source": "verify-cumulative-twentysecond-20261101.py",
+      "candidate": "verify-cumulative-twentythird-20261101.py",
+      "whole_source_exact_after_declared_label_and_count_substitutions": true
+    },
+    {
+      "source": "verify_consolidated_wip_twentysecond_20261101.py",
+      "candidate": "verify_consolidated_wip_twentythird_20261101.py",
+      "whole_source_exact_after_declared_label_and_count_substitutions": true
+    }
+  ],
+  "capacity_require_pass_fails_closed_exit_code": 3,
+  "new_preflight_gate_tiny_AST_cases": 5,
+  "new_preflight_gate_report": "PREFLIGHT-GATE-SYNTHETIC-20261101-1034.json",
+  "total_cases_including_new_preflight_gate": 48,
+  "capacity_final_report": "CAPACITY-current-20261101-1035.json",
+  "latest_small_fixture_report": "synthetic-tests-live-20261101-1034/REPORT.json",
+  "immutable_live_reference_capture_not_latest_script_byte_lock": true
+}

@@ -1,0 +1,27 @@
+# V06 SU586–593：M5 本职生产说明（累计 v1）
+
+实际作者 `/root/complete_su220_draft`，调度指定 Astra/xhigh、普通速率；本说明目标 `data/editorial/m5/local-20261029/v06-586-593/production-notes.md`。root唯一正式安装、登记与Git出口。本次仅交SU586完整draft，不是approved。
+
+## 本批实际输入
+
+2026-10-29 08:07–08:08 UTC实际读八章539段全部有效中文及585P45–56必要尾景；八章正式稿当时均缺席。实际重读`AGENTS.md`、`docs/workflow/translation-production.md`与`data/editorial/translation-work-packages.json` TR-V06条，不扩594或重译邻作者。
+
+源为`data/source/history/zh-critical-B180D6461297.txt`、`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`，本次三文件full SHA分别核为`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`、`BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`、`8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`。逐单元继续对当前critical结构和段hash，不从旧缺席build另建生成链。此前本人真实已读未变风格/准根劳动继承，不冒其它作者本人阅读。
+
+## SU586实际新增消费
+
+通过既有reading显式展开 `data/nomenclature/batches/attempts/` 内 current MATERIALS.cultural-20261022 /41、TECHNIQUES.m5-eight-source-20261023 /362、408、409 的完整item/selection/必要条件，并核相应当前真实A accepted及subject。实际原件：
+
+- `M3-materials-20261007-complete/producer-choices.md` L50，SHA `0BDF1AE60E0C0CAECA41F0435E40F66470E7C5AFADFDA6B56FC24A1A86692579`：Immortal Bliss Fruit；果实/浓滴/危险疯狂分别保，不用Ascension许实际飞升、不认证现代药名。凡人依赖与修士无此作用仍按本章原声源保留，后文修士狂态不被译者协调删除。
+- `M3-techniques-20261011-delegated-final/dispositions.tsv` L364、410、411（SHA `12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F`）及其`original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv`对应完整原P行（SHA `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`）：Yellow Springs Finger及倒形，Heavenly-Devil Wind，Wild Dance of the Heavenly Devil。指法不因后章左右指位不同改成另一术；天魔独角黑影/侵神路线不增实际群魔舞蹈或认证佛教Māra身份；道化黄泉另有接口，不凭同根强并。
+- Devil-Transforming Finger、Finger of Quiescent Extinction、Tripod-Questioning、original spirit、devil qi/yao power及仙气/仙力区分继承本人前批已实际准用；P17化魔是同术短呼的当地普通构式，不另立术头。original-spirit qi保元神之气，不拿spiritual consciousness替代。方圆无轴沿既准MEASURES共享规则，不增radius/diameter；千丈区域与十丈距离分清。
+
+## 本章文学自核与冻结
+
+SU586题名 A Single Drop，69段完整源对回与连续英语顺读已于08:12–08:13完成。P12剑气发出与剑脱手的同时关系保；许立国的立功算计/剑鸣龌龊为喜剧声源，不把剑意改成真实高洁。右食指、左小指、右掌/右手执护腕、两次挣脱及黑影重凝顺序核回；元神欲离体不提前写已死，痛楚与快感一并压缩，低吼到强爆发不简化为平直喊声。
+
+P22原“一颤拿”在破裂事件时间关系中以As承其可辨同时情景，不宣中文修字/另一机制；P18游历按本地流动妖力成句。P39不下上万、小半天空、P41–43多果凝一滴、下一章仍有余量均保。低品仙术只是无限接近，不写已经达到。既准称面在新完整句内正常应用，不冒原A已审整章。
+
+critical SHA `918BF404B5787830408F97D1E6F764D11EA50671496A0D626A1FD2FE13B73C70`；69/69非空稳定映射、段hash及当前critical结构核同。现成`validate_translation_units(...validation_only=True)` errors/warnings均空；只读QA不充当文学批准。本章无真实局部hold；其余七章仍制作/有限依赖核读，不能以已读计交付。
+
+冻结2026-10-29T08:13:15Z；本人确认本章JSON及本说明准确字节，已交冻结件不原位覆盖。

@@ -1,0 +1,119 @@
+{
+  "scope": "candidate-only assembly input and original P payload checks; not new literary gate",
+  "tests": [
+    {
+      "test": "actual mixed flat/nested 8 nonempty notes",
+      "outcome": "passed"
+    },
+    {
+      "test": "flat empty string",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "nested empty string",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "flat whitespace",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "nested whitespace",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "flat null",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "nested null",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "flat wrong integer type",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "nested wrong integer type",
+      "outcome": "expected rejection",
+      "message": "empty/non-string note for SU-001589/9; omit a key for a null-note carrier"
+    },
+    {
+      "test": "conflicting duplicate keys",
+      "outcome": "expected rejection",
+      "message": "conflicting flat/nested note for SU-001589-P0009"
+    },
+    {
+      "test": "out-of-range paragraph",
+      "outcome": "expected rejection",
+      "message": "note anchor outside assigned source: SU-001589/9999"
+    },
+    {
+      "test": "outside-unit note",
+      "outcome": "expected rejection",
+      "message": "note anchor outside assigned source: SU-001596/1"
+    },
+    {
+      "test": "bad key",
+      "outcome": "expected rejection",
+      "message": "invalid note input key/type: typo"
+    },
+    {
+      "test": "all17 candidate full English/note combos",
+      "outcome": "passed"
+    },
+    {
+      "test": "mandatory omitted",
+      "outcome": "expected rejection",
+      "message": "mandatory complete note missing/empty/non-string"
+    },
+    {
+      "test": "mandatory empty",
+      "outcome": "expected rejection",
+      "message": "mandatory complete note missing/empty/non-string"
+    },
+    {
+      "test": "mandatory whitespace",
+      "outcome": "expected rejection",
+      "message": "mandatory complete note missing/empty/non-string"
+    },
+    {
+      "test": "mandatory null",
+      "outcome": "expected rejection",
+      "message": "mandatory complete note missing/empty/non-string"
+    },
+    {
+      "test": "mandatory wrong-text",
+      "outcome": "expected rejection",
+      "message": "complete mandatory note no longer matches locked P"
+    },
+    {
+      "test": "full English changed",
+      "outcome": "expected rejection",
+      "message": "complete English carrier no longer matches locked P"
+    },
+    {
+      "test": "null-carrier gained note ''",
+      "outcome": "expected rejection",
+      "message": "explicit-null P must have no reader-note field; empty text is not null"
+    },
+    {
+      "test": "null-carrier gained note None",
+      "outcome": "expected rejection",
+      "message": "explicit-null P must have no reader-note field; empty text is not null"
+    },
+    {
+      "test": "null-carrier gained note 'unrequested note'",
+      "outcome": "expected rejection",
+      "message": "explicit-null P must have no reader-note field; empty text is not null"
+    }
+  ],
+  "passed": 23
+}

@@ -1,0 +1,3 @@
+# Actual author stop point — 2026-10-29T01:48:53Z
+Real producer /root/complete_su220_draft. Candidate-only; not formal receipt.
+Scope458–465: eight complete drafts511paragraphs frozen. 458useSU-000458-v2.json; 459–465useSU-000NNN.json. Latest cumulative production-notes-v7.md retains all v6bytes. 464 final67paragraphs sourcebackcheck01:27:38/Englishread01:28:21; true04A completeactualread01:47; effectiveP16+P2P22 and necessary12–25adjacency consumed; exactsourcehash/mapping/existingQA67/67 zeroerrors/warnings. Only changedfewmen→fewpeople againstpreviousworking; oldproposal retained. No remaining chapterdeliveryhold; unresolved source/meaning notes retained, all stilldraft notapproved. No further scopeauthorized. Root soleinstaller/Git/receipts.

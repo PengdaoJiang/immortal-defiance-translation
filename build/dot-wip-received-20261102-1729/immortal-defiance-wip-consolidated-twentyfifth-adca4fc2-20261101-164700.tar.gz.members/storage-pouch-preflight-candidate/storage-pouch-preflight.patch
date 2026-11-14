@@ -1,0 +1,52 @@
+--- install_frozen_m5_batch.py (current)
++++ install_frozen_m5_batch.py (candidate)
+@@ -2,9 +2,23 @@
+ # Temporary root-only wrapper around existing pipeline atomic installation.
+ # Run from the authorized checkout with one exact frozen-input spec JSON path.
+ 
+-import sys,json,csv,io,hashlib
++import sys,json,csv,io,hashlib,re
+ from pathlib import Path
+ from datetime import datetime,timezone
++
++def _storage_pouch_regression_preflight(document, source_paragraphs):
++ # Body segments only: source and English must belong to this exact segment.
++ source_by_id={para.paragraph_id:para.zh_critical for para in source_paragraphs}
++ for number,seg in enumerate(document['segments'],1):
++  match=re.search(r'\bbags?\s+of\s+holding\b',seg['en'],re.IGNORECASE)
++  if match is None:continue
++  anchors=[pid for pid in seg['source_paragraph_ids'] if '储物袋' in source_by_id[pid]]
++  if anchors:
++   raise ValueError(
++    f"Storage-pouch regression: {document['source_unit_id']} segment {number} "
++    f"({', '.join(anchors)}): source contains 储物袋 but English uses {match.group()!r}; "
++    "return to the original producer for storage pouch(s). No automatic replacement.")
++
+ root=Path.cwd();sys.path.insert(0,str(root))
+ from scripts import novel_pipeline as p
+ import jsonschema
+@@ -28,18 +42,22 @@
+ for target in spec.get('replacements',{}):
+  d=json.loads(payloads[root/target]);jsonschema.Draft202012Validator(schema).validate(d);u=units[d['source_unit_id']]
+  assert d['source_critical_sha256']==u.critical_sha256 and d['status']=='draft'
+- expected=[x.paragraph_id for x in corpus.paragraphs if x.source_unit_id==u.source_unit_id]
++ source=[x for x in corpus.paragraphs if x.source_unit_id==u.source_unit_id]
++ expected=[x.paragraph_id for x in source]
+  assert expected==[z for seg in d['segments']for z in seg['source_paragraph_ids']]
+  assert all(seg['en'].strip() for seg in d['segments'])
++ _storage_pouch_regression_preflight(d,source)
+ for rec in spec['units']:
+  sid=rec['id']; t=root/'translation/en/units'/(sid+'.json')
+  assert not t.exists() and not any(r['source_unit_id']==sid for r in rows)
+  d=json.loads(payloads[t]);jsonschema.Draft202012Validator(schema).validate(d)
+  u=units[sid];assert d['source_critical_sha256']==u.critical_sha256 and d['status']=='draft'
+- expected=[x.paragraph_id for x in corpus.paragraphs if x.source_unit_id==sid]
++ source=[x for x in corpus.paragraphs if x.source_unit_id==sid]
++ expected=[x.paragraph_id for x in source]
+  actual=[z for seg in d['segments'] for z in seg['source_paragraph_ids']]
+  assert expected==actual and len(d['segments'])==u.paragraph_count
+  assert all(seg['en'].strip() for seg in d['segments'])
++ _storage_pouch_regression_preflight(d,source)
+  label=str(u.declared_start) if u.declared_start==u.declared_end else f'{u.declared_start}-{u.declared_end}'
+  if u.declared_occurrence>1:label+='#'+str(u.declared_occurrence)
+  added.append(dict(zip(head,[sid,u.volume_id,label,'draft',u.critical_sha256,datetime.now(timezone.utc).isoformat(),rec['notes']])))

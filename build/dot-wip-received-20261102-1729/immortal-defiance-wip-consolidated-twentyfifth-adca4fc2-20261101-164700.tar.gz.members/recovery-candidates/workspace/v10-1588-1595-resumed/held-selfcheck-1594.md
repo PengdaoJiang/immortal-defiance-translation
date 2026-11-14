@@ -1,0 +1,2 @@
+# SU1594 已有效63段双核，未ready
+实际P `/root/resume_1331_1338_drafts`，2026-10-31。19:18:13完整63源英逐段核，19:18:27独立连续完整英文读。实标题第1604章 怀中老父瞑，英文His Old Father Dies in His Arms；P25唯一PATCH-GLOBAL-0135记得实际已核；其余实际paragraph patch空，不凭heading推。28年/4月/5年/33年全部保原，父先去母后章不抢说；P61树似百年前在、P63叶似有魂均不认证迁魂。P16spiritual consciousness明确发动，区别1593没有发动。P38父亲讲大儒/皇帝敬重为人物语气，非叙述授实际官职。P33/39第三人称Iron Pillar自称依WANGLIN原完整家内边；P35 Ping’er实际旧local-exceptions L14/C L63/A有效段保异常不归alias。P28唯一新亲属改解薄P另送；画舫同类后用仍依1588唯一链。没有这两依赖接受前不送完整ready。

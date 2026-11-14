@@ -1,0 +1,40 @@
+
+## SU-001416 complete final producer combination — 2026-10-30 22:09 UTC
+
+Actual producer `/root/resume_1331_1338_drafts`. This appends to the exact 78591 B cumulative prefix and closes the last production dependency of my assigned SU1411–1418, not M5 or whole-chapter independent approval.
+
+Actual source heading 第1427章 铭志！, declared 1427/occurrence 1, 59 paragraphs, critical SHA256 `525008CCE0AD1D8D88F0C83399D19706A25E0F717341631438E117B95DAD9557`. English title **An Unshakable Resolve!** Final `SU-001416-r2.json`: **20703 B / `F56A3A16A68B6F1332C437252DF42E5A19C3F614B5353A17355575326237DD83`**. The immutable paragraph/manifest locks remain as identified in the opening record. Every source paragraph has one complete ordered English segment. Exactly P6/P25 contain the two complete mandatory numeric notes; all other segment notes are absent. Top-level notes points here.
+
+### Valid self-checks and current root inheritance
+
+The full59-paragraph bilingual comparison was actually completed21:24:06 UTC, then the continuous English reading21:24:31. The only subsequent unfrozen change is P44 **Core Formation → the Elixir Formation Stage**, whose current0079 complete P/item A were read and whose complete affected carrier was read back21:25. This lexical inheritance is outside the numeric A's scope. No complete rereading is claimed because a local chain later passed. The whole actual 神通/神识 carrier check at21:46 confirmed the applicable **supernatural power(s)** and P12 **spiritual consciousness**, without mechanically replacing named arts or ordinary awareness. The preceding source-patch clarification identifies the inherited P42 critical correction; no new patch is made here.
+
+At22:06–22:07 I compared both entire P6/P25 English strings and both entire notes in finalr2 against the exact P designated by A; all match. Native QA of the final eight-candidate499-paragraph projection at22:07 was valid with zero errors/warnings. Finalr2 retains every unchanged byte of the earlier valid complete candidate except the already documented P44 root inheritance. Neither QA nor a local numeric ruling is a substitute for whole-chapter independent review.
+
+### Exact numeric chain and genuinely retained uncertainty
+
+Common prefix `data/editorial/m5/local-20261030/v09-1411-1418/local-issues/`:
+
+- P `producer/1416-seal-count-P.md`, 6622 B / `62F55361000D7D93B02C2AE04D33702922DFBE27B06C50DDE9F3F927B8EB3295`, actual P myself, personally domain-frozen21:24.
+- C `counter-review/1416-seal-count-C.md`, 6495 B / `2DD4AC168B11CE9F9F7B47E13D8DE1A95DA5C29B52CFFBB6466F74E840ABEC54`, actual C `/root/review_1416_1420_surfaces`, fully read by me21:54.
+- A `adjudication/1416-seal-count-A.md`, 6650 B / `C77267AB620DCC593746DF2C88404CCF7EA6D9D62A283674D55B89A70727C834`, actual A `/root/adjudicate_1416_1420_surfaces`, fully read by me22:06. Root relayed its author's actual domain-byte freeze before final consumption.
+
+The target critical hashes remain P6 `C2446182BF6033CB37F93CC67A43ADD2D9880FF2F3D3B4BD66F802ED8D860EF0` and P25 `38351ED00BD6E4828D7F7B317547A9FE4BD06A4F0A3CCF8F904C10AF2AFEE47E`. Both received counts are 九千九百九十十九 and neither target has a patch. A accepts the **two exact complete English-plus-whole-note combinations unchanged**, not their English alone.
+
+The final second count is 9,999, expressly treating the second 十 in the ending as repetition. That operation yields a regular numeral and has modest support from the adjacent999, but no proof of authorial intention. Additive10,009 retains the written components through an unmarked overlapping-tens segmentation and is a substantive alternative, not an arithmetic error. Both totals—1,990,998 and1,991,008—are nearly two million. That approximate total, the nine-breath construction limit and later opening counts therefore do not decide the issue. Repetition in narrator and elder voices is preserved in both notes and prevents disguising the anomaly as an isolated English typo.
+
+A accepts the local loss of visible malformedness because a specific readable count retains the narrator's 恰是 and the elder's detailed instructions, while the complete notes disclose the operation and rival reading. A malformed English number would reproduce disruption at a cost to the confident ritual enumeration; “nearly ten thousand” would lose exactness. Neither is categorically forbidden, but neither is the accepted alternate here. The notes account for a defensible interpretive choice rather than prove it. Removing, shortening or replacing a note would not be the accepted object. No neighboring number, Chinese original, technique owner or measurement unit is thereby authorized for change.
+
+P6 retains two distinct groups and the moment of formation; marks/seals follows 印记/印决 without inventing separate magical systems. P25 retains **each** third/fourth group at990,000 and the elder's extreme-count wording without asserting a mathematical maximum. Its quotation remains open into P26. The general999,990000/990000,nine breaths,nearly two million and later opening numbers all remain as received, not harmonized into a decorative sequence.
+
+### Literary and system decisions from the completed readings
+
+**Ancient Parasol of Realm-Burning** is the manifested object, with the accepted contextual **the parasol / the ancient parasol**; **Realm-Burning Art** is the art, not a second unrelated artifact. The early hypothetical oiled-paper covering compares it to an ordinary mortal umbrella, not a named umbrella item. The elder demonstrates construction without actually opening the parasol; dispersal, a half-incense-stick interval, breathlessness and blood-strain remain. The distinction matters because even opening it has much greater destructive stakes. Five openings for the First, two for the Second, eight for the Primeval figure and the never-dared ninth are not equated with the present demonstration.
+
+P34's 一界万兆之人 remains **ten thousand trillion people in one realm**, using ordinary decimal兆=trillion and preserving万 rather than dropping the magnitude into “countless.” This is a directly retained ordinary number, not the separately malformed count ruled on by A. The claim belongs to the scene's account, not a real demographic calculation. The source's 乱决渐欲迷人眼 receives **A riot of seals, all but dazzling the eye!**: its seal-action image remains without replacing the actual word with flowers or asserting a particular external poem attribution. The finite current ALLUSIONS head check did not provide an exact separate disposition, not proof of no cultural echo anywhere.
+
+The cultivation-stage hierarchy keeps the accepted mid Emptiness-Mystery Realm, early Emptiness-Ordeal Realm and Elixir Formation Stage. Source 远古仙尊 and 远古仙皇 retain their respective **Primeval Immortal Venerable / Primeval Immortal Sovereign** interfaces and distribution rather than being typographically harmonized. Earlier uncertainty about learning by stealth remains uncertain; Wang Lin's later inward vow adopts a stronger formulation because that is what the source makes him say. This does not turn the hypothetical complete art into a known complete transmitted method or settle its ultimate creator.
+
+Wang Lin's sense of smallness echoes his mortal experience under the sky. The closing resolve is not a triumphant public shout: he neither roars nor cries out, but quietly engraves it inwardly. The contrast is between inheriting a fragment of another's power now and aspiring to create an art others will one day learn. His possible lack of talent is acknowledged, not overwritten by retrospective certainty of success. Lifespan cost and the warning not to use the art lightly remain, as do the limits of what even its present teacher has mastered.
+
+The completed59-paragraph combination is ready for domain placement, my byte confirmation, and root's sole formal installation. My eight assigned chapters are then complete producer drafts; the local As cover only their exact15 joint objects, with all substantive history and limits retained.

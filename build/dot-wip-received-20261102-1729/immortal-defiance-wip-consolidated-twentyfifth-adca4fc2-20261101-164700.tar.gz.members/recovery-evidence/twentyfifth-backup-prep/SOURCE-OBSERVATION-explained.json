@@ -1,0 +1,38 @@
+{
+  "observed_utc": "2026-11-01T15:46:26.477049+00:00",
+  "live_path": "[historical staging path omitted]",
+  "live_bytes": 106472,
+  "live_sha256": "2ca621cf15d5b797cd446b89c7de66e6e4b7dcdf42b68a6dedb926f29696fea7",
+  "reference_bytes": 106212,
+  "reference_sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e",
+  "copy_time_reference_not_future_runtime_lock": true,
+  "same_as_copy_time_reference": false,
+  "later_live_map_differences_from_reference": {
+    "RECOVERY_DIRS": {
+      "added": {
+        "recovery-candidates/workspace/review-1715-local-joints": "[historical staging path omitted]",
+        "recovery-candidates/workspace/adjudicate-1705-three-surfaces": "[historical staging path omitted]"
+      },
+      "removed": {},
+      "remapped": {}
+    },
+    "RECOVERY_FILES": {
+      "added": {},
+      "removed": {},
+      "remapped": {
+        "tools/backup/archive_transport.py": {
+          "reference": "[historical staging path omitted]",
+          "observed": "[historical staging path omitted]"
+        }
+      }
+    }
+  },
+  "selected_files_at_observation": 11713,
+  "explicit_roots_at_observation": 229,
+  "exact_files_at_observation": 390,
+  "available_bytes_at_observation": 11225231360,
+  "no_execution_capacity_PASS_or_final_boundary_claim": true,
+  "no_live_or_repo_write": true,
+  "normalization_note": "The archive_transport.py remapped row is only the same unchanged __file__.resolve().with_name expression instantiated at two module locations. It is NOT a literal live-map edit. verify_scope_subset already normalizes this exact historical case. Actual literal scope change at this observation is precisely the two listed RECOVERY_DIRS additions; no removed/remapped literal entries.",
+  "literal_map_removed_or_remapped": false
+}

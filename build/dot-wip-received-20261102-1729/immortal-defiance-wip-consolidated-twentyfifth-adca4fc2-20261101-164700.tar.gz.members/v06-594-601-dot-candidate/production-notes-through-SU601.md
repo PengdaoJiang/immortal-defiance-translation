@@ -1,0 +1,25 @@
+# SU594–601 production notes
+
+Author: /root/complete_su219_221_drafts (Astra/xhigh, ordinary rate).
+Intended formal record: data/editorial/m5/local-20261029/v06-594-601/production-notes.md.
+
+## Scope and source
+
+The eight formal units were absent at the initial check. I read the current M5 complete-draft/continuity contract, all 440 generated Chinese paragraphs and eight titles of SU594–601, and the necessary SU593P50–68 seam. This records source reading, not completed self-review of all eight English chapters. Unchanged naming judgments actually consumed in my previous batches are inherited, not newly adjudicated here.
+
+Exact source/history originals: zh-critical-B180D6461297.txt, SHA B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0; paragraphs-BFB1F7BD9B4C.jsonl, SHA BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD; source-units-8E0A7047DCB2.jsonl, SHA 8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141. No Chinese source or formal table was altered. All new English was authored from generated Chinese, not an existing translation.
+
+## SU601 — completed draft
+
+Title: Immortal Emperor Qinglin. All 54 paragraphs were authored, checked individually against the complete Chinese, then read continuously in English on 2026-10-29. The four-false/one-true contrast was made explicit during that check. This is an M5 complete draft, not independent approval of the whole chapter. Other chapters' outstanding local questions are not signed off here.
+
+Necessary newly consumed roots and uses (paths below share data/nomenclature/batches/attempts/):
+- ARTIFACTS.m5-eight-source-20261023 current P/A52 and 280, with m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md:52,191 and three-natural-packages/artifact-naming.md:658: Blood-Soul Pellet and dispersed demon. The latter is the existing object interface, not a newly established cultivation rank; nine fragments and servitude remain the local speakers' account. PERSONS.cultural-20261022 P/A176 and current-decisions.md:62 explicitly retain Ancient Demon as the class component, alongside SPECIES producer-inherited.md:221; no Tajia identity is disclosed or assigned in this chapter. Devil qi, demon armor, dispersed demon and Ancient Demon are not mechanically made one spelling family.
+- PERSONS.cultural-20261022 P/A21 retains Qinglin. ARTIFACTS P/A54 and the full AY248 row retain the four-token/four-gate condition. AY248 expressly routes the personal name through the person package: the draft therefore uses Qinglin's Immortal Token, with ordinary plural inflection, rather than the older example's Qing Lin spacing. This is the explicit name interface applied to a new sentence, not a claim that the complete new carrier is byte-identical to the old example, and not a rewrite of ARTIFACTS history.
+- TITLES.cultural-20261022 P/A129; original M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md:251 and delegated-final/item-adjudication.tsv:290: Cloud Immortal Couple denotes two cultivation partners. Their later individual names and other disclosures are not imported. Yao Xixue's envy and remembered romantic longing are retained as her feeling, not as a new named allusion or a claim of a direct external quotation.
+- PLACES.m5-three-existing-20261022 P/A221 and 68; original W producer.md:384,349 and use-review.md:525 (01a1146c-1b1a-74d2-b4c8-9b0d8c312534): false abode / the four false abodes and the Tidal Abyss. False does not mean nonexistent, illusory, or devoid of real treasures. The final real dwelling remains distinct. The entrance into Fire Yao Commandery is Yao Xixue's stated location, not an invented full map.
+- CULTURE.cultural-20261022 P/A19 and original P-CU-item-index.tsv:21 retain Dao-heart. Previously consumed original spirit, spiritual consciousness, storage pouch, Dao/Third Step, Tianyunzi, Lingtianhou, Blood Ancestor and Yao-Spirit Lands apply only to the actual senses here.
+
+Current root identities are the exact family originals exposed by their existing .producer.reading.json views (pinned 340d9c4e502b9ae3a60f0f9593f50b4d82941674) and their current family-adjudication/adjudication.json, not reconstructed build files. The selected full item/owner/selection and A dispositions, plus the necessary original literary rows above, were actually consumed; this does not assert rereading every historical operation in those packages.
+
+The interrogation remains coercive. P8's requested oath is not silently granted in P9. Yao Xixue's reported discovery, the rumor of Qinglin's survival, her father's Third Step conjecture, and Wang Lin's seventy-percent belief all retain their different evidential force. His recollection of “I am Qinglin” does not itself validate her whole account. P32's nine parts and possible Ancient Demon remain Wang Lin's reasoning. P39–40 are his deductions, followed by her admissions, not facts retroactively certified at their first appearance. The closing question about Tianyunzi remains unanswered. No new substantive naming or source-meaning hold is identified for this completed unit.

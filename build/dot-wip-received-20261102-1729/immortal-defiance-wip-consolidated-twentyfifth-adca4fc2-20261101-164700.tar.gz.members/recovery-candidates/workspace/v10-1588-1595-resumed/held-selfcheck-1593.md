@@ -1,0 +1,4 @@
+# SU1593 全稿有效自核（held）
+实际P `/root/resume_1331_1338_drafts`，2026-10-31 UTC。66段英文19:15:38写成并全部逐段对照当次显示源/英，19:15:58独立连续读完整英语；不是工具计数代文学阅读。段数66、源无patch、标题Home Beneath Mount Hengyue。前章You dare/Why could I not回声保；前段两筑基初/中期、人物感受与叙述气势分清，vast upright qi的悟感不授道德绝对正确；伤两人不写杀死、魂飞魄散留恐惧修辞而非实际死亡。P29四旬/八年/近五十按源不算数修正；20/8/28年序保。P52无心动与P54唯一若说的张力照保，鸟不提前识别。
+本次双语后P8 skull改mind保脑海，P21英语复杂情感读感收口，P41恢复this，P49娇斥不冒playful改sweet voice/rebuking；均同19:15:58完整英读已含。19:16 PLACES15实际准边核后P9仅Planet Zhuque→Vermilion Bird Planet，连同1590P17同一未冻误形本职收口，不改已冻局部P。P50竹排按当前中文1580P29/45、1581P27/32、1583P8/10/20/32/51、1584P3/10/13、1585P4/20、1586P22/33/54、1588P21明确随身书箱省称，bamboo book-box非raft也非源字修订；该完整段另窄复读。无旧法意义新增，非固定器物名。
+真实held：1588 water-city culture唯一链的同画舫/酒后用；未送readyJSON。不因本双核冒局部全准。徐飞/周蕊0080对应owner当前完整条目及其局部条件已核，非拼音自动准新人物。P59spiritual consciousness根准，实际没有放神识，不做失败扫描。标题/末句Mount Hengyue已完整W L20/现3实际根，非现实恒山。

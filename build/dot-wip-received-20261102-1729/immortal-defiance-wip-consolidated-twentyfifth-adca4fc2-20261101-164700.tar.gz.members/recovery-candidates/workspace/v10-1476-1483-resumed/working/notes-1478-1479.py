@@ -1,0 +1,24 @@
+from pathlib import Path
+import json,hashlib
+b=Path(__file__).resolve().parents[1];r=b.parent/'immortal-defiance-translation/data/editorial/m5/local-20261031/v10-1476-1483'
+def lock(p):
+ a=p.read_bytes();return len(a),hashlib.sha256(a).hexdigest().upper()
+qa=json.loads((b/'final-1478-1479-qa.json').read_text());assert qa['valid'] and not qa['errors'] and not qa['warnings']
+paths=['local-names-01/producer/1477-1479-two-surfaces-P.md','local-names-01/producer/carriers.jsonl','local-names-01/counter-review/1477-1479-two-surfaces-C.md','local-names-01/counter-review/1477-1479-honorific-scope-C2.md','local-names-01/adjudication/1477-1479-two-surfaces-A.md','local-names-01/producer-successor/A-directed-P2.md','local-names-01/producer-successor/A-directed-P2-carriers.jsonl','local-names-01/counter-review/1477-1479-A-directed-P2-C3.md','local-names-01/adjudication/1477-1479-five-honorifics-P2-A2.md']
+for n in [1478,1479]:
+ s=(b/f'working/production-SU-{n:06d}.draft.md').read_text();s=s.replace('（最终局部链待精准接回）','（准确末链已消费）').replace('本文仍是准备说明，局部待链写明处未闭前不交root安装；不是整章独立A。','本章必要局部接口均已准确闭合，最终稿和本说明待root原字节放域、本人cmp冻后正式接收；不是整章独立A。')
+ start=s.index('待接区：');end=s.index('## 最终局部链／稿件准锁');s=s[:start]+'''10:51–52完整实读五礼称新C3和A2全部判断；原五P2已于08:42–43由本人逐段双语与独立英文读，原字节未变，不重复原全章双核。当前A2对五个完整新英文及各空注全部接受，无新必改；原C01/C07继续原A，不由本轮重新签。\n\n'''+s[end:]
+ s=s[:s.index('## 最终局部链／稿件准锁')]+'''## 准确局部链与真实不同责任\n\n本人为P；姓名C1/C2/C3 `/root/review_1334_source_control`、姓名A/A2 `/root/adjudicate_v09_pending_chains`均为不同真实身份，root已交其各自本人域冻。路径共同前缀 `data/editorial/m5/local-20261031/v10-1476-1483/`，必要旧件与不同意见保原字节，不镜像另一份全链。\n\n| 原件 | bytes | SHA256 |\n|---|---:|---|\n'''
+ for p in paths:
+  size,h=lock(r/p);s+=f'|`{p}`|{size}|`{h}`|\n'
+ s+='''\n**姓名短面与文化竞争。** 原A取Xi Zi而非凭全名自动截短：1477具名/西家身份、1478同句全名短名及同场连续提供当地正证。Xizi可以是整体昵称，不必然复姓；只称Xi删子、补Xi Zifeng又回填凤，均有真实竞争。本短面不强造全书alias。西子/西施美人回声在美貌、毁容、旧恋场景有价值；Xi Zi并不自动让英语读者获得它，保音有损失。当前不写Xi Shi/Beauty、不新增典故注，是避免把可能回声强定为显式称义的当地选择，不是因为非同一历史人物就抹掉文化。C/A的词典访问归其责任，本人完整读其正式研究和判断而不冒本人重新外访。\n\n**礼称选择是新局部A，不是旧全书禁令。** C2已查出PERSONS包内准确Fellow Cultivator边，尤其炎雷子；却未证0080西子受一条全书独占旧A约束。A1保留此限制，仍以本场共同获救、同殿同身份抗辩、责问、指控、自辩与1481平辈化的实际社会语用连续，选Fellow Cultivator。Fellow Daoist的道/同行问道余韵不是本质错误；Cultivator较长且弱化这层色彩的损失仍在。A2又实读新五完整句后接受其字节，不只签一个词头。C3支持新句不删除C2原先不同权衡。之前未冻宽16段方案不在最终组合，不引用它的全局恢复理由。\n\nFellow Cultivator既不要求实力相等，也不授宗教职分、师门职位或保证真诚友谊；相同前衔可由亲善老者与虚伪使者使用，完整台词保持各自态度。原五新行notes均空，A2明确接受无注；没有撤掉mandatory note或把版本争论塞进故事。\n'''
+ if n==1478:
+  s+='''\n### 本章实际接回的三个姓名整段\n\n仅新JSONL第1–3行，C02/P15、C03/P18、C04/P22，完整en原样接回，无注。P15的I too和经过她身旁保持同被救与温和相告，不加恋爱关系。P18的共同身份不抹修为不足；Honored Envoy是表面称呼，不认证使者道德；shifting all those planets按撼轨/多人迁移过程理解，不能说她独自完成各星远程迁移，pills承前药瓶而非新疗效。P22的was in love不单凭过去式宣判今已绝情，when he was here不写成死讯，must know归老者此时判断。\n\n### 本章P40源面整段＋必注\n\n源面实际C `/root/review_1416_1420_surfaces`，A `/root/adjudicate_v09_pending_chains`，与作者不同。本人的完整消费在08:08已完成且有效，今回只对准载体原样不重复文学审。\n\n| 原件 | bytes | SHA256 |\n|---|---:|---|\n'''
+  for p in ['local-surfaces-02/producer/1478-P40-P.md','local-surfaces-02/producer/carrier.jsonl','local-surfaces-02/counter-review/1478-P40-C.md','local-surfaces-02/adjudication/1478-P40-A.md']:
+   size,h=lock(r/p);s+=f'|`{p}`|{size}|`{h}`|\n'
+  s+='''\n原不远被人看到的不整与接近被见的真竞争保在完整注中；当前取avoid being seen的情绪趋避，不认证远→愿中文校字。她初起想抬头又止，与随后低得更深、退藏人群相接，不增已望清而被识破。心理shrink不是身体缩小；避见是愿望不保证成功，更不能把难言情绪改为导致她暴露的事实。与1477“旁人不愿靠近”方向不同，不拿旧A跨锚推新义。本章P40 en与整注仍准确等于原冻carrier；五礼称后继没有碰这段。\n'''
+ else:
+  s+='''\n### 本章实际接回的两个整段及题头\n\n新JSONL第4–5行，C05/P9、C06/P11，完整en原样接回且无注。P9关于伤势不会如此严重的反事实仍容先前有伤；近期反复刁难是老者愤怒指控，不升格旁白，original spirit不降为肉体伤。P11自称为备战、否认迫害与旧识仍为使者辩解，不替他洗清。Everything I have done保所做…都是的当地句法，不静改源一起字；We回收第二次短称，years不增长期亲密。原“百丈之外”压成双方百丈间距有精度损失，A1/A2都明文保留；不将它认证为精密100丈、停止位置或补方向。P10已起身，当前退却不是跪退。\n\nC07完整题头 **Xi Zi Lets Love Go** 原A1接受、A2继承，当前字节未变且无注。P47要牢牢记住与P48一跪、P49–51三重同动作重述及泪水/称师并存，取放下恋情而非抹除记忆。Forgets Love不必然法术失忆，Renounces Love也未必宗教誓戒，都是有效竞争；当前Lets Love Go软化忘字骤然力度的代价可承，但不扩成永无情感、无痛圆满或彻底忘王林。原P理由“三次一跪”的误读风险由C/A明确限为一跪三重叙写，旧P不涂改，当前正文原本就是一次。\n'''
+ size,h=lock(b/f'final-candidates/SU-{n:06d}.json');segs=60 if n==1478 else 59;changed=3 if n==1478 else 2
+ s+=f'''\n## 唯一最终稿件与机械核\n\n`SU-{n:06d}.json`：**{size} B / `{h}`**。保原候选不覆盖，最终候选在本批final-candidates。与原已双核JSON相比恰{changed}个段的en各一次Fellow Daoist→Fellow Cultivator，其余所有段en、字段、chapter_title_en、chapter.notes、段注、源ID/critical与段序逐项全同。既准联合载体由正式域P2原文对回；不是由A摘要重新改写。\n\n10:54–55实际标准novel_pipeline QA完成：两最终稿119段、valid=true、errors=[]、warnings=[]；本章{segs}/{segs}完整非空、题头齐全，当前全文critical SHA仍B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。QA仅validation_only，未将entry_authorized/production_authorized改真。原8稿473段的完整作者双核有效继承，不拿机械通过替文学读。\n\n本说明原字节放域、本人cmp冻结组合后可由root安装；当前只是M5 draft，不称整章独立A或M6。不写正式仓、中文、ID或Git。\n'''
+ p=b/f'production-SU-{n:06d}.md';assert not p.exists();p.write_text(s);print(p,lock(p));print(b/f'final-candidates/SU-{n:06d}.json',lock(b/f'final-candidates/SU-{n:06d}.json'))

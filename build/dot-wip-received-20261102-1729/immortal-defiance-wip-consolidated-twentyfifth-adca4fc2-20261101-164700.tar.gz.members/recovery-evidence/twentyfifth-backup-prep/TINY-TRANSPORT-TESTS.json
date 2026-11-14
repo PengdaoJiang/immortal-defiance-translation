@@ -1,0 +1,88 @@
+{
+  "candidate_only": true,
+  "passed": true,
+  "case_count": 12,
+  "cases": [
+    {
+      "case": "production-threshold-metadata-33554431",
+      "passed": true,
+      "mode": "single-file",
+      "no_payload_created": true
+    },
+    {
+      "case": "production-threshold-metadata-33554432",
+      "passed": true,
+      "mode": "binary-parts",
+      "no_payload_created": true
+    },
+    {
+      "case": "production-threshold-metadata-33554433",
+      "passed": true,
+      "mode": "binary-parts",
+      "no_payload_created": true
+    },
+    {
+      "case": "exact32MiB-never-single-file",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "case": "tiny-physical-split-keeps-original-whole",
+      "passed": true,
+      "payload_bytes": 95,
+      "scaled_test_constants": [
+        64,
+        32
+      ]
+    },
+    {
+      "case": "tiny-download-only-completed-manifest-parts-reassembly",
+      "passed": true,
+      "no_local_whole_in_remote_directory_before_assembly": true,
+      "fake_fixture_ids_not_remote_upload_proof": true
+    },
+    {
+      "case": "completed-manifest-lock-mismatch-rejects",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "case": "out-of-order-parts-rejects",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "case": "missing-remote-part-does-not-use-local-original-whole",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "case": "actual-production-constants-small-single-file-prepare-verify",
+      "passed": true
+    },
+    {
+      "case": "tiny-unchanged-independent-audit-all-three-old-byte-version-instances",
+      "passed": true,
+      "result": {
+        "new_archive": "[historical staging path omitted]",
+        "new_archive_sha256": "07f947e372711e7566f7e6b05b508f47b85111ae5db9358da9df5ca960e7b940",
+        "authoritative_inputs_json": "[historical staging path omitted]",
+        "authoritative_inputs_sha256": "b303f3111f5ef2643cfe13d7490100c56e7d741fb2a2dcb2002c1fc1d6336727",
+        "old_archives_independently_read": 2,
+        "old_member_instances_all_byte_versions_preserved": 3,
+        "not_a_restore_dependency": true,
+        "no_missing_new_archive_bytes_supplied_from_old_inputs": true
+      }
+    },
+    {
+      "case": "missing-old-same-path-version-rejected",
+      "passed": true,
+      "expected_rejection": true
+    }
+  ],
+  "fixture_directory": "[historical staging path omitted]",
+  "retained_regular_fixture_files": 20,
+  "retained_logical_fixture_bytes": 9463,
+  "no_real_backup_restore_upload_delete_or_default_change": true,
+  "limits": "95-byte scaled binary-parts exercise; real constants checked through production metadata validation. Tiny preservation audit, not actual25 full archive/recovery or remote proof. All tiny fixtures retained; none deployed or allowlisted as a tree."
+}

@@ -1,0 +1,22 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -14,8 +14,8 @@
+ from pathlib import Path
+ sys.dont_write_bytecode = True
+ 
+-PREVIEW = Path('[historical staging path omitted]')
+-PREVIEW_SHA = 'E00C4B4797D42B6DFA9FABB57D9236212B99CDAAA2B29FF463FB01CE4A0E7F85'
++PREVIEW = Path(__file__).resolve().with_name('preview_v09_m5_inputs.py')
++PREVIEW_SHA = '0F24CBE7FA3058F8E42E7029E4E1B517F49F7BF015CB82FAE35A1FC3FA526F32'
+ import hashlib
+ if hashlib.sha256(PREVIEW.read_bytes()).hexdigest().upper() != PREVIEW_SHA:
+     raise RuntimeError('Exact V09 scoped preview dependency changed')
+@@ -374,7 +374,7 @@
+         payloads={p.Path(root/v.REGISTRY):new_registry,p.Path(root/v.CONTROL):candidate_raw}
+         require(p._prepare_install_evidence_handoff(payloads,None) is None,'Unexpected retired alias handoff')
+         def verify_inputs():
+-            inputs.verify();require(q.selected_status(inputs)==status_raw,'V09 selected ledger drift')
++            q.verify_code_dependencies();inputs.verify();require(q.selected_status(inputs)==status_raw,'V09 selected ledger drift')
+         verify_inputs();require((root/v.REGISTRY).read_bytes()==before_registry and (root/v.CONTROL).read_bytes()==before_control,'Formal registry/control drift')
+         summary={'executed':bool(args.execute),'scope_id':SCOPE,'units':345,'paragraphs':19134,'required_titles':343,
+             'm5_subject_sha256':SUBJECT,'manifest_sha256':args.input_sha256,'receipt_id':args.receipt_id,

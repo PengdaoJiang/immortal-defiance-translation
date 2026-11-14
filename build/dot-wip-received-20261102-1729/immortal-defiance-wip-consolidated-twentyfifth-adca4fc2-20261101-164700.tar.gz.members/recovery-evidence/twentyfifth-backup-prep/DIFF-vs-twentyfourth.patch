@@ -1,0 +1,2013 @@
+--- twenty-fourth-backup-prep/build_m5_cumulative_twentyfourth_20261101.py
++++ twenty-fifth-backup-prep/build_m5_cumulative_twentyfifth_20261101.py
+@@ -3,15 +3,15 @@
+ B=Path('[historical staging path omitted]')
+ R=B.parent/'immortal-defiance-translation'
+ BASE='e237f01bb8ce60911514b29dbae5487f9e495177'
+-parser=argparse.ArgumentParser(description='Build one twentyfourth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
++parser=argparse.ArgumentParser(description='Build one twentyfifth cumulative bundle from explicit fixed target minus the original complete baseline.');parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True);parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;B=args.output_dir
+ assert B.is_dir() and not B.is_symlink() and B.resolve().is_relative_to(R.parent) and not B.resolve().is_relative_to(R)
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-DEST=B/f'immortal-defiance-cumulative-e237f01b-twentyfourth-{args.stamp}.bundle'
+-REPORT=B/f'BUILD-cumulative-twentyfourth-{args.stamp}.json'
+-LOG=B/f'BUILD-cumulative-twentyfourth-{args.stamp}.log'
+-assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing twentyfourth output'
++DEST=B/f'immortal-defiance-cumulative-e237f01b-twentyfifth-{args.stamp}.bundle'
++REPORT=B/f'BUILD-cumulative-twentyfifth-{args.stamp}.json'
++LOG=B/f'BUILD-cumulative-twentyfifth-{args.stamp}.log'
++assert not DEST.exists() and not REPORT.exists() and not LOG.exists(),'Refusing existing twentyfifth output'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+ ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def git(*args):return subprocess.check_output(['git','-C',str(R),*args],env=ENV,stderr=subprocess.PIPE)
+--- twenty-fourth-backup-prep/consolidate_m5_wip_twentyfourth_20261101.py
++++ twenty-fifth-backup-prep/consolidate_m5_wip_twentyfifth_20261101.py
+@@ -8,15 +8,15 @@
+ def safe(s):
+  p=PurePosixPath(s);assert not p.is_absolute() and all(x not in ('','.','..') for x in s.split('/')) and '\\' not in s,s
+  return s
+-parser=argparse.ArgumentParser(description='Twentyfourth one-shot WIP consolidation using only the previous verified standalone base plus its eight actual post23 deltas; never retired chains.')
++parser=argparse.ArgumentParser(description='Twentyfifth one-shot WIP consolidation using only the previous verified standalone base plus its eight actual post24 deltas; never retired chains.')
+ parser.add_argument('--inputs-json',type=Path,required=True);parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--stamp',required=True,help='Root-chosen YYYYMMDD-HHMMSS output label, not an inferred formal boundary');parser.add_argument('--target',required=True);parser.add_argument('--tree',required=True);parser.add_argument('--snapshot-sha256',required=True,help='Exact root-frozen current snapshot tool hash; scope remains entirely its existing selected_files/stable_read');args=parser.parse_args()
+ TARGET=args.target;TREE=args.tree;OUT=args.output_dir
+ assert OUT.is_dir() and not OUT.is_symlink() and OUT.resolve().is_relative_to(WORKSPACE) and not OUT.resolve().is_relative_to(REPO),'Output must be an existing explicit workspace backup directory outside canonical repo'
+ assert re.fullmatch('[0-9]{8}-[0-9]{6}',args.stamp)
+ source_dir=Path(__file__).resolve().parent
+ assert re.fullmatch('[0-9a-f]{40}',TARGET) and re.fullmatch('[0-9a-f]{40}',TREE)
+-SUMMARY=OUT/f'WIP-consolidation-twentyfourth-summary-{args.stamp}.json'
+-assert not SUMMARY.exists(),'Refusing existing twentyfourth summary; never overwrite older round or candidate'
++SUMMARY=OUT/f'WIP-consolidation-twentyfifth-summary-{args.stamp}.json'
++assert not SUMMARY.exists(),'Refusing existing twentyfifth summary; never overwrite older round or candidate'
+ started=now();assert git('rev-parse','HEAD').decode().strip()==TARGET
+ assert git('rev-parse',TARGET+'^{tree}').decode().strip()==TREE
+ input_config=json.loads(args.inputs_json.read_bytes());assert input_config['schema']=='immortal-defiance-consolidation-inputs-v1'
+@@ -50,9 +50,9 @@
+ # Finite one-shot utility-source additions only. Existing scope and stable-read
+ # implementations are unchanged; these exact files are declared to their existing
+ # RECOVERY_FILES allowlist, not scanned through a broader backup/temp directory.
+-BACKUP_SOURCE_NAMES=('consolidate_m5_wip_twentyfourth_20261101.py', 'verify_consolidated_wip_twentyfourth_20261101.py', 'build_m5_cumulative_twentyfourth_20261101.py', 'verify-cumulative-twentyfourth-20261101.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_twentyfourth_candidate.py', 'audit_wip_input_preservation.py')
++BACKUP_SOURCE_NAMES=('consolidate_m5_wip_twentyfifth_20261101.py', 'verify_consolidated_wip_twentyfifth_20261101.py', 'build_m5_cumulative_twentyfifth_20261101.py', 'verify-cumulative-twentyfifth-20261101.py', 'archive_transport.py', 'snapshot_m5_wip_workspace_twentyfifth_candidate.py', 'audit_wip_input_preservation.py')
+ backup_source_files={'tools/backup/'+name:source_dir/name for name in BACKUP_SOURCE_NAMES}
+-assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact twentyfourth utility sources before capture'
++assert all(p.is_file() and not p.is_symlink() for p in backup_source_files.values()),'Place all exact twentyfifth utility sources before capture'
+ snapshot.RECOVERY_FILES.update(backup_source_files)
+ scanned_dirs=[];unstable=[];gone=[];captured_stats={};live_paths={};excluded=[]
+ def snapstat(st):return {'device':st.st_dev,'inode':st.st_ino,'mode':st.st_mode,'bytes':st.st_size,'mtime_ns':st.st_mtime_ns,'ctime_ns':st.st_ctime_ns}
+@@ -125,9 +125,9 @@
+ for name,e in sorted(latest.items()):files.append({'path':name,'bytes':len(e['bytes']),'sha256':e['sha256'],'provenance':e['origin']})
+ meta={'schema_version':1,'scope_and_stable_read_tool':{'path':str(snapshot_path),'sha256':snapshot_sha,'uses_current_selected_files_and_stable_read':True,'exact_one_shot_backup_source_additions':{k:str(v) for k,v in backup_source_files.items()}},'state':'Self-contained consolidated WIP/candidates, not formal delivery or literary acceptance. Unpack ONLY into a separate scratch directory. Never overlay an active formal repo automatically.','formal_base':TARGET,'formal_tree':TREE,'required_wip_base':None,'required_wip_deltas':[],'created_utc':now(),'collection_started_utc':started,'file_capture_started_utc':enumeration_start,'file_capture_finished_utc':ended,'terminal_inventory_utc':last_inventory_utc,'per_file_capture_not_atomic_global_instant':True,'restoration':'Restore original e237 complete Git baseline (its 17 binary transport parts plus historical LFS archive) and the single new cumulative bundle. Extract this tar into a separate scratch directory; verify every files[] member SHA/bytes. Main candidate paths retain their workspace-relative names; repo-wip/ is later uncommitted material, not part of formal_base; prior-wip/ preserves older different bytes at the same candidate path; tools/ holds only project-specific temporary tools. Read actual role scopes and frozen judgments, do not treat candidates as accepted. No earlier WIP tar is required.','input_archives':inputs,'scanned_project_directories':scanned_dirs,'initial_live_file_count':len(initial),'added_in_terminal_inventory':len(added),'preserved_prior_same_path_versions':len(prior),'files':files,'necessary_git_inputs':gitrefs,'unstable_not_included':unstable,'vanished_or_deleted':gone,'changed_after_capture_newer_bytes_not_included':after,'excluded_unrelated_paths':excluded,'explicit_exclusions':'No home directories, credentials, .aws/.codex/.orbit-os configuration, unrelated downloads, original .git, whole repo clone or build tree. No suffix/source-name/1MB filtering within selected candidate and preparation directories. Selected source excerpts are retained when they are unique input files; full canonical source/norms are exact target Git references, not duplicated as an engineering tree.','legacy_reference_limit':'Frozen literary/provenance bytes are unchanged. This transport does not regenerate retired build paths or recursively re-adjudicate old embedded references; their supplied Git history and existing exact readers remain available.'}
+ assert git('rev-parse','HEAD').decode().strip()==TARGET,'HEAD changed during capture; do not label WIP with old target'
+-raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-twentyfourth-{TARGET[:8]}-{stamp}.tar.gz'
+-assert not dest.exists(),'Refusing existing twentyfourth archive'
+-manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing twentyfourth manifest'
++raw=(json.dumps(meta,ensure_ascii=False,indent=2)+'\n').encode();stamp=args.stamp;dest=OUT/f'immortal-defiance-wip-consolidated-twentyfifth-{TARGET[:8]}-{stamp}.tar.gz'
++assert not dest.exists(),'Refusing existing twentyfifth archive'
++manifest=OUT/(dest.name.removesuffix('.tar.gz')+'-manifest.json');assert not manifest.exists(),'Refusing existing twentyfifth manifest'
+ with tarfile.open(dest,'w:gz',compresslevel=6) as t:
+  for name,e in sorted(latest.items()):
+   ti=tarfile.TarInfo(name);ti.size=len(e['bytes']);ti.mode=0o600;t.addfile(ti,io.BytesIO(e['bytes']))
+--- twenty-fourth-backup-prep/verify-cumulative-twentyfourth-20261101.py
++++ twenty-fifth-backup-prep/verify-cumulative-twentyfifth-20261101.py
+@@ -8,7 +8,7 @@
+ REPORT=args.report;WORKSPACE=Path('[historical staging path omitted]');CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ assert DEST.is_absolute() and DEST.resolve().is_relative_to(WORKSPACE) and not DEST.resolve().is_relative_to(CANONICAL),'Restore destination must be a NEW workspace path outside canonical repo'
+ assert REPORT.is_absolute() and REPORT.parent.is_dir() and REPORT.resolve().is_relative_to(WORKSPACE) and not REPORT.resolve().is_relative_to(CANONICAL)
+-assert not REPORT.exists(),'Refusing existing twentyfourth verification report'
++assert not REPORT.exists(),'Refusing existing twentyfifth verification report'
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_OPTIONAL_LOCKS='0')
+ def git(*args):return subprocess.check_output(['git',*map(str,args)],env=ENV,stderr=subprocess.PIPE)
+ def g(*args):return git('-C',DEST,*args)
+--- twenty-fourth-backup-prep/verify_consolidated_wip_twentyfourth_20261101.py
++++ twenty-fifth-backup-prep/verify_consolidated_wip_twentyfifth_20261101.py
+@@ -1,12 +1,12 @@
+ from pathlib import Path,PurePosixPath
+ import tarfile,hashlib,json,os,subprocess,io,datetime,re,argparse
+ B=Path('[historical staging path omitted]')
+-parser=argparse.ArgumentParser(description='Independently expand twentyfourth standalone WIP and its exact historical Git references; no retired WIP archive is read.')
++parser=argparse.ArgumentParser(description='Independently expand twentyfifth standalone WIP and its exact historical Git references; no retired WIP archive is read.')
+ parser.add_argument('--summary',type=Path,required=True);parser.add_argument('--dest',type=Path,required=True);parser.add_argument('--git-dir',type=Path,required=True);parser.add_argument('--report',type=Path,required=True);args=parser.parse_args()
+ summary=json.loads(args.summary.read_bytes());archive=Path(summary['path']);TARGET=summary['formal_base'];DEST=args.dest;GIT=args.git_dir;REPORT=args.report
+ WORKSPACE=B.parent;CANONICAL=WORKSPACE/'immortal-defiance-translation'
+ for p in (DEST,GIT,REPORT):assert p.is_absolute() and p.resolve().is_relative_to(WORKSPACE) and not p.resolve().is_relative_to(CANONICAL)
+-assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing twentyfourth report';assert not DEST.exists();DEST.mkdir()
++assert GIT.is_dir() and not GIT.is_symlink() and REPORT.parent.is_dir();assert not REPORT.exists(),'Refusing existing twentyfifth report';assert not DEST.exists();DEST.mkdir()
+ 
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ raw=archive.read_bytes();assert sha(raw)==summary['sha256'] and len(raw)==summary['bytes'];data_index={};orig_index={}
+--- twenty-fourth-backup-prep/snapshot_m5_wip_workspace_twentyfourth_candidate.py
++++ twenty-fifth-backup-prep/snapshot_m5_wip_workspace_twentyfifth_candidate.py
+@@ -3,8 +3,8 @@
+ import argparse,tarfile,json,hashlib,io,datetime,os,subprocess,re
+ BASE=Path('[historical staging path omitted]');HOME=BASE/'immortal-defiance-restore-20261027.VwZ9Gh'
+ WORKSPACE=Path('[historical staging path omitted]');REPO=WORKSPACE/'immortal-defiance-translation';OUT=WORKSPACE/'backups'
+-NEW_BASE=OUT/'immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz'
+-NEW_BASE_ID='private-drive-ab2ab1e22ff3571e67';NEW_BASE_SHA='6bb9f7aad886c365fbacd9da5053cf04184d9e9f662e92642abb13f1e9c5291b'
++NEW_BASE=OUT/'immortal-defiance-wip-consolidated-twentyfourth-ca9d4c64-20261101-133000.tar.gz'
++NEW_BASE_ID='private-drive-77a0e44c8c31164753';NEW_BASE_SHA='ce2d70fdc04b1348669c856884fbf68aac7f53c6e3d52b0934370a59497cd59f'
+ PREFIXES=('v0','su','m4-next-locals','m5-local-names','m5-metadata','next-locals','origin-pill','storage-pouch')
+ VOLUME_CANDIDATE_DIR=re.compile(r'^v(?:0[1-9]|1[0-3])-\d+(?:-\d+)?-')
+ VOLUME_ROLE_DIR=re.compile(r'^v(?:0[1-9]|1[0-3])-\d+(?:-\d+)?-(?:[a-z0-9]+-)*[pca](?:-\d{8})?$')
+@@ -12,6 +12,44 @@
+ # Only these explicitly authorized new recovery roots are added. No /tmp or
+ # workspace-wide discovery. Old shared and repo-wip recovery keys stay unchanged.
+ RECOVERY_DIRS={
++ 'recovery-candidates/workspace/adjudicate-1713-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1705-three-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1713-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1704-four-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1698-inner-abode':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1698-inner-abode':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1711-spatial-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1704-four-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1697-name-kinship':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1711-spatial-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1703-three-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1697-name-kinship':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1696-demon-triad':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1710-three-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1703-three-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1709-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1696-demon-triad':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1710-three-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1709-two-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1702-three-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1702-three-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1701-twenty-four-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/v11-1708-1715-resumed':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1701-twenty-four-surface':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1700-three-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1693-girls-paradise':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1700-three-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1693-local-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1683-soul-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1692-heat-eyes':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1683-soul-surfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1692-heat-eyes':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1682-1683-hand-seal':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/v11-1700-1707-resumed':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/review-1682-1683-hand-seal':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/v11-1692-1699-resumed':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1675-four-interfaces':Path('[historical staging path omitted]'),
++ 'recovery-candidates/workspace/adjudicate-1681-double-negation':Path('[historical staging path omitted]'),
+  'recovery-candidates/workspace/review-1681-double-negation':Path('[historical staging path omitted]'),
+  'recovery-candidates/workspace/review-1675-four-interfaces':Path('[historical staging path omitted]'),
+  'recovery-candidates/workspace/adjudicate-1674-guixu-chant':Path('[historical staging path omitted]'),
+@@ -203,6 +241,62 @@
+  'recovery-candidates/workspace/v09-1323-1330-resumed':WORKSPACE/'v09-1323-1330-resumed',
+ }
+ RECOVERY_FILES={
++ 'recovery-evidence/RESTORE-increment-5f11632c-20261101-1536.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/RESTORE-increment-42bc7b11-20261101-1513.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-increments/RESTORE-increment-8ea411fc-20261101-1447.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/latest-backup-evidence-before-1429.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/fixed-worktree-byte-binding.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-increments/RESTORE-increment-233fb625-20261101-1429.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/timed-reports/m5-readonly-1430-snapshot-20261101.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/final-backup-evidence.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/final-audit.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/preparation-notes.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/baseline-preparation-verified.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-1430-report-20261101/audit.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-increments/RESTORE-increment-2636ce8a-20261101-1403.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/WIP-consolidation-twentyfourth-remote-summary-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/WIP-consolidation-twentyfourth-summary-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/AUDIT-wip-old-byte-preservation-twentyfourth-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/VERIFY-wip-remote-twentyfourth-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/VERIFY-wip-twentyfourth-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/VERIFY-cumulative-remote-twentyfourth-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/VERIFY-cumulative-twentyfourth-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-actual/RESTORE-twentyfourth-ca9d4c64-20261101.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/ROOT-FINAL-BINDINGS-AUDIT.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/ROOT-FINAL-BINDINGS-AUDIT.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/CAPACITY-root-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/CHECK-root-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/EXECUTION-SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/ROOT-ALLOWLIST.before-fixed-20261101-133000.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-a443e8b9-20261101-1326.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentythird-increments/RESTORE-increment-20af3003-20261101-1315.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/independent_audit.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/RETAINED-PREFLIGHT-GATES.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/RETAINED-SMALL-DELTA-TESTS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/INDEPENDENT-RESULTS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/audit-twenty-fourth-backup/AUDIT.md':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/PREFLIGHT-GATE-TESTS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/SMALL-DELTA-TESTS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/check_capacity.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/check_bindings_and_scope.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/test_preflight_gates.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/test_delta_scope.py':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/CAPACITY-PRIOR23-MEASUREMENTS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/ROOT-EXECUTION-BOUNDARY.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/inputs-twentythird-plus-eight.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/inputs-twentythird-known-six.pending.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/INHERITED23-EVIDENCE-LOCKS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/INHERITED23-ROOT-ALLOWLIST.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/DIFF-vs-twentythird.patch':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/SOURCE-DELTA-CHECK.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/SOURCE-CAPTURE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/SOURCE-PROVENANCE.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/SHA256SUMS.json':Path('[historical staging path omitted]'),
++ 'recovery-evidence/twentyfourth-backup-prep/README.md':Path('[historical staging path omitted]'),
+  'recovery-evidence/twentythird-increments/RESTORE-increment-5cffce0b-20261101-1242.md':Path('[historical staging path omitted]'),
+  'recovery-evidence/twentythird-increments/RESTORE-increment-6fe04eef-20261101-1215.md':Path('[historical staging path omitted]'),
+  'recovery-evidence/twentythird-increments/RESTORE-increment-f2364a86-20261101-1152.md':Path('[historical staging path omitted]'),
+--- twenty-fourth-backup-prep/README.md
++++ twenty-fifth-backup-prep/README.md
+@@ -1,82 +1,94 @@
+-# Standalone24 recovery — candidate only, not execution-ready
++# Standalone25 — pending-only minimal engineering candidate
+ 
+-**27 narrow delta/source/allowlist/hash-boundary tests + 5 unchanged tiny preflight AST tests PASS.** Existing23 complete engineering tests, independent audit and the exact three-literal allowlist repair are inherited through `INHERITED23-EVIDENCE-LOCKS.json`; they were not rerun or relabeled as actual24 proof. No real24 archive, restore, upload, default switch, cleanup or project write was performed. A different actual technical reviewer must audit this candidate before root execution.
++**39 narrow source/binding/preservation cases + 5 unchanged preflight AST cases + 12 retained tiny transport/preservation cases PASS. This is not an execution-ready25 boundary, a backup or a recovery result.** A distinct actual technical reviewer must examine these exact files before root execution. Only `/root` writes the formal repository, performs Git operations, freezes the final boundary, uploads to Drive or changes rolling defaults. No efficiency research or new handoff system is introduced.
+ 
+-## What is fixed, and what is deliberately not fixed
++## Actual inherited base and actual known inputs
+ 
+-- Original full baseline remains `e237f01bb8ce60911514b29dbae5487f9e495177`. The original full bundle and historical LFS stay at `[historical staging path omitted]`; do not duplicate them or substitute active repository objects.
+-- Previous standalone23 whole: `backups/immortal-defiance-wip-consolidated-twentythird-cc181ec4-20261101-104600.tar.gz`, **64,393,136 B**, SHA256 `6bb9f7aad886c365fbacd9da5053cf04184d9e9f662e92642abb13f1e9c5291b`. Logical completed-manifest Drive ID **`private-drive-ab2ab1e22ff3571e67`**, not a part ID. Completed manifest **2,241 B**, SHA256 `bc385097146c7302b0c236bc3557322345d7854576dd1b13ee6c4db7da7e5e6e`.
+-- `inputs-twentythird-known-six.pending.json` records only that base and actual post23 deltas **1112 / 1122 / 1133 / 1152 / 1215 / 1242**, with exact existing root-receipt locks. No seventh/eighth input filename, bytes, hash or Drive ID is guessed. The formal `inputs-twentythird-plus-eight.json` **does not exist yet**. All production input gates require exactly **nine archives: base23 + eight actual deltas**. The pending seven-record file cannot pass. Do not append a ninth post23 delta. Root's existing “eight or safe-volume consolidation” operational rule remains in force; this candidate is specifically for the planned eight-delta24 boundary, not authority to override a safe-volume hold or invent inputs.
+-- `ROOT-EXECUTION-BOUNDARY.pending.json` has **null target/tree/drafts/paragraphs/produced/config SHA/runtime collector SHA/last-backed-up HEAD**. No current temporary HEAD or old checkpoint is called the future24 boundary. Root alone chooses and verifies the future exact fixed values.
++- Original full baseline remains **`e237f01bb8ce60911514b29dbae5487f9e495177`**; required original full and historical LFS are retained in `[historical staging path omitted]`. Do not duplicate, delete or replace them with active repository objects. The builders/verifiers retain this unchanged constant. Full SHA256 is `50f060b2e0332cfaec3a6fa23fa301a57db4daa369f8597b982407ff3f5240fe`; historical LFS SHA256 is `22d127301f236b7a9821170f5ab7c67d182d2bbf1a3a267186d6e2aa3d3d837b`.
++- Verified standalone24 whole: `backups/immortal-defiance-wip-consolidated-twentyfourth-ca9d4c64-20261101-133000.tar.gz`, **67,473,329 B**, SHA256 **`ce2d70fdc04b1348669c856884fbf68aac7f53c6e3d52b0934370a59497cd59f`**. Logical completed-manifest Drive ID **`private-drive-77a0e44c8c31164753`**, never part001. Completed manifest **2,500 B**, SHA256 **`8e511e2906f75afcb338f4b4d064213de218eebe72d540361c12e10037bc9840`**.
++- Actual closed24 proof is `backups/RESTORE-twentyfourth-ca9d4c64-20261101.md`. Its exact receipt, both local/remote Git and WIP results, preservation result, effective execution locks/gates and distinct independent audits are retained through `INHERITED24-EVIDENCE-LOCKS.json`. That file also retains the original23 evidence-lock list unchanged; old full engineering/adversarial/tiny cumulative proof is inherited, not relabeled as new25 proof. Original23+8 are **not new recovery dependencies**, but every old archive/version/reference remains retained for actual preservation audit.
++- `inputs-twentyfourth-known-five.pending.json` has exactly **six** real records: base24 + actual post24 **1403 / 1429 / 1447 / 1513 / 1536**. Their logical IDs, whole hashes/lengths and six root receipt locks are exact. The five small wholes total **2,065,516 B**; all **456 data-member instances / 7,291,428 B** were actually rehashed, with actual ordered parent metadata checked. Remote raw statements are inherited from root's exact receipts, **not freshly verified remotely here**.
++- Post24 deltas **6–8 do not yet exist in this candidate**. No filename, time, parent archive, hash, byte count, Drive ID, final HEAD/tree/count or last-backed-up eighth checkpoint is guessed. `inputs-twentyfourth-plus-eight.json` and `ROOT-EXECUTION-BOUNDARY.json` are absent; pending target/tree/count/config/runtime/eighth-HEAD fields are null. The production gates require exactly **nine** archives. The six-row pending file cannot pass.
+ 
+-## Exact live-source provenance and minimal reuse
++Root's **eight deltas or safe-volume hold** rule remains unchanged: require25 after the eighth, never create a ninth post24 delta. If safe-volume requires earlier consolidation, hold and obtain a separately audited actual-input-count successor; do not weaken the unchanged exactly-nine assertion in this candidate.
+ 
+-`SOURCE-CAPTURE.json` locks the actual `[historical staging path omitted]` bytes read and copied at **2026-11-01T13:04:39.310483Z**: **91,590 B**, SHA256 **`6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43`**. The retained `snapshot_m5_wip_workspace_twentyfourth_candidate.py` is an exact copy-time reference with standalone23 defaults. Its source is the **live `[historical staging path omitted]` file**, not the old23 preparation snapshot. The before/after stat and second byte read matched. Later live observations, if different, must be recorded separately rather than relabeling this copy-time hash.
++## Exact source identity, minimal changes and finite selection
+ 
+-**Never deploy the archived reference or overwrite the live collector.** Root continues adding precise candidate roots to the live collector. Runtime selection and stable reads come only from that then-current live file; the actual consolidation requires root's freshly frozen exact SHA. The formal preflight separately compares that live SHA with `runtime_snapshot_sha256` in the root-fixed boundary and requires all old21/22/23 plus captured24 selected roots/files to remain subsets, with function AST unchanged. The inherited historical1619 address correction and distinct new C2 root remain intact. No whole prep/audit/fixture/cache scan is added.
++`SOURCE-CAPTURE.json` records actual live `[historical staging path omitted]` bytes copied at **2026-11-01T15:43:57.892486Z**: **106,212 B**, SHA256 **`ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e`**. Before/after stat and two byte reads matched. `snapshot_m5_wip_workspace_twentyfifth_candidate.py` is exactly that live copy, with then-current24 defaults. It is **not the old24 reference and must never be deployed or overwrite live**.
+ 
+-Builders and both restorers differ from the latest audited23 execution scripts **only by round/path/previous-base description labels**. Thin-pack construction, all byte-version preservation loops, exact historical Git reads, source/count checks, LFS, fsck, isolation and pure WIP recovery semantics are unchanged. `archive_transport.py`, `audit_wip_input_preservation.py` and `test_preflight_gates.py` are byte-identical. Necessary preflight changes bind the actual23 base and exact captured live reference, retain old21/22/23 scope checks, and use root's future fixed JSON for final input/runtime hashes rather than fabricating future constants. Capacity retains the same conservative formula/fail-closed exit and uses read-only measured23 footprints; historical numbers are planning budgets only, never restoration inputs or deletion authority.
++Later live observation at15:46:26Z is separately retained: **106,472 B / `2ca621cf15d5b797cd446b89c7de66e6e4b7dcdf42b68a6dedb926f29696fea7`**. It added only two exact roots at that observation: `review-1715-local-joints` and `adjudicate-1705-three-surfaces`; no captured selection was removed. Functions and non-map security/selection policy remain unchanged. `SOURCE-OBSERVATION-explained.json` explains the expected `__file__`-relative transport-path instantiation; that is not a literal live-map edit. These observations are not a fixed future inventory or runtime lock; root must freeze fresh live bytes after all approved additions.
+ 
+-`ROOT-ALLOWLIST.json` retains **all original23 21 exact key/value entries** (18 original + the three formerly missing literal paths), also retained byte-for-byte in `INHERITED23-ROOT-ALLOWLIST.json`. It proposes only exact compact24 additions and seven finite runtime utility sources supplied by the consolidator. The fixed-boundary and final-input paths are explicit even while absent; absence is not a completion claim. **Future literal CHECK and CAPACITY report paths are not guessed or wildcard-authorized.** Root must choose STAMP, add exactly those two report paths, preserve this prior allowlist as history, and obtain a distinct narrow independent review before real preflights. A fourth unapproved file/whole prep tree still fails the unchanged exact allowlist assertion.
++The **four core files differ from actual audited24 only by `twentyfourth`→`twentyfifth`, `Twentyfourth`→`Twentyfifth`, `post23`→`post24` labels**. Thin-pack construction, every old-byte-version and exact historical Git-reference read, source/count/LFS/fsck/isolation, and pure WIP recovery logic are unchanged. `archive_transport.py`, `audit_wip_input_preservation.py` and `test_preflight_gates.py` are byte-identical to24.
+ 
+-## Bounded checks safe for a new reviewer
++Necessary non-core changes are explicit in `SOURCE-PROVENANCE.json` and `DIFF-vs-twentyfourth.patch`: bind actual24 completed-manifest/summary, six-row pending hash, exact captured25 reference and extra inherited24 scope subset; update capacity to read-only actual24 footprint labels/lock; adapt/add bounded tests. Final config/runtime hashes and five formal arguments still bind root's future exact boundary. Scope checks retain old21/22/23/24 and captured25 subsets, historical1619 correction and distinct C2, and unchanged function ASTs.
++
++`ROOT-ALLOWLIST.json` has **89 exact pairs**: all **45** effective24 pairs unchanged, **9** exact existing independent24 audit pairs, and **35** finite25 pairs. Those35 include all seven runtime utility sources, compact candidate/test metadata and exact future boundary/config/execution-lock/prior-map paths. Utilities are in the actual same map, not just a synthetic test map. Missing future files are not completion claims. No whole prep/audit/fixture/backup/tmp/workspace root, wildcard report name or suffix filter is added. The unchanged exact allowance assertion rejects unapproved CHECK/CAPACITY paths and whole-prep selection.
++
++The fixed names `EXECUTION-SHA256SUMS.json` and `ROOT-ALLOWLIST.before-fixed.json` are already exact approved proposals, preventing the known missing-execution-metadata trap. Root must still choose STAMP, append **only its two exact literal CHECK/CAPACITY report paths**, preserve this prior map and obtain distinct narrow independent review before deploying those literals to live. A new additional file requires its own exact review; no broad grant is implied.
++
++## Bounded reproducible tests
+ 
+ ```sh
+-W=[historical staging path omitted]; P="$W/twenty-fourth-backup-prep"
++W=[historical staging path omitted]; P="$W/twenty-fifth-backup-prep"
+ export PYTHONDONTWRITEBYTECODE=1
+-# Use NEW filenames; preserve all existing reports/fixtures/restores.
+-python "$P/test_delta_scope.py" --report "$P/SMALL-DELTA-TESTS-NEW.json"
+-python "$P/test_preflight_gates.py" --report "$P/PREFLIGHT-GATE-TESTS-NEW.json"
++# Always NEW report/fixture names. Never overwrite retained proof.
++python "$P/test_delta_scope.py" --report "$P/SMALL-DELTA-TESTS-REVIEWER-NEW.json"
++python "$P/test_preflight_gates.py" --report "$P/PREFLIGHT-GATE-TESTS-REVIEWER-NEW.json"
++python "$P/test_tiny_transport.py" --report "$P/TINY-TRANSPORT-TESTS-REVIEWER-NEW.json" \
++ --fixture-dir "$P/tiny-fixture-REVIEWER-NEW"
+ ```
+ 
+-The 27 cases cover label-only whole-source equivalence, byte-identical inherited helpers, compilation, exact live copy-time lock, current scope/function subsets, all21 inherited allowlist entries, explicit future boundary, rejection of unapproved report/tree, seven-row pending rejection, exact-nine acceptance/eight-ten rejection, root-null boundary, exact/failing config and runtime hashes, six actual small delta whole hashes and lineage, seven receipt locks, unchanged capacity fallback and production transport constants. Only the six small delta wholes (**1,925,243 B combined**) were rehashed; the64MiB base payload and large full/LFS bodies were not read/rebuilt. No new restore fixture is needed for label-only restorers; prior23 small/policy/adversarial/tiny cumulative proof remains locked at its original addresses.
++`SMALL-DELTA-TESTS-LOCKED.json` is the final39-case replay; earlier39-case results remain retained rather than overwritten. Cases cover whole-source minimalism, helper identity, compilation, source lock/scope/security, inherited effective allowlist/proof, exact utility pairs, six-row rejection/nine-only count, null boundary, exact/stale config and runtime hashes, actual five small whole/member/lineage/receipt locks, exact historical-reference reads and mismatch rejections, same-path version retention/collision rejection, unchanged capacity fallback and production transport constants. One earlier harness-only variable-shadowing error occurred before report creation; the payload variable was corrected, with no gate/core change or production output.
+ 
+-Current real `check_bindings_and_scope.py` cannot PASS with pending inputs (seven != nine); capacity cannot PASS without the final file. Do not run or mislabel those failures as an execution-ready gate. Future fresh successful reports must come from actual root execution gates.
++The unchanged preflight suite has5 AST cases. The new tiny suite has12 cases: production metadata validates below/at/above **33,554,432 B**; exact32MiB cannot be single-file;95 physical bytes exercise binary split/ordered download-only assembly with **test-module-only64/32-byte constants**, manifest-lock/order/missing-part rejection, then original constants are restored for a real small single-file check. The unchanged independent preservation audit reads two tiny authoritative inputs and proves all3 old byte-version instances, rejecting a lost same-path version. **9,463 logical fixture bytes total**, retained under one exact fixture directory; no giant payload forest, deletion, actual25 restoration or remote upload proof. Fixtures are not scanned/deployed.
+ 
+-## Root-only finalization — NOT DONE HERE
++The64MiB24 whole and original full/LFS bodies were not reopened by preparation tests. Prior complete engineering/adversarial/tiny cumulative proof remains valid because core semantics are unchanged, but is not actual25 recovery proof.
+ 
+-1. When the two missing actual deltas are fully verified, create **new** `inputs-twentythird-plus-eight.json` with the same v1 schema and exactly the nine real ordered records. Keep the pending file and all original archives/versions. Add the two actual new receipt locks to a **new** fixed-boundary JSON; retain the seven known receipt locks. Obtain a different actual technical audit of final bindings.
+-2. Root fixes a new `STAMP` and future `TARGET`, `TREE`, accurate `DRAFTS`, `PARAGRAPHS`, `PRODUCED`, plus the actual eighth-delta `last_backed_up_head`. This existing gate requires the new delivery target to differ from and descend from that last-backed-up HEAD. If the actual route needs otherwise, stop for an explicit separately audited successor; do not bypass the gate.
+-3. Preserve this candidate allowlist/lock list; add exactly `CHECK-root-$STAMP.json` and `CAPACITY-root-$STAMP.json` to its map. Retain every prior entry and get an independent narrow review. Add only separately approved exact candidate/audit files to the **then-current live collector**; never deploy the reference.
+-4. Freeze the live collector SHA **after** all exact additions. Copy pending boundary into **new** `ROOT-EXECUTION-BOUNDARY.json`; set state `ROOT_CONFIRMED_FIXED_EXECUTION_BOUNDARY`, exact target/tree/counts, `last_backed_up_head`, SHA256 of final inputs as `input_config_sha256`, and the fresh live SHA as `runtime_snapshot_sha256`. Update compact evidence hashes and independently recheck changed metadata. Hold selected HEAD through capture; later/newer work needs later capture.
+-5. Run real fail-fast preflights with the explicit five matching args; planning PASS is not output-size or recovery proof. Do not delete any restore/fixture to fit: the user's earlier one-round cleanup is over and this preparation adds no cleanup authorization.
++## Capacity remains fail-closed and pending
+ 
+-## Root-only actual local execution recipe — DO NOT RUN DURING PREPARATION
++`CAPACITY-PRIOR24-MEASUREMENTS.json` is a read-only budget measurement of the four retained24 restore trees: two1,135,947,776-byte bares and two351,318,016-byte WIP directories. No tree was removed. Their old existence is not a new restore dependency. The unchanged fallback uses their locked historical size only as a planning budget if later explicitly authorized cleanup removes a path.
++
++The unchanged formula is `max(two-new-bare/two-new-WIP payload floor, measured prior allocation) + 5 * compressed archive forecast + 256MiB reserve`. Both NEW bares and both NEW pure WIP destinations remain mandatory; no active-object source, alternate, shallow state, hardlink or existing-restore reuse. At15:46 observation free space was11,225,231,360 B, **not a final capacity PASS**. Final config is absent, so genuine capacity cannot pass yet. Root must rerun after actual fixed inputs/scope and again with exact output/transport/restore sizes; prior cleanup authorization has ended. Never delete proof, truncate history or lower isolation to fit.
++
++The actual24 cumulative was already **32,610,335 B**. Do not assume25 stays below32MiB. The same unchanged transport policy applies to **both cumulative and WIP**: archive **>=33,554,432 B**, including exact32MiB, needs ordered **16,777,216 B** binary parts and a completed logical manifest; preserve the complete whole. No history truncation to fit.
++
++## Root-only finalization and execution — NOT RUN HERE
++
++1. Create a NEW final nine-record `inputs-twentyfourth-plus-eight.json` from actual base24 plus eight ordered verified deltas; retain pending config, every original archive/version and the six known exact receipt locks. Add the three actual new receipt locks. Independently bind actual eighth formal checkpoint and ordered parents/whole hashes/manifest IDs to those receipts; a well-formed synthetic hash is not evidence.
++2. Fix future exact TARGET/TREE/DRAFTS/PARAGRAPHS/PRODUCED and actual eighth `last_backed_up_head`. The unchanged gate requires target to differ from and descend from that checkpoint. An actual route needing another relationship requires an explicit separately audited successor, not a bypass.
++3. Preserve candidate map at already-proposed `ROOT-ALLOWLIST.before-fixed.json`. Choose NEW STAMP; add exact `CHECK-root-$STAMP.json` and `CAPACITY-root-$STAMP.json` literals only, plus any independently approved final audit literals; obtain narrow review. Add only reviewed exact files to then-current live; **never install the reference**. Freeze actual live SHA after additions.
++4. Create NEW `ROOT-EXECUTION-BOUNDARY.json` with state `ROOT_CONFIRMED_FIXED_EXECUTION_BOUNDARY`, exact fields, final input SHA and fresh runtime SHA, retaining known receipt locks. Create exact execution hash list without rewriting historical candidate locks. Distinct final technical audit is mandatory. Hold selected HEAD/tool identity through capture; later work needs later capture.
++5. Run genuine gates/builds/restorations, stop on every rejection. No `-O`, stale report substitution, weakened scope/count or cleanup. The following recipe is root-only and was syntax/CLI checked, not executed:
+ 
+ ```sh
+ set -euo pipefail
+-W=[historical staging path omitted]; P="$W/twenty-fourth-backup-prep"; B="$W/backups"
++W=[historical staging path omitted]; P="$W/twenty-fifth-backup-prep"; B="$W/backups"
+ export PYTHONDONTWRITEBYTECODE=1
+ : "${STAMP:?root chooses NEW YYYYMMDD-HHMMSS}"
+-: "${TARGET:?root-fixed exact40-hex future commit}"
+-: "${TREE:?root-fixed exact40-hex future tree}"
+-: "${DRAFTS:?root-confirmed formal draft count}"
+-: "${PARAGRAPHS:?root-confirmed pinned-index paragraph count}"
+-: "${PRODUCED:?root-confirmed produced-package count}"
+-: "${SNAPSHOT_SHA256:?fresh root-frozen live collector SHA after exact additions}"
++: "${TARGET:?root-fixed exact40hex commit}"; : "${TREE:?root-fixed exact40hex tree}"
++: "${DRAFTS:?root confirms count}"; : "${PARAGRAPHS:?root confirms pinned-index count}"
++: "${PRODUCED:?root confirms package count}"; : "${SNAPSHOT_SHA256:?fresh frozen live collector SHA}"
+ test "$(git -C "$W/immortal-defiance-translation" rev-parse HEAD)" = "$TARGET"
+ test "$(git -C "$W/immortal-defiance-translation" rev-parse "$TARGET^{tree}")" = "$TREE"
+ test "$(sha256sum [historical staging path omitted] | cut -d' ' -f1)" = "$SNAPSHOT_SHA256"
+-# Fixed JSON must already contain identical explicit hashes, target and counts.
+ python "$P/check_bindings_and_scope.py" --report "$P/CHECK-root-$STAMP.json" \
+  --target "$TARGET" --tree "$TREE" --drafts "$DRAFTS" --paragraphs "$PARAGRAPHS" --produced "$PRODUCED"
+ python "$P/check_capacity.py" --report "$P/CAPACITY-root-$STAMP.json" --require-pass
+-# STOP on any rejection. No -O, stale report substitution or gate bypass.
+-python "$P/build_m5_cumulative_twentyfourth_20261101.py" --output-dir "$B" --stamp "$STAMP" --target "$TARGET" --tree "$TREE"
+-python "$P/consolidate_m5_wip_twentyfourth_20261101.py" --inputs-json "$P/inputs-twentythird-plus-eight.json" \
++python "$P/build_m5_cumulative_twentyfifth_20261101.py" --output-dir "$B" --stamp "$STAMP" --target "$TARGET" --tree "$TREE"
++python "$P/consolidate_m5_wip_twentyfifth_20261101.py" --inputs-json "$P/inputs-twentyfourth-plus-eight.json" \
+  --output-dir "$B" --stamp "$STAMP" --target "$TARGET" --tree "$TREE" --snapshot-sha256 "$SNAPSHOT_SHA256"
+-CUM="$B/immortal-defiance-cumulative-e237f01b-twentyfourth-$STAMP.bundle"
+-SUM="$B/WIP-consolidation-twentyfourth-summary-$STAMP.json"
+-WIP="$B/immortal-defiance-wip-consolidated-twentyfourth-${TARGET:0:8}-$STAMP.tar.gz"
+-GIT_RESTORE="$W/independent-twentyfourth-$STAMP.git"
+-WIP_RESTORE="$W/independent-twentyfourth-wip-$STAMP"
+-python "$P/verify-cumulative-twentyfourth-20261101.py" --target "$TARGET" --tree "$TREE" \
++CUM="$B/immortal-defiance-cumulative-e237f01b-twentyfifth-$STAMP.bundle"
++SUM="$B/WIP-consolidation-twentyfifth-summary-$STAMP.json"
++WIP="$B/immortal-defiance-wip-consolidated-twentyfifth-${TARGET:0:8}-$STAMP.tar.gz"
++GIT_RESTORE="$W/independent-twentyfifth-$STAMP.git"
++WIP_RESTORE="$W/independent-twentyfifth-wip-$STAMP"
++python "$P/verify-cumulative-twentyfifth-20261101.py" --target "$TARGET" --tree "$TREE" \
+  --drafts "$DRAFTS" --paragraphs "$PARAGRAPHS" --produced "$PRODUCED" \
+- --increment "$CUM" --dest "$GIT_RESTORE" --report "$B/VERIFY-cumulative-twentyfourth-$STAMP.json"
+-python "$P/verify_consolidated_wip_twentyfourth_20261101.py" --summary "$SUM" \
+- --dest "$WIP_RESTORE" --git-dir "$GIT_RESTORE" --report "$B/VERIFY-wip-twentyfourth-$STAMP.json"
+-python "$P/audit_wip_input_preservation.py" --summary "$SUM" --inputs-json "$P/inputs-twentythird-plus-eight.json" \
+- --report "$B/AUDIT-wip-old-byte-preservation-twentyfourth-$STAMP.json"
++ --increment "$CUM" --dest "$GIT_RESTORE" --report "$B/VERIFY-cumulative-twentyfifth-$STAMP.json"
++python "$P/verify_consolidated_wip_twentyfifth_20261101.py" --summary "$SUM" \
++ --dest "$WIP_RESTORE" --git-dir "$GIT_RESTORE" --report "$B/VERIFY-wip-twentyfifth-$STAMP.json"
++python "$P/audit_wip_input_preservation.py" --summary "$SUM" --inputs-json "$P/inputs-twentyfourth-plus-eight.json" \
++ --report "$B/AUDIT-wip-old-byte-preservation-twentyfifth-$STAMP.json"
+ for ARCHIVE in "$CUM" "$WIP"; do
+  python "$P/archive_transport.py" prepare --archive "$ARCHIVE" --manifest "$ARCHIVE.transport.json"
+  MH=$(sha256sum "$ARCHIVE.transport.json" | cut -d' ' -f1)
+@@ -84,23 +96,19 @@
+ done
+ ```
+ 
+-The new cumulative must depend **only on the original full**, never standalone23 cumulative or any small Git increment. First new empty bare imports original full + exactly this one cumulative. Verify original bundle SHA256 `50f060b2e0332cfaec3a6fa23fa301a57db4daa369f8597b982407ff3f5240fe` and LFS SHA256 `22d127301f236b7a9821170f5ab7c67d182d2bbf1a3a267186d6e2aa3d3d837b` through the unchanged verifier. No active object source, hardlink, alternates, shallow state, existing bare or prior restore reuse.
++The first **NEW empty bare** imports only original full + exactly this one new cumulative, never24 cumulative or small Git increments. Full/source/count/tag/history/LFS/fsck and no-hardlink/alternate/remote/shallow/active-object checks remain mandatory. First **NEW pure WIP** uses only new25 whole plus that new bare, with null `required_wip_base`, empty `required_wip_deltas`, **zero old WIP archives externally read**. Separate preservation audit intentionally reads authoritative24+8 and proves every old member byte version survived; it cannot fill recovery gaps. Preserve every exact inherited commit/path/blob/size/hash Git reference.
+ 
+-Pure new WIP restore uses only new standalone24 + successful new independent bare: `required_wip_base=None`, `required_wip_deltas=[]`, **zero externally read old WIP archives**. The separate preservation audit intentionally reads authoritative standalone23 + eight new deltas and proves all old member byte versions survived; those inputs are not fallback restore dependencies. Preserve original23/earlier archives and every historical same-path byte version and exact commit/path/blob/size/hash Git reference.
++## Root-only private remote proof and second NEW recovery — NOT DONE
+ 
+-## Root-only private remote proof and second recovery — NOT DONE HERE
++Only existing private Drive folder `private-drive-e1183a6a53f816037b`, sharing unchanged. Upload each actual binary/part; raw-download, size/hash and **byte-compare every returned remote binary** before completing manifests with actual IDs. Upload completed logical manifests, raw-verify their returned bytes separately and record their actual logical IDs, never a part ID. Inspect uncertain outcomes before retrying. Local draft transport verification is not remote raw proof.
+ 
+-Use only existing private Drive folder `private-drive-e1183a6a53f816037b`, sharing unchanged. Any archive **>=33,554,432 B**, including exactly32MiB, uses ordered **16,777,216 B** binary parts and a completed logical manifest; preserve the original whole. Apply to cumulative too if it reaches threshold. Never truncate history to fit.
+-
+-Upload each actual binary, then raw-download/size/hash/**byte-compare every returned remote binary** before writing completed manifests with actual Drive IDs. Raw-verify each uploaded completed manifest and record actual logical IDs separately from parts. Inspect uncertain outcomes before retrying; local draft manifests are not remote proof.
+-
+-Use a NEW download-only directory containing only downloaded completed manifests + declared ordered parts/small archive, never local original wholes. Assemble with the unchanged helper:
++Use a NEW download-only directory containing only actual downloaded completed manifests plus declared ordered parts/small archives, **no local original wholes**. For each downloaded manifest:
+ 
+ ```sh
+ python "$P/archive_transport.py" assemble --manifest "$REMOTE_COMPLETED_MANIFEST" \
+  --manifest-sha256 "$COMPLETED_MANIFEST_SHA256" --output "$NEW_REMOTE_ONLY_WHOLE_ARCHIVE"
+ ```
+ 
+-Then rerun unchanged cumulative verifier against downloaded-only reconstructed cumulative in a **second NEW empty bare** and report. Make a new summary copy changing only `path` to downloaded-only reconstructed WIP (preserve target, whole and embedded-manifest locks); run pure WIP verifier with a **second NEW WIP directory** and that second bare. Local originals/old inputs may not fill gaps. Re-evaluate capacity using actual output/transport/restore sizes; never silently delete retained proof or lower isolation.
++Then run the unchanged cumulative verifier against the downloaded-only reconstructed cumulative in a **second NEW empty bare**, with a fresh report and the same exact five formal fields. Make a NEW summary copy changing only WIP `path` to the downloaded-only reconstructed whole, preserving target, whole and embedded-manifest locks; run unchanged pure WIP verifier into a **second NEW WIP directory** using that second bare. Missing remote parts must fail; local originals/old chains cannot fill them. Re-evaluate actual capacity throughout.
+ 
+-Root may switch rolling defaults only after actual distinct technical audit, real fixed binding/count/capacity gates, both local/remote-only independent Git+WIP restorations, full all-old-byte preservation, every remote raw-byte check and accurate uploaded/raw-verified final receipt PASS. No GitHub push, sharing changes, desktop wake, M6/M7, literary acceptance or running-process restoration is authorized by this candidate.
++Only after distinct audit, exact genuine binding/count/capacity gates, both NEW local/remote-only Git+pure-WIP recoveries, full old-byte/reference preservation, every remote binary/manifest raw comparison and accurate uploaded/raw-verified final receipt PASS may root switch rolling defaults. No formal repository/live collector edit, backup/restore/upload/default switch/deletion, desktop wake, GitHub push, sharing change, M6/M7 or literary acceptance was performed/authorized here. This preparation does not change the three-hour reporting baseline.
+--- twenty-fourth-backup-prep/check_bindings_and_scope.py
++++ twenty-fifth-backup-prep/check_bindings_and_scope.py
+@@ -8,9 +8,9 @@
+ import argparse, ast, datetime, hashlib, importlib.util, json, os, re, subprocess, sys, tarfile
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent;WORKSPACE=HERE.parent;REPO=WORKSPACE/'immortal-defiance-translation';B=WORKSPACE/'backups'
+-PENDING_CONFIG_SHA256='ff3a498c750af19ec045377e11fcb47c04000575b37e10218e10f53601fa8b2e'
+-COMPLETED_SHA256='bc385097146c7302b0c236bc3557322345d7854576dd1b13ee6c4db7da7e5e6e';COMPLETED_BYTES=2241
+-REFERENCE_SHA256='6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43';REFERENCE_BYTES=91590
++PENDING_CONFIG_SHA256='ddf39bcf19e850558dba15090303cb4c7f2b7ad45c632a1ba0054bd6d9e35f24'
++COMPLETED_SHA256='8e511e2906f75afcb338f4b4d064213de218eebe72d540361c12e10037bc9840';COMPLETED_BYTES=2500
++REFERENCE_SHA256='ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e';REFERENCE_BYTES=106212
+ SCOPE_CORRECTIONS=[]
+ ENV={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};ENV.update(GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+ def sha(b):return hashlib.sha256(b).hexdigest()
+@@ -63,10 +63,10 @@
+   assert git('rev-parse','HEAD').decode().strip()==args.target and git('rev-parse',args.target+'^{tree}').decode().strip()==args.tree
+   assert args.target!=boundary['last_backed_up_head'],'Last backed-up HEAD is not new safe-delivery target'
+   git('merge-base','--is-ancestor',boundary['last_backed_up_head'],args.target)
+- config=HERE/'inputs-twentythird-plus-eight.json'
++ config=HERE/'inputs-twentyfourth-plus-eight.json'
+  if not config.exists():
+-  assert not args.target,'Final actual standalone23+eight inputs are required before formal execution'
+-  config=HERE/'inputs-twentythird-known-six.pending.json'
++  assert not args.target,'Final actual standalone24+eight inputs are required before formal execution'
++  config=HERE/'inputs-twentyfourth-known-five.pending.json'
+  raw=config.read_bytes();assert sha(raw)==(boundary['input_config_sha256'] if args.target else PENDING_CONFIG_SHA256)
+  data=json.loads(raw);assert data['schema']=='immortal-defiance-consolidation-inputs-v1';rows=data['archives'];assert len(rows)==9
+  completed=Path(rows[0]['path']+'.complete.transport.json');completed_raw=completed.read_bytes();assert len(completed_raw)==COMPLETED_BYTES and sha(completed_raw)==COMPLETED_SHA256
+@@ -77,7 +77,7 @@
+  for ix,row in enumerate(rows):
+   path=Path(row['path']);assert path.is_file() and not path.is_symlink() and path.stat().st_size==row['bytes'] and file_sha(path)==row['sha256']
+   if ix==0:
+-   sidecar=B/(path.name.removesuffix('.tar.gz')+'-manifest.json');summary=json.loads((B/'WIP-consolidation-twentythird-summary-20261101-104600.json').read_bytes());meta_raw=sidecar.read_bytes();assert sha(meta_raw)==summary['manifest_sha256'] and len(meta_raw)==summary['manifest_bytes'];meta=json.loads(meta_raw)
++   sidecar=B/(path.name.removesuffix('.tar.gz')+'-manifest.json');summary=json.loads((B/'WIP-consolidation-twentyfourth-summary-20261101-133000.json').read_bytes());meta_raw=sidecar.read_bytes();assert sha(meta_raw)==summary['manifest_sha256'] and len(meta_raw)==summary['manifest_bytes'];meta=json.loads(meta_raw)
+   else:
+    with tarfile.open(path,'r:gz') as t:meta=json.load(t.extractfile('RESTORE-WIP.json'))
+   assert meta.get('required_wip_base')==(None if ix==0 else rows[0]['drive_id']) and meta.get('required_wip_deltas')==[r['drive_id'] for r in rows[1:ix]]
+@@ -100,12 +100,13 @@
+    if h==latest[name]:continue
+    stamp=re.search(r'(2026\d{4}-\d{4})',origin['archive'])[1];dest='prior-wip/'+stamp+'/'+name
+    assert dest not in latest and dest not in prior,(dest,name,h);prior[dest]={'source_path':name,'sha256':h,'archive':origin['archive']}
+- snapshot=Path('[historical staging path omitted]');reference=HERE/'snapshot_m5_wip_workspace_twentyfourth_candidate.py';snapshot_raw=snapshot.read_bytes();reference_raw=reference.read_bytes();assert len(reference_raw)==REFERENCE_BYTES and sha(reference_raw)==REFERENCE_SHA256
++ snapshot=Path('[historical staging path omitted]');reference=HERE/'snapshot_m5_wip_workspace_twentyfifth_candidate.py';snapshot_raw=snapshot.read_bytes();reference_raw=reference.read_bytes();assert len(reference_raw)==REFERENCE_BYTES and sha(reference_raw)==REFERENCE_SHA256
+  if args.target:assert sha(snapshot_raw)==boundary['runtime_snapshot_sha256'],'Live collector differs from root-fixed exact execution hash'
+- # Every inherited21/22/23 selection and captured24 reference stays a subset.
++ # Every inherited21/22/23/24 selection and captured25 reference stays a subset.
+  verify_scope_subset(snapshot,WORKSPACE/'twentyfirst-backup-prep/snapshot_m5_wip_workspace_twentyfirst_candidate.py')
+  verify_scope_subset(snapshot,WORKSPACE/'twentysecond-backup-prep/snapshot_m5_wip_workspace_twentysecond_candidate.py')
+  verify_scope_subset(snapshot,WORKSPACE/'twenty-third-backup-prep/snapshot_m5_wip_workspace_twentythird_candidate.py')
++ verify_scope_subset(snapshot,WORKSPACE/'twenty-fourth-backup-prep/snapshot_m5_wip_workspace_twentyfourth_candidate.py')
+  module,refmodule=verify_scope_subset(snapshot,reference)
+  for correction in SCOPE_CORRECTIONS:
+   # Current standalone22 already captured the original corrected C.md bytes.
+@@ -131,7 +132,7 @@
+   counts={'target':args.target,'tree':args.tree,'drafts':len(paths),'source_paragraphs_sum_from_pinned_units_not_body_reaudit':paragraphs,'produced':produced,'m5_not_completed':True,'m6_all_not_started':True}
+   assert git('rev-parse','HEAD').decode().strip()==args.target
+  assert snapshot.read_bytes()==snapshot_raw,'Actual snapshot changed during observation; retain failed remnants and rerun new report'
+- result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'execution_boundary_state':boundary['state'],'execution_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_old22_old23_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'no_real_backup_restore_or_remote_operation':True}
++ result={'read_only_preparation':True,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'fixed_formal_boundary_checked':counts,'execution_boundary_state':boundary['state'],'execution_boundary':{k:boundary[k] for k in ('target','tree','drafts','paragraphs','produced')},'original_full_git_lfs_baseline':'e237f01bb8ce60911514b29dbae5487f9e495177','config_path':str(config),'config_sha256':sha(raw),'inputs':inputs,'completed_transport_manifest':{'path':str(completed),'bytes':len(completed_raw),'sha256':sha(completed_raw),'logical_whole_archive':logical,'logical_id_not_part_id':True,'remote_part_ids_complete':True,'part_bytes_not_rehashed_again':True},'input_history_metadata_plan':{'old_member_instances':instances,'unique_old_paths':len(latest),'distinct_old_path_hash_versions':sum(len(v) for v in history.values()),'additional_prior_destinations':len(prior),'collisions':0,'inherited_exact_git_refs':len(refs),'not_a_final_new_archive_byte_preservation_audit':True},'current_snapshot':{'path':str(snapshot),'bytes':len(snapshot_raw),'sha256':sha(snapshot_raw),'candidate_reference_copy_identical':snapshot_raw==reference_raw,'immutable_reference_and_old21_old22_old23_old24_scope_preserved_as_subsets_except_recorded_exact_address_correction':True,'root_authorized_exact_nonexistent_address_corrections':SCOPE_CORRECTIONS,'all_snapshot_function_AST_unchanged':True,'not_deployed':True,'selected_files_at_observation':len(selection),'exact_recovery_roots':roots,'only_allowlisted_prep_files_selected':prep_keys},'actual_receipt_locks':receipts,'no_real_backup_restore_or_remote_operation':True}
+  with args.report.open('x') as out:json.dump(result,out,indent=2);out.write('\n')
+  print(json.dumps({'report':str(args.report),'config_sha256':sha(raw),'selected_files':len(selection),'history_plan':result['input_history_metadata_plan'],'fixed_formal_boundary_checked':counts,'passed':True},indent=2))
+ if __name__=='__main__':main()
+--- twenty-fourth-backup-prep/check_capacity.py
++++ twenty-fifth-backup-prep/check_capacity.py
+@@ -9,7 +9,7 @@
+ FULL=Path('[historical staging path omitted]')
+ 
+ def observe():
+- config=json.loads((HERE/'inputs-twentythird-plus-eight.json').read_bytes());assert len(config['archives'])==9,'Final actual standalone23+eight inputs required; no incomplete planning PASS'
++ config=json.loads((HERE/'inputs-twentyfourth-plus-eight.json').read_bytes());assert len(config['archives'])==9,'Final actual standalone24+eight inputs required; no incomplete planning PASS'
+  versions={}
+  for ix,row in enumerate(config['archives']):
+   if ix==0:
+@@ -24,9 +24,9 @@
+   pack_offset=f.tell();assert f.read(4)==b'PACK'
+  baseline_pack=FULL.stat().st_size-pack_offset
+  inherited_bytes=sum(versions.values())
+- paths=[W/'independent-twentythird-20261101-104600.git',W/'independent-twentythird-remote-20261101-104600.git',W/'independent-twentythird-wip-20261101-104600',W/'independent-twentythird-remote-wip-20261101-104600']
+- proof=HERE/'CAPACITY-PRIOR23-MEASUREMENTS.json';proof_raw=proof.read_bytes()
+- assert hashlib.sha256(proof_raw).hexdigest()=='c2012e82b0091c83ed25c82101dfc166e6ce3174e579063175f7d1cd5dcac2f7'
++ paths=[W/'independent-twentyfourth-20261101-133000.git',W/'independent-twentyfourth-remote-20261101-133000.git',W/'independent-twentyfourth-wip-20261101-133000',W/'independent-twentyfourth-remote-wip-20261101-133000']
++ proof=HERE/'CAPACITY-PRIOR24-MEASUREMENTS.json';proof_raw=proof.read_bytes()
++ assert hashlib.sha256(proof_raw).hexdigest()=='0661bdce75931c5c2d804cbe392705518338a262e2248679b077443fd809de0d'
+  prior_measurements={r['path']:r['allocated_bytes'] for r in json.loads(proof_raw)['retained_prior_four_restore_footprints']}
+  footprints=[]
+  for p in paths:
+@@ -46,7 +46,7 @@
+  # assembled whole, plus one raw verification copy of each predicted archive.
+  # Prior compressed outputs + every actual input delta form a planning estimate,
+  # never a claim that future compression or new live scope is already bounded.
+- prior_cumulative=json.loads((B/'BUILD-cumulative-twentythird-20261101-104600.json').read_bytes())['bytes']
++ prior_cumulative=json.loads((B/'BUILD-cumulative-twentyfourth-20261101-133000.json').read_bytes())['bytes']
+  archive_forecast=prior_cumulative+sum(x['bytes'] for x in config['archives'])
+  reserve=256*1024*1024
+  planning_required=max(restore_payload_floor,measured_prior)+5*archive_forecast+reserve
+--- twenty-fourth-backup-prep/test_delta_scope.py
++++ twenty-fifth-backup-prep/test_delta_scope.py
+@@ -3,11 +3,11 @@
+ from types import SimpleNamespace
+ import argparse,ast,hashlib,importlib.util,json,re,sys,tarfile
+ sys.dont_write_bytecode=True
+-HERE=Path(__file__).resolve().parent;W=HERE.parent;OLD=W/'twenty-third-backup-prep'
++HERE=Path(__file__).resolve().parent;W=HERE.parent;OLD=W/'twenty-fourth-backup-prep'
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def tree(p):return ast.parse(p.read_bytes())
+ def dump(n):return ast.dump(n,include_attributes=False)
+-def execute(node,values):exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),'<exact24-gate>','exec'),values)
++def execute(node,values):exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),'<exact25-gate>','exec'),values)
+ def load(p,name):
+  s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+ 
+@@ -19,31 +19,31 @@
+   try:fn()
+   except (AssertionError,FileNotFoundError):passed(name,expected_rejection=True)
+   else:raise AssertionError('Unexpected acceptance: '+name)
+- for name in ['build_m5_cumulative_twentythird_20261101.py','consolidate_m5_wip_twentythird_20261101.py','verify-cumulative-twentythird-20261101.py','verify_consolidated_wip_twentythird_20261101.py']:
+-  new=name.replace('twentythird','twentyfourth');old=(OLD/name).read_bytes();candidate=(HERE/new).read_bytes();assert candidate==old.replace(b'twentythird',b'twentyfourth').replace(b'Twentythird',b'Twentyfourth').replace(b'post22',b'post23')
++ for name in ['build_m5_cumulative_twentyfourth_20261101.py','consolidate_m5_wip_twentyfourth_20261101.py','verify-cumulative-twentyfourth-20261101.py','verify_consolidated_wip_twentyfourth_20261101.py']:
++  new=name.replace('twentyfourth','twentyfifth');old=(OLD/name).read_bytes();candidate=(HERE/new).read_bytes();assert candidate==old.replace(b'twentyfourth',b'twentyfifth').replace(b'Twentyfourth',b'Twentyfifth').replace(b'post23',b'post24')
+   passed('whole-source-label-only-'+new,restore_verification_semantics_unchanged=True)
+  for name in ['archive_transport.py','audit_wip_input_preservation.py','test_preflight_gates.py']:
+   assert (HERE/name).read_bytes()==(OLD/name).read_bytes();passed('byte-identical-'+name)
+  for p in sorted(HERE.glob('*.py')):compile(p.read_bytes(),str(p),'exec')
+  passed('all-candidate-python-compile-without-execution')
+- capture=json.loads((HERE/'SOURCE-CAPTURE.json').read_bytes());reference=HERE/'snapshot_m5_wip_workspace_twentyfourth_candidate.py';ref=reference.read_bytes();assert len(ref)==capture['source']['bytes'] and sha(ref)==capture['source']['sha256']==capture['candidate_reference']['sha256'];assert capture['copy_time_exact_equality']
++ capture=json.loads((HERE/'SOURCE-CAPTURE.json').read_bytes());reference=HERE/'snapshot_m5_wip_workspace_twentyfifth_candidate.py';ref=reference.read_bytes();assert len(ref)==capture['source']['bytes'] and sha(ref)==capture['source']['sha256']==capture['candidate_reference']['sha256'];assert capture['copy_time_exact_equality']
+  passed('exact-live-copy-time-source-lock',bytes=len(ref),sha256=sha(ref),never_claimed_future_runtime_hash=True)
+- checker=load(HERE/'check_bindings_and_scope.py','candidate24_checker')
++ checker=load(HERE/'check_bindings_and_scope.py','candidate25_checker')
+  live=Path('[historical staging path omitted]');live_raw=live.read_bytes()
+- for predecessor in [W/'twentyfirst-backup-prep/snapshot_m5_wip_workspace_twentyfirst_candidate.py',W/'twentysecond-backup-prep/snapshot_m5_wip_workspace_twentysecond_candidate.py',OLD/'snapshot_m5_wip_workspace_twentythird_candidate.py',reference]:
++ for predecessor in [W/'twentyfirst-backup-prep/snapshot_m5_wip_workspace_twentyfirst_candidate.py',W/'twentysecond-backup-prep/snapshot_m5_wip_workspace_twentysecond_candidate.py',W/'twenty-third-backup-prep/snapshot_m5_wip_workspace_twentythird_candidate.py',OLD/'snapshot_m5_wip_workspace_twentyfourth_candidate.py',reference]:
+   checker.verify_scope_subset(live,predecessor)
+  assert live.read_bytes()==live_raw
+- passed('live-functions-and-inherited21-22-23-24-exact-scope-subsets',observed_live_sha256=sha(live_raw),copy_reference_may_be_older_than_this_observation=True)
+- oldallow=json.loads((OLD/'ROOT-ALLOWLIST.json').read_bytes())['exact_RECOVERY_FILES_additions'];allow=json.loads((HERE/'ROOT-ALLOWLIST.json').read_bytes())['exact_RECOVERY_FILES_additions'];assert len(oldallow)==21 and all(allow.get(k)==v for k,v in oldallow.items());assert (HERE/'INHERITED23-ROOT-ALLOWLIST.json').read_bytes()==(OLD/'ROOT-ALLOWLIST.json').read_bytes()
+- passed('all-original21-allowlist-key-values-retained-no-omission')
++ passed('live-functions-and-inherited21-22-23-24-25-exact-scope-subsets',observed_live_sha256=sha(live_raw),copy_reference_may_be_older_than_this_observation=True)
++ oldallow=json.loads((OLD/'ROOT-ALLOWLIST.json').read_bytes())['exact_RECOVERY_FILES_additions'];allow=json.loads((HERE/'ROOT-ALLOWLIST.json').read_bytes())['exact_RECOVERY_FILES_additions'];assert len(oldallow)==45 and all(allow.get(k)==v for k,v in oldallow.items());assert (HERE/'INHERITED24-ROOT-ALLOWLIST.json').read_bytes()==(OLD/'ROOT-ALLOWLIST.json').read_bytes()
++ passed('all-effective45-allowlist-key-values-retained-no-omission')
+  checktree=tree(HERE/'check_bindings_and_scope.py');mainnode=next(n for n in checktree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+  allowgate=next(n for n in mainnode.body if isinstance(n,ast.Assert) and n.msg and 'Only reviewed exact prep additions' in ast.unparse(n.msg))
+- boundarykey='recovery-evidence/twentyfourth-backup-prep/ROOT-EXECUTION-BOUNDARY.json';execute(allowgate,{'approved':allow,'prep_keys':{boundarykey:allow[boundarykey]}});passed('exact-future-fixed-boundary-already-allowlisted')
+- fourth='recovery-evidence/twentyfourth-backup-prep/CHECK-root-UNAPPROVED.json';rejects('future-literal-check-report-not-silently-allowed',lambda:execute(allowgate,{'approved':allow,'prep_keys':{fourth:str(HERE/'CHECK-root-UNAPPROVED.json')}}))
+- rejects('whole-prep-tree-not-allowed',lambda:execute(allowgate,{'approved':allow,'prep_keys':{'recovery-evidence/twentyfourth-backup-prep':str(HERE)}}))
+- pending=json.loads((HERE/'inputs-twentythird-known-six.pending.json').read_bytes());rows=pending['archives'];assert len(rows)==7 and not (HERE/'inputs-twentythird-plus-eight.json').exists()
+- countgate=next(n for n in tree(HERE/'consolidate_m5_wip_twentyfourth_20261101.py').body if isinstance(n,ast.Assert) and ast.unparse(n.test)=='len(input_rows) == 9')
+- rejects('known-six-not-executable',lambda:execute(countgate,{'input_rows':rows}));execute(countgate,{'input_rows':[None]*9});passed('exact-base-plus-eight-count-accepts-nine-only')
++ boundarykey='recovery-evidence/twentyfifth-backup-prep/ROOT-EXECUTION-BOUNDARY.json';execute(allowgate,{'approved':allow,'prep_keys':{boundarykey:allow[boundarykey]}});passed('exact-future-fixed-boundary-already-allowlisted')
++ fourth='recovery-evidence/twentyfifth-backup-prep/CHECK-root-UNAPPROVED.json';rejects('future-literal-check-report-not-silently-allowed',lambda:execute(allowgate,{'approved':allow,'prep_keys':{fourth:str(HERE/'CHECK-root-UNAPPROVED.json')}}))
++ rejects('whole-prep-tree-not-allowed',lambda:execute(allowgate,{'approved':allow,'prep_keys':{'recovery-evidence/twentyfifth-backup-prep':str(HERE)}}))
++ pending=json.loads((HERE/'inputs-twentyfourth-known-five.pending.json').read_bytes());rows=pending['archives'];assert len(rows)==6 and not (HERE/'inputs-twentyfourth-plus-eight.json').exists()
++ countgate=next(n for n in tree(HERE/'consolidate_m5_wip_twentyfifth_20261101.py').body if isinstance(n,ast.Assert) and ast.unparse(n.test)=='len(input_rows) == 9')
++ rejects('known-five-not-executable',lambda:execute(countgate,{'input_rows':rows}));execute(countgate,{'input_rows':[None]*9});passed('exact-base-plus-eight-count-accepts-nine-only')
+  for count in (8,10):rejects('reject-input-count-'+str(count),lambda count=count:execute(countgate,{'input_rows':[None]*count}))
+  b=json.loads((HERE/'ROOT-EXECUTION-BOUNDARY.pending.json').read_bytes());assert all(b[k] is None for k in ('target','tree','drafts','paragraphs','produced','input_config_sha256','runtime_snapshot_sha256','last_backed_up_head'));assert not (HERE/'ROOT-EXECUTION-BOUNDARY.json').exists();passed('root-future-boundary-not-invented')
+  # Exact hash assertions accept only root-bound bytes; no Git or payload needed.
+@@ -55,21 +55,78 @@
+  execute(runtimegate,{'args':args,'sha':sha,'snapshot_raw':fake,'boundary':{'runtime_snapshot_sha256':sha(fake)}});passed('exact-future-runtime-collector-hash-accepts')
+  rejects('later-live-mutation-requires-refreeze-not-old-reference',lambda:execute(runtimegate,{'args':args,'sha':sha,'snapshot_raw':fake+b'changed','boundary':{'runtime_snapshot_sha256':sha(fake)}}))
+  # Tiny actual known-delta metadata/whole bytes only; no base payload/full bodies.
+- manifest=Path(rows[0]['path']+'.complete.transport.json').read_bytes();assert len(manifest)==2241 and sha(manifest)==checker.COMPLETED_SHA256
+- transport=load(HERE/'archive_transport.py','candidate24_transport');logical=transport.validate_manifest(json.loads(manifest))['logical_archive'];assert logical['sha256']==rows[0]['sha256'] and logical['bytes']==rows[0]['bytes']
++ manifest=Path(rows[0]['path']+'.complete.transport.json').read_bytes();assert len(manifest)==2500 and sha(manifest)==checker.COMPLETED_SHA256
++ transport=load(HERE/'archive_transport.py','candidate25_transport');logical=transport.validate_manifest(json.loads(manifest))['logical_archive'];assert logical['sha256']==rows[0]['sha256'] and logical['bytes']==rows[0]['bytes']
++ member_instances=member_bytes=0
+  for ix,row in enumerate(rows[1:],1):
+   p=Path(row['path']);raw=p.read_bytes();assert len(raw)==row['bytes'] and sha(raw)==row['sha256']
+   with tarfile.open(p,'r:gz') as t:meta=json.load(t.extractfile('RESTORE-WIP.json'))
+   assert meta['required_wip_base']==rows[0]['drive_id'] and meta['required_wip_deltas']==[r['drive_id'] for r in rows[1:ix]];assert meta['base_transport_manifest']['manifest_sha256']==sha(manifest)
+- passed('known-six-actual-small-delta-whole-hashes-and-lineage',whole_delta_bytes=sum(r['bytes'] for r in rows[1:]),base_payload_not_rehashed_or_extracted=True,remote_statements_inherited_not_newly_verified=True)
++  assert len(meta['parent_archives'])==ix
++  for parent,expected in zip(meta['parent_archives'],rows[:ix]):
++   assert all(parent[k]==expected[k] for k in ('drive_id','drive_locator_kind','bytes','sha256'))
++   assert parent['path'] in (expected['path'],__import__('os').path.relpath(expected['path'],W/'immortal-defiance-translation'))
++  with tarfile.open(p,'r:gz') as t:
++   ms=t.getmembers();expected={r['path']:r for r in meta['files']};assert len(ms)==len({m.name for m in ms}) and len(expected)==len(meta['files']) and {m.name for m in ms}==set(expected)|{'RESTORE-WIP.json'}
++   for m in ms:
++    assert m.isfile() and not m.issym() and not m.islnk()
++    assert not m.name.startswith('/') and all(z not in ('','.','..') for z in m.name.split('/')) and '\\' not in m.name
++    if m.name=='RESTORE-WIP.json':continue
++    payload=t.extractfile(m).read();r=expected[m.name];assert len(payload)==r['bytes'] and sha(payload)==r['sha256'].lower();member_instances+=1;member_bytes+=len(payload)
++ passed('known-five-actual-small-delta-whole-hashes-and-lineage',whole_delta_bytes=sum(r['bytes'] for r in rows[1:]),data_member_instances=member_instances,data_member_bytes=member_bytes,base_payload_not_rehashed_or_extracted=True,remote_statements_inherited_not_newly_verified=True)
+  for r in b['actual_receipt_locks']:
+   raw=Path(r['path']).read_bytes();assert len(raw)==r['bytes'] and sha(raw)==r['sha256']
+- passed('seven-exact-root-receipt-locks')
++ passed('six-exact-root-receipt-locks')
++ # Non-map security/selection policy must remain exact; live root/file maps may grow.
++ def nonmap(raw):
++  return [ast.dump(n,include_attributes=False) for n in ast.parse(raw).body if not (isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('RECOVERY_DIRS','RECOVERY_FILES') for t in n.targets))]
++ assert nonmap(live_raw)==nonmap(ref)
++ passed('live-nonmap-global-security-and-selection-policy-unchanged')
++ for field in ('RECOVERY_DIRS','RECOVERY_FILES'):
++  d=next(n.value for n in ast.parse(ref).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==field for t in n.targets))
++  ks=[ast.literal_eval(k) for k in d.keys];assert len(ks)==len(set(ks))
++ passed('captured-root-file-literal-maps-no-duplicate-keys')
++ for row in json.loads((HERE/'INHERITED24-EVIDENCE-LOCKS.json').read_bytes())['files']:
++  z=Path(row['path']).read_bytes();assert len(z)==row['bytes'] and sha(z)==row['sha256']
++ passed('all-exact-inherited24-engineering-independent-and-actual-proof-locks')
++ amap=json.loads((W/'audit-twenty-fourth-backup/ROOT-ALLOWLIST.json').read_bytes())['exact_RECOVERY_FILES_additions']
++ assert all(allow.get(k)==v for k,v in amap.items())
++ passed('all-seven-compact24-audit-allowlist-pairs-retained')
++ src=tree(HERE/'consolidate_m5_wip_twentyfifth_20261101.py')
++ names=ast.literal_eval(next(n.value for n in src.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='BACKUP_SOURCE_NAMES' for t in n.targets)))
++ assert len(names)==7 and len(set(names))==7 and all((HERE/n).is_file() for n in names)
++ keys={'tools/backup/'+n:str(HERE/n) for n in names}
++ assert all(allow.get(k)==v for k,v in keys.items())
++ execute(allowgate,{'approved':allow,'prep_keys':keys})
++ passed('all-seven-finite-consolidator-sources-explicit-not-tree-scan',exact_names=list(names))
++ rejects('unapproved-capacity-report-rejects',lambda:execute(allowgate,{'approved':allow,'prep_keys':{'recovery-evidence/twentyfifth-backup-prep/CAPACITY-root-UNAPPROVED.json':str(HERE/'CAPACITY-root-UNAPPROVED.json')}}))
++ # Exact preservation loop: two differing historical versions remain, current stays,
++ # and archive-date/name collision remains a hard failure rather than overwriting.
++ prior_loop=next(n for n in src.body if isinstance(n,ast.For) and ast.unparse(n.iter)=='history.items()')
++ def preserve(history,latest):
++  values={'history':history,'latest':latest,'prior':{},'safe':lambda s:s,'re':re};execute(prior_loop,values);return values['prior']
++ versions={'old1':{'origin':{'archive':'delta-20261101-1403.tar.gz'}},'old2':{'origin':{'archive':'delta-20261101-1429.tar.gz'}},'new':{'origin':{'kind':'live'}}}
++ older=preserve({'candidate/P.md':versions},{'candidate/P.md':{'sha256':'new'}})
++ assert set(older)=={'prior-wip/20261101-1403/candidate/P.md','prior-wip/20261101-1429/candidate/P.md'}
++ passed('exact-history-loop-retains-every-distinct-same-path-old-byte-version')
++ rejects('same-stamp-history-destination-collision-rejects-not-overwrite',lambda:preserve({'candidate/P.md':{**versions,'old3':{'origin':{'archive':'other-20261101-1403.tar.gz'}}}},{'candidate/P.md':{'sha256':'new'}}))
++ refs_loop=next(n for n in src.body if isinstance(n,ast.For) and ast.unparse(n.iter)=='inherited_gitrefs.values()')
++ historical=b'exact historical bytes';row={'commit_oid':'a'*40,'path':'data/pinned.json','bytes':len(historical),'sha256':sha(historical),'git_blob_oid':'b'*40}
++ def verify_ref(row):
++  out=[]
++  def git(*args):
++   if args[0]=='merge-base':return b''
++   if args[0]=='show':return historical
++   if args[0]=='rev-parse':return b'b'*40+b'\n'
++   raise AssertionError(args)
++  values={'inherited_gitrefs':{('a'*40,'data/pinned.json'):row},'re':re,'safe':lambda s:s,'git':git,'TARGET':'c'*40,'sha':sha,'gitrefs':out};execute(refs_loop,values);return out
++ assert verify_ref(row)==[row];passed('exact-inherited-commit-path-blob-size-hash-read-loop-accepts')
++ for key,val in [('bytes',999),('sha256','0'*64),('git_blob_oid','0'*40)]:rejects('historical-ref-'+key+'-mismatch-rejects',lambda key=key,val=val:verify_ref({**row,key:val}))
+  # Capacity remains bound to final nine inputs; original formula and fallback loop.
+  oldobs=next(n for n in tree(OLD/'check_capacity.py').body if isinstance(n,ast.FunctionDef) and n.name=='observe');newobs=next(n for n in tree(HERE/'check_capacity.py').body if isinstance(n,ast.FunctionDef) and n.name=='observe')
+  getloop=lambda n:next(x for x in n.body if isinstance(x,ast.For) and ast.unparse(x.iter)=='paths');assert dump(getloop(oldobs))==dump(getloop(newobs));passed('capacity-existing-historical-budget-loop-unchanged-no-delete')
+  assert (transport.LIMIT,transport.PART_BYTES)==(33554432,16777216);passed('production32MiB-threshold16MiB-parts-unchanged')
+- report={'candidate_only':True,'case_count':len(cases),'cases':cases,'passed':True,'scope':'Narrow24 parameter/source/allowlist/hash-boundary tests only. Prior23 complete suites retained by exact evidence locks, not rerun or claimed as new24 actual restoration.','no_real_backup_restore_upload_delete_default_switch_or_formal_boundary':True}
++ report={'candidate_only':True,'case_count':len(cases),'cases':cases,'passed':True,'scope':'Narrow25 parameter/source/allowlist/hash-boundary tests only. Prior24 and inherited23 complete suites retained by exact evidence locks, not rerun or claimed as new25 actual restoration.','no_real_backup_restore_upload_delete_default_switch_or_formal_boundary':True}
+  with a.report.open('x') as f:json.dump(report,f,indent=2);f.write('\n')
+  print(json.dumps({'report':str(a.report),'cases':len(cases),'passed':True}))
+ if __name__=='__main__':main()
+--- twenty-fourth-backup-prep/SOURCE-CAPTURE.json
++++ twenty-fifth-backup-prep/SOURCE-CAPTURE.json
+@@ -1,22 +1,23 @@
+ {
+-  "captured_utc": "2026-11-01T13:04:39.310483+00:00",
++  "captured_utc": "2026-11-01T15:43:57.892486+00:00",
+   "source": {
+     "path": "[historical staging path omitted]",
+-    "bytes": 91590,
+-    "sha256": "6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43"
++    "bytes": 106212,
++    "sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e"
+   },
+   "candidate_reference": {
+-    "path": "[historical staging path omitted]",
+-    "bytes": 91590,
+-    "sha256": "6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43"
++    "path": "[historical staging path omitted]",
++    "bytes": 106212,
++    "sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e"
+   },
+   "copy_time_exact_equality": true,
+   "source_stat": {
+-    "device": 57,
+-    "inode": 818915,
+-    "bytes": 91590,
+-    "mtime_ns": 1793538144060862441,
+-    "ctime_ns": 1793538144060862441
++    "st_dev": 57,
++    "st_ino": 818915,
++    "st_mode": 33188,
++    "st_size": 106212,
++    "st_mtime_ns": 1793547551239631082,
++    "st_ctime_ns": 1793547551239631082
+   },
+   "source_hash_is_exact_copy_time_observation_not_future_execution_hash": true,
+   "reference_only_never_deploy_or_overwrite_live": true,
+--- twenty-fourth-backup-prep/SOURCE-PROVENANCE.json
++++ twenty-fifth-backup-prep/SOURCE-PROVENANCE.json
+@@ -4,12 +4,64 @@
+   "sources": [
+     {
+       "source": {
+-        "path": "[historical staging path omitted]",
++        "path": "[historical staging path omitted]",
++        "bytes": 3549,
++        "sha256": "75706034337a3430bae5eb5f37ecf58ebe66a76ce33f2cb6c81c427b0f1d97e6"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 3544,
++        "sha256": "7f1ca813f9caf1ef174aafbee21abe918709764417b4dc10dc1d280060004814"
++      },
++      "scope": "Exact whole-source round/path/previous-base-description label substitution only; full baseline/thin-pack/old bytes/Git refs/NEW isolation/pure WIP verification unchanged."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
++        "bytes": 15596,
++        "sha256": "b86ce908d5021b44ed27927c7f61846f23cc16c3eb9d39d00c57915fbfef1015"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 15584,
++        "sha256": "2f6900ca6eb5cc6ea0f01da2de4ba489d30fe482f355a08b3bf6430223a8838e"
++      },
++      "scope": "Exact whole-source round/path/previous-base-description label substitution only; full baseline/thin-pack/old bytes/Git refs/NEW isolation/pure WIP verification unchanged."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
++        "bytes": 8109,
++        "sha256": "304e5bec442113d21b130b23d73b8c367de057b4fa2f723aeadc11441a289fac"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 8108,
++        "sha256": "f2d097bd327d9cfe81df9d73586c0ca510a8c07cc405c910c677c4cb23928107"
++      },
++      "scope": "Exact whole-source round/path/previous-base-description label substitution only; full baseline/thin-pack/old bytes/Git refs/NEW isolation/pure WIP verification unchanged."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
++        "bytes": 5021,
++        "sha256": "2a915a5b480b4ea7351ef44951403b73d7a315a212eb50dbe3b21495ded64e9a"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 5019,
++        "sha256": "6333fd8d09de174085f42254d0f45d27e3c91966029e2e01945a2fbbe66d50c2"
++      },
++      "scope": "Exact whole-source round/path/previous-base-description label substitution only; full baseline/thin-pack/old bytes/Git refs/NEW isolation/pure WIP verification unchanged."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
+         "bytes": 9520,
+         "sha256": "8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332"
+       },
+       "candidate": {
+-        "path": "[historical staging path omitted]",
++        "path": "[historical staging path omitted]",
+         "bytes": 9520,
+         "sha256": "8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332"
+       },
+@@ -17,12 +69,12 @@
+     },
+     {
+       "source": {
+-        "path": "[historical staging path omitted]",
++        "path": "[historical staging path omitted]",
+         "bytes": 4146,
+         "sha256": "43859f78d83a7273af48f3682af4cfa4fadb53f128c55925855a18d1e9708946"
+       },
+       "candidate": {
+-        "path": "[historical staging path omitted]",
++        "path": "[historical staging path omitted]",
+         "bytes": 4146,
+         "sha256": "43859f78d83a7273af48f3682af4cfa4fadb53f128c55925855a18d1e9708946"
+       },
+@@ -30,90 +82,12 @@
+     },
+     {
+       "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 3544,
+-        "sha256": "c01468efec6ee27941b5bfe40c2acdcfeb601ef74c666f14656cb3bf0a2831fb"
+-      },
+-      "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 3549,
+-        "sha256": "75706034337a3430bae5eb5f37ecf58ebe66a76ce33f2cb6c81c427b0f1d97e6"
+-      },
+-      "scope": "round/path/previous-base description labels only; original verification and preservation semantics unchanged"
+-    },
+-    {
+-      "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 15584,
+-        "sha256": "da8155871687563fc51467df7244ffabd795219673bcde1760c9b737066bc007"
+-      },
+-      "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 15596,
+-        "sha256": "b86ce908d5021b44ed27927c7f61846f23cc16c3eb9d39d00c57915fbfef1015"
+-      },
+-      "scope": "round/path/previous-base description labels only; original verification and preservation semantics unchanged"
+-    },
+-    {
+-      "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 8108,
+-        "sha256": "f061b3e09b4b56f57160e7f10f192fee8a1de1f408dd9b35016adc8704363743"
+-      },
+-      "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 8109,
+-        "sha256": "304e5bec442113d21b130b23d73b8c367de057b4fa2f723aeadc11441a289fac"
+-      },
+-      "scope": "round/path/previous-base description labels only; original verification and preservation semantics unchanged"
+-    },
+-    {
+-      "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 5019,
+-        "sha256": "e7e2213ad9ef6933aef10b2f4976614ffff3d87a1ea417ad322f1758464bfee8"
+-      },
+-      "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 5021,
+-        "sha256": "2a915a5b480b4ea7351ef44951403b73d7a315a212eb50dbe3b21495ded64e9a"
+-      },
+-      "scope": "round/path/previous-base description labels only; original verification and preservation semantics unchanged"
+-    },
+-    {
+-      "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 13817,
+-        "sha256": "7b022b8851ab102332d0ba176e26d2a37b20f82f5504898f74bc503fde9654ab"
+-      },
+-      "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 14519,
+-        "sha256": "2366f3fbd8230c13ee6ff0987d782fa6333ab1f0242a927ed21ecfbfe1bb0f2d"
+-      },
+-      "scope": "Original scope/lineage/history gates retained; bind actual23 predecessor and current live copied reference; final nine-input and runtime collector SHA live in root-only future fixed boundary, pending six cannot pass; inherit old21/22/23 scopes"
+-    },
+-    {
+-      "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 5467,
+-        "sha256": "75b2d20f5fab5649afc3bf7e37d22f245d3ecd3dade13f4b354903a1dc65bdc0"
+-      },
+-      "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 5581,
+-        "sha256": "253ccf29144185f53961933f28274ddf436866d0b01693315d4a9a14739efe88"
+-      },
+-      "scope": "Same planning formula/isolated-restore requirement/fail-closed exit; final23+eight required; exact existing23 read-only planning footprint lock replaces old22 observation"
+-    },
+-    {
+-      "source": {
+-        "path": "[historical staging path omitted]",
++        "path": "[historical staging path omitted]",
+         "bytes": 2948,
+         "sha256": "480564b4e9c4c951869536850d09afb2cac11004603bcba14bda532a92432587"
+       },
+       "candidate": {
+-        "path": "[historical staging path omitted]",
++        "path": "[historical staging path omitted]",
+         "bytes": 2948,
+         "sha256": "480564b4e9c4c951869536850d09afb2cac11004603bcba14bda532a92432587"
+       },
+@@ -121,26 +95,75 @@
+     },
+     {
+       "source": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 91590,
+-        "sha256": "6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43"
++        "path": "[historical staging path omitted]",
++        "bytes": 14519,
++        "sha256": "2366f3fbd8230c13ee6ff0987d782fa6333ab1f0242a927ed21ecfbfe1bb0f2d"
+       },
+       "candidate": {
+-        "path": "[historical staging path omitted]",
+-        "bytes": 91590,
+-        "sha256": "6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43"
++        "path": "[historical staging path omitted]",
++        "bytes": 14653,
++        "sha256": "90a2ac501d86b2a0405554d5347d02513b6bbd8c3bf56703b34d2a359732b5b6"
+       },
+-      "scope": "exact actual live-source copy at SOURCE-CAPTURE time; standalone23 defaults retained, never deployment source"
++      "scope": "Only actual24 predecessor manifest/summary/input labels, exact captured25 reference constants, pending known-five hash, and additional captured24 scope subset. Future config/runtime hash, target/count/ancestor/allowlist/security/history assertions unchanged."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
++        "bytes": 5581,
++        "sha256": "253ccf29144185f53961933f28274ddf436866d0b01693315d4a9a14739efe88"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 5587,
++        "sha256": "3bc51e8963f95b63f3492a995e55aa0cafda0dda17e3ec63e1c991fcc0d0b80d"
++      },
++      "scope": "Only predecessor24 actual input/build labels, actual read-only four24-restore footprint measurement lock and paths. Formula max(two bare/two WIP payload floor, prior allocated footprints)+five transport/raw copies+256MiB reserve, historical budget fallback and fail-closed exit unchanged."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
++        "bytes": 9063,
++        "sha256": "92472b0235cd79c2d06302ecff1f8d9a867fa5eac0b62382f2971012ec79b237"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 14313,
++        "sha256": "366373e5077ffd9b1ef6c078b2212bb779d25f1d6ec6079b68db415fcf241aab"
++      },
++      "scope": "Adapt inherited narrow tests to effective24 and actual five small deltas; add finite all-old-version loop/collision, exact historical commit/path/blob/size/hash loop, finite utilities, non-map security, exact inherited proof locks and all456 real small delta members."
++    },
++    {
++      "source": null,
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 9293,
++        "sha256": "ecff894a2891e340d7e13c94aeef1c3e403ed120b7de15f517fef0b8312e4b2c"
++      },
++      "scope": "New retained95-byte scaled binary transport and3-old-instance preservation fixture; production threshold metadata validation uses original32MiB/16MiB constants. No real backup/restore proof."
++    },
++    {
++      "source": {
++        "path": "[historical staging path omitted]",
++        "bytes": 106212,
++        "sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e"
++      },
++      "candidate": {
++        "path": "[historical staging path omitted]",
++        "bytes": 106212,
++        "sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e"
++      },
++      "scope": "Exact actual live bytes at SOURCE-CAPTURE time, not older24 snapshot; retains then-current24 defaults and is never deployed."
+     }
+   ],
+-  "inherited_independent_execution_audit": {
+-    "path": "[historical staging path omitted]",
+-    "bytes": 3645,
+-    "sha256": "4d417361cf16116ff32b7920026ecc67028cf9dcb7b4d64657fb6efee4278c7a"
++  "inherited24_effective_allowlist": {
++    "path": "[historical staging path omitted]",
++    "bytes": 8801,
++    "sha256": "f482805259fd0f3dc5e7b7cc130a5aa936ec63c7181e9db2fcea80a1038a2863"
+   },
+-  "inherited_full_21_allowlist": {
+-    "path": "[historical staging path omitted]",
+-    "bytes": 5412,
+-    "sha256": "9673b4513f2228646dc927a85c4f9c0df1ef309d55bf0cb228d360ef6e3f6a88"
+-  }
++  "inherited24_exact_evidence": {
++    "path": "[historical staging path omitted]",
++    "bytes": 9207,
++    "sha256": "6182cca42353228028c685e633f673388f8511a33acdd81697677506b621b0d3"
++  },
++  "no_prior_signed_bytes_rewritten": true
+ }
+--- twenty-fourth-backup-prep/SOURCE-DELTA-CHECK.json
++++ twenty-fifth-backup-prep/SOURCE-DELTA-CHECK.json
+@@ -1,21 +1,177 @@
+ {
+   "candidate_only": true,
+-  "changed_scope": "Four production programs differ only by round/path/previous-base labels; original full+one cumulative and pure WIP verification semantics unchanged. Finite root preflight bindings updated for actual23/live-source capture, pending/future exact SHA gates, old21/22/23 subsets and exact23 planning footprint. No real24 inputs/boundary fabricated.",
+-  "narrow_delta_tests": {
+-    "report": "SMALL-DELTA-TESTS.json",
+-    "cases": 27,
+-    "passed": true
++  "checked_utc": "2026-11-01T15:51:53.199454+00:00",
++  "four_core_whole_source_label_only": true,
++  "three_inherited_helpers_byte_identical": true,
++  "narrow_delta_cases": 39,
++  "unchanged_preflight_AST_cases": 5,
++  "retained_tiny_transport_preservation_cases": 12,
++  "tiny_fixture_logical_bytes": 9463,
++  "test_result_locks": [
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5799,
++      "sha256": "876e9e28c11931c74117a0f0e91e610f36e5a737b4ec9fb0bca6309158928492"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 764,
++      "sha256": "f11c6839a0ab3a598d2a15256fbed13bc756bbda9fe852e3fe6d01bf5590db97"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3050,
++      "sha256": "1f54e4bf8ed9fb27b4ddd38e4f5b190ad43c28944226f90d582e2c0066d01b50"
++    }
++  ],
++  "first_narrow_attempt": "Harness-only TypeError before report write: actual small-member variable b shadowed pending boundary b. Renamed payload variable; no gate/core change, no production operation/output; corrected full39-case source then PASS. Original5-case preflight PASS retained.",
++  "not_run": [
++    "final genuine check_bindings_and_scope (pending six inputs cannot pass)",
++    "final real capacity gate",
++    "actual25 Git cumulative build",
++    "actual25 WIP consolidation",
++    "actual25 full or WIP restore",
++    "Drive upload/raw download",
++    "rolling default switch",
++    "cleanup"
++  ],
++  "pending": "Three missing actual post24 deltas and their exact locks, final target/tree/counts/eighth checkpoint, final config/runtime SHA, root-selected report literals and distinct independent audit; no execution-ready claim.",
++  "retained_previous_small39_results": [
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5799,
++      "sha256": "876e9e28c11931c74117a0f0e91e610f36e5a737b4ec9fb0bca6309158928492"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5799,
++      "sha256": "876e9e28c11931c74117a0f0e91e610f36e5a737b4ec9fb0bca6309158928492"
++    }
++  ],
++  "all_candidate_python_compile_after_final_sources": true,
++  "readme_validation": {
++    "bash_blocks_syntax_passed": 3,
++    "actual_help_programs": 11,
++    "actual_cli_command_options_passed": 13,
++    "commands": [
++      {
++        "program": "test_delta_scope.py",
++        "options": [
++          "--report"
++        ]
++      },
++      {
++        "program": "test_preflight_gates.py",
++        "options": [
++          "--report"
++        ]
++      },
++      {
++        "program": "test_tiny_transport.py",
++        "options": [
++          "--fixture-dir",
++          "--report"
++        ]
++      },
++      {
++        "program": "check_bindings_and_scope.py",
++        "options": [
++          "--drafts",
++          "--paragraphs",
++          "--produced",
++          "--report",
++          "--target",
++          "--tree"
++        ]
++      },
++      {
++        "program": "check_capacity.py",
++        "options": [
++          "--report",
++          "--require-pass"
++        ]
++      },
++      {
++        "program": "build_m5_cumulative_twentyfifth_20261101.py",
++        "options": [
++          "--output-dir",
++          "--stamp",
++          "--target",
++          "--tree"
++        ]
++      },
++      {
++        "program": "consolidate_m5_wip_twentyfifth_20261101.py",
++        "options": [
++          "--inputs-json",
++          "--output-dir",
++          "--snapshot-sha256",
++          "--stamp",
++          "--target",
++          "--tree"
++        ]
++      },
++      {
++        "program": "verify-cumulative-twentyfifth-20261101.py",
++        "options": [
++          "--dest",
++          "--drafts",
++          "--increment",
++          "--paragraphs",
++          "--produced",
++          "--report",
++          "--target",
++          "--tree"
++        ]
++      },
++      {
++        "program": "verify_consolidated_wip_twentyfifth_20261101.py",
++        "options": [
++          "--dest",
++          "--git-dir",
++          "--report",
++          "--summary"
++        ]
++      },
++      {
++        "program": "audit_wip_input_preservation.py",
++        "options": [
++          "--inputs-json",
++          "--report",
++          "--summary"
++        ]
++      },
++      {
++        "program": "archive_transport.py",
++        "options": [
++          "--archive",
++          "--manifest"
++        ]
++      },
++      {
++        "program": "archive_transport.py",
++        "options": [
++          "--manifest",
++          "--manifest-sha256"
++        ]
++      },
++      {
++        "program": "archive_transport.py",
++        "options": [
++          "--manifest",
++          "--manifest-sha256",
++          "--output"
++        ]
++      }
++    ],
++    "not_executed_as_production_recipes": true,
++    "earlier_validation_harness_only_failure": "Root archive_transport --help omits subcommand options; revised read-only harness inspected prepare/verify/assemble --help as well. No README/production source fix was needed and no production command executed."
+   },
+-  "unchanged_preflight_AST_tests": {
+-    "report": "PREFLIGHT-GATE-TESTS.json",
+-    "cases": 5,
+-    "passed": true
+-  },
+-  "prior23_complete_tests_and_independent_audit": "INHERITED23-EVIDENCE-LOCKS.json; inherited without rerun, not final24 recovery proof",
+-  "known_only_input_records": 7,
+-  "future_final_input_records_required": 9,
+-  "final_inputs_file_exists": false,
+-  "root_fixed_boundary_exists": false,
+-  "actual_backup_restore_upload_delete_or_live_change": false,
+-  "requires_different_actual_technical_auditor": true
++  "finite_allowlist": {
++    "exact_pairs": 89,
++    "effective24_pairs_unchanged": 45,
++    "compact24_audit_pairs": 9,
++    "finite25_pairs_including_all7_runtime_sources_and_future_fixed_metadata_paths": 35,
++    "future_root_selected_CHECK_CAPACITY_literals_not_guessed": true
++  }
+ }
+--- twenty-fourth-backup-prep/ROOT-ALLOWLIST.json
++++ twenty-fifth-backup-prep/ROOT-ALLOWLIST.json
+@@ -1,5 +1,5 @@
+ {
+-  "note": "Candidate proposal only, not deployed. All 21 original23 exact key/value entries inherited untouched; new24 compact exact additions only. Seven runtime sources are separately finite consolidator additions. Never scan prep/audit/fixture trees or install reference collector. Root must choose final STAMP and add the two exact literal CHECK-root-$STAMP.json / CAPACITY-root-$STAMP.json paths before real gates; then distinct independent narrow review. Missing final files are not completion claims. Root fixed stamp 20261101-133000; exact four additions pending independent narrow review; original candidate SHA256SUMS remains historical and original allowlist bytes are retained.",
++  "note": "Candidate only. All45 effective prior24 map pairs plus9 exact existing audit pairs unchanged;25 finite compact additions only. Never scan prep/audit/fixture trees; never deploy captured reference. All seven consolidator utility additions are finite. Future literal CHECK/CAPACITY names must be chosen by root, prior map preserved, independently narrowly reviewed and appended before actual gates. No report-name wildcard. The seven exact utility pairs are also explicitly present in this same reviewed map; no synthetic merge is needed to pass the exact allowance assertion.",
+   "apply_only_after_root_review_and_separate_actual_independent_audit": true,
+   "exact_RECOVERY_FILES_additions": {
+     "recovery-evidence/twentythird-backup-prep/README.md": "[historical staging path omitted]",
+@@ -46,14 +46,70 @@
+     "recovery-evidence/twentyfourth-backup-prep/ROOT-ALLOWLIST.before-fixed-20261101-133000.json": "[historical staging path omitted]",
+     "recovery-evidence/twentyfourth-backup-prep/EXECUTION-SHA256SUMS.json": "[historical staging path omitted]",
+     "recovery-evidence/twentyfourth-backup-prep/CHECK-root-20261101-133000.json": "[historical staging path omitted]",
+-    "recovery-evidence/twentyfourth-backup-prep/CAPACITY-root-20261101-133000.json": "[historical staging path omitted]"
++    "recovery-evidence/twentyfourth-backup-prep/CAPACITY-root-20261101-133000.json": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/AUDIT.md": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/INDEPENDENT-RESULTS.json": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/RETAINED-SMALL-DELTA-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/RETAINED-PREFLIGHT-GATES.json": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/independent_audit.py": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/ROOT-FINAL-BINDINGS-AUDIT.md": "[historical staging path omitted]",
++    "recovery-evidence/audit-twenty-fourth-backup/ROOT-FINAL-BINDINGS-AUDIT.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/README.md": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-PROVENANCE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-CAPTURE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-DELTA-CHECK.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/DIFF-vs-twentyfourth.patch": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/INHERITED24-ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/INHERITED24-EVIDENCE-LOCKS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/inputs-twentyfourth-known-five.pending.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/inputs-twentyfourth-plus-eight.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/CAPACITY-PRIOR24-MEASUREMENTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_delta_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_preflight_gates.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/check_bindings_and_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/check_capacity.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/PREFLIGHT-GATE-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-OBSERVATION-after-tests.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/TINY-TRANSPORT-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/test_tiny_transport.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SOURCE-OBSERVATION-explained.json": "[historical staging path omitted]",
++    "tools/backup/consolidate_m5_wip_twentyfifth_20261101.py": "[historical staging path omitted]",
++    "tools/backup/verify_consolidated_wip_twentyfifth_20261101.py": "[historical staging path omitted]",
++    "tools/backup/build_m5_cumulative_twentyfifth_20261101.py": "[historical staging path omitted]",
++    "tools/backup/verify-cumulative-twentyfifth-20261101.py": "[historical staging path omitted]",
++    "tools/backup/archive_transport.py": "[historical staging path omitted]",
++    "tools/backup/snapshot_m5_wip_workspace_twentyfifth_candidate.py": "[historical staging path omitted]",
++    "tools/backup/audit_wip_input_preservation.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-FINAL.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/EXECUTION-SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/ROOT-ALLOWLIST.before-fixed.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfifth-backup-prep/SMALL-DELTA-TESTS-LOCKED.json": "[historical staging path omitted]"
+   },
+-  "inherited23_exact_entries": 21,
+-  "candidate24_exact_entries": 20,
++  "inherited24_effective_exact_entries": 45,
++  "inherited24_audit_exact_entries": 9,
++  "candidate25_exact_entries": 35,
+   "pending_root_execution_additions": {
+-    "fixed_boundary_exact_path_already_listed": "[historical staging path omitted]",
+-    "check_report": "Choose one future literal filename only; no wildcard permissions",
+-    "capacity_report": "Choose one future literal filename only; no wildcard permissions",
+-    "root_must_preserve_prior_allowlist_bytes_and_obtain_independent_narrow_recheck": true
++    "fixed_boundary_exact_path_already_listed": "[historical staging path omitted]",
++    "check_report": "Root chooses one future exact literal filename only",
++    "capacity_report": "Root chooses one future exact literal filename only",
++    "root_must_preserve_prior_allowlist_bytes_and_obtain_independent_narrow_recheck": true,
++    "preserve_current_candidate_map_at_exact_already_listed_path": "[historical staging path omitted]",
++    "execution_hash_list_exact_path_already_listed": "[historical staging path omitted]"
++  },
++  "exact_consolidator_RECOVERY_FILES_additions": {
++    "tools/backup/consolidate_m5_wip_twentyfifth_20261101.py": "[historical staging path omitted]",
++    "tools/backup/verify_consolidated_wip_twentyfifth_20261101.py": "[historical staging path omitted]",
++    "tools/backup/build_m5_cumulative_twentyfifth_20261101.py": "[historical staging path omitted]",
++    "tools/backup/verify-cumulative-twentyfifth-20261101.py": "[historical staging path omitted]",
++    "tools/backup/archive_transport.py": "[historical staging path omitted]",
++    "tools/backup/snapshot_m5_wip_workspace_twentyfifth_candidate.py": "[historical staging path omitted]",
++    "tools/backup/audit_wip_input_preservation.py": "[historical staging path omitted]"
+   }
+ }
+--- twenty-fourth-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json
++++ twenty-fifth-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json
+@@ -9,53 +9,47 @@
+   "runtime_snapshot_sha256": null,
+   "last_backed_up_head": null,
+   "original_full_git_baseline": "e237f01bb8ce60911514b29dbae5487f9e495177",
+-  "actual_snapshot_reference_bytes": 91590,
+-  "actual_snapshot_reference_sha256": "6c46c55c0c10a0935be7e619c1aa556339efbc81d5af83078199b155f8745d43",
++  "actual_snapshot_reference_bytes": 106212,
++  "actual_snapshot_reference_sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e",
+   "actual_snapshot_reference_not_deployed": true,
+-  "known_input_candidate_sha256": "ff3a498c750af19ec045377e11fcb47c04000575b37e10218e10f53601fa8b2e",
++  "known_input_candidate_sha256": "ddf39bcf19e850558dba15090303cb4c7f2b7ad45c632a1ba0054bd6d9e35f24",
+   "actual_receipt_locks": [
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 5849,
+-      "sha256": "bd61805569537dfaaed1150bb17de188a09094dc1420a48a09ffaa12b8ca1861",
++      "path": "[historical staging path omitted]",
++      "bytes": 5527,
++      "sha256": "da4f971d03fa56def554ba7ace0bfc2c873ff14da8c74fea9c9a5166f9b09d67",
+       "remote_statement_from_root_receipt_not_this_agent_verification": true
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1600,
+-      "sha256": "24edd97c27cb83384a09163d9f4532d9dd90a4ac4e9f0846269368471e188530",
++      "path": "[historical staging path omitted]",
++      "bytes": 1606,
++      "sha256": "2d68182e84258f2f1238d3a34eaf818d1453f601c7d64cfcb7d8f03dbd78376b",
+       "remote_statement_from_root_receipt_not_this_agent_verification": true
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1247,
+-      "sha256": "456ed9d6635c8909e3b761b6b15f2e151ddc0322b07bed324eb8080cbc447486",
++      "path": "[historical staging path omitted]",
++      "bytes": 1474,
++      "sha256": "673c7bb139ef833460beec4380b7fe48d35ad0c7ab4428e6ada6153452ed804c",
+       "remote_statement_from_root_receipt_not_this_agent_verification": true
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1440,
+-      "sha256": "73c3084717d947a8355acb6572329dfb6d88fa55fe0f6b040874994ea1a5cefa",
++      "path": "[historical staging path omitted]",
++      "bytes": 1618,
++      "sha256": "3beb2271be66ed015ce965f2a0db57ad09b47cd002e9d7f1a82e07cda99dfd08",
+       "remote_statement_from_root_receipt_not_this_agent_verification": true
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1310,
+-      "sha256": "18063aeae2bf6786b2362b227c6f062064d26abe6b26b930f9e4bd221b0221b7",
++      "path": "[historical staging path omitted]",
++      "bytes": 1772,
++      "sha256": "65d555c3f62e0c06c30fba6c0e4a7d11ceb600eafa426324c55b2c6f4864e27b",
+       "remote_statement_from_root_receipt_not_this_agent_verification": true
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1281,
+-      "sha256": "c33be306fe4701114d8d0a0682f64ffccb2cea25613c416cc6af39be5aa8fec7",
+-      "remote_statement_from_root_receipt_not_this_agent_verification": true
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1439,
+-      "sha256": "32ddb83de3709c60488aa50dcbea2d3f33c8f8a8ab03508ff041632d41db17d6",
++      "path": "[historical staging path omitted]",
++      "bytes": 1661,
++      "sha256": "48a23121fe173357395d1d2d0a2edca3255ce18073e35d2d96b1223b1870ac9a",
+       "remote_statement_from_root_receipt_not_this_agent_verification": true
+     }
+   ],
+-  "required_before_execution": "Root alone fixes future exact target/tree/counts and last backed-up actual eighth-delta HEAD; creates final nine actual inputs and locks config SHA; reviews exact live additions and real distinct technical audit; fixes literal CHECK/CAPACITY report paths in allowlist; freezes then-current collector SHA after additions. Hold HEAD throughout capture. New local+remote independent bares/WIP restores required. No cleanup authority; no actual backup/restore/upload/default switch here."
++  "required_before_execution": "Root fixes future target/tree/counts, actual eighth-delta last-backed-up HEAD, final nine actual inputs hash and then-current live collector hash after exact allowlist additions; distinct final technical audit; two NEW local/remote-only bares plus two NEW pure WIP restores, complete all-old-byte preservation and remote raw binary/manifest verification. No cleanup authority. If safe-volume holds before eight deltas, stop for explicitly separately audited actual-input-count successor, never append a ninth delta or bypass count."
+ }
+--- twenty-fourth-backup-prep/CAPACITY-PRIOR23-MEASUREMENTS.json
++++ twenty-fifth-backup-prep/CAPACITY-PRIOR24-MEASUREMENTS.json
+@@ -1,22 +1,22 @@
+ {
+-  "timestamp_utc": "2026-11-01T13:04:39.405113+00:00",
++  "timestamp_utc": "2026-11-01T15:43:58.008209+00:00",
+   "read_only": true,
+   "retained_prior_four_restore_footprints": [
+     {
+-      "path": "[historical staging path omitted]",
+-      "allocated_bytes": 1134473216
++      "path": "[historical staging path omitted]",
++      "allocated_bytes": 1135947776
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "allocated_bytes": 1134477312
++      "path": "[historical staging path omitted]",
++      "allocated_bytes": 1135947776
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "allocated_bytes": 335040512
++      "path": "[historical staging path omitted]",
++      "allocated_bytes": 351318016
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "allocated_bytes": 335040512
++      "path": "[historical staging path omitted]",
++      "allocated_bytes": 351318016
+     }
+   ],
+   "budget_only_not_restore_input": true,
+--- twenty-fourth-backup-prep/INHERITED23-ROOT-ALLOWLIST.json
++++ twenty-fifth-backup-prep/INHERITED24-ROOT-ALLOWLIST.json
+@@ -1,5 +1,5 @@
+ {
+-  "note": "Proposal only: root reviews exact compact additions and separate actual independent technical audit before updating then-current live collector. Never scan prep/audit/fixtures/cache; never deploy reference collector. Preserve old scope and bytes. Seven exact runtime sources are existing consolidator additions. Pending boundary is not execution target; future actual fixed boundary and reports need their own exact reviewed additions. No actual build/restore/upload/delete/default change here.",
++  "note": "Candidate proposal only, not deployed. All 21 original23 exact key/value entries inherited untouched; new24 compact exact additions only. Seven runtime sources are separately finite consolidator additions. Never scan prep/audit/fixture trees or install reference collector. Root must choose final STAMP and add the two exact literal CHECK-root-$STAMP.json / CAPACITY-root-$STAMP.json paths before real gates; then distinct independent narrow review. Missing final files are not completion claims. Root fixed stamp 20261101-133000; exact four additions pending independent narrow review; original candidate SHA256SUMS remains historical and original allowlist bytes are retained.",
+   "apply_only_after_root_review_and_separate_actual_independent_audit": true,
+   "exact_RECOVERY_FILES_additions": {
+     "recovery-evidence/twentythird-backup-prep/README.md": "[historical staging path omitted]",
+@@ -22,27 +22,38 @@
+     "recovery-evidence/twentythird-backup-prep/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
+     "recovery-evidence/twentythird-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
+     "recovery-evidence/twentythird-backup-prep/CHECK-root-20261101-104600.json": "[historical staging path omitted]",
+-    "recovery-evidence/twentythird-backup-prep/CAPACITY-root-20261101-104600.json": "[historical staging path omitted]"
++    "recovery-evidence/twentythird-backup-prep/CAPACITY-root-20261101-104600.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/README.md": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/SOURCE-PROVENANCE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/SOURCE-CAPTURE.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/SOURCE-DELTA-CHECK.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/DIFF-vs-twentythird.patch": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/INHERITED23-ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/INHERITED23-EVIDENCE-LOCKS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/inputs-twentythird-known-six.pending.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/inputs-twentythird-plus-eight.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/ROOT-EXECUTION-BOUNDARY.pending.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/ROOT-EXECUTION-BOUNDARY.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/ROOT-ALLOWLIST.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/CAPACITY-PRIOR23-MEASUREMENTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/test_delta_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/test_preflight_gates.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/check_bindings_and_scope.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/check_capacity.py": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/SMALL-DELTA-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/PREFLIGHT-GATE-TESTS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/ROOT-ALLOWLIST.before-fixed-20261101-133000.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/EXECUTION-SHA256SUMS.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/CHECK-root-20261101-133000.json": "[historical staging path omitted]",
++    "recovery-evidence/twentyfourth-backup-prep/CAPACITY-root-20261101-133000.json": "[historical staging path omitted]"
+   },
+-  "exact_root_execution_scope_successor": {
+-    "stamp": "20261101-104600",
+-    "purpose": "Cover exactly the existing root-fixed boundary and the two literal root-generated report paths required by README; no wildcard, whole directory, fixture or gate bypass. Report files were absent at this metadata change and must still be created by successful actual root preflights. No execution or completion is asserted.",
+-    "prior_allowlist_exact_copy": {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 3587,
+-      "sha256": "96232ada558004c8aec2a823f424c9616f21b99f9983862f5c1c8199b53f403a",
+-      "local_preserved_history_not_an_extra_live_scope_addition": true
+-    },
+-    "root_fixed_boundary_read_only_lock": {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 3978,
+-      "sha256": "8fab64bb4b0d8616f286564c7a27ed1ed2e608fe956a080bc291cfc242faed99",
+-      "target": "cc181ec4c5e51e08f30a706c3d78d85c0277479a",
+-      "tree": "3d462b48c2d0dba867b3d605c7d5ff86300cbb69",
+-      "drafts": 1655,
+-      "paragraphs": 96625,
+-      "produced": 11
+-    },
+-    "requires_original_independent_auditor_narrow_recheck_before_root_execution": true
++  "inherited23_exact_entries": 21,
++  "candidate24_exact_entries": 20,
++  "pending_root_execution_additions": {
++    "fixed_boundary_exact_path_already_listed": "[historical staging path omitted]",
++    "check_report": "Choose one future literal filename only; no wildcard permissions",
++    "capacity_report": "Choose one future literal filename only; no wildcard permissions",
++    "root_must_preserve_prior_allowlist_bytes_and_obtain_independent_narrow_recheck": true
+   }
+ }
+--- twenty-fourth-backup-prep/INHERITED23-EVIDENCE-LOCKS.json
++++ twenty-fifth-backup-prep/INHERITED24-EVIDENCE-LOCKS.json
+@@ -1,75 +1,205 @@
+ {
+-  "note": "Reuse exact successful23 evidence without rerunning engineering research/whole histories or rebuilding payload; old results do not certify future24 inputs/current final boundary. Retain prior failure/repair evidence unchanged.",
++  "note": "Exact prior engineering/independent/actual recovery proof inherited, not relabeled as25 backup or newly repeated remote verification. Prior23 suites retained transitively in unchanged INHERITED23 lock file. No large archive/full/LFS body read for this lock list.",
+   "files": [
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 6143,
+-      "sha256": "3c68e44d7563e15a06a75f8d8d9a9684f80804c9dcfa7488f215335b82ee2007"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 5503,
+-      "sha256": "f7e2504a99f40881ac9799b5474b37aad2e786ad7bd61113b1f027db444125ad"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 13900,
+-      "sha256": "fac7b7fd79cf2be9458c0bd35f8c3a52ff0662adf876d5899c73ff1264825d2d"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
++      "path": "[historical staging path omitted]",
++      "bytes": 14613,
++      "sha256": "466506db20ff9984a8d5baef3109a2103ee9f85fbccee36b6311e5cb5204891a"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 4223,
++      "sha256": "5623ba559754125cdd76507b9a60a2f894c33a0a0f5855a14cda740f2bc91de1"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 4804,
++      "sha256": "807367b2b2585d6563b3a5a2f6a04a3e103acf617bb58682c6670c84d11e8d8d"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 6808,
++      "sha256": "399416771e118365c4457b68266281add5dd2bb4e488c033ad81d9f547bc1014"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 1031,
++      "sha256": "8936e1af7a193791cd614e94b2fe83f762a43b94d49c50cda4695bd683c0f25b"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3298,
++      "sha256": "1b82097dc2f95243baba51503400ba378e624f71f4a5cb805bcb58304fcb9d77"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 8801,
++      "sha256": "f482805259fd0f3dc5e7b7cc130a5aa936ec63c7181e9db2fcea80a1038a2863"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 4074,
++      "sha256": "20cc78d0827559a7e3456fccb2c2b8c9ebe8d1fa9078a095a362607e9b7068ed"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3308,
++      "sha256": "8b534f873478a98c7ae3c9f37cb5ec8b50402eb3d07e1c28db457cc4773c8251"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3899,
++      "sha256": "9859ba9810edc5e4a8a718ffd41649ec83bd21eecff53e61691a9a6b76f0ed06"
++    },
++    {
++      "path": "[historical staging path omitted]",
+       "bytes": 764,
+       "sha256": "f11c6839a0ab3a598d2a15256fbed13bc756bbda9fe852e3fe6d01bf5590db97"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 5412,
+-      "sha256": "9673b4513f2228646dc927a85c4f9c0df1ef309d55bf0cb228d360ef6e3f6a88"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 3645,
+-      "sha256": "4d417361cf16116ff32b7920026ecc67028cf9dcb7b4d64657fb6efee4278c7a"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 2591,
+-      "sha256": "535f8176200f8198c9f116a32e950a353ce0edd71a88c229ba9221d08b935f27"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 3266,
+-      "sha256": "97ba8d97e4048d14bb123f10d541c34117abb3b4f61d92bab8d253e3b6551c05"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 4520,
+-      "sha256": "9a33275322609e407ad8d6588087b47c46ac545da8ba7e9920793a066757d163"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 7152,
+-      "sha256": "9764320038e5957e790057c5032ea7bda233ef276598d985a15cb6549ae704cd"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 11352,
+-      "sha256": "6e1d5db04b4cfcee8eb3bb7c84eb1d2c46eb1f42b9f07e1528bbd23330f52872"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 1876,
+-      "sha256": "009da5acdebaac32f699cad76183f2df7c422a77d55cd0e45a42cccd15ee8ba4"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
++      "path": "[historical staging path omitted]",
++      "bytes": 50650,
++      "sha256": "0c8c88dd4f794ca12f56bbbd6cb32a61ba630cf0c8209a38d070cbd9ab49ab2b"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 2349,
++      "sha256": "33fb4457e12b1fd2ba30fdd167e31f10a631aa067d30b444e0c91a90f69dd06f"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3549,
++      "sha256": "75706034337a3430bae5eb5f37ecf58ebe66a76ce33f2cb6c81c427b0f1d97e6"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 15596,
++      "sha256": "b86ce908d5021b44ed27927c7f61846f23cc16c3eb9d39d00c57915fbfef1015"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 8109,
++      "sha256": "304e5bec442113d21b130b23d73b8c367de057b4fa2f723aeadc11441a289fac"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5021,
++      "sha256": "2a915a5b480b4ea7351ef44951403b73d7a315a212eb50dbe3b21495ded64e9a"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 9520,
++      "sha256": "8a91542153ced30c19f1d94feb5fd12b88dc44241fc291f64d55a503f00c1332"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 4146,
++      "sha256": "43859f78d83a7273af48f3682af4cfa4fadb53f128c55925855a18d1e9708946"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 14519,
++      "sha256": "2366f3fbd8230c13ee6ff0987d782fa6333ab1f0242a927ed21ecfbfe1bb0f2d"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5581,
++      "sha256": "253ccf29144185f53961933f28274ddf436866d0b01693315d4a9a14739efe88"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 2948,
++      "sha256": "480564b4e9c4c951869536850d09afb2cac11004603bcba14bda532a92432587"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 10474,
++      "sha256": "04e284fdc105e462df538935c9cf969925b168227260de9eb565279449d4aa9b"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 16188,
++      "sha256": "b870308bf773bdf2f85c7a20818caa4b5d1da8bedb62f42d73b7cf27fd244245"
++    },
++    {
++      "path": "[historical staging path omitted]",
+       "bytes": 764,
+       "sha256": "f11c6839a0ab3a598d2a15256fbed13bc756bbda9fe852e3fe6d01bf5590db97"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "bytes": 13489,
+-      "sha256": "27f8212be84bfd6c657e04c6c32f1faa250c2210332193561477c6a5feb3db5a"
++      "path": "[historical staging path omitted]",
++      "bytes": 3899,
++      "sha256": "6dd571b4568b9d181482d5f7c5a154e47bf41aeee52deb6776189bef3366d7a0"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 1656,
++      "sha256": "d974c0dfd23e19e8b2794aafdac5ee50407eb502778974a8855dc3644d98ce15"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 31642,
++      "sha256": "bb5ac8436dea0c3620aa492992bf62ee931bfd53c4220eaa91c835c61a6e8082"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5540,
++      "sha256": "7fa66828125cedeba681f29cd22b39d35e311137db5b4eb95076e0c238712ee5"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 1610,
++      "sha256": "31900be379af0f5fdeb48c1246ffcf49e91f02d6356cf863708d1d483ad2291e"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 16137,
++      "sha256": "5bc0237f1466a01ca735051f5464538c4551a47173192b391b08258b2b163e5b"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 5527,
++      "sha256": "da4f971d03fa56def554ba7ace0bfc2c873ff14da8c74fea9c9a5166f9b09d67"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 1025,
++      "sha256": "74b430589105299a0d3e4df99706b79a1f37ff0509cd7f5a034675aa33c10243"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 1240,
++      "sha256": "d6b665669772f36783ae5f39054ce12e9ec3cd07d122e405b8a6f597aa273e1c"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3631,
++      "sha256": "97e25bb850dd5e1af5be97cdf38fc4902a329f31eafc77eab0a0dbb7c9dcf40a"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 3670,
++      "sha256": "32a1b9d54005e412a0ae044311d0efe5a3c9e52bbccb16970475a86972479943"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 2068,
++      "sha256": "bc98eae081cda78aa11dbd28ba4268f8701d71fef4de720cbaa8f7edae13bfc5"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 2107,
++      "sha256": "443df11c78fd766af1bc4fd44240fa517d08f7f9731be18ec3182bc494d09739"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 665,
++      "sha256": "cec46603dd24347b89bbf549cb5915417fd95cc52396ff00f4b2050f31ca8e2e"
++    },
++    {
++      "path": "[historical staging path omitted]",
++      "bytes": 2500,
++      "sha256": "8e511e2906f75afcb338f4b4d064213de218eebe72d540361c12e10037bc9840"
+     }
+   ]
+ }
+--- twenty-fourth-backup-prep/inputs-twentythird-known-six.pending.json
++++ twenty-fifth-backup-prep/inputs-twentyfourth-known-five.pending.json
+@@ -1,60 +1,47 @@
+ {
+   "schema": "immortal-defiance-consolidation-inputs-v1",
+-  "state": "PENDING_TWO_ACTUAL_DELTAS_NOT_EXECUTABLE",
+-  "note": "Known standalone23 plus six actual post23 deltas only, from exact root receipts. Final input file is NOT created here. Root later creates inputs-twentythird-plus-eight.json from all eight actual receipts in order, locks its bytes/hash in the fixed boundary, and gets independent audit. No ninth delta. No whole payload rehash or remote verification is claimed by this pending record.",
+-  "twentythird_formal_base": "cc181ec4c5e51e08f30a706c3d78d85c0277479a",
+-  "expected_final_archive_count": 9,
+-  "known_archive_count": 7,
+-  "missing_actual_delta_count": 2,
+   "archives": [
+     {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-ab2ab1e22ff3571e67",
+-      "sha256": "6bb9f7aad886c365fbacd9da5053cf04184d9e9f662e92642abb13f1e9c5291b",
+-      "bytes": 64393136,
+-      "drive_locator_kind": "archive-transport-manifest-v1"
++      "path": "[historical staging path omitted]",
++      "drive_id": "private-drive-77a0e44c8c31164753",
++      "drive_locator_kind": "archive-transport-manifest-v1",
++      "bytes": 67473329,
++      "sha256": "ce2d70fdc04b1348669c856884fbf68aac7f53c6e3d52b0934370a59497cd59f"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-1f000e063c34bf11db",
+-      "sha256": "5fb2f66daebe53535507e7d2c77c6f0d4f4471f69139275f02beaf69eaaf7cce",
+-      "bytes": 355666,
+-      "drive_locator_kind": "tar-gz"
++      "path": "[historical staging path omitted]",
++      "drive_id": "private-drive-db5b279c9d6109f6b2",
++      "drive_locator_kind": "tar-gz",
++      "bytes": 489218,
++      "sha256": "2ddd19546d36cb826994b981ebe16a7bc07f3ad90f2e5692368dbbacb76dbd56"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-52fcc8570433ca8434",
+-      "sha256": "9fb674540b7c716245b821d9b26ed2584d3f18b5ed8a8d6c292889e92132b0fd",
+-      "bytes": 195665,
+-      "drive_locator_kind": "tar-gz"
++      "path": "[historical staging path omitted]",
++      "drive_id": "private-drive-8052ce48d09129452e",
++      "drive_locator_kind": "tar-gz",
++      "bytes": 478484,
++      "sha256": "a9900aa58c78c32fddbe6328d1b0787afceca527b19de67e5fb46a85b3b1d79a"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-c9f46d0d4ab6a469b7",
+-      "sha256": "37508a1ab119df19b91e92b45f747a894f027f244409586e13c96f00056dc927",
+-      "bytes": 174009,
+-      "drive_locator_kind": "tar-gz"
++      "path": "[historical staging path omitted]",
++      "drive_id": "private-drive-aa49702ad8be19f23e",
++      "drive_locator_kind": "tar-gz",
++      "bytes": 241035,
++      "sha256": "d6560e35c760121ffd496c79d72ce2af7e696c7ad3eabea43998e5743e03d539"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-9f4277bd9cc64ae61e",
+-      "sha256": "7fd6efd327ee90e03718532894236d2c27e3e64215cc34d8b8baaf5f6dcb1633",
+-      "bytes": 550891,
+-      "drive_locator_kind": "tar-gz"
++      "path": "[historical staging path omitted]",
++      "drive_id": "private-drive-66e2137209b32c29ae",
++      "drive_locator_kind": "tar-gz",
++      "bytes": 437057,
++      "sha256": "f8aded4f53cf05ceb5f8fd7cf6fa6239f8caf045c78d93e0789a2bbd2471bc5d"
+     },
+     {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-bb331a7893dad6eab2",
+-      "sha256": "bcbd035133bf4a3a604253fc25b028b4cf742f18923c05d99425e676c200a0c1",
+-      "bytes": 312488,
+-      "drive_locator_kind": "tar-gz"
+-    },
+-    {
+-      "path": "[historical staging path omitted]",
+-      "drive_id": "private-drive-b1d2ae199e4e9c3e29",
+-      "sha256": "944d8ce2a7fa3186cd1921d02286e451f564c7408b3f31ff8531f5c28833d151",
+-      "bytes": 336524,
+-      "drive_locator_kind": "tar-gz"
++      "path": "[historical staging path omitted]",
++      "drive_id": "private-drive-3db80e30b3adca655b",
++      "drive_locator_kind": "tar-gz",
++      "bytes": 419722,
++      "sha256": "eff4fa6796aaf6cdf398043ae53bf7589b27c140fd1b5b9d777c5a84f0e2d32e"
+     }
+   ]
+ }
+--- /dev/null
++++ twenty-fifth-backup-prep/test_tiny_transport.py
+@@ -0,0 +1,162 @@
++"""Bounded retained transport/preservation fixtures only; not an actual25 backup.
++
++Production transport constants are verified, then lowered only on this imported
++test module to exercise splitting with 95 bytes. No production source is edited.
++All fixtures/reports are new paths inside this preparation; nothing is deleted.
++"""
++from pathlib import Path
++import argparse, copy, hashlib, importlib.util, io, json, shutil, sys, tarfile
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def load(name):
++    spec = importlib.util.spec_from_file_location('tiny25_' + name, HERE / (name + '.py'))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def write_json(path, value):
++    with path.open('x') as out:
++        json.dump(value, out, indent=2)
++        out.write('\n')
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--report', type=Path, required=True)
++    parser.add_argument('--fixture-dir', type=Path, required=True)
++    args = parser.parse_args()
++    assert args.report.is_absolute() and args.report.parent == HERE and not args.report.exists()
++    root = args.fixture_dir
++    assert root.is_absolute() and root.parent == HERE and not root.exists()
++    root.mkdir()
++    cases = []
++
++    def passed(name, **more):
++        cases.append({'case': name, 'passed': True, **more})
++
++    def rejects(name, fn):
++        try:
++            fn()
++        except (AssertionError, ValueError, FileNotFoundError):
++            passed(name, expected_rejection=True)
++        else:
++            raise AssertionError('Unexpected acceptance: ' + name)
++
++    transport = load('archive_transport')
++    assert (transport.LIMIT, transport.PART_BYTES) == (33554432, 16777216)
++    # Exact production policy validation at 32 MiB requires no payload forest.
++    def threshold_meta(size):
++        split = size >= transport.LIMIT
++        count = (size + transport.PART_BYTES - 1) // transport.PART_BYTES if split else 1
++        return {'schema': transport.SCHEMA, 'mode': 'binary-parts' if split else 'single-file',
++                'materialization_limit_bytes': transport.LIMIT, 'part_bytes': transport.PART_BYTES,
++                'logical_archive': {'name': 'fixture.bundle', 'bytes': size, 'sha256': 'a' * 64},
++                'transport_files': [{'index': i, 'name': 'fixture.bundle' + (f'.part{i:03d}' if split else ''),
++                    'bytes': min(transport.PART_BYTES, size - (i - 1) * transport.PART_BYTES) if split else size,
++                    'sha256': 'b' * 64, 'drive_id': None} for i in range(1, count + 1)]}
++    for size in (33554431, 33554432, 33554433):
++        meta = threshold_meta(size)
++        assert transport.validate_manifest(meta) == meta
++        passed('production-threshold-metadata-' + str(size), mode=meta['mode'], no_payload_created=True)
++    wrong = threshold_meta(33554432)
++    wrong['mode'] = 'single-file'
++    rejects('exact32MiB-never-single-file', lambda: transport.validate_manifest(wrong))
++
++    # Small physical binary split/remote-only reconstruction with disclosed scaling.
++    transport.LIMIT, transport.PART_BYTES = 64, 32
++    payload = bytes(range(95))
++    archive = root / 'tiny.bundle'
++    archive.write_bytes(payload)
++    manifest = root / 'tiny.bundle.transport.json'
++    prepared = transport.prepare(archive, manifest)
++    assert prepared['mode'] == 'binary-parts' and prepared['transport_file_count'] == 3
++    assert archive.read_bytes() == payload
++    passed('tiny-physical-split-keeps-original-whole', payload_bytes=len(payload), scaled_test_constants=[64, 32])
++    completed = json.loads(manifest.read_bytes())
++    for i, row in enumerate(completed['transport_files'], 1):
++        row['drive_id'] = 'fixture-only-part-' + str(i)
++    remote = root / 'remote-only'
++    remote.mkdir()
++    completed_path = remote / 'tiny.bundle.complete.transport.json'
++    write_json(completed_path, completed)
++    for row in completed['transport_files']:
++        shutil.copyfile(root / row['name'], remote / row['name'])
++    assert not (remote / archive.name).exists()
++    reconstructed = remote / 'downloaded-only.bundle'
++    completed_hash = sha(completed_path.read_bytes())
++    assembled = transport.assemble(completed_path, reconstructed, completed_hash)
++    assert assembled['full_archive_verified'] and reconstructed.read_bytes() == payload
++    passed('tiny-download-only-completed-manifest-parts-reassembly', no_local_whole_in_remote_directory_before_assembly=True,
++           fake_fixture_ids_not_remote_upload_proof=True)
++    rejects('completed-manifest-lock-mismatch-rejects', lambda: transport.verify(completed_path, '0' * 64))
++    reverse = copy.deepcopy(completed)
++    reverse['transport_files'].reverse()
++    rejects('out-of-order-parts-rejects', lambda: transport.validate_manifest(reverse))
++    absent = root / 'missing-part-proof'
++    absent.mkdir()
++    absent_manifest = absent / completed_path.name
++    write_json(absent_manifest, completed)
++    rejects('missing-remote-part-does-not-use-local-original-whole', lambda: transport.assemble(absent_manifest, absent / 'output.bundle', sha(absent_manifest.read_bytes())))
++    assert not (absent / 'output.bundle').exists()
++    transport.LIMIT, transport.PART_BYTES = 33554432, 16777216
++    single = root / 'tiny-single.bundle'
++    single.write_bytes(b'fixture-single-only\n')
++    single_manifest = root / 'tiny-single.bundle.transport.json'
++    assert transport.prepare(single, single_manifest)['mode'] == 'single-file'
++    passed('actual-production-constants-small-single-file-prepare-verify')
++
++    # Two tiny authoritative inputs, same path/different bytes and nested prior
++    # history. Separate unchanged audit must prove all old byte-version instances.
++    audit = load('audit_wip_input_preservation')
++    old1, old2, old3 = b'frozen first\n', b'frozen second\n', b'older nested\n'
++    def make_tar(path, files, extra):
++        rows = []
++        for name, (data, provenance) in files.items():
++            rows.append({'path': name, 'bytes': len(data), 'sha256': sha(data), 'provenance': provenance})
++        meta = {'files': rows, **extra}
++        with tarfile.open(path, 'x:gz') as tar:
++            for name, (data, _) in files.items():
++                info = tarfile.TarInfo(name); info.size = len(data); info.mode = 0o600
++                tar.addfile(info, io.BytesIO(data))
++            raw = (json.dumps(meta, indent=2) + '\n').encode()
++            info = tarfile.TarInfo('RESTORE-WIP.json'); info.size = len(raw); info.mode = 0o600
++            tar.addfile(info, io.BytesIO(raw))
++        return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path.read_bytes())}
++    base = make_tar(root / 'tiny-base.tar.gz', {'candidate/P.md': (old1, {}), 'prior-wip/previous/P.md': (old3, {})}, {'required_wip_base': None, 'required_wip_deltas': []})
++    base['drive_id'] = 'fixture-base'; base['drive_locator_kind'] = 'tar-gz'
++    delta = make_tar(root / 'tiny-delta.tar.gz', {'candidate/P.md': (old2, {})}, {'required_wip_base': base['drive_id'], 'required_wip_deltas': []})
++    delta['drive_id'] = 'fixture-delta'; delta['drive_locator_kind'] = 'tar-gz'
++    config = root / 'tiny-inputs.json'
++    write_json(config, {'schema': 'immortal-defiance-consolidation-inputs-v1', 'archives': [base, delta]})
++    extra = {'required_wip_base': None, 'required_wip_deltas': [], 'input_archives': [base, delta]}
++    files = {'candidate/P.md': (old2, {}), 'prior-wip/20261101-1403/candidate/P.md': (old1, {'kind': 'prior-wip', 'source_path': 'candidate/P.md'}),
++             'prior-wip/previous/P.md': (old3, {})}
++    whole = make_tar(root / 'tiny-preserved.tar.gz', files, extra)
++    summary = root / 'tiny-summary.json'
++    write_json(summary, whole)
++    result = audit.audit(summary, config)
++    assert result['old_member_instances_all_byte_versions_preserved'] == 3 and result['old_archives_independently_read'] == 2
++    passed('tiny-unchanged-independent-audit-all-three-old-byte-version-instances', result=result)
++    lossy = make_tar(root / 'tiny-lossy.tar.gz', {'candidate/P.md': (old2, {}), 'prior-wip/previous/P.md': (old3, {})}, extra)
++    lossy_summary = root / 'tiny-lossy-summary.json'
++    write_json(lossy_summary, lossy)
++    rejects('missing-old-same-path-version-rejected', lambda: audit.audit(lossy_summary, config))
++    kept = [p for p in root.rglob('*') if p.is_file()]
++    report = {'candidate_only': True, 'passed': True, 'case_count': len(cases), 'cases': cases,
++              'fixture_directory': str(root), 'retained_regular_fixture_files': len(kept),
++              'retained_logical_fixture_bytes': sum(p.stat().st_size for p in kept),
++              'no_real_backup_restore_upload_delete_or_default_change': True,
++              'limits': '95-byte scaled binary-parts exercise; real constants checked through production metadata validation. Tiny preservation audit, not actual25 full archive/recovery or remote proof. All tiny fixtures retained; none deployed or allowlisted as a tree.'}
++    write_json(args.report, report)
++    print(json.dumps({'report': str(args.report), 'cases': len(cases), 'fixture_bytes': report['retained_logical_fixture_bytes'], 'passed': True}))
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ twenty-fifth-backup-prep/SOURCE-OBSERVATION-after-tests.json
+@@ -0,0 +1,36 @@
++{
++  "observed_utc": "2026-11-01T15:46:26.477049+00:00",
++  "live_path": "[historical staging path omitted]",
++  "live_bytes": 106472,
++  "live_sha256": "2ca621cf15d5b797cd446b89c7de66e6e4b7dcdf42b68a6dedb926f29696fea7",
++  "reference_bytes": 106212,
++  "reference_sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e",
++  "copy_time_reference_not_future_runtime_lock": true,
++  "same_as_copy_time_reference": false,
++  "later_live_map_differences_from_reference": {
++    "RECOVERY_DIRS": {
++      "added": {
++        "recovery-candidates/workspace/review-1715-local-joints": "[historical staging path omitted]",
++        "recovery-candidates/workspace/adjudicate-1705-three-surfaces": "[historical staging path omitted]"
++      },
++      "removed": {},
++      "remapped": {}
++    },
++    "RECOVERY_FILES": {
++      "added": {},
++      "removed": {},
++      "remapped": {
++        "tools/backup/archive_transport.py": {
++          "reference": "[historical staging path omitted]",
++          "observed": "[historical staging path omitted]"
++        }
++      }
++    }
++  },
++  "selected_files_at_observation": 11713,
++  "explicit_roots_at_observation": 229,
++  "exact_files_at_observation": 390,
++  "available_bytes_at_observation": 11225231360,
++  "no_execution_capacity_PASS_or_final_boundary_claim": true,
++  "no_live_or_repo_write": true
++}
+--- /dev/null
++++ twenty-fifth-backup-prep/SOURCE-OBSERVATION-explained.json
+@@ -0,0 +1,38 @@
++{
++  "observed_utc": "2026-11-01T15:46:26.477049+00:00",
++  "live_path": "[historical staging path omitted]",
++  "live_bytes": 106472,
++  "live_sha256": "2ca621cf15d5b797cd446b89c7de66e6e4b7dcdf42b68a6dedb926f29696fea7",
++  "reference_bytes": 106212,
++  "reference_sha256": "ea49fd910814293cb39841b32ae62282cb1da53339f02874a50ffbbf80d3767e",
++  "copy_time_reference_not_future_runtime_lock": true,
++  "same_as_copy_time_reference": false,
++  "later_live_map_differences_from_reference": {
++    "RECOVERY_DIRS": {
++      "added": {
++        "recovery-candidates/workspace/review-1715-local-joints": "[historical staging path omitted]",
++        "recovery-candidates/workspace/adjudicate-1705-three-surfaces": "[historical staging path omitted]"
++      },
++      "removed": {},
++      "remapped": {}
++    },
++    "RECOVERY_FILES": {
++      "added": {},
++      "removed": {},
++      "remapped": {
++        "tools/backup/archive_transport.py": {
++          "reference": "[historical staging path omitted]",
++          "observed": "[historical staging path omitted]"
++        }
++      }
++    }
++  },
++  "selected_files_at_observation": 11713,
++  "explicit_roots_at_observation": 229,
++  "exact_files_at_observation": 390,
++  "available_bytes_at_observation": 11225231360,
++  "no_execution_capacity_PASS_or_final_boundary_claim": true,
++  "no_live_or_repo_write": true,
++  "normalization_note": "The archive_transport.py remapped row is only the same unchanged __file__.resolve().with_name expression instantiated at two module locations. It is NOT a literal live-map edit. verify_scope_subset already normalizes this exact historical case. Actual literal scope change at this observation is precisely the two listed RECOVERY_DIRS additions; no removed/remapped literal entries.",
++  "literal_map_removed_or_remapped": false
++}

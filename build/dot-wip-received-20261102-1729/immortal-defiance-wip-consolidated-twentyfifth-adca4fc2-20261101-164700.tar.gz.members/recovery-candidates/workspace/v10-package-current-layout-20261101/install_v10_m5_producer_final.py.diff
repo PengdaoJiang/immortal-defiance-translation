@@ -1,0 +1,178 @@
+--- [historical staging path omitted]
++++ [historical staging path omitted]
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+-"""Root-only narrow TR-V09 M5 producer reception. Default is read-only preflight.
+-
+-Reuses V09 scoped native QA and V05's native receipt assembler/atomic writer.
++"""Root-only narrow TR-V10 M5 producer reception. Default is read-only preflight.
++
++Reuses V10 scoped native QA and V05's native receipt assembler/atomic writer.
+ Only explicit --execute installs registry+control. Requires root-supplied real
+ P dossier/freeze/unused receipt ID; never invents them. No Git, ID allocation, old-volume
+ unit QA, M6/PROJECT acceptance, prose writes, or historical build replay.
+@@ -14,21 +14,21 @@
+ from pathlib import Path
+ sys.dont_write_bytecode = True
+ 
+-PREVIEW = Path(__file__).resolve().with_name('preview_v09_m5_inputs.py')
+-PREVIEW_SHA = '0F24CBE7FA3058F8E42E7029E4E1B517F49F7BF015CB82FAE35A1FC3FA526F32'
++PREVIEW = Path(__file__).resolve().with_name('preview_v10_m5_inputs_final.py')
++PREVIEW_SHA = '3DADFD2A59F7A288993656DE4843CB808080279980B08E2DF948133D40CA5F6B'
+ import hashlib
+ if hashlib.sha256(PREVIEW.read_bytes()).hexdigest().upper() != PREVIEW_SHA:
+-    raise RuntimeError('Exact V09 scoped preview dependency changed')
+-spec = importlib.util.spec_from_file_location('v09_content_primitives', PREVIEW)
++    raise RuntimeError('Exact V10 scoped preview dependency changed')
++spec = importlib.util.spec_from_file_location('v10_content_primitives', PREVIEW)
+ q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+ v, require, digest = q.v, q.require, q.digest
+-SCOPE = 'TR-V09'
++SCOPE = 'TR-V10'
+ PRODUCER = None  # Root supplies the actual later P; not assigned by preparation.
+ MANIFEST = None  # Root/P bind the actual retained domain path at freeze.
+ MANIFEST_SHA = None  # Bound only from actual root/P freeze arguments, not during preparation.
+ SUBJECT = None  # Recovered from the actual SHA-bound final manifest at intake.
+ DOSSIER = None
+-MANIFEST_KEYS = q.v5.MANIFEST_KEYS + ('volume_metadata_input',)
++MANIFEST_KEYS = q.v5.MANIFEST_KEYS + ('volume_metadata_input','current_required_successors','final_current_successors')
+ PRIOR = json.loads(r'''[
+   {
+     "scope_id": "TR-V01",
+@@ -226,6 +226,28 @@
+       "status": "completed",
+       "created_at": "2026-10-30T12:30:23Z",
+       "notes": "Actual TR-V08 M5 producer;248 draft units/13911 paragraphs; direct72/4115 inherited176/9796; original authors retained; not M6/PROJECT acceptance."
++    }
++  },
++  {
++    "scope_id": "TR-V09",
++    "manifest_path": "data/editorial/m5/local-20261030/v09-1459-1467/volume-input-manifest-r3.json",
++    "manifest_sha256": "155AA26C7A8B5BC35C34E93095181A5C2E2A8059E34CB1A330DBFB65C187BD27",
++    "manifest_bytes": 2344337,
++    "subject_sha256": "162FF3757F3254F51A2996394F59BA90338A9A5AA47386526B9DF54B38BCAA84",
++    "receipt": {
++      "receipt_id": "RCP-20261031-0001",
++      "task_id": "/root/resume_1307_1314_drafts",
++      "role": "producer",
++      "stage": "M5",
++      "scope_id": "TR-V09",
++      "input_sha256": "155AA26C7A8B5BC35C34E93095181A5C2E2A8059E34CB1A330DBFB65C187BD27",
++      "output_path": "data/editorial/m5/local-20261030/v09-1459-1467/volume-producer-dossier.md",
++      "output_sha256": "CBC6B50B9A5FC84811865B0ED29FA0CCD1D7AF603174A98B06A8CD2C75844818",
++      "review_of_receipt_id": "",
++      "context_policy": "full-context",
++      "status": "completed",
++      "created_at": "2026-10-31T08:40:12Z",
++      "notes": "Actual TR-V09 M5 producer;345 draft units/19134 paragraphs; direct34/1887 inherited311/17247; original authors retained; not M6/PROJECT acceptance."
+     }
+   }
+ ]''')
+@@ -239,9 +261,9 @@
+ STAGE_KEYS = {'status','producer_receipt_id','review_receipt_id','adjudication_receipt_id','dossier_path','updated_at','notes'}
+ 
+ def frozen_arguments(args):
+-    require(re.fullmatch(r'/root/[A-Za-z0-9_/-]+',args.producer_task_id or ''),'Root must supply actual canonical volume P identity')
+-    require(re.fullmatch(r'data/editorial/m5/local-[0-9]{8}/v09-[0-9]+-[0-9]+/volume-input-manifest(?:-[a-z0-9]+)?[.]json',args.input_manifest_path or ''),'Root must bind current retained V09 domain manifest')
+-    require(args.dossier_path==str(Path(args.input_manifest_path).parent/'volume-producer-dossier.md'),'Real V09 literary dossier must use same formal volume/local domain')
++    require(args.producer_task_id==q.ACTUAL_PRODUCER,'True V10 volume P differs from root designation')
++    require(args.input_manifest_path==q.DOMAIN,'Root must bind exact retained V10 manifest domain')
++    require(args.dossier_path==str(Path(args.input_manifest_path).parent/'volume-producer-dossier.md'),'Real V10 literary dossier must use same formal volume/local domain')
+     for name in ('input_sha256','dossier_sha256'):
+         require(re.fullmatch(r'[A-F0-9]{64}', getattr(args,name) or ''), 'Malformed frozen --'+name.replace('_','-'))
+     require(re.fullmatch(r'RCP-[0-9]{8}-[0-9]{4}',args.receipt_id or ''), 'Malformed real root-allocated receipt ID')
+@@ -280,16 +302,16 @@
+ def candidate_control(before, args, responsibility):
+     candidate=deepcopy(before); row=next(x for x in candidate['packages'] if x['scope_id']==SCOPE)
+     row['m5'].update(status='produced',producer_receipt_id=args.receipt_id,dossier_path=args.dossier_path,updated_at=args.confirmed_at,
+-        notes=f"Actual volume producer completed; exact345-unit draft/19134 paragraphs only; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; no M6 or whole-book M5 acceptance.")
++        notes=f"Actual volume producer completed; exact136-unit draft/8010 paragraphs only; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; no M6 or whole-book M5 acceptance.")
+     require([x for x in candidate['packages'] if x['scope_id']!=SCOPE]==[x for x in before['packages'] if x['scope_id']!=SCOPE], 'Other package control changed')
+-    require(row['m6']==next(x for x in before['packages'] if x['scope_id']==SCOPE)['m6'], 'V09 M6 changed')
++    require(row['m6']==next(x for x in before['packages'] if x['scope_id']==SCOPE)['m6'], 'V10 M6 changed')
+     return candidate
+ 
+ def no_duplicate(registry_raw, control, receipt_id):
+     rows=list(csv.DictReader(io.StringIO(registry_raw.decode('utf-8')),delimiter='\t'))
+     require(receipt_id not in {x['receipt_id'] for x in rows}, 'Root receipt ID is already registered')
+-    require(not any(x['stage']=='M5' and x['scope_id']==SCOPE and x['role']=='producer' for x in rows), 'V09 producer already registered')
+-    require(next(x for x in control['packages'] if x['scope_id']==SCOPE)['m5']['status']=='not-started', 'V09 already active; no replacement/force mode')
++    require(not any(x['stage']=='M5' and x['scope_id']==SCOPE and x['role']=='producer' for x in rows), 'V10 producer already registered')
++    require(next(x for x in control['packages'] if x['scope_id']==SCOPE)['m5']['status']=='not-started', 'V10 already active; no replacement/force mode')
+     return rows
+ 
+ def preserved_inputs(p, inputs, control, registry_rows, plan):
+@@ -327,6 +349,15 @@
+         require(report['valid'], 'Native scoped M5 receipt: '+scope_id+' '+repr(report['errors']))
+     return receipts
+ 
++def compare_frozen_manifest(inputs,args,generated):
++    raw=inputs.read(args.input_manifest_path)
++    require(digest(raw)==args.input_sha256,'Frozen final manifest SHA differs')
++    manifest=json.loads(raw)
++    require(manifest['proposed_domain_path']==args.input_manifest_path,'Retained final manifest domain differs')
++    for key in MANIFEST_KEYS:
++        require(manifest[key]==generated[key],'Frozen final manifest differs from actual V10 state: '+key)
++    return manifest
++
+ def main():
+     global MANIFEST_SHA, SUBJECT, PRODUCER, MANIFEST, DOSSIER
+     parser=argparse.ArgumentParser(description=__doc__)
+@@ -338,23 +369,22 @@
+     parser.add_argument('--dossier-sha256',required=True)
+     parser.add_argument('--confirmed-at',required=True,help='Actual P UTC freeze, not tool time')
+     parser.add_argument('--receipt-id',required=True,help='Unused real ID separately allocated by root')
++    parser.add_argument('--executor-task-id',help='Explicit actual executor declaration; execute is reserved to /root')
+     parser.add_argument('--execute',action='store_true',help='Root-only explicit atomic registry/control transaction')
+-    args=parser.parse_args();frozen_arguments(args);root=Path(args.repo).resolve()
++    args=parser.parse_args();require(not args.execute or args.executor_task_id=='/root','Only declared actual /root executor may execute; no helper formal writes');frozen_arguments(args);root=Path(args.repo).resolve()
+     PRODUCER,MANIFEST,DOSSIER=args.producer_task_id,args.input_manifest_path,args.dossier_path
+     MANIFEST_SHA = args.input_sha256
+     actual_manifest = (root / MANIFEST).read_bytes()
+     require(digest(actual_manifest) == MANIFEST_SHA, 'Actual final manifest differs from real root/P freeze')
+     SUBJECT = json.loads(actual_manifest)['m5_subject_sha256']
+     require(re.fullmatch(r'[A-F0-9]{64}', SUBJECT or ''), 'Malformed actual manifest subject')
+-    with tempfile.TemporaryDirectory(prefix='v09-root-candidate-') as directory:
++    with tempfile.TemporaryDirectory(prefix='v10-root-candidate-') as directory:
+         temp=Path(directory)
+         p,inputs,corpus,plan,qa,selected,status_raw,generated=q.content_candidate(root,temp,PRODUCER,args.input_manifest_path)
+-        require(generated['m5_subject_sha256']==SUBJECT,'Actual current V09 subject drift')
++        require(generated['m5_subject_sha256']==SUBJECT,'Actual current V10 subject drift')
+         responsibility=generated['production_responsibility']
+-        require(responsibility['direct_units']+responsibility['inherited_units']==345 and responsibility['direct_paragraphs']+responsibility['inherited_paragraphs']==19134,'Real P direct/inherited partition differs')
+-        raw=inputs.read(args.input_manifest_path);require(digest(raw)==args.input_sha256,'Frozen final manifest SHA differs');manifest=json.loads(raw)
+-        require(manifest['proposed_domain_path']==MANIFEST,'Retained final manifest domain differs')
+-        for key in MANIFEST_KEYS: require(manifest[key]==generated[key],'Frozen final manifest differs from actual V09 state: '+key)
++        require(responsibility['direct_units']+responsibility['inherited_units']==136 and responsibility['direct_paragraphs']+responsibility['inherited_paragraphs']==8010,'Real P direct/inherited partition differs')
++        manifest=compare_frozen_manifest(inputs,args,generated)
+         frozen_dossier(p,inputs,args,SUBJECT)
+         before_registry=(root/v.REGISTRY).read_bytes();before_control=(root/v.CONTROL).read_bytes();control=json.loads(before_control)
+         old_rows=no_duplicate(before_registry,control,args.receipt_id)
+@@ -362,7 +392,7 @@
+         receipt={'receipt_id':args.receipt_id,'task_id':args.producer_task_id,'role':'producer','stage':'M5','scope_id':SCOPE,
+             'input_sha256':args.input_sha256,'output_path':args.dossier_path,'output_sha256':args.dossier_sha256,
+             'review_of_receipt_id':'','context_policy':'full-context','status':'completed','created_at':args.confirmed_at,
+-            'notes':f"Actual TR-V09 M5 producer;345 draft units/19134 paragraphs; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; not M6/PROJECT acceptance."}
++            'notes':f"Actual TR-V10 M5 producer;136 draft units/8010 paragraphs; direct{responsibility['direct_units']}/{responsibility['direct_paragraphs']} inherited{responsibility['inherited_units']}/{responsibility['inherited_paragraphs']}; original authors retained; not M6/PROJECT acceptance."}
+         incoming=temp/'incoming.tsv';incoming.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER,[receipt]),encoding='utf-8',newline='')
+         candidate_registry=temp/'registry.tsv';candidate_registry.write_bytes(before_registry)
+         appended=p.assemble_task_receipts(p.Path(incoming),registry_path=p.Path(candidate_registry))
+@@ -374,14 +404,14 @@
+         payloads={p.Path(root/v.REGISTRY):new_registry,p.Path(root/v.CONTROL):candidate_raw}
+         require(p._prepare_install_evidence_handoff(payloads,None) is None,'Unexpected retired alias handoff')
+         def verify_inputs():
+-            q.verify_code_dependencies();inputs.verify();require(q.selected_status(inputs)==status_raw,'V09 selected ledger drift')
++            q.verify_code_dependencies();q.import_locked_pipeline(root);inputs.verify();require(q.selected_status(inputs)==status_raw,'V10 selected ledger drift')
+         verify_inputs();require((root/v.REGISTRY).read_bytes()==before_registry and (root/v.CONTROL).read_bytes()==before_control,'Formal registry/control drift')
+-        summary={'executed':bool(args.execute),'scope_id':SCOPE,'units':345,'paragraphs':19134,'required_titles':343,
++        summary={'executed':bool(args.execute),'actual_executor_task_id_declared':args.executor_task_id,'tooling_author_task_id':q.MECHANICAL_PREPARER,'actual_volume_producer_task_id':args.producer_task_id,'scope_id':SCOPE,'units':136,'paragraphs':8010,'required_titles':136,
+             'm5_subject_sha256':SUBJECT,'manifest_sha256':args.input_sha256,'receipt_id':args.receipt_id,
+             'direct_units':responsibility['direct_units'],'direct_paragraphs':responsibility['direct_paragraphs'],'inherited_units':responsibility['inherited_units'],'inherited_paragraphs':responsibility['inherited_paragraphs'],
+-            'preserved_produced_scopes':list(PRESERVED),'m5_produced_packages':10,'m5_complete':False,'m6_complete':False,
++            'preserved_produced_scopes':list(PRESERVED),'m5_produced_packages':11,'m5_complete':False,'m6_complete':False,
+             'm6_reviewed_packages':0,'m6_approved_packages':0,
+-            'validation_scope':'Native V09 unit QA + native ten selected producer receipts; exact nine prior receipt/manifest/dossier preservation. No old unit QA or all-volume package QA asserted.',
++            'validation_scope':'Native V10 unit QA + native eleven selected producer receipts; exact ten prior receipt/manifest/dossier preservation. No old unit QA or all-volume package QA asserted.',
+             'registry_sha256':digest(new_registry),'control_sha256':digest(candidate_raw)}
+         if args.execute:
+             def verify():

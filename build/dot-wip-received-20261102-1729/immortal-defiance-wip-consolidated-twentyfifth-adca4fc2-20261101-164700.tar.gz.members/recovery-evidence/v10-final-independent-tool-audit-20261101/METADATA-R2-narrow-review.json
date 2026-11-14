@@ -1,0 +1,59 @@
+{
+  "auditor": "/root/audit_v10_final_tools",
+  "status": "metadata boundary SAFE; current exact installer r2 path BLOCKED by hardcoded guards",
+  "r1": {
+    "path": "data/editorial/m5/local-20261031/v10-1596-1603/volume-input-manifest.json",
+    "sha256": "A49295D30904DEB3A31EF13DF38403600114101ABB314F6EEBDB70212C993206",
+    "bytes": 1279667
+  },
+  "real_prepared_at_utc": "2026-11-01T06:20:05.299889+00:00",
+  "unchanged_m5_subject_sha256": "BF0C82348FEE9ED45BF1585C8CFC7B2977234EB5E085E9D723D59931160B22CA",
+  "r2_allowed_field_differences": [
+    "mechanical_preparer_task_id",
+    "prepared_by",
+    "proposed_domain_path",
+    "technical_tool_author_task_id"
+  ],
+  "root_execution_task_id": "/root",
+  "technical_tool_author_task_id": "/root/prepare_v10_package_layout",
+  "guards": [
+    {
+      "path": "preview_v10_m5_inputs_final.py",
+      "line": 40,
+      "reason": "DOMAIN fixed to r1"
+    },
+    {
+      "path": "preview_v10_m5_inputs_final.py",
+      "line": 917,
+      "reason": "content_candidate requires supplied domain equal DOMAIN"
+    },
+    {
+      "path": "install_v10_m5_producer_final.py",
+      "line": 265,
+      "reason": "frozen_arguments requires explicit input path equal q.DOMAIN"
+    },
+    {
+      "path": "install_v10_m5_producer_final.py",
+      "line": 356,
+      "reason": "frozen manifest proposed_domain_path must equal explicit argument"
+    }
+  ],
+  "requirements": [
+    "Keep r1 exact bytes unchanged.",
+    "Permit only explicitly selected exact r2 path, not arbitrary path/name wildcard.",
+    "When generating/freeze-comparing r2, assert actual preparer /root and technical tool author /root/prepare_v10_package_layout; prepared_at_utc stays actual original preparation time, not a fabricated rerun.",
+    "Keep all unlisted manifest values byte-content/parsed-equivalent unchanged; no new native QA or literary claim from metadata correction.",
+    "Any changed preview code requires matching installer PREVIEW_SHA update and narrow independent technical recheck of exact changed code bytes. Preserve old audited code/evidence.",
+    "Real P must freeze exact r2 hash/domain; dossier input_sha256 and actual confirmation timestamp, then native receipt input_sha256, must use r2. Keep same source-order M5 subject; dossier remains same parent domain."
+  ],
+  "not_run": [
+    "r2 write",
+    "formal prepare",
+    "installer/default preflight",
+    "actual receipts",
+    "formal execute",
+    "Git writes",
+    "233 rerun",
+    "literary rereading"
+  ]
+}

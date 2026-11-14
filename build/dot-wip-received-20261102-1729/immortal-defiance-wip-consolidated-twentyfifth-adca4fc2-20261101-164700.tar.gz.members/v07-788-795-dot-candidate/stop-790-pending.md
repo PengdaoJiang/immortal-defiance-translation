@@ -1,0 +1,7 @@
+# Actual safe stop — 2026-10-29T19:12Z
+
+Only SU790 P40 remains held for independent C/A. The original thin P is frozen unchanged; its proposed full carrier has been placed in the unfrozen SU790-prose.txt working text, not accepted or delivered as a ready unit.
+
+SU790 all40 Chinese paragraphs and heading read, all40 English paragraphs written and compared to source, whole English read continuously, then the small expression-darkened wording and P40 proposed-carrier insertion locally read. The other39 need no repeated full selfcheck when an effective A arrives; consume actual A and effective P40 plus necessary P38–39/791P1 adjacency only. Source P32为了 and P33扔在 are carried without Chinese emendation, by the elliptical 'Otherwise—all these…' and the decree 'left here'; final notes must make those losses/tensions explicit. No fourth/fifth-class taxonomy is claimed for P40.
+
+Seven ready units788/789/791-r2/792/793/794/795 have been frozen and delivered;407 source paragraphs. Latest immutable cumulative notes prefix is production-notes-v008-through-795.md,41335 B,SHA EFECF1AB3C21F6FF47CDA6E6EA3E28AAEA8B46981C2525AAE8EFB460D74E5671. Next actual790 completion appends a separately named cumulative final version, preserving this prefix. Total current batch447 paragraphs, all writing and full author comparisons/continuous English reads now completed, but790 not released and no batch acceptance claimed.
