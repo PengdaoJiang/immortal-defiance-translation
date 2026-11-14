@@ -1,0 +1,298 @@
+{
+  "scope": "TR-V13 SU-001992..SU-002079",
+  "role": "independent-counter-review",
+  "task_id": "01a1d7d6-65df-7f93-b4bc-520f0f0080dc",
+  "producer_task_id": "01a1d7bd-90b6-7433-b727-6695671ec307",
+  "revision": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "target_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+  "producer_manifest": {
+    "path": "data/editorial/m7/reader-notes/v13/producer/job-01/output-locks.json",
+    "bytes": 19864,
+    "sha256": "E2E24C5DE9CEA0C83161E8453CC58EEBF880F97D1F944EEEC3CD3B38ECFD6CDB"
+  },
+  "producer_selection": {
+    "path": "data/editorial/m7/reader-notes/v13/producer/job-01/selection.json",
+    "bytes": 52360,
+    "sha256": "86B0956581A1445AE59BC6B1C4BCE5C2898813C9ADD9F192245F4B13D57ABD3D"
+  },
+  "status": "C review only; local changes required before full selection",
+  "rules": {
+    "operands": "Use frozen producer_selection /units rows, in source order. No inferred rows. j in a selector means source ordinal; /segments/{j-1}/notes and /en, target SU-xxxxxx-Tjjjj, source SU-xxxxxx-Pjjjj. Apply exceptions before emitting. Do not also register a selected row in segments and placements.",
+    "reader_full + reader_choice": "Full note once at its owner TID; bind en and source_ids there. Default adjacent. Select chapter-end only for the TIDs in chapter_end; these keep original target/source IDs and original reader bytes. Exclude pending_revisions until their exact successors have literary disposition. No automatic substitution.",
+    "optional_off + internal + embedded_admin": "Suppress each notes field as in non_emitting. For embedded_admin render the complete existing en once. No second placement.",
+    "unit_notes": "Internal, empty and missing produce no note. For the two title_projection rows emit only title_placements, with the unchanged full field and identity still retained. For the other 86 headings use no separate title projection.",
+    "shared": "Use the 16 groups in /shared_note_dependencies at their stated owners exactly once, plus additional_linkage below. A repeated term is insufficient to attach a new note. Do not sever dependent text from the note in a standalone excerpt.",
+    "ordering": "For chapter-end notes retain header first, then ascending source ordinal among notes in that unit. All positions refer to the same chapter. Keep the three embedded joints in narrative order. Reader text is never the internal review rationale.",
+    "domain": "All 14 /domain_only groups and 9 /withdrawn apply with zero additional printing in this C selection. Consider domain_proposal separately; it has no approved English."
+  },
+  "counts": {
+    "nonempty": 264,
+    "producer_selected_segments": 233,
+    "producer_titles": 2,
+    "embedded_in_en": 3,
+    "unchanged_selected_segments_supported": 228,
+    "pending_revisions_to_selected_segments": 5,
+    "unchanged_titles_supported": 2,
+    "unchanged_embedded_supported": 3,
+    "non_emitting_notes_fields": 31,
+    "currently_supported_reader_items": 233,
+    "optional_new_domain_note": 1
+  },
+  "chapter_end": {
+    "SU-001992-T0038": "下一段刘金彪才道出不肯让许立国独伴主人。",
+    "SU-001998-T0018": "完整注借P23的至上释本段之上，待王林问话后再读。",
+    "SU-001998-T0020": "P20–21是一口气提出父子关系和求助的许诺。",
+    "SU-001998-T0039": "P40接着交代所赠木液。",
+    "SU-001998-T0045": "叔父的预言跨入P46，保其口气与条件。",
+    "SU-001999-T0049": "半拜的动作尚在发生，把镜头留到青烟反拜与王林收势。",
+    "SU-002001-T0045": "师尊跨段自陈心疼，不在未完引语中插来向考辨。",
+    "SU-002004-T0059": "注借前后已说出的日轮来释轮廓；P63复写那道光。",
+    "SU-002005-T0004": "消散似幻在P9才写到。",
+    "SU-002005-T0006": "待冲来的蛟、黑白手及随后再见的日轮读过，再辨人的轮廓一解。",
+    "SU-002009-T0018": "闭目以外的无力睁眼依据在P20。",
+    "SU-002010-T0008": "P52才确认第六条成形。",
+    "SU-002011-T0018": "获封与煞气的联系要待P20人物的据说。",
+    "SU-002011-T0024": "家系世袭由P25的下一位发话者提出。",
+    "SU-002011-T0029": "P19已有煞字，但把这批杖当面改叫煞在P31。",
+    "SU-002012-T0008": "后一段才交代一前三后的座次。",
+    "SU-002012-T0030": "稍后另有心烦气躁；给读者先读当场躁动、再查心肝/心烦的区别。",
+    "SU-002014-T0012": "保对婉儿接连呼告的声势。",
+    "SU-002014-T0014": "保雷、远行与听声的呼告序列。",
+    "SU-002014-T0016": "下接P17婉儿魂在何处的呼喊。",
+    "SU-002014-T0043": "疑心之后下一段才问缘故。",
+    "SU-002015-T0003": "乐声中止，让P4的寂静接住王林的吼声；P1只说吼声传了不到半城。",
+    "SU-002015-T0032": "与古道山的具体回比在P50。",
+    "SU-002021-T0001": "P2接玄罗未完的引述。",
+    "SU-002021-T0031": "人群后来也认作祖头；P36喊出。",
+    "SU-002022-T0010": "失亲自问接下一段自陈，不拆独白。",
+    "SU-002023-T0023": "到P27才将闻三字与此刻闻梦中话的不同反应并列。",
+    "SU-002029-T0047": "国师尚在游说，P48继续夸口全开。",
+    "SU-002031-T0021": "先听P21和P26两套不同的诵词，免让版本说明压住念诵。",
+    "SU-002031-T0026": "与P21分别署回各自诵词，两套注不合并。",
+    "SU-002031-T0036": "下一段复写一道长虹；免先解释移动后号为第九柱。",
+    "SU-002035-T0042": "下一段叙述标明发话男子是她的丈夫。",
+    "SU-002044-T0037": "宋天仍沉默见P47，前段只见围观者变色。",
+    "SU-002045-T0056": "主句在P57；不把注夹进逗号。",
+    "SU-002046-T0017": "待P20重合失败死亡的反条件。",
+    "SU-002046-T0020": "与P17相邻列作一对，各注仍归自己的源句。",
+    "SU-002051-T0040": "连读悲吼及P41击中心神的后果，再回看无念。",
+    "SU-002053-T0052": "章题及战前断言同一注，连读P51–53后查，不因标题先出现就先定第一的读法。",
+    "SU-002057-T0050": "武封在P51才接着提出同样的誓言。",
+    "SU-002059-T0058": "P59仍是他的自陈，先把责任说完。",
+    "SU-002063-T0050": "是谁在复诵到P51才明说。",
+    "SU-002064-T0023": "下一段才换山路；先让人物沿路入雾。",
+    "SU-002073-T0038": "玄罗P39继言忧虑，保完整推算声口。",
+    "SU-002074-T0036": "下一段P37方证明是撤走活人。",
+    "SU-002079-T0006": "P79方称王平和他的妻子。",
+    "SU-002079-T0029": "P29–31从离去、桥消散转入亭榭；章末再查闻讯。"
+  },
+  "pending_revisions": [
+    {
+      "target_id": "SU-001997-T0049",
+      "source_ids": [
+        "SU-001997-P0049"
+      ],
+      "en_sha256": "67CE8744C464954D1BA186252730D83402F6735FC480F23F04622711DAB1CC26",
+      "old_source": {
+        "path": "translation/en/units/SU-001997.json",
+        "sha256": "63CA8F778E6AD95449C52D1D12A3C722AF7CF5B64D4802E0C94959AAD250D31F",
+        "pointer": "/segments/48/notes"
+      },
+      "old_reader_sha256": "D9392462EBD78AD751C94CAB8B7298EA36BAD2CDE3E85D7D2CA06CC0F0863933",
+      "finding": "factual_error",
+      "required": "五字为白、发、跃、天、尊。原250 B注及当地A的六字断言错误。建议另定简短读者说明，说明汉字计数并保原称，或由责任链明确裁定免注。",
+      "position_after_resolution": "adjacent"
+    },
+    {
+      "target_id": "SU-001998-T0018",
+      "source_ids": [
+        "SU-001998-P0018"
+      ],
+      "en_sha256": "7CAF4FA5B834FB3DE8A3C2216D2FED6212377C1C3DD3358C0F33127DAE9A4ACF",
+      "old_source": {
+        "path": "translation/en/units/SU-001998.json",
+        "sha256": "97E65C2E376B2EF2B5A4CB34F2947ECF3213406736BD52FBBFCE60F328B1379F",
+        "pointer": "/segments/17/notes"
+      },
+      "old_reader_sha256": "D93C087A5C6FF4E879618CA472EF9F64030DBA2A2376C5F7E882A8A6EB61579A",
+      "finding": "reader_wording",
+      "required": "P23是内部段码。保两种关系与未校状态，改以王林稍后称始古皇权至上的问话作定位。",
+      "position_after_resolution": "chapter-end"
+    },
+    {
+      "target_id": "SU-002046-T0017",
+      "source_ids": [
+        "SU-002046-P0017"
+      ],
+      "en_sha256": "84A86924B29047F36CB3E05A8059547DDE37B892ACCD5C5DC7BE0FD1883CE6AF",
+      "old_source": {
+        "path": "translation/en/units/SU-002046.json",
+        "sha256": "FF4ACC572AD6B59551FFD07EF1777DFFE185537B4CCF0D9E40D916C6992137E1",
+        "pointer": "/segments/16/notes"
+      },
+      "old_reader_sha256": "ACD20634D44259E5731FA245DCA85620BFF1EB070AD322AF7088EFFD818E4A1B",
+      "finding": "reader_wording",
+      "required": "P20是制作段码。让读者按下文元神完全分裂且不能复合定位，仍说清两次互相牵制的断言。",
+      "position_after_resolution": "chapter-end"
+    },
+    {
+      "target_id": "SU-002073-T0038",
+      "source_ids": [
+        "SU-002073-P0038"
+      ],
+      "en_sha256": "AB27EE907AD2EC08D31E251795050E55719FC2ABA44440CC17E594361E9D083E",
+      "old_source": {
+        "path": "translation/en/units/SU-002073.json",
+        "sha256": "E8D2C34883BAB7EF133EB31C9316027925289B9DCC9ACEF91C2C67F487CFA9FB",
+        "pointer": "/segments/37/notes"
+      },
+      "old_reader_sha256": "79B46B78237B571A317ED07F610E9E090A0869C6B5DDCAA61C5F6E4E96725824",
+      "finding": "reader_wording",
+      "required": "Candidate是生产层声音，one week previously的参照点不明。分清本次开前十五天、上次开前一周、人物称提前一周；保此出现的字面问题与原人物计量。",
+      "position_after_resolution": "chapter-end"
+    },
+    {
+      "target_id": "SU-002074-T0036",
+      "source_ids": [
+        "SU-002074-P0036"
+      ],
+      "en_sha256": "D1F8576B0462F379FD3E740C4F9B837B7E3455477C641812F32A8D5948773C02",
+      "old_source": {
+        "path": "translation/en/units/SU-002074.json",
+        "sha256": "E594DBAE2C99E227870872DA8CB9F83216D94161D435D54F49A0EBBCE8445F2F",
+        "pointer": "/segments/35/notes"
+      },
+      "old_reader_sha256": "626C9BDC5F4D2DE5F6116C2E326C90502DB0D8696EE151EDF98A8F840148B252",
+      "finding": "reader_wording",
+      "required": "P0037是内部段码，未读中文者要从末句否认截肢反推源喻。明确断臂的牺牲形象与紧接的撤人；不给任何人安排死亡。",
+      "position_after_resolution": "chapter-end"
+    }
+  ],
+  "non_emitting": {
+    "SU-002073-T0003": "进阶仍是两方等待的可能结果；再升一级的意思在greater heights，夹在动词前的会的未定，无需读者校字。",
+    "SU-002073-T0019": "师为弟子的强大高兴承笑容和往昔弟子，赶到/感到的整理不改变谁在喜悦。",
+    "SU-002073-T0011": "模样已在critical，段补丁与单元patch_ids属于校本追踪。",
+    "SU-002073-T0039": "更久、更烈是玄罗的忧虑，不能来的族人有具足二十七星、虚化、融合三层限定，原话已说清。",
+    "SU-002073-T0040": "能比金尊是王林的判断；段文已限定能力、门槛及见闻，并无授职。",
+    "SU-002073-T0051": "叙述已经给连道非现任皇位并留仙地；旧“NOT ACCEPTED”及提案身份与命名手续留档。",
+    "SU-002073-T0061": "熟人是王林曾在试炼地见过的多人；术名后继、认出范围属编辑使用约束。",
+    "SU-002073-T0062": "许是/似的双重不确定仍可读；此时裂缝实际可见而天地尚是似要崩。",
+    "SU-002073-T0029": "另列embedded/0。en已披露犯人、强猜凡人、声响潜能和并未写人在场或死亡；管理字段另记旧hold。",
+    "SU-002073-T0034": "另列embedded/1；不明处标记与注已在en，旧管理字段还有先前叙述方案，不能重挂。",
+    "SU-002074-T0001": "另列embedded/2；管理字段含历史程序并复引同一注，原四句与紧随的完整源注足够。",
+    "SU-002074-T0005": "着置于让步递进中；英文从仙罡推至无穷天地，少有事物可惊的主张可读。",
+    "SU-002074-T0006": "收到/受到未校；此处little effect对比后方多人难承受，轻影响与无影响有别。",
+    "SU-002074-T0047": "看眼中看到句法不齐；似未察声响与亲眼所见的反差已在英语，保seemed及视觉证据。",
+    "SU-002074-T0013": "未具名者比当下余十二天与旧开前两天的声势，没有指定谁在回忆。",
+    "SU-002074-T0014": "下一声也是匿名担心留不住；不能添玄罗或久帝。",
+    "SU-002074-T0015": "古怪是引号内人物判断，无须旁注作证另有机关。",
+    "SU-002074-T0020": "死伤在若继续撑到明日的警告里，P21方有武封署名，不能回授说者。",
+    "SU-002074-T0022": "此处神念发讯已由with his mind交代，P46神识合力另有用途。",
+    "SU-002074-T0024": "撤离标准已写未度三损七劫；无需向离场人群插入七劫内部分布及条目号。",
+    "SU-002074-T0026": "九柱构成大门，缝隙似稍宽；数和观察限度已足，无另一个正式门名。",
+    "SU-002074-T0032": "Master是情义呼语，无法进入是王林预言；旧师徒制度的解说会抢这声呼唤。",
+    "SU-002074-T0033": "三人不再感压、近百人恢复，声如消失；没有发生风暴停止。数量同前文不足百相容。",
+    "SU-002074-T0034": "古道察觉是王林以probably说出的推断，不补古道的确实动机。",
+    "SU-002074-T0038": "十一是选择到场的跃天尊，源英都明说选择，非全境该阶总人口。",
+    "SU-002074-T0044": "“只余三人”是假设本方没受助的结果，范围在保护者和所护者所在的一方；不把王林纳入新世界总数。",
+    "SU-002074-T0045": "余三天中过去一天才增百倍，P48另明余二天；工作注只是对时，不预支古道来临。",
+    "SU-002074-T0046": "百倍后天地实崩；三人联神识，虚无是所见空间。与2073的似崩不能等同。",
+    "SU-002074-T0050": "古道留三人，令近百人消失；没有说明死亡或去处。",
+    "SU-002074-T0052": "八人是当场的王林、古道及六尊。又过一天入末日，三人退千丈；保叙述节拍，无须在读者版算人数。",
+    "SU-002074-T0054": "久帝多撑两个时辰而消失；下一章离去确定，不能在此注入死讯或折算钟点。"
+  },
+  "title_placements": [
+    {
+      "target_id": "SU-001999-H",
+      "source_ids": [
+        "SU-001999"
+      ],
+      "en_sha256": "fb35199709f186cb3e7fca1f070c8d832f7f67888db1adcffc7ec427f3125e3e",
+      "reader_sha256": "530a0e03e59acbc50635d9d6154d37aed22adf92bef2e4484aaae41b889a66d4",
+      "source": {
+        "path": "translation/en/units/SU-001999.json",
+        "sha256": "ea91236abba000de2ad2785d4ec04ef913c043e871b790b2e77d4492ecaf5883",
+        "pointer": "/notes",
+        "utf8_range": [
+          95,
+          420
+        ]
+      },
+      "position": "chapter-end"
+    },
+    {
+      "target_id": "SU-002025-H",
+      "source_ids": [
+        "SU-002025"
+      ],
+      "en_sha256": "066c8f11f6335658fd0fddc792bc6e7f70ee60383ccd0691a00ea5da1a05c800",
+      "reader_sha256": "e88a2bad54ddb22e6b831f1e38103f8da6567803f571bcab719aa23ba9453380",
+      "source": {
+        "path": "translation/en/units/SU-002025.json",
+        "sha256": "7806fd980806ac024a4f60958c1796cc1f7038eeb374111771103c5755bc0f58",
+        "pointer": "/notes",
+        "utf8_range": [
+          86,
+          335
+        ]
+      },
+      "position": "chapter-end"
+    }
+  ],
+  "additional_linkage": [
+    {
+      "owner": "SU-001994-T0049",
+      "uses": [
+        "SU-001994-T0045",
+        "SU-001994-T0047"
+      ],
+      "mode": "single note at P49, earlier salutations remain unglossed"
+    },
+    {
+      "owner": "SU-002019-T0026",
+      "uses": [
+        "SU-002020-T0022"
+      ],
+      "mode": "echo only; do not project the attachment to Wan’er as knowledge of Xuanluo"
+    },
+    {
+      "owner": "SU-002053-T0052",
+      "uses": [
+        "SU-002053-H"
+      ],
+      "mode": "one common chapter-end note; heading and P52 both trace to this source, do not independently print the title note"
+    },
+    {
+      "owner": "SU-002027-T0014",
+      "uses": [
+        "SU-002027-T0024"
+      ],
+      "mode": "cicada-forehead gloss at P14; retain separate full movement note at P24"
+    }
+  ],
+  "domain_proposal": {
+    "target_id": "SU-002065-T0022",
+    "source_ids": [
+      "SU-002065-P0022"
+    ],
+    "en_sha256": "A29B0CBAAF803993CEB75881F94041B0DC552A19150D16850EF8DC5DF8B6A7E0",
+    "disposition": "recommend P consider new concise English; not a mandatory note from M5, no reader text selected or approved",
+    "source_refs": [
+      "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/local-use-dispositions.json#/entries/8",
+      "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/producer2065/naming-and-source-returns.json#/source_reading_returns/0",
+      "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/A2065.md §S01"
+    ],
+    "if_adopted": "chapter-end; retain original anchor; no change to unit fields"
+  },
+  "embedded_exact": {
+    "producer_pointer": "/embedded",
+    "mode": "verify keep_once_whole against entire en; retain marker, blank line, note heading and all limiting sentences exactly there"
+  },
+  "volume_heading": {
+    "target_id": "META-EN-T0023",
+    "source_ids": [
+      "V13-H"
+    ],
+    "disposition": "leave volume title without a V13 standalone explanatory note; META responsibility stays with its own chain"
+  }
+}

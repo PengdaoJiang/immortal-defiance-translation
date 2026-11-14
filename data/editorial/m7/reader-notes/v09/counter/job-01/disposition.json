@@ -1,0 +1,1635 @@
+{
+  "role": "counter-review",
+  "task_id": "01a1d7d9-e3fb-7851-ab4b-b7210f54a0d5",
+  "scope": "TR-V09 / M7 reader notes / SU-001123..SU-001467",
+  "producer_lock": {
+    "path": "data/editorial/m7/reader-notes/v09/producer/job-01/output-locks.json",
+    "bytes": 16356,
+    "sha256": "747c9224f0dd1b2e26f0a48f308c68b82ed503f8a8ef37cc47fcfc2f5c45887b"
+  },
+  "producer_rows": {
+    "path": "data/editorial/m7/reader-notes/v09/producer/job-01/selections.jsonl",
+    "bytes": 154863,
+    "sha256": "daa26150fe94d4e93d2e347a97a97fe6e38e5cd43c1557c9ba725de152d33d1d"
+  },
+  "numbering": "1-based JSONL line number",
+  "status": "counter recommendation for independent adjudication; one local reader-wording return",
+  "base": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "coverage": {
+    "producer_lines": 666,
+    "external_segment_origins": 302,
+    "title_origins": 1,
+    "producer_adjacent": 243,
+    "producer_anchored_endnote": 57,
+    "producer_spoiler_endnote": 2,
+    "internal": 345,
+    "in_en_only": 6,
+    "no_new_note": 11,
+    "scope_default": 1
+  },
+  "application": {
+    "order": "Read locked producer rows in line order. Hold pending_wording first. For reviewed_timing use placement if present, otherwise the full original adjacent note. For other external_full lines use the full original adjacent note. Never include the conservative_alternative together with the preferred placement.",
+    "adjacent": "segments[target_segment_id] = lowercase SHA256(UTF8(en + U+0000 + decoded whole segment.notes)). Copy each placement as a single placements row. Keep all origin markers. Keep the release paragraph intact. Shared reader_sha256 and after target produce one release with all participating origins.",
+    "non_external": "Keep complete en; in_en_only adds zero notes. internal, no_new_note and scope_default add zero notes. Read joint_absent_sites and related_absent_sites as evidence edges, not print requests.",
+    "title": "One external_title at /notes [68,495) code points. Only its placement below exports text."
+  },
+  "pending_wording": [
+    {
+      "producer_line": 141,
+      "target_id": "SU-001296-T0019",
+      "source_ids": [
+        "SU-001296-P0019"
+      ],
+      "en_sha256": "e1ffc28c05567033b8a8dd3e7f1d473f036e1159e7edea4812f226e2620a6449",
+      "source": {
+        "path": "translation/en/units/SU-001296.json",
+        "pointer": "/segments/18/notes",
+        "sha256": "5c60ceda5b3a8af1843ca41ec8d9e90833e46a63864dd174836ab404b72535e4"
+      },
+      "reader_sha256": "29c944db6370cfee2260c2096f29c6b48174a2212edb5f452e4b746bd8812a47",
+      "disposition": "return exact public name correspondence only to P; keep mandatory note pending. No silent drop, no generated replacement.",
+      "evidence": [
+        {
+          "target_id": "SU-001194-T0023",
+          "source_ids": [
+            "SU-001194-P0023"
+          ],
+          "en_sha256": "0adced66c032b9261a79e48f932ad3e1bc9d02e123e57bd87cc9738094f32c47"
+        },
+        {
+          "target_id": "SU-001194-T0031",
+          "source_ids": [
+            "SU-001194-P0031"
+          ],
+          "en_sha256": "433315c368778fca9acf8bb0bfad664d99e8a7a4598711cfd3f2038e0da76e21"
+        }
+      ],
+      "reason": "“Moon-Devouring Clan”回指七彩界前文，字序与正式实用Devouring Moon Clan相反，吞噬的主动性与月的关系也变了。保月族、月噬族及归属未决。"
+    }
+  ],
+  "reviewed_timing": [
+    {
+      "producer_line": 8,
+      "origin": "SU-001135-T0027",
+      "decision": "adopt_producer_after",
+      "reason": "源只写“之间”。注引到收回双指，P28读毕才知道动作收束。",
+      "placement": {
+        "target_id": "SU-001135-T0027",
+        "source_ids": [
+          "SU-001135-P0027"
+        ],
+        "en_sha256": "324a837f1ff709de05fe95d786dc184d09c6b3a3e11cc8cbd440fa6aaf8146ad",
+        "reader_sha256": "ac8dd4d171493d61cc1e9e6a50db42fc2a37edac64a95afa93cba5ecfd807005",
+        "source": {
+          "path": "translation/en/units/SU-001135.json",
+          "sha256": "57c97fcb140490e80131d5163a09651fa3f3f495757449f372f25ad9985c5db7",
+          "pointer": "/segments/26/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001135-T0028",
+          "source_ids": [
+            "SU-001135-P0028"
+          ],
+          "en_sha256": "fac0c1d73b6bb9ff7bd6f94c306c0023e43df32bd5590667f8d701acb3edd55c"
+        }
+      }
+    },
+    {
+      "producer_line": 10,
+      "origin": "SU-001137-T0056",
+      "decision": "adopt_producer_after",
+      "reason": "注把蛇的衰弱与老妇元神被擒同时说出，须等两事同场发生。",
+      "placement": {
+        "target_id": "SU-001137-T0056",
+        "source_ids": [
+          "SU-001137-P0056"
+        ],
+        "en_sha256": "9661e22c13eff9722cd9e03d0685a230c2465ecdcba6500a45c95d57a5bf2b53",
+        "reader_sha256": "6db8057db6e8c84febc74dc9c71005659cde540ae08fc5469738d2381f5d59ba",
+        "source": {
+          "path": "translation/en/units/SU-001137.json",
+          "sha256": "a515ba68f152ee0bda3b049990af6b091bc00e58ad59d6e2151f07742fb0c06b",
+          "pointer": "/segments/55/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001138-T0028",
+          "source_ids": [
+            "SU-001138-P0028"
+          ],
+          "en_sha256": "3bed3414562a15bcb8a784efc3dbe8ea4a846a132dc37b926bb7a1cbdf4ce71c"
+        }
+      }
+    },
+    {
+      "producer_line": 12,
+      "origin": "SU-001141-T0039",
+      "decision": "prefer_adjacent",
+      "reason": "注只说后章另有本命字面，未说何人取魂或怎样逃走。1127P34、47已明写本命；失主灵兽的本名损失可就地解释。"
+    },
+    {
+      "producer_line": 13,
+      "origin": "SU-001147-T0027",
+      "decision": "adopt_producer_after",
+      "reason": "整注明说清单下一项是八阶兽魂；至P28才可区别六阶蛇与八阶魂。",
+      "placement": {
+        "target_id": "SU-001147-T0027",
+        "source_ids": [
+          "SU-001147-P0027"
+        ],
+        "en_sha256": "be617f6743ace9635afb90ffc7389af3b17f82db3a5b4149987d800609cef5c4",
+        "reader_sha256": "8b5a43cba7759fe4a5ba2f8dd8944b35009d82781a2402eb0008a61d2d0e7602",
+        "source": {
+          "path": "translation/en/units/SU-001147.json",
+          "sha256": "b0d401cd5326e96a845d3df4a4f7bc3165b289471c9d38693b938c7e6c8444de",
+          "pointer": "/segments/26/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001147-T0028",
+          "source_ids": [
+            "SU-001147-P0028"
+          ],
+          "en_sha256": "f5ae24cac7b002c66e924d8a13cf48ef368ea91da0f003f933c7e529746c05c3"
+        }
+      }
+    },
+    {
+      "producer_line": 14,
+      "origin": "SU-001147-T0049",
+      "decision": "adopt_producer_after",
+      "reason": "“repeated searches”说的是来者在每块大陆搜寻的惯例。抵达莫罗只说明这一次搜索已到，P13才明说以往皆如此。",
+      "placement": {
+        "target_id": "SU-001147-T0049",
+        "source_ids": [
+          "SU-001147-P0049"
+        ],
+        "en_sha256": "cf562348f92883920683013264b905622594f42dd763664706112d90ae0f6550",
+        "reader_sha256": "1ca634335c5650b4f98324679c3988edf83d069334853b705990d55fba3f2f08",
+        "source": {
+          "path": "translation/en/units/SU-001147.json",
+          "sha256": "b0d401cd5326e96a845d3df4a4f7bc3165b289471c9d38693b938c7e6c8444de",
+          "pointer": "/segments/48/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001148-T0013",
+          "source_ids": [
+            "SU-001148-P0013"
+          ],
+          "en_sha256": "0d27633216848fdb85791d9b0211969964c7919959f121789739e15f709f1f3a"
+        }
+      }
+    },
+    {
+      "producer_line": 17,
+      "origin": "SU-001148-T0029",
+      "decision": "adopt_producer_after",
+      "reason": "元婴近乎透明且红蛇将死要等P30；同步衰弱仍不能证共命。",
+      "placement": {
+        "target_id": "SU-001148-T0029",
+        "source_ids": [
+          "SU-001148-P0029"
+        ],
+        "en_sha256": "19516bc40f58181e0d58c050e635a8a85d0deb59e7173d3d0f5500c78eefeeee",
+        "reader_sha256": "301a3a6b041831741f1b4e81c611260bc9e03d5e8a04fdf27355578596c9ae31",
+        "source": {
+          "path": "translation/en/units/SU-001148.json",
+          "sha256": "de38100af36221895459f7254a5f3dc770fae7154791125c1a2e50ef825c504a",
+          "pointer": "/segments/28/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001148-T0030",
+          "source_ids": [
+            "SU-001148-P0030"
+          ],
+          "en_sha256": "d4988af7b717a582db22379b7c13198026e448d7bd35ebe1721a2512b99ddd62"
+        }
+      }
+    },
+    {
+      "producer_line": 21,
+      "origin": "SU-001151-T0039",
+      "decision": "adopt_producer_after",
+      "reason": "P40独立落地为莫罗大陆，短暂停顿后出注，留老人“或许”的声口。",
+      "placement": {
+        "target_id": "SU-001151-T0039",
+        "source_ids": [
+          "SU-001151-P0039"
+        ],
+        "en_sha256": "fe4bd283559d4869dcf988c0d8f94284f51581333110e4944b1fb112f86ec8fd",
+        "reader_sha256": "b45ef80817160adea55a2ef12362ca4a949b92c0ee039ac2ca26edaec589bb45",
+        "source": {
+          "path": "translation/en/units/SU-001151.json",
+          "sha256": "fadd731ed2cb389b66658c9be59d4848c0ec848d034685f64e091ff693c9cd03",
+          "pointer": "/segments/38/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001151-T0040",
+          "source_ids": [
+            "SU-001151-P0040"
+          ],
+          "en_sha256": "020eb219e145553f4b34119f94c1406523f65b3a3f11f3ff92e0785ebbca8aeb"
+        }
+      }
+    },
+    {
+      "producer_line": 30,
+      "origin": "SU-001179-T0024",
+      "decision": "adopt_producer_after",
+      "reason": "注说下一段给出撞击和结果，保持一拳与接触结果的断段。",
+      "placement": {
+        "target_id": "SU-001179-T0024",
+        "source_ids": [
+          "SU-001179-P0024"
+        ],
+        "en_sha256": "0afe4169df30c051328841e2f0f49cc1adafffbebec727790fa00d45d7cf150e",
+        "reader_sha256": "f013812466e566fd9651d6e001062c971fcf971aacd04cbfd3b7acd2b394d811",
+        "source": {
+          "path": "translation/en/units/SU-001179.json",
+          "sha256": "599e84a682b2dbef5285a42637dfa890e3241ce98ae3075f61a0654e227fcc80",
+          "pointer": "/segments/23/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001179-T0025",
+          "source_ids": [
+            "SU-001179-P0025"
+          ],
+          "en_sha256": "9f76324cfe950eb8d5103e89abf52a1985420e4759f91a7fefb72c64d19a16f3"
+        }
+      }
+    },
+    {
+      "producer_line": 32,
+      "origin": "SU-001181-T0048",
+      "decision": "adopt_producer_after",
+      "reason": "P48只明确右侧骨骼；P53才把七彩光的范围写作半个身子。",
+      "placement": {
+        "target_id": "SU-001181-T0048",
+        "source_ids": [
+          "SU-001181-P0048"
+        ],
+        "en_sha256": "8618c6fca5eb4090d66dd775b32de93dea5277801df188b60625654e6a22bbff",
+        "reader_sha256": "ccbbcad501c1c6d1179142829a15fdd75591e3ecbd2a884657a41dd77783780b",
+        "source": {
+          "path": "translation/en/units/SU-001181.json",
+          "sha256": "e9e29301e20aaf4c5c74572b3c4a4af80226828d9ee80a705a54cf86547bbb64",
+          "pointer": "/segments/47/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001181-T0053",
+          "source_ids": [
+            "SU-001181-P0053"
+          ],
+          "en_sha256": "f265e16167fcd6a71014d292068e4e9a07d594997e66c364e7a7ee0f515e4156"
+        }
+      }
+    },
+    {
+      "producer_line": 33,
+      "origin": "SU-001183-T0015",
+      "decision": "adopt_producer_after",
+      "reason": "注逐指P17–18的寻找对象。待自述说完才并看二师叔、四师叔。",
+      "placement": {
+        "target_id": "SU-001183-T0015",
+        "source_ids": [
+          "SU-001183-P0015"
+        ],
+        "en_sha256": "6a93eedb587884860d409aef3d894e6388abcdbc6c2c5527f984a941f96c3b89",
+        "reader_sha256": "03f6b0cdee1a867c8da92434a7cc29870e7187b17a4716dca2f99673c763dabc",
+        "source": {
+          "path": "translation/en/units/SU-001183.json",
+          "sha256": "0c026c2eb047854d760846c36c03cefc8839fd6df6613dd10c231bc812c203be",
+          "pointer": "/segments/14/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001183-T0018",
+          "source_ids": [
+            "SU-001183-P0018"
+          ],
+          "en_sha256": "8b24b32292c3e197b5cd9c84ce3c0db3ad8aacfdd071811f4c0837b9e4ab6438"
+        }
+      }
+    },
+    {
+      "producer_line": 39,
+      "origin": "SU-001186-T0043",
+      "decision": "adopt_producer_after",
+      "reason": "族腾想离体是青年的错觉；P51才断言先祖在此，注也须等其发言。",
+      "placement": {
+        "target_id": "SU-001186-T0043",
+        "source_ids": [
+          "SU-001186-P0043"
+        ],
+        "en_sha256": "dac8618ac8cddfaf480f4ac6aa9a6af61928765e99d5faf660e39415d58538e8",
+        "reader_sha256": "25de35b0680a6f6051a27b373272c6b93936b06791e1974838c1e474b803256b",
+        "source": {
+          "path": "translation/en/units/SU-001186.json",
+          "sha256": "c9d2f2696a0f664c15781a4b34f22cff36440e71a6583ffb754445c5d2b67039",
+          "pointer": "/segments/42/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001186-T0051",
+          "source_ids": [
+            "SU-001186-P0051"
+          ],
+          "en_sha256": "56e821a638444f1adcc4dd693fe87d30784271c820299326bc55094240646623"
+        }
+      }
+    },
+    {
+      "producer_line": 42,
+      "origin": "SU-001188-T0038",
+      "decision": "prefer_specific_after",
+      "reason": "P35陈已称王林为吕，P38发话者反称吕，P39陈亲口应答。误称的往返证据齐备，再等章末会隔开答话。",
+      "placement": {
+        "target_id": "SU-001188-T0038",
+        "source_ids": [
+          "SU-001188-P0038"
+        ],
+        "en_sha256": "eee2dd66b2905492d013388e8d6a0dce3c15e7fa6beb5d58d1d1cefc17860a59",
+        "reader_sha256": "124b6df3780e78e22b454168870df3e8e0b714d1151723f89ac2d9e4b5d1e275",
+        "source": {
+          "path": "translation/en/units/SU-001188.json",
+          "sha256": "659b1401185e688b23effb90cbb3c65fceeb798bc32bca902651601636e0c81f",
+          "pointer": "/segments/37/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001188-T0039",
+          "source_ids": [
+            "SU-001188-P0039"
+          ],
+          "en_sha256": "1bfc51de7584419fc2ceb21a5395955d4c798bd97baed5fc9ae67cef7c0ea6d4"
+        }
+      }
+    },
+    {
+      "producer_line": 50,
+      "origin": "SU-001201-T0022",
+      "decision": "prefer_adjacent",
+      "reason": "往里作王林和内向的竞争可当处读。注未说P23护光碎裂，P21右目雷印与P22出雷已足识别施事。"
+    },
+    {
+      "producer_line": 51,
+      "origin": "SU-001205-T0020",
+      "decision": "adopt_producer_after",
+      "reason": "“第三个眉心”在主文已取第三星；P22以第三个星点明说，维持先读下一动作再核字。",
+      "placement": {
+        "target_id": "SU-001205-T0020",
+        "source_ids": [
+          "SU-001205-P0020"
+        ],
+        "en_sha256": "30618e787338ac30aa5f39ce64b1e2a2a3863cc8154c9f75e490cc09ee159f57",
+        "reader_sha256": "30b281d181aef1bfad25352d6b8679073616ae9acc3e29dcdea941fbbaad1dd8",
+        "source": {
+          "path": "translation/en/units/SU-001205.json",
+          "sha256": "d3fd78e1e825b84e309b0c0019624ebb7d5c10d21c6283bc83603c95f59c4d24",
+          "pointer": "/segments/19/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001205-T0022",
+          "source_ids": [
+            "SU-001205-P0022"
+          ],
+          "en_sha256": "a3d522038203101cedc56f16334240759b954c12adea33e317eb200ef88f4f98"
+        }
+      }
+    },
+    {
+      "producer_line": 56,
+      "origin": "SU-001214-T0028",
+      "decision": "prefer_specific_after",
+      "reason": "P30仍是四老，P32–34逐一点三人，P35称“三位”。数差已齐，无需等取财交涉及场景切换。",
+      "placement": {
+        "target_id": "SU-001214-T0028",
+        "source_ids": [
+          "SU-001214-P0028"
+        ],
+        "en_sha256": "13c72f2795768b7f6cbb14b6fb4d3d3f0f0998f412b65ef324d8f92f52e6dc54",
+        "reader_sha256": "5deed415cafbf0aa7681a2b98840debed7ff01a429d201afe6214f8c3c5d108e",
+        "source": {
+          "path": "translation/en/units/SU-001214.json",
+          "sha256": "02efefc1e300aae54044c395b572ce07641e2d3112c4174b3b6dba4bd3f337ad",
+          "pointer": "/segments/27/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001214-T0035",
+          "source_ids": [
+            "SU-001214-P0035"
+          ],
+          "en_sha256": "361dcc151f7adb1986d3b65b7ef5c8323586fc20809a573092284d439a6b0c7f"
+        }
+      }
+    },
+    {
+      "producer_line": 63,
+      "origin": "SU-001218-T0016",
+      "decision": "adopt_producer_after",
+      "reason": "P18切到火团冲天；不因两种火称就立另一件法宝。",
+      "placement": {
+        "target_id": "SU-001218-T0016",
+        "source_ids": [
+          "SU-001218-P0016"
+        ],
+        "en_sha256": "1ad668d0af7fa86db5e9913cf83cd667cdda4af7d21a8da4768b58f769e5fae3",
+        "reader_sha256": "747c8429303a4e40d607ff5535ee3540574a9e4de8603cfecf0633bd09f5c2a0",
+        "source": {
+          "path": "translation/en/units/SU-001218.json",
+          "sha256": "a71f8a3fb8aa5814014cb5565a18928a7ab04b6ffce7eb4add836f9963f5558a",
+          "pointer": "/segments/15/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001218-T0018",
+          "source_ids": [
+            "SU-001218-P0018"
+          ],
+          "en_sha256": "064a7267c1b3262e8b7d17d279a21b29d3892fc39139721616d40a5164a67c2a"
+        }
+      }
+    },
+    {
+      "producer_line": 70,
+      "origin": "SU-001222-T0036",
+      "decision": "prefer_adjacent",
+      "reason": "P31已明现口器，P36在蓝兽的口气与冒寒光的巨大武器间取口器。注只提示P53也写口器，没有揭出后来兽群数量、来袭或胜负。"
+    },
+    {
+      "producer_line": 73,
+      "origin": "SU-001224-T0030",
+      "decision": "adopt_producer_after",
+      "reason": "P31三次使印模糊，P32才出现“仿佛”疗伤，两层都为注所及。",
+      "placement": {
+        "target_id": "SU-001224-T0030",
+        "source_ids": [
+          "SU-001224-P0030"
+        ],
+        "en_sha256": "a2b6510cd9179989e0cac88e8cd4d8e3c1086fa760547740ffac3d17e67e170b",
+        "reader_sha256": "4d165945e08072a481d8db63a9f1281a3165a9a5a5ac7a5d33042a34186d2b0d",
+        "source": {
+          "path": "translation/en/units/SU-001224.json",
+          "sha256": "2bb2e505f8205bc8810eb2b0801c22592cb4032e2e304068e88c9fbfb7b58377",
+          "pointer": "/segments/29/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001224-T0032",
+          "source_ids": [
+            "SU-001224-P0032"
+          ],
+          "en_sha256": "484e2a583aba11fa720458b3c6b0852117ae394746fdc501904bc4b308ae52ca"
+        }
+      }
+    },
+    {
+      "producer_line": 74,
+      "origin": "SU-001224-T0045",
+      "decision": "adopt_producer_after",
+      "reason": "P46的独句才喝出定身术；这是悬下的术名。",
+      "placement": {
+        "target_id": "SU-001224-T0045",
+        "source_ids": [
+          "SU-001224-P0045"
+        ],
+        "en_sha256": "ac16f2ad821b263b13c1a72322f9844a637d5ffdc8d6b22dcf7f0aa88e0c557c",
+        "reader_sha256": "71a61852600bd03d9768ee1728e425ceac582a39e9bb5a005011cc3c0b177050",
+        "source": {
+          "path": "translation/en/units/SU-001224.json",
+          "sha256": "2bb2e505f8205bc8810eb2b0801c22592cb4032e2e304068e88c9fbfb7b58377",
+          "pointer": "/segments/44/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001224-T0046",
+          "source_ids": [
+            "SU-001224-P0046"
+          ],
+          "en_sha256": "69bed10b8919d7b8762b790b003ca43ca31948c5fdfdde5e96a455aac6ce37d9"
+        }
+      }
+    },
+    {
+      "producer_line": 75,
+      "origin": "SU-001226-T0044",
+      "decision": "adopt_producer_after",
+      "reason": "P44六长老/四人，P47再回六老；没有说明哪四位。",
+      "placement": {
+        "target_id": "SU-001226-T0044",
+        "source_ids": [
+          "SU-001226-P0044"
+        ],
+        "en_sha256": "34d2389b318e46525c07f1610664eb4d41841294dd30b5a8bf54ccd42f318b31",
+        "reader_sha256": "b30352bd1a0af4d4594baf0bb265ee37625d85c1dda1d7e7264faa6b7dfcb861",
+        "source": {
+          "path": "translation/en/units/SU-001226.json",
+          "sha256": "a6a52bbfb5cb8596f1a9dd19e52c4f58f97e9756db5f3d02b7e562a5f918b712",
+          "pointer": "/segments/43/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001226-T0047",
+          "source_ids": [
+            "SU-001226-P0047"
+          ],
+          "en_sha256": "61e6dadb065b2d26ae8a59cca720d35c4eb83f1a1ccedf77bb46259a4009b699"
+        }
+      }
+    },
+    {
+      "producer_line": 86,
+      "origin": "SU-001247-T0006",
+      "decision": "adopt_producer_after",
+      "reason": "本段只说同音异义；P7首次解释星祭之剑。“here”只能指这段相接的释义现场。保P6入口，等P7读毕。",
+      "placement": {
+        "target_id": "SU-001247-T0006",
+        "source_ids": [
+          "SU-001247-P0006"
+        ],
+        "en_sha256": "099aec5ab0a500709a72f12c55883fe6159ee51f6ef6f1ed7b5c0fadd88fbfea",
+        "reader_sha256": "45347bb35c0d5d5d7edb932ffa54e3ded6aaeb555f5ab0ceb992faa93417674d",
+        "source": {
+          "path": "translation/en/units/SU-001247.json",
+          "sha256": "98e9361b931c773703011c39eeec43e40f1b00aa7eea2119b4d8d2e0c6db15e0",
+          "pointer": "/segments/5/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001247-T0007",
+          "source_ids": [
+            "SU-001247-P0007"
+          ],
+          "en_sha256": "e5c722676e2f9729abc77624a9ffd53bbb92d8b43eb03eb41a38ff954ac98882"
+        }
+      }
+    },
+    {
+      "producer_line": 95,
+      "origin": "SU-001255-T0001",
+      "decision": "adopt_producer_after",
+      "reason": "注还区分送到宗门的玉简，P5才见其来历；P3只是玉佩字面回返。",
+      "placement": {
+        "target_id": "SU-001255-T0001",
+        "source_ids": [
+          "SU-001255-P0001"
+        ],
+        "en_sha256": "d64b5fc7683cfdb09d4695320cdce6c2c2c94c24c45501406910667d55e607da",
+        "reader_sha256": "3243ff93a85e08a161410618af63888da2c300750e2e20d424e906eade18fde6",
+        "source": {
+          "path": "translation/en/units/SU-001255.json",
+          "sha256": "36ae21f5b088edc3dfb3dd832a3c963d5eaf6a006df333352e13d5dd24d6a93c",
+          "pointer": "/segments/0/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001255-T0005",
+          "source_ids": [
+            "SU-001255-P0005"
+          ],
+          "en_sha256": "05015f6bb40dee0aba8af1981b352922dff15ea1b889fcf44e6b4986cf1270b2"
+        }
+      }
+    },
+    {
+      "producer_line": 102,
+      "origin": "SU-001258-T0008",
+      "decision": "prefer_adjacent",
+      "reason": "这里已经明说换作旁人会绝望，P9逆修者拒服只加强这种对比。原注未预告打法或生还，双否定当下就需要解释。"
+    },
+    {
+      "producer_line": 104,
+      "origin": "SU-001259-T0014",
+      "decision": "adopt_producer_after",
+      "reason": "被字不能直接译出内位；1262P51明确血球在元神内，与前面祭炼地点不同，留到内位显出。",
+      "placement": {
+        "target_id": "SU-001259-T0014",
+        "source_ids": [
+          "SU-001259-P0014"
+        ],
+        "en_sha256": "2666ac910322a03f202802c70b4e4bb2b11015a874fc706ae49b916212978099",
+        "reader_sha256": "05c3afb2de28a3dd280d8eeec9f7e9d54c5dce3df019665a8b01b9623761301b",
+        "source": {
+          "path": "translation/en/units/SU-001259.json",
+          "sha256": "998fc4081ce76cece87b23ec3ccce01e6953a2872340e3656210ce1acd1fd908",
+          "pointer": "/segments/13/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001262-T0051",
+          "source_ids": [
+            "SU-001262-P0051"
+          ],
+          "en_sha256": "09c1afd463c9b46cbdd8f51efbd6f862204dfa362d385ab0cb3da98dde8412b0"
+        }
+      }
+    },
+    {
+      "producer_line": 125,
+      "origin": "SU-001282-T0046",
+      "decision": "adopt_producer_after",
+      "reason": "法宝已“全部”用尽在P46，执金笔还击在P50；不能用注先把笔交给她。",
+      "placement": {
+        "target_id": "SU-001282-T0046",
+        "source_ids": [
+          "SU-001282-P0046"
+        ],
+        "en_sha256": "3e2eec9ca10ac7a7d3dcc3ef881041dc3ef26d192e1aecef902089047e7f9fb1",
+        "reader_sha256": "1e30ee23da4789db9678b04c25e39dd32a1a29f2d58d329026efda81ea71aea2",
+        "source": {
+          "path": "translation/en/units/SU-001282.json",
+          "sha256": "5f81cd9e48568a273b353449ef14c29d48cd40e9e3fad35f1ff7678aaaa16966",
+          "pointer": "/segments/45/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001282-T0050",
+          "source_ids": [
+            "SU-001282-P0050"
+          ],
+          "en_sha256": "42674cda561a076922ca680337938514ea690ee489dd8b6ef936db4ce912f46f"
+        }
+      }
+    },
+    {
+      "producer_line": 128,
+      "origin": "SU-001291-T0027",
+      "decision": "adopt_producer_after",
+      "reason": "P28水道子下跪才交出呼语对象。“回应”是以行动回应。",
+      "placement": {
+        "target_id": "SU-001291-T0027",
+        "source_ids": [
+          "SU-001291-P0027"
+        ],
+        "en_sha256": "7ffd9de70c9ec620d84e746a9c7a138ccb6384e0d2b483ee312da6bd5bdbd77c",
+        "reader_sha256": "85275e968d3d8be13667ae5ed28f43c0bf6536725d8821ff0c8cf2dc390b8576",
+        "source": {
+          "path": "translation/en/units/SU-001291.json",
+          "sha256": "38b961b295318a7847a0e5fdfada471b757c24487785537fa6d9f21201046c0b",
+          "pointer": "/segments/26/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001291-T0028",
+          "source_ids": [
+            "SU-001291-P0028"
+          ],
+          "en_sha256": "37bc16abae8f6ced0fae32fe0a5474ae62f29e118ae35d350153016061b5aac6"
+        }
+      }
+    },
+    {
+      "producer_line": 145,
+      "origin": "SU-001297-T0021",
+      "decision": "prefer_specific_after",
+      "reason": "注只预告存在真我解释。2056P27点名诵辞本意，P30在同一次领悟中明说从轮回捞出真我，已够读这一句否定性提示。",
+      "placement": {
+        "target_id": "SU-001297-T0021",
+        "source_ids": [
+          "SU-001297-P0021"
+        ],
+        "en_sha256": "86aac4de509ffb4a17b877e3c60092f19b5620563e1199b4fe5411ad17df7ed0",
+        "reader_sha256": "e308e12a9078023723d96a45232d9ee30f5905210ed31e9f8d1fbf0775ca2c9e",
+        "source": {
+          "path": "translation/en/units/SU-001297.json",
+          "sha256": "f1ab4e60981623b0191bb924e1bf184daa64688a532647a0d88f2f7792593093",
+          "pointer": "/segments/20/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-002056-T0030",
+          "source_ids": [
+            "SU-002056-P0030"
+          ],
+          "en_sha256": "e1453082c5ec88e6e6eac213abc5319c3249f4989c5ada3be855ecc898dfb3bb"
+        }
+      }
+    },
+    {
+      "producer_line": 151,
+      "origin": "SU-001300-T0051",
+      "decision": "adopt_producer_after",
+      "reason": "伸出是补足动作，深处仍有位置义。后文下降是此注的独立论据，P58才直接写落下。",
+      "placement": {
+        "target_id": "SU-001300-T0051",
+        "source_ids": [
+          "SU-001300-P0051"
+        ],
+        "en_sha256": "0afc5aae4bad1e7570b89992d33fb8d08b6534018f70f64c5283b20c0a47fee8",
+        "reader_sha256": "cf26ae120ce12b7889c986bda8f6dc64a8d549e138826fc2a64796309c2dbb4d",
+        "source": {
+          "path": "translation/en/units/SU-001300.json",
+          "sha256": "2082a2626e368fb82aae0a58cbaca69c2075b996b6a489ce6bc31494d67a1ad1",
+          "pointer": "/segments/50/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001300-T0058",
+          "source_ids": [
+            "SU-001300-P0058"
+          ],
+          "en_sha256": "84ccfdcd1241a09eaa0452d2abf7a2e2ca24b150dd42cc74de41f2aa2eea8b10"
+        }
+      }
+    },
+    {
+      "producer_line": 157,
+      "origin": "SU-001310-T0043",
+      "decision": "adopt_producer_after",
+      "reason": "半丈、七尺、不足七寸量度依次出现；P44读毕不预告女人进一步近身。",
+      "placement": {
+        "target_id": "SU-001310-T0043",
+        "source_ids": [
+          "SU-001310-P0043"
+        ],
+        "en_sha256": "bd69b2513dae77461943c23acebb687197616b5a88ee452c72d2060f4b022f6d",
+        "reader_sha256": "749fd0f0a86968a6561cdc58637750514e31d17d55e8d6815bdb46f0eaa8c9b7",
+        "source": {
+          "path": "translation/en/units/SU-001310.json",
+          "sha256": "ddf4c0082a85f81f6999353a21eb752923f75f4d1d0cd2807d9966bb1eb7e414",
+          "pointer": "/segments/42/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001310-T0044",
+          "source_ids": [
+            "SU-001310-P0044"
+          ],
+          "en_sha256": "b81f074d3da8cdd907c7cc98db2b6eec85686b3afbcaa6524e0face532be5b53"
+        }
+      }
+    },
+    {
+      "producer_line": 161,
+      "origin": "SU-001314-T0009",
+      "decision": "adopt_producer_after",
+      "reason": "P10给整句可直接比较的“之”形。注只厘清同一组四境，保异字未校。",
+      "placement": {
+        "target_id": "SU-001314-T0009",
+        "source_ids": [
+          "SU-001314-P0009"
+        ],
+        "en_sha256": "8e2fddfb5e7f5124c1348a348216e5772a130281a5db443be4985e6881c67454",
+        "reader_sha256": "c50efa709fae69187d610b9cb2860d51a422a9ab8d723712526aee8b6b6d398c",
+        "source": {
+          "path": "translation/en/units/SU-001314.json",
+          "sha256": "fb41b420ce06c7bc0e0314c3a513283bd66c834ec877f04d6f78ccf5b52c90e3",
+          "pointer": "/segments/8/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001314-T0010",
+          "source_ids": [
+            "SU-001314-P0010"
+          ],
+          "en_sha256": "720153e5f18bca3ed1a8997f72bf9e70a69fb614d528fcb4b90fdb880583ed84"
+        }
+      }
+    },
+    {
+      "producer_line": 166,
+      "origin": "SU-001326-T0031",
+      "decision": "adopt_producer_after",
+      "reason": "本处“之内”转作从十里内驱出，1327P1才明说被驱很远。",
+      "placement": {
+        "target_id": "SU-001326-T0031",
+        "source_ids": [
+          "SU-001326-P0031"
+        ],
+        "en_sha256": "1fc5c4327db33a357a1b739a7b22a32f6a7cdc6f770a3a51e39dec27514e7cf1",
+        "reader_sha256": "b585521575f6d8abf049fcf136876e357ed1215f0fea69a77df67712d15a77ec",
+        "source": {
+          "path": "translation/en/units/SU-001326.json",
+          "sha256": "9323270a1609bb3f1c0331ac11c3013631c3eb90d6bb32e789f7e6116b52316e",
+          "pointer": "/segments/30/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001327-T0001",
+          "source_ids": [
+            "SU-001327-P0001"
+          ],
+          "en_sha256": "bf28b3dc6bca3125c02b2343fb567b7bf9de966547e552a3e597a6b4702ae712"
+        }
+      }
+    },
+    {
+      "producer_line": 169,
+      "origin": "SU-001334-T0030",
+      "decision": "adopt_producer_after",
+      "reason": "P33雷龙重新脱离王林操控，重归大长老，注会说出这种归属变化。",
+      "placement": {
+        "target_id": "SU-001334-T0030",
+        "source_ids": [
+          "SU-001334-P0030"
+        ],
+        "en_sha256": "75c605107d7d1c22c223a0b717bbf846c564914f254c89755bf4c87b9332ecd5",
+        "reader_sha256": "3aa2f47e9ad9981ca68f9bb2f2ce68c4f65a0bdbb84643d580a69ee0e923005a",
+        "source": {
+          "path": "translation/en/units/SU-001334.json",
+          "sha256": "06d522af8cf06aa3108c0ca1ae7d3309092464be3e469ad9ea36565f84b8eb85",
+          "pointer": "/segments/29/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001334-T0033",
+          "source_ids": [
+            "SU-001334-P0033"
+          ],
+          "en_sha256": "838a2b213f02c818de7b5e1b038523ebb1764cc8485024ea3e5f214d4eee5464"
+        }
+      }
+    },
+    {
+      "producer_line": 172,
+      "origin": "SU-001339-T0012",
+      "decision": "require_joint_release",
+      "reason": "整注明指雷网而P12仅有元神收缩；P24才现网。与P24原锚共同延到最早可承两锚的P25，合印一次。",
+      "placement": {
+        "target_id": "SU-001339-T0012",
+        "source_ids": [
+          "SU-001339-P0012"
+        ],
+        "en_sha256": "90c0d0fd4ac498d6275888782dc725e2ea0bf97fc8fa9edc3b6316f7c58e7c0e",
+        "reader_sha256": "43d356a2ce15194a13707b37605a85c98b7704201109fcef62111f1c902ccfc6",
+        "source": {
+          "path": "translation/en/units/SU-001339.json",
+          "sha256": "69cd94086b84cc8090a0601a10e5d5d84abfe712c0bffe4d0bea7b485eb778f1",
+          "pointer": "/segments/11/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001339-T0025",
+          "source_ids": [
+            "SU-001339-P0025"
+          ],
+          "en_sha256": "4c1baae4b15d3f8e944a38d8e42d8e26d2cbdb8943e7dde4fcda958255a95efe"
+        }
+      }
+    },
+    {
+      "producer_line": 173,
+      "origin": "SU-001339-T0024",
+      "decision": "require_joint_release",
+      "reason": "同一整串在P24随段印会与从P12释放的文字重复。P25仍在雷网增厚的原场景，两锚均可独立查。",
+      "placement": {
+        "target_id": "SU-001339-T0024",
+        "source_ids": [
+          "SU-001339-P0024"
+        ],
+        "en_sha256": "bef1f1f11b2edea08bba606c5600de3d5e57c9c3cad98b42c441ed3b36fc8c83",
+        "reader_sha256": "43d356a2ce15194a13707b37605a85c98b7704201109fcef62111f1c902ccfc6",
+        "source": {
+          "path": "translation/en/units/SU-001339.json",
+          "sha256": "69cd94086b84cc8090a0601a10e5d5d84abfe712c0bffe4d0bea7b485eb778f1",
+          "pointer": "/segments/23/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001339-T0025",
+          "source_ids": [
+            "SU-001339-P0025"
+          ],
+          "en_sha256": "4c1baae4b15d3f8e944a38d8e42d8e26d2cbdb8943e7dde4fcda958255a95efe"
+        }
+      }
+    },
+    {
+      "producer_line": 174,
+      "origin": "SU-001342-T0047",
+      "decision": "prefer_specific_after",
+      "reason": "七绝省去的七项不明，P48剑光里仍有无数魂魄；不等长老被抛及甲碎。",
+      "placement": {
+        "target_id": "SU-001342-T0047",
+        "source_ids": [
+          "SU-001342-P0047"
+        ],
+        "en_sha256": "e48c6c7126a8e2ca6fe62ccf81c74473c4b8e2a482719196b8cd7c41805e7e9a",
+        "reader_sha256": "6317da3988b9f1ddff73b9df6aa462a2415afe769da66a6d8c7f2a2eeaeca528",
+        "source": {
+          "path": "translation/en/units/SU-001342.json",
+          "sha256": "e4ae3f72cda01b926e04e866b3a7aa5067838ac4de7ca4c317f1f5e5d9421807",
+          "pointer": "/segments/46/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001342-T0048",
+          "source_ids": [
+            "SU-001342-P0048"
+          ],
+          "en_sha256": "a2e7cce5bb872e502135dcc086a7c3b62524eeb8a02380d4058fec55bc36b1f2"
+        }
+      }
+    },
+    {
+      "producer_line": 192,
+      "origin": "SU-001353-T0025",
+      "decision": "adopt_producer_after",
+      "reason": "夜里幌子有光还不能单证营业；P26到店见人饮酒。",
+      "placement": {
+        "target_id": "SU-001353-T0025",
+        "source_ids": [
+          "SU-001353-P0025"
+        ],
+        "en_sha256": "9f55571a633d6c565e9a1d67de831c4866dacd09fc8926b89ff3475433aab95c",
+        "reader_sha256": "45ab4b8e9ae676d11e75f6f05ffc7d24e0e02167294d19b81dce379a1c6cd165",
+        "source": {
+          "path": "translation/en/units/SU-001353.json",
+          "sha256": "2ba9b8bb8c815b1bc27edff2413515cd9cd02737aad4aadd399da5ae0624e1d3",
+          "pointer": "/segments/24/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001353-T0026",
+          "source_ids": [
+            "SU-001353-P0026"
+          ],
+          "en_sha256": "a6c6fc095c9c9103b987b643b8da86ce93ad12359569ff953430f06fb7c85c3a"
+        }
+      }
+    },
+    {
+      "producer_line": 193,
+      "origin": "SU-001353-T0026",
+      "decision": "adopt_producer_after",
+      "reason": "由爬取趴，P27第一次说伙计在桌上。两注各有边界，前一条还有打鼾而将睡的矛盾。",
+      "placement": {
+        "target_id": "SU-001353-T0026",
+        "source_ids": [
+          "SU-001353-P0026"
+        ],
+        "en_sha256": "a6c6fc095c9c9103b987b643b8da86ce93ad12359569ff953430f06fb7c85c3a",
+        "reader_sha256": "249db3b0960d6b950eb981c6dde423cdcb65bdaadb5470ca61acc40e2f6dd83b",
+        "source": {
+          "path": "translation/en/units/SU-001353.json",
+          "sha256": "2ba9b8bb8c815b1bc27edff2413515cd9cd02737aad4aadd399da5ae0624e1d3",
+          "pointer": "/segments/25/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001353-T0027",
+          "source_ids": [
+            "SU-001353-P0027"
+          ],
+          "en_sha256": "b85d2b1d78eed4e0c194c193d2dc2b244236b479c5e8d0779aceea90c467f86b"
+        }
+      }
+    },
+    {
+      "producer_line": 196,
+      "origin": "SU-001359-T0046",
+      "decision": "adopt_producer_after",
+      "reason": "原注说城实际毁灭，须等雷网落下的P54；撤走者不等全部获救。",
+      "placement": {
+        "target_id": "SU-001359-T0046",
+        "source_ids": [
+          "SU-001359-P0046"
+        ],
+        "en_sha256": "9a56cefab50d3bfc8291e55784c48a1cfb2f6de94d9e5a83e2e5a5a6edc13b14",
+        "reader_sha256": "ea9141db12172eaeddb99771ca9edf2fdd13318c01fe777fcaf35004f8eda699",
+        "source": {
+          "path": "translation/en/units/SU-001359.json",
+          "sha256": "c0764bc168c2cb82a797d05b6c1f157bdd3f0c19b9622ecf048cb38d1b93793a",
+          "pointer": "/segments/45/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001359-T0054",
+          "source_ids": [
+            "SU-001359-P0054"
+          ],
+          "en_sha256": "60ca30d0b7ac40665244ed7231cf3fb559c637376b93a9ae51aff22ef548094c"
+        }
+      }
+    },
+    {
+      "producer_line": 197,
+      "origin": "SU-001367-T0011",
+      "decision": "adopt_producer_after",
+      "reason": "P11墨变地，P19又明说地成墨；这次方向逆转才完成对照。",
+      "placement": {
+        "target_id": "SU-001367-T0011",
+        "source_ids": [
+          "SU-001367-P0011"
+        ],
+        "en_sha256": "452fe69af2f823d43947cf4338d57912d7a0a66690b32a6405e7f9e62d4ed5b7",
+        "reader_sha256": "e49940e36fca8e7611fa6e8f2c6f2f6cc1f709aa35a99bbcc4eae927cbdf56c6",
+        "source": {
+          "path": "translation/en/units/SU-001367.json",
+          "sha256": "2b53e8a569a6e926bc3ffc6edab7d4048c7f9bb5b42390ae99b738c6bf9c45fc",
+          "pointer": "/segments/10/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001367-T0019",
+          "source_ids": [
+            "SU-001367-P0019"
+          ],
+          "en_sha256": "48f2697366707c5b0b92bc104840af7a6a9a4f0afd537b081820284c6aee7dc0"
+        }
+      }
+    },
+    {
+      "producer_line": 198,
+      "origin": "SU-001368-T0053",
+      "decision": "adopt_producer_after",
+      "reason": "注说以后重述计划，1370P36本人才再叙炼分身之意；不将目的写作既成第三步。",
+      "placement": {
+        "target_id": "SU-001368-T0053",
+        "source_ids": [
+          "SU-001368-P0053"
+        ],
+        "en_sha256": "9ee775630a55022e765675bfde666dd89d9f02d34f575fbc3c084353cc0133c5",
+        "reader_sha256": "3dbb771a2c1fba492e70972f511f4c4765027ab825966b4b2afe3783aff99a98",
+        "source": {
+          "path": "translation/en/units/SU-001368.json",
+          "sha256": "6ef4fc9dbf3606106257bb4481e7835f8f4ea5a125e5b3b4b8aab2d971f1c296",
+          "pointer": "/segments/52/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001370-T0036",
+          "source_ids": [
+            "SU-001370-P0036"
+          ],
+          "en_sha256": "175e841a1efd5b2f07bf39a27018c18504b6ba9036c947520b3766da6a235f0c"
+        }
+      }
+    },
+    {
+      "producer_line": 199,
+      "origin": "SU-001376-T0026",
+      "decision": "prefer_specific_after",
+      "reason": "2055P31古道以“一式道天”称自己所创招式，英语明名Dao Heaven。1376的古妖及狼形早已显出；无需等2056再解释命名理由。",
+      "placement": {
+        "target_id": "SU-001376-T0026",
+        "source_ids": [
+          "SU-001376-P0026"
+        ],
+        "en_sha256": "10edbf7a6f0a428d94da47db6e8105129773b33c5fc66eaace066fa56cb45cfa",
+        "reader_sha256": "cb9cec9d28b83d47a38cd039312be069979d5bb86f9808333ae865c51573612f",
+        "source": {
+          "path": "translation/en/units/SU-001376.json",
+          "sha256": "fbcb894be8f4d088350198352bf0e43c369c755fcf000afa824ce4835224e3e0",
+          "pointer": "/segments/25/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-002055-T0031",
+          "source_ids": [
+            "SU-002055-P0031"
+          ],
+          "en_sha256": "4f4ea5e53a6679ff6f22bc50a7945ef14750c29a80f2e7901c75a610c276134a"
+        }
+      }
+    },
+    {
+      "producer_line": 200,
+      "origin": "SU-001376-T0045",
+      "decision": "prefer_specific_after",
+      "reason": "剑击当头重新点妖狼即完成该注的后接证据。注不预报腰斩、消散；不用等章末。",
+      "placement": {
+        "target_id": "SU-001376-T0045",
+        "source_ids": [
+          "SU-001376-P0045"
+        ],
+        "en_sha256": "da0c3b708633505011145744b0d730dc50b1721705dec36ac16bf2094300c945",
+        "reader_sha256": "c62ee34d9914aa3debd56f60c7ea354dca24d70fd37603eba09e8592f326c399",
+        "source": {
+          "path": "translation/en/units/SU-001376.json",
+          "sha256": "fbcb894be8f4d088350198352bf0e43c369c755fcf000afa824ce4835224e3e0",
+          "pointer": "/segments/44/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001376-T0046",
+          "source_ids": [
+            "SU-001376-P0046"
+          ],
+          "en_sha256": "0cf311571bec287c248be6a0ea5c7eb0a11e84a0573198b76625170e1f6c70e4"
+        }
+      }
+    },
+    {
+      "producer_line": 201,
+      "origin": "SU-001377-T0038",
+      "decision": "adopt_producer_after",
+      "reason": "P38只是靠近闪界壁垒的入口，1378P11才有贪狼自述到了封界之外。保入口/出口分别及封界竞争。",
+      "placement": {
+        "target_id": "SU-001377-T0038",
+        "source_ids": [
+          "SU-001377-P0038"
+        ],
+        "en_sha256": "ad3feceb8c11cdcd16cefb3919f469f865244c2f00af4f2c2bd5e4025050e1f8",
+        "reader_sha256": "64ae10607f211ae45ccde512f8236972bc5af73376ce20a8d136228b82c4a7c9",
+        "source": {
+          "path": "translation/en/units/SU-001377.json",
+          "sha256": "a16eac1978411ea5fb659c5ebe07315ac9d770fb23f4862546f486f90ee0578e",
+          "pointer": "/segments/37/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001378-T0011",
+          "source_ids": [
+            "SU-001378-P0011"
+          ],
+          "en_sha256": "d8254753386cf3855a5ec9da3fc9840d40e404a2a501b4d6188ce5c76c33fda1"
+        }
+      }
+    },
+    {
+      "producer_line": 202,
+      "origin": "SU-001379-T0022",
+      "decision": "adopt_producer_after",
+      "reason": "本注同时指到P23，随读一段可见眼神、他们和族长如何接住P21明言的同群修士；P23没有再写修士二字。",
+      "placement": {
+        "target_id": "SU-001379-T0022",
+        "source_ids": [
+          "SU-001379-P0022"
+        ],
+        "en_sha256": "1e0a06ccb4633846579eebb2ba2ab2c805b67987ac0e7098ca66b7dfbc692afa",
+        "reader_sha256": "f77cf4c29bacf8a4b7a7795a62b488725cfa843b3c06c9872c19c0abcac161d1",
+        "source": {
+          "path": "translation/en/units/SU-001379.json",
+          "sha256": "c094139464d68d2fb069b979df3e07399cd3bfd2279b22e3b908c4a3bbb064e7",
+          "pointer": "/segments/21/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001379-T0023",
+          "source_ids": [
+            "SU-001379-P0023"
+          ],
+          "en_sha256": "ff7c7e4ad3e63275b6f2804f8687b6179b4834cc6ff858994a3ebfcfc8713c57"
+        }
+      }
+    },
+    {
+      "producer_line": 211,
+      "origin": "SU-001383-T0028",
+      "decision": "prefer_specific_after",
+      "reason": "P29九碑，P41第三宝，P50第四宝。其余内容不在这条二件／第二件的判读中。",
+      "placement": {
+        "target_id": "SU-001383-T0028",
+        "source_ids": [
+          "SU-001383-P0028"
+        ],
+        "en_sha256": "3ff348facbee56b9a94cfe6c52573e71cc7e7967f415fe44caeb1250463b62e8",
+        "reader_sha256": "3a9a68441876113b95768cca1972213494363c278cd50b5ef52607f54bef43a7",
+        "source": {
+          "path": "translation/en/units/SU-001383.json",
+          "sha256": "fada9c865f9757d7a9029e626bba74c3faacdeabbe1f2895ada68683bd602b5d",
+          "pointer": "/segments/27/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001383-T0050",
+          "source_ids": [
+            "SU-001383-P0050"
+          ],
+          "en_sha256": "c7cbef1e9d2c1f9270a72b2603c76b4e89d132985539b02f93898d39276fada3"
+        }
+      }
+    },
+    {
+      "producer_line": 216,
+      "origin": "SU-001385-T0016",
+      "decision": "adopt_producer_after",
+      "reason": "先听惨叫，P17奔逃的魔魂自行回来，不能预先报归来者。",
+      "placement": {
+        "target_id": "SU-001385-T0016",
+        "source_ids": [
+          "SU-001385-P0016"
+        ],
+        "en_sha256": "6115b2e0565920d15399ab8824bbf33793064f7ef9f5f5f0385591a2ed4cd4fc",
+        "reader_sha256": "4e81b9b5189ebec07d08ead26fe32fb9866a0ed73299a6516ddb2af9e9b06d6b",
+        "source": {
+          "path": "translation/en/units/SU-001385.json",
+          "sha256": "c295f7ac15d8946ea3319667f28c8e02f79c3bf77cde86cab940249ee577d4ed",
+          "pointer": "/segments/15/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001385-T0017",
+          "source_ids": [
+            "SU-001385-P0017"
+          ],
+          "en_sha256": "31264d2d14520d1d6ef8b075a43e505de513f71d0e6ab2c59b92afc9ffd9152f"
+        }
+      }
+    },
+    {
+      "producer_line": 219,
+      "origin": "SU-001385-T0040",
+      "decision": "prefer_specific_after",
+      "reason": "P44已有明文颠落大帝和其处置权。注只指P44–47称号一致，并不披露后来的宾客及行为。",
+      "placement": {
+        "target_id": "SU-001385-T0040",
+        "source_ids": [
+          "SU-001385-P0040"
+        ],
+        "en_sha256": "32a53e62009c42be1ccb821764db4ad035fce9708af2d473d3731d4b4a06820e",
+        "reader_sha256": "9bc044e5face0b7ef91aa9607f2e1271ebabe76ddfe0e5d816e7dfad37f30477",
+        "source": {
+          "path": "translation/en/units/SU-001385.json",
+          "sha256": "c295f7ac15d8946ea3319667f28c8e02f79c3bf77cde86cab940249ee577d4ed",
+          "pointer": "/segments/39/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001385-T0044",
+          "source_ids": [
+            "SU-001385-P0044"
+          ],
+          "en_sha256": "72c8ac89f51ede340db227e7cc5853565dd66826fa1e08cc9901ad7615a20622"
+        }
+      }
+    },
+    {
+      "producer_line": 228,
+      "origin": "SU-001401-T0010",
+      "decision": "adopt_producer_after",
+      "reason": "P10由四大取第四，P30才明确在场中年人正是四代；不能先揭师承。",
+      "placement": {
+        "target_id": "SU-001401-T0010",
+        "source_ids": [
+          "SU-001401-P0010"
+        ],
+        "en_sha256": "d993eb17030964d88ca3373a4cd2ceeb06fdb9ce715bb206a4f6e218df2d81ba",
+        "reader_sha256": "0957ea3d76a0a9d6c26b0518b80e6b01b233fbfcf13652b55a7c1a1c81e9984d",
+        "source": {
+          "path": "translation/en/units/SU-001401.json",
+          "sha256": "22e91e9cebd91a742e07163fb55f628333762b170af58811be4ae1ef7d30ff81",
+          "pointer": "/segments/9/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001401-T0030",
+          "source_ids": [
+            "SU-001401-P0030"
+          ],
+          "en_sha256": "acd27b31ca20d00e626f8bb51f782bfcf1efe2d86388032a0bd0be80a6bd5ba1"
+        }
+      }
+    },
+    {
+      "producer_line": 233,
+      "origin": "SU-001413-T0004",
+      "decision": "prefer_specific_after",
+      "reason": "P6正式点名Dream Back to Antiquity，足以说明两形不同。注提P16再次写道古，却未给返入谁的记忆或植入记忆的能力。",
+      "placement": {
+        "target_id": "SU-001413-T0004",
+        "source_ids": [
+          "SU-001413-P0004"
+        ],
+        "en_sha256": "8ef960806b87f15533bf701f941d2aba780e561692797d50a753d6e346078c3f",
+        "reader_sha256": "0a04891c105bceb0ae999dfb6e214fe3e495ba131a6dde9ee7babd40b40d0077",
+        "source": {
+          "path": "translation/en/units/SU-001413.json",
+          "sha256": "56aafda000c7433be9924cf0f7022b76fcb291ec77bc1fbd76872868c6ebfb0e",
+          "pointer": "/segments/3/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001413-T0006",
+          "source_ids": [
+            "SU-001413-P0006"
+          ],
+          "en_sha256": "50d050537ea1ddb2be5d45c93d8a8b7e4969980c5e5578d97119ff13cf0490eb"
+        }
+      }
+    },
+    {
+      "producer_line": 236,
+      "origin": "SU-001416-T0006",
+      "decision": "prefer_adjacent",
+      "reason": "P6已见反常印数。注预示同一串数在P25重述，没有说出后两组各九十九万、成器结果或人物命运。可就地见9999和10009的差别。"
+    },
+    {
+      "producer_line": 238,
+      "origin": "SU-001419-T0022",
+      "decision": "prefer_adjacent",
+      "reason": "P21已喝出地水火风，P22地、水随声成形。注只援语序，没有说出下一段烧海和风扫的结果。"
+    },
+    {
+      "producer_line": 239,
+      "origin": "SU-001419-T0048",
+      "decision": "prefer_specific_after",
+      "reason": "P48才是升空补天；补上的正是朱雀源灵巨漩涡要到P49才写明。将P原选的随段整注推迟一段。",
+      "placement": {
+        "target_id": "SU-001419-T0048",
+        "source_ids": [
+          "SU-001419-P0048"
+        ],
+        "en_sha256": "a41b892a9fd7a44815729fe342b82671ddb8e8efdb14232dac27400abcdfd179",
+        "reader_sha256": "aaca91778252c8d0fd3eebbe82bf22d2025ea920fda8033c3be1bdfc2e0d1384",
+        "source": {
+          "path": "translation/en/units/SU-001419.json",
+          "sha256": "b2adb359cf1ca31689b890bf4195613059e98828e83dc5ecdca3df718a7443b0",
+          "pointer": "/segments/47/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001419-T0049",
+          "source_ids": [
+            "SU-001419-P0049"
+          ],
+          "en_sha256": "71f8755d33d9786384e8f71cefc292fdb46f2d857078a53a2a6f1dc29e77bd30"
+        }
+      }
+    },
+    {
+      "producer_line": 250,
+      "origin": "SU-001423-T0014",
+      "decision": "adopt_producer_after",
+      "reason": "注明确同一追逐中还会再用缩地成寸，P17重复遁去后再读。",
+      "placement": {
+        "target_id": "SU-001423-T0014",
+        "source_ids": [
+          "SU-001423-P0014"
+        ],
+        "en_sha256": "f0f7b2510241cbcc43d08c0e9d7d1d94aac747ec232d3a790d30fc48f963d7df",
+        "reader_sha256": "f8420dd388f45c1c4a1bc9750b8567b89ef38da3260fb54b32d79cba7b0e9bab",
+        "source": {
+          "path": "translation/en/units/SU-001423.json",
+          "sha256": "7fa9dba9983d1ca7700ba567d6ef965756620d22959db50ca2951162ed6ba075",
+          "pointer": "/segments/13/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001423-T0017",
+          "source_ids": [
+            "SU-001423-P0017"
+          ],
+          "en_sha256": "ea769d4f3d850fc923f2f5c2cda9fe1d0590101ab3416f0e5e0271c2273a3e05"
+        }
+      }
+    },
+    {
+      "producer_line": 257,
+      "origin": "SU-001425-T0041",
+      "decision": "adopt_producer_after",
+      "reason": "注说明被抛修士随后死在雾中，P42实际七死、第八幸存，不把“死”推广给全部。",
+      "placement": {
+        "target_id": "SU-001425-T0041",
+        "source_ids": [
+          "SU-001425-P0041"
+        ],
+        "en_sha256": "891d96edda4fbb910b961778228e4441b21b4880d21cfa76972bb7ea9448ae7b",
+        "reader_sha256": "af9567d3db95024febde8e627ece8a4dbfbf8bc4312f901c8d79b431b844b0b0",
+        "source": {
+          "path": "translation/en/units/SU-001425.json",
+          "sha256": "2ebbd36f1106a41cf6f74dfc12fcbb09f5fc563e75a67fe677cc4e3a0178728a",
+          "pointer": "/segments/40/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001425-T0042",
+          "source_ids": [
+            "SU-001425-P0042"
+          ],
+          "en_sha256": "907d21014f56da62bfcfe9f4964bd0a39a42d53d2def43a166dc69d7b3421aa2"
+        }
+      }
+    },
+    {
+      "producer_line": 261,
+      "origin": "SU-001438-T0033",
+      "decision": "adopt_producer_after",
+      "reason": "正抖动未见停止。P35三千丈时的停震为注所点出的具体动作。",
+      "placement": {
+        "target_id": "SU-001438-T0033",
+        "source_ids": [
+          "SU-001438-P0033"
+        ],
+        "en_sha256": "d0251d4a1e5622b8d7676443e971f5301dfa685ca360082a1787508939dd391e",
+        "reader_sha256": "f8f4ad7564f45d1e282aca564f8016d2b0143c252b49cdfe5c459c57545d9a4f",
+        "source": {
+          "path": "translation/en/units/SU-001438.json",
+          "sha256": "07a9e324c48d940988445358c8df1fd81d5a3bb64e402087ffcf3909fa3d01df",
+          "pointer": "/segments/32/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001438-T0035",
+          "source_ids": [
+            "SU-001438-P0035"
+          ],
+          "en_sha256": "1e781c3e84d1b5c7b220948e303531630f4418829e2fb3a5d1982a51059230d5"
+        }
+      }
+    },
+    {
+      "producer_line": 263,
+      "origin": "SU-001439-T0016",
+      "decision": "adopt_producer_after",
+      "reason": "第把尊取第八，P17明数八尊；不预先改正把字。",
+      "placement": {
+        "target_id": "SU-001439-T0016",
+        "source_ids": [
+          "SU-001439-P0016"
+        ],
+        "en_sha256": "d2b87d7ff4d931ab4f6e43d6d5a1396cb269c364ee7b9b37efd01f4ab3e0f552",
+        "reader_sha256": "6212334c1498f836b0b57bd0c6c7c637bf6144a303893405a0984ea95f9163cf",
+        "source": {
+          "path": "translation/en/units/SU-001439.json",
+          "sha256": "11c1328046a622971100392a822fe66c9f0e789aa80781123c76ec5fb64ebdd7",
+          "pointer": "/segments/15/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001439-T0017",
+          "source_ids": [
+            "SU-001439-P0017"
+          ],
+          "en_sha256": "b69137cb2f0b2783683e8b3801bc16a725d766e549a5bd9bf7b2bf0119838120"
+        }
+      }
+    },
+    {
+      "producer_line": 266,
+      "origin": "SU-001442-T0057",
+      "decision": "adopt_producer_after",
+      "reason": "女子瞳中倒影及双指实触是在P58；这条手势注不与左右眼火雷制作更正混用。",
+      "placement": {
+        "target_id": "SU-001442-T0057",
+        "source_ids": [
+          "SU-001442-P0057"
+        ],
+        "en_sha256": "d3fa1040b90d5bbf761e912b1fc557984cc3e20cdc43df949bb288c87cad355a",
+        "reader_sha256": "0955aa2ab5af8cbe63dec7b963c709cb6b4f3d3e5e0f5ee7e3ff68b370f4d432",
+        "source": {
+          "path": "translation/en/units/SU-001442.json",
+          "sha256": "9be83f717b448291a04cf785a00f4b0d260aae303158da8f79b951029d8d6ddc",
+          "pointer": "/segments/56/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001442-T0058",
+          "source_ids": [
+            "SU-001442-P0058"
+          ],
+          "en_sha256": "17924b214c7510503a61d25938ea5df282f57bb90b03ec501a796fc281dd6032"
+        }
+      }
+    },
+    {
+      "producer_line": 280,
+      "origin": "SU-001459-T0024",
+      "decision": "prefer_adjacent",
+      "reason": "P23已经明数数十万，P24所指相同。注未写P25的尸山或死亡，读者在“书”处即可核众人数。"
+    },
+    {
+      "producer_line": 293,
+      "origin": "SU-001463-T0046",
+      "decision": "adopt_producer_after",
+      "reason": "挥其不译成raise；P51后续确抬右手。两次手势不要合成一个。",
+      "placement": {
+        "target_id": "SU-001463-T0046",
+        "source_ids": [
+          "SU-001463-P0046"
+        ],
+        "en_sha256": "996141e4341423896f6261b30a8ea3ea65709db89775bca4cf879eac30ad68aa",
+        "reader_sha256": "878fa52654e50c8cc215b29b29f9fd84a4e53734817a706f925718eb6ee28cad",
+        "source": {
+          "path": "translation/en/units/SU-001463.json",
+          "sha256": "d4b574ed608706bd44c556f2bceb182cb19c95ac69ae482f615e2aa10796765c",
+          "pointer": "/segments/45/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001463-T0051",
+          "source_ids": [
+            "SU-001463-P0051"
+          ],
+          "en_sha256": "721d3cda8855954105ef9533224d8f166fa678c625f3db2657f052163b03f247"
+        }
+      }
+    },
+    {
+      "producer_line": 300,
+      "origin": "SU-001466-T0021",
+      "decision": "prefer_specific_after",
+      "reason": "此注只到女子伤退，P22已吐血倒退。反设陷阱仍是备选，毋须等拓森表白疗伤动机。",
+      "placement": {
+        "target_id": "SU-001466-T0021",
+        "source_ids": [
+          "SU-001466-P0021"
+        ],
+        "en_sha256": "071941079dcf0773e083178f3ffe45b488cde4141f4493f5c9985ae029b87891",
+        "reader_sha256": "27c7e9b98047874c9f4b880e4dc3af334ba4c2960c475f1fa6c9bcf4d662b8eb",
+        "source": {
+          "path": "translation/en/units/SU-001466.json",
+          "sha256": "0da231c33b72aad77dca5652532cec9d11fdec0b8d44d2081d5f48ec052f4667",
+          "pointer": "/segments/20/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001466-T0022",
+          "source_ids": [
+            "SU-001466-P0022"
+          ],
+          "en_sha256": "30dfe4c2e0f69e4c4a907c354be1b0af92a0d2e5bae795ae63a93d8ce58443e1"
+        }
+      }
+    },
+    {
+      "producer_line": 301,
+      "origin": "SU-001466-T0023",
+      "decision": "adopt_producer_after",
+      "reason": "此注有拓森声称让她操控只为疗伤，P24他才说出口。与P21虽同坑字，两条不能合并。",
+      "placement": {
+        "target_id": "SU-001466-T0023",
+        "source_ids": [
+          "SU-001466-P0023"
+        ],
+        "en_sha256": "5612c476b0da0028317c4e8d507586838d1b878a2a657f3bfcedf9afe08f62fa",
+        "reader_sha256": "8279ef24c55a7dc2b8a0518666df709c1f3e10af233ada6c537df9a118c031e6",
+        "source": {
+          "path": "translation/en/units/SU-001466.json",
+          "sha256": "0da231c33b72aad77dca5652532cec9d11fdec0b8d44d2081d5f48ec052f4667",
+          "pointer": "/segments/22/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001466-T0024",
+          "source_ids": [
+            "SU-001466-P0024"
+          ],
+          "en_sha256": "dddfa2afab07e9eaa2a506d52c04a9a11d74a766202ae25ade735c66dcd626b0"
+        }
+      }
+    },
+    {
+      "producer_line": 348,
+      "origin": "SU-001167-H",
+      "decision": "adopt_producer_after",
+      "reason": "题中血魂子与正文云魂子并存。P23王林只意图让对手偏转，至P26才清点出缺席者。",
+      "placement": {
+        "target_id": "SU-001167-H",
+        "source_ids": [
+          "SU-001167"
+        ],
+        "en_sha256": "8b92364d7ca0d51df651bddecb0bdd6acf3ddfb15855a74c27cccb222715737f",
+        "reader_sha256": "7a767f81cbd30a8202e393229c0b0aa1b84e03af5deda411bba07ac4ad2b4c79",
+        "source": {
+          "path": "translation/en/units/SU-001167.json",
+          "sha256": "7e419948ef6f7a5412e2617ab70b737b99d00e696ac8e96b46093a99b853f3c6",
+          "pointer": "/notes",
+          "utf8_range": [
+            68,
+            517
+          ]
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001167-T0026",
+          "source_ids": [
+            "SU-001167-P0026"
+          ],
+          "en_sha256": "9c88b3c46ea82caed9319f52d4331c2750ae49f4cbd60bb22954987af7dc749d"
+        }
+      }
+    }
+  ],
+  "conservative_alternative": {
+    "for_origin": "SU-001297-T0021",
+    "reason": "若A把注中later explanation专指尾句“真”字的逐字明释，则用灰衣人明确联结该字和轮回真我的P47。P首选书末无须保留。与2056P30二选一。",
+    "placement": {
+      "target_id": "SU-001297-T0021",
+      "source_ids": [
+        "SU-001297-P0021"
+      ],
+      "en_sha256": "86aac4de509ffb4a17b877e3c60092f19b5620563e1199b4fe5411ad17df7ed0",
+      "reader_sha256": "e308e12a9078023723d96a45232d9ee30f5905210ed31e9f8d1fbf0775ca2c9e",
+      "source": {
+        "path": "translation/en/units/SU-001297.json",
+        "sha256": "f1ab4e60981623b0191bb924e1bf184daa64688a532647a0d88f2f7792593093",
+        "pointer": "/segments/20/notes"
+      },
+      "position": "after-segment",
+      "after": {
+        "target_id": "SU-002079-T0047",
+        "source_ids": [
+          "SU-002079-P0047"
+        ],
+        "en_sha256": "e9e6f3353a1733b32bee5fcc0433d1a576dca2ad2ddd955c59c6087649df6fbb"
+      }
+    }
+  },
+  "counts_if_preferred": {
+    "adjacent_segment_origins": 247,
+    "delayed_segment_origins": 54,
+    "delayed_title_origins": 1,
+    "held_segment_origins": 1,
+    "distinct_delayed_prints": 54
+  }
+}

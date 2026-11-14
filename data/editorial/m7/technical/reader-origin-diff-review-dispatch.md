@@ -1,0 +1,5 @@
+# M7 分件读者注：冻结后的单一技术差异审查
+
+本机唯一正式主任务 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 已获用户原消息 01a1d7b7-c152-7a23-829a-a8206483cc95 授权M7本地即停。本件仅独立技术审查，不改任何正式内容或他人脚本，不派工、联网或提交。
+
+已并行独审完整 writer SHA 1F7C0BEA5C849B68EA13754D44DF93FDD2696F04BC13B477DEEFAD3EFBF2EB0D 与 reader 旧 SHA BBF945CFA93544B517469EEBA6042D296BC8CD65A86C290CC9C552DFDB805049，可从明确已提交的 b6274baa8 读旧data/editorial/m7/technical/final-reception/check_current.py。现唯一接口补丁是该reader 新 SHA 29C51279304D05751CE5B46940BF98D10069A56CB9E2F10A7CF003668EE5C4E9，对应现有协调端 ordered parts/single source和额外两脚本依赖，主要是 watch_selection_origins 和 prepare_current。writer未动。请只实际独立审这段差异及实际 exporter 三脚本，核旧单 source 与 part列表逐个真实来源/sha可追，多个相同文件不同pointer都可准确校验，不能用假值跳过、本组无新授权门。校验新增处理不放过未经裁定的 en 组/错根/空全书，并明确它未改变先前en审批、事务、结论。用户要求文学为本，不另外堆控制。运行现有6项新窄测（test_reader_origins.py 或显名新文件，SHA 0C4C6D1DE98D2A653B2805E48F7872F8AABF884E8891D4EBACB631C45E636750），必要的轻量真实导出样例，不要全库重放/正式写。用 Git read-only 明确比较旧新函数，不动其他审查或正式 tree。请给具体 SHA、实际案例、是否对冻结 writer + 该reader 的新增差异可放行及条件；不宣称已经最终 QA/MASTER 接受。只在本job写 review.md、必要小测试、output-locks.json、真实thread.started身份，使用apply_patch。

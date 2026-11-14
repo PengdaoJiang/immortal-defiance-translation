@@ -1,0 +1,73 @@
+{
+  "counter_task_id": "01a1d7ed-3bac-7763-a09a-6fac8b82f584",
+  "basis_revision": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "input_locks": [
+    {
+      "role": "two-use-producer",
+      "task_id": "01a1d7e3-ebf0-7b20-beb0-1e184df614a5",
+      "path": "data/editorial/m7/reader-notes/v12/two-use-producer/job-01/output-locks.json",
+      "bytes": 2466,
+      "sha256": "F20DAF61E0A66C8D04A4717253E55DE51FBC725114F3B3574444C843812AFF93",
+      "use": "完整锁、三个冻结成员及两条 placements。input-manifest.json 的 24 个输入均核对字节数和 SHA256；章题格式按所列原文件半开区间验证 598 B。"
+    },
+    {
+      "role": "volume-producer",
+      "task_id": "01a1d7bd-90b6-7b81-a7ef-628ae1d68b50",
+      "path": "data/editorial/m7/reader-notes/v12/producer/job-01/output-locks.json",
+      "bytes": 13629,
+      "sha256": "95DCFA80575329E7EE81E2DA87BE220F11E26067928FB30FC782E2201F810A24",
+      "use": "reading.md 的选注原则和适用节；selection.json 的 resolve、默认位置、三个单元的条目、shared_note_context 第19、20项（零基）。"
+    },
+    {
+      "role": "volume-counter",
+      "task_id": "01a1d7d2-f26a-79d1-bd22-5c1dcd68fc7e",
+      "path": "data/editorial/m7/reader-notes/v12/counter/job-01/output-locks.json",
+      "bytes": 1999,
+      "sha256": "E773F25DE4D9DE1F98806CF0ADC6538A0A6A572C10F2DCCF8DD6FC10E60602BB",
+      "use": "counter-review.md 的两处必须处理、默认章末及 P8 两个后用；disposition.json 的 resolution、mandatory_followup 两行及三个定位、shared_note_context。"
+    }
+  ],
+  "evidence_index": "data/editorial/m7/reader-notes/v12/two-use-producer/job-01/input-manifest.json",
+  "use_of_index": "inputs 所列原件按实际相关项读取。whole_receptions/11、卷接收的三份 payload 和对应 approved QA 对上现行文件。actual_uses 的源题、声明章号、单元摘要与三章的正文核对；下列段号补明本人实际读到的窗口。旧 P/C/A 判断及其他用途依各原件，各自保留责任。",
+  "bilingual_paragraphs_read": {
+    "SU-001816": [28, 29, 30, 31, 32, 48, 49, 50, 51],
+    "SU-001909": [5, 6, 7, 8, 16, 17, 18],
+    "SU-001913": [7, 8, 9, 10, 11, 12, 61]
+  },
+  "dispositions": [
+    {
+      "target_id": "SU-001816-T0050",
+      "source_ids": ["SU-001816-P0050"],
+      "producer_placement": "data/editorial/m7/reader-notes/v12/two-use-producer/job-01/output-locks.json#/placements/0",
+      "reviewed_candidate": "data/editorial/m7/reader-notes/v12/two-use-producer/job-01/selection.json#/proposals/0/reader_text",
+      "old_prefix": "translation/en/units/SU-001816.json#/segments/49/notes",
+      "old_prefix_bytes": 96,
+      "added_utf8_range": [96, 218],
+      "reader_sha256": "6B979C664A644784FAB6C9F89A1D2EB8AD02AE23D0B207217A3EF8AAA0FF7A1E",
+      "position": "chapter-end",
+      "chapter": 1825,
+      "last_target": "SU-001816-T0051",
+      "counter_decision": "支持 P 原片与新增两句在本锚合印一次，提交 A。T0031 是先声，只供核读。两字同音、义别及实际英译都交代清楚，字形缘由存疑。"
+    },
+    {
+      "target_id": "SU-001913-T0008",
+      "source_ids": ["SU-001913-P0008"],
+      "producer_placement": "data/editorial/m7/reader-notes/v12/two-use-producer/job-01/output-locks.json#/placements/1",
+      "reviewed_candidate": "data/editorial/m7/reader-notes/v12/two-use-producer/job-01/selection.json#/proposals/1/reader_text",
+      "old_prefix": "translation/en/units/SU-001913.json#/segments/7/notes",
+      "old_prefix_bytes": 256,
+      "added_utf8_range": [256, 461],
+      "reader_sha256": "526539EC5204F7F354C80977E824A483C65FDD76C3DACBBB9EFCDF2146C4D108",
+      "position": "chapter-end",
+      "chapter": 1922,
+      "last_target": "SU-001913-T0061",
+      "locator_evidence": "data/editorial/m7/reader-notes/v12/counter/job-01/disposition.json#/mandatory_followup/1/locator_map",
+      "locator_hits_in_chapter_prose": [
+        {"chapter": 1918, "target_id": "SU-001909-T0017", "count": 1, "use": "已有六脉的自报；保本段自己的整注"},
+        {"chapter": 1922, "target_id": "SU-001913-T0010", "count": 1, "use": "叙述句中的开第六条条件；承 P8 注"},
+        {"chapter": 1922, "target_id": "SU-001913-T0011", "count": 1, "use": "王林重述需九金尊；承 P8 注"}
+      ],
+      "counter_decision": "支持 P 原片含末句及新增定位合印一次，提交 A。两章的数目与声音各自成立，失、得、重开之史无据。"
+    }
+  ]
+}
