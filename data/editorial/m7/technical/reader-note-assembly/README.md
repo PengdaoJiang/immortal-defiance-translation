@@ -28,3 +28,8 @@ Every selected target unit is checked against the accepted M6 snapshot's per-fil
 Supersedes the earlier P-only V13 description. The actual sole integrator independently reviewed both patches and reran ten positive/negative tests on the combined module. V13 consumes its exact frozen A recipe: 235 external rows (187 adjacent / 48 chapter-end), four replacements plus one suppression, three unchanged embedded strings, direct upstream locks and exact expanded-array digest. V11 now accepts only the already-allowlisted SU1761 successor in addition to SU1740, verifies the historical baseline against the A reception pin, proves only the explicitly approved en field changed, and binds note sources to current file bytes. Unknown changes remain rejected.
 
 Five adjudicated groups project to 378 segments and 715 placements with zero mechanical holds. Coverage stays partial, formal selection remains untouched, and V09 / V06-V08 are not accepted. See TECHNICAL-INTEGRATION-20261114.json and the two candidate READMEs for exact scope and provenance. This is a technical integration, not a new literary decision.
+
+
+## 2026-11-14 V09 job-02 A integration
+
+V09 now consumes the exact real job-02 A disposition (247 segments / 56 placements), never the old unfrozen draft or prior P book-end proposal. Required later releases are 1297T21 to 2056T30 and 1376T26 to 2055T31; 2079 is rejected. The 1339T12/T24 two-origin body is printed once after T25. Six positive/negative checks were independently rerun, including a bounded exporter witness. Six A groups project to 625 segments and 771 placements, no mechanical holds, still partial. V06-V08 final A remains outstanding. Formal reader selection is unchanged.

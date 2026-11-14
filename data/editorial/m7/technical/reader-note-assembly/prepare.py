@@ -545,31 +545,57 @@ def process_v10(rows, holds):
 
 
 def process_v09(rows, holds):
-    group = "v09"
-    path = str(BASE / group / FROZEN[group][0])
-    for line in read(path).decode("utf-8").splitlines():
-        r = json.loads(line)
-        if r["action"] == "external_full":
-            tid = r["segment"]
-            if r.get("presentation") == "spoiler_endnote":
-                add(rows, holds, group, r["path"], r["pointer"], tid, r["source"],
-                    position="after-segment", after_id="SU-002079-T0088",
-                    label="frozen P book-end candidate; A not accepted")
-                continue
-            add(rows, holds, group, r["path"], r["pointer"], tid, r["source"],
-                position="chapter-end" if r.get("presentation") == "anchored_endnote" else "adjacent",
-                label="frozen P candidate; C/A not accepted")
-        elif r["action"] == "external_title":
-            uid = Path(r["path"]).stem
-            field = obj(r["path"])["notes"]
-            first, last = r["boundary"]
-            if not 0 <= first < last <= len(field):
-                holds.append({"group": group, "target_id": uid + "-H",
-                              "reason": "title character interval outside original field"})
-                continue
-            span = [len(field[:first].encode()), len(field[:last].encode())]
-            add_title(rows, holds, group, uid, span,
-                      label="frozen P title candidate; C/A not accepted")
+    """Consume only real frozen job-02 A, not the old unfrozen job-01 draft."""
+    prefix = str(BASE / "v09" / "adjudication/job-02")
+    lock_path, a_path = prefix + "/output-locks.json", prefix + "/disposition.json"
+    if digest(read(lock_path)) != "1132ad8936f8a9407937e163cbae513e3f32098bf744f4cd8922a01a8607a6db":
+        raise ValueError("V09 job-02 root identity drift")
+    locked(a_path, lock_path)
+    a, lock = obj(a_path), obj(lock_path)
+    if (not lock["frozen"] or lock["remaining_holds"]
+            or a["evidence"]["status"] != "accepted_with_binding_conditions; uninstalled"
+            or a["coverage"] != "partial"):
+        raise ValueError("V09 A status/holds mismatch")
+    def verify(ref):
+        raw = read(ref["path"])
+        if len(raw) != ref["bytes"] or digest(raw) != ref["sha256"].lower():
+            raise ValueError("V09 frozen reference drift: " + ref["path"])
+        return raw
+    for ref in a["evidence"]["locked_roots"]:
+        for member in json.loads(verify(ref))["outputs"]:
+            verify(member)
+    for ref in a["evidence"]["selection_sources"].values():
+        verify(ref)
+    if len(a["segments"]) != 247 or len(a["placements"]) != 56:
+        raise ValueError("V09 247/56 contract drift")
+    by_id = {p["target_id"]: p for p in a["placements"]}
+    if len(by_id) != 56 or set(by_id) & set(a["segments"]):
+        raise ValueError("V09 duplicate output route")
+    for origin, release in (("SU-001297-T0021", "SU-002056-T0030"),
+                            ("SU-001376-T0026", "SU-002055-T0031"),
+                            ("SU-001339-T0012", "SU-001339-T0025"),
+                            ("SU-001339-T0024", "SU-001339-T0025")):
+        p = by_id[origin]
+        if p["position"] != "after-segment" or p["after"]["target_id"] != release:
+            raise ValueError("V09 exact A release drift: " + origin)
+    if by_id["SU-001339-T0012"]["reader_sha256"] != by_id["SU-001339-T0024"]["reader_sha256"]:
+        raise ValueError("V09 two-origin common body drift")
+    for tid, expected in a["segments"].items():
+        uid, number = tid.rsplit("-T", 1)
+        path = f"translation/en/units/{uid}.json"
+        pointer = f"/segments/{int(number)-1}/notes"
+        _, seg, _ = target(path, pointer, tid)
+        if digest((seg["en"] + "\0" + seg["notes"]).encode()) != expected:
+            raise ValueError("V09 exact full-pair drift: " + tid)
+        add(rows, holds, "v09", path, pointer, tid, seg["source_paragraph_ids"],
+            label="V09 job-02 A adjudicated; awaiting sole formal integration")
+        if not rows or rows[-1]["placement"]["target_id"] != tid:
+            raise ValueError("V09 selected whole note failed mechanical conversion: " + tid)
+        rows[-1]["recommended_outlet"] = "segments; V09 A"
+    for p in a["placements"]:
+        validate_placement_actual(p)
+        rows.append({"group": "v09", "status": "V09 job-02 A adjudicated; awaiting sole formal integration",
+                     "placement": p, "recommended_outlet": "placements; V09 A"})
 
 
 def validate_placement_actual(p):
@@ -578,7 +604,10 @@ def validate_placement_actual(p):
         uid = tid[:-2]
         guard_target_file(f"translation/en/units/{uid}.json")
         if (p["source_ids"] != [uid] or p["en_sha256"] != digest(chapter_label(uid).encode())
-                or p["position"] != "chapter-end"):
+                or not (p["position"] == "chapter-end" or
+                        (tid == "SU-001167-H" and p["position"] == "after-segment"
+                         and p["after"]["target_id"] == "SU-001167-T0026"
+                         and release_record("SU-001167-T0026") == p["after"]))):
             raise ValueError(f"A chapter-heading placement drift: {tid}")
         pipeline._master_external_text(p, {})
         return
@@ -1183,13 +1212,13 @@ def selection_projection(rows):
         route = row.get("recommended_outlet")
         if route == "carried once by V10 A release; no second copy":
             continue
-        if route in ("segments; V10 A", "segments; V11 A"):
+        if route in ("segments; V09 A", "segments; V10 A", "segments; V11 A"):
             uid, number = p["target_id"].rsplit("-T", 1)
             segment = obj(f"translation/en/units/{uid}.json")["segments"][int(number)-1]
             note = ptr(obj(source["path"]), source["pointer"])
             segments[p["target_id"]] = digest((segment["en"] + "\0" + note).encode())
             continue
-        if route in ("placements; V10 A", "placements; V11 A", "placements; V12 A", "placements; V13 A"):
+        if route in ("placements; V09 A", "placements; V10 A", "placements; V11 A", "placements; V12 A", "placements; V13 A"):
             validate_placement_actual(p)
             placements.append(p)
             continue
@@ -1244,9 +1273,9 @@ def main():
                 pipeline._master_external_text(placement, cache)
     result = {"coverage": "partial", "status": "mechanical assembly only; listed A scopes verified, other scopes await effective C/A; not formally installed",
               "groups": args.groups, "rows": rows, "holds": holds,
-              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v10", "v11", "v12", "v13") if g in args.groups],
+              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v09", "v10", "v11", "v12", "v13") if g in args.groups],
               "non_note_dispositions": non_note_dispositions(args.groups),
-              "responsibility_holds": [g for g in ("v09", "v06-v08") if g in args.groups],
+              "responsibility_holds": [g for g in ("v06-v08",) if g in args.groups],
               "late_groups": {g: {"selection": str(BASE / g / p),
                                   "reason": "no P output lock observed; excluded from frozen preview"}
                               for g, (p, lock) in FROZEN.items() if not (ROOT / BASE / g / lock).is_file()},
