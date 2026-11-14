@@ -1,0 +1,71 @@
+{
+  "received_date": "2026-11-04",
+  "purpose": "Authorized private Drive synchronization; not local construction resumption",
+  "git": {
+    "before": "94681fe423e7c66f474771453b3b0d95eeafd163",
+    "after": "a4f7aeb6d0d69b0f06b1808ccffdf8457f7d135c",
+    "tree": "35fc6dfdba2c18cd2af140f251e77e4f14ab9cbf",
+    "commit_time": "2026-11-04T22:44:54+08:00",
+    "new_commits": 11,
+    "changed_files": 53,
+    "method": "Verified cumulative bundle plus six ordered increments, isolated inspection, local object import and fast-forward only",
+    "connectivity": "passed without a temporary object-store dependency",
+    "working_tree": "clean",
+    "pushed": false
+  },
+  "formal_status": {
+    "draft_units": 2079,
+    "source_paragraphs": 120697,
+    "metadata_items": 23,
+    "produced_packages": "14/14",
+    "m5_project": "accepted",
+    "project_receipts": ["RCP-20261104-4203", "RCP-20261104-4204", "RCP-20261104-4205"],
+    "scope_limit": "Complete draft acceptance only; unit status remains draft, not M6/M7 or reader-edition approval",
+    "changed_existing_units": 11,
+    "changed_fields": "16 English fields and one notes field, covered by retained local independent decisions",
+    "source_unchanged": true,
+    "source_uncertainties": "SU2073 P0029/P0034 and SU2074 P0001 remain unresolved in Chinese; complete visible notes and local conditions retained"
+  },
+  "checks": {
+    "downloaded_bytes": 69269999,
+    "transport": "Four cumulative parts and whole bundle, six increments and three new WIP archives match declared bytes and SHA256",
+    "snapshot": "All 2083 archived files match exact snapshot membership, SHA256 and target Git blobs; ZIP CRC passed",
+    "literary_boundary": "Read-only independent audit found no merge blocker in actual PROJECT P/C/A, receipts, approval/gate binding or eleven local successors",
+    "translation_qa": "OK: 2079 translation unit files; this QA does not itself confer acceptance",
+    "m5_tests": "20 tests on isolated exported code: after explicit long-path TEMP, 18 passed, one skipped and one could not create a symlink due to Windows privilege. Default TEMP also exposed three short/long path alias errors; these passed with the explicit TEMP. Not a claim of full Windows support.",
+    "backup_tests": "Synthetic test reached later scope-retirement fixtures but stopped on Windows newline-sensitive expected bytes; not a local claim that all 39 tests passed"
+  },
+  "backup": {
+    "git_restore": "Existing original baseline plus new f265 cumulative bundle plus six increments; eight logical Git packages total; historical LFS reused",
+    "wip_restore": "Existing c3540f80 base plus two previous deltas plus three retained new deltas; six archives total",
+    "wip_formal_base": "02fc6ce6bdefed972462a1931a4b2266c66070a9",
+    "new_wip": ["wip-f265.tar.gz", "wip-project-p-1355.tar.gz", "wip-02fc6.tar.gz"],
+    "wip_checks": "Parent identities match ordered recovery record; all three archive payloads read to EOF with safe regular paths and no special entries. No overlay on formal files.",
+    "restore_evidence_limit": "Cloud record describes isolated recovery through f265 and first four WIP archives, then sequential Git continuation; last two WIP archives were read back and verified, not claimed as included in that earlier complete restore. Local sync did not repeat the whole historical recovery.",
+    "old_missing_commit": "4e770fc5c8713582d441a7fa1cdb6b02e929052b remains unrecovered",
+    "old_wip_and_partial_archives": "preserved unchanged; not proven disposable"
+  },
+  "convergence": {
+    "execution_entry_bytes_before": 12012,
+    "execution_entry_bytes_after": 4959,
+    "git_increment_bound": "Now enforced in the actual backup tool; at most eight increments after a cumulative bundle",
+    "remaining_limit": "WIP full-state manifest overhead remains; shorter chains do not mean all historical payloads have retired"
+  },
+  "known_code_issue": {
+    "path": "scripts/m5_bounded_freeze.py",
+    "function": "output_transaction",
+    "finding": "If rollback os.replace fails, unconditional finally cleanup still removes rollback backups. Independently reproduced in a temporary fixture.",
+    "impact": "Does not alter this already-verified frozen object; repair and fault-injection regression required before another production freeze",
+    "fixed_in_this_sync": false,
+    "additional_test_gap": "A staged-only backup test uses an invalid stamp and may test timestamp rejection rather than staged-state protection"
+  },
+  "local_construction": "paused",
+  "m6_m7_started": false,
+  "production_freeze_or_acceptance_commands_run_locally": false,
+  "sharing_or_credentials_changed": false,
+  "temporary_cleanup": {
+    "status": "Blocked by tool policy; no deletion occurred and no alternate deletion method attempted",
+    "path": "[local-profile]/AppData/Local/Temp/immortal-drive-pull-20261104c-a3db2994fae64f1691b5ae31e6d461f6",
+    "contents": "This-run disposable download parts/bundles, isolated Git inspection and exported test copies; not required by the merged Git repository. Retained WIP originals and recovery records were moved to this receipt directory before cleanup was attempted."
+  }
+}

@@ -1,0 +1,13 @@
+# Four local source-use decisions — working A reasoning, not frozen or accepted
+
+Pending: actual final C reading at the specified domain. Do not install this draft.
+
+My actual source reading: SU096P14–27, SU103P35–48, SU108P1–25, 53 complete critical paragraphs. Only SU108P15 carries PATCH-GLOBAL-0133; all four target patch lists empty. All P source texts, target hashes and quoted neighbors match. P2 sole change and unchanged note/source confirmed.
+
+Independent provisional reasoning:
+
+- SU096P22: focused his mind renders 凝神, not all of 定期凝神. The source's temporal component remains genuinely unresolved and the note must preserve that loss. Single ongoing refinement makes a scheduled or repeated reading unestablished, not impossible. No 定气 correction. Last blood drop becomes an imprinted talismanic sign, not a paper talisman; low cry and Merge remain direct action/command.
+- SU103P41: 没追多年 does not affirm years of pursuit; a third day is compatible with not pursuing for many years. The anomaly is narrative scale and idiomatic fit, not formal logical contradiction. Soon is an inference supported by 速度太快、便 and the immediate fallback to the shuttle; P45 contextualizes the subsequent pursuit but supplies no exact duration before falling behind. Do not restore 多远/多久 as certified. Rest of full carrier retains ink-dark bead, teeth-gritting, pouch, red shuttle and heat without inventing flames or injury.
+- SU108P9: corrected one could say restores 可以说; indeed wrongly strengthened it. Do not rank Lin and Yang ahead/behind each other when P15 says Yang was no slower. His life was safe can remain close focal relief upon the blood's acceptance, not an objective guarantee of lasting safety or freedom. He had guessed governs the death/possession interpretation, with body versus original person distinct.
+- SU108P9/P13: other two selects a cohesive local pair, not a semantically neutral transcription. Nevertheless P1–2, P8, P14–17 and P25 provide a closed three-companion scene and responses. Acceptance can be a limited relational rendering plus exact note, without establishing Zhang as Zhou or a new fourth participant. Distinguish the action/reference choice here from the former SU318 full-name conflict; neither case gives a universal rule to retain/delete names. Note must retain exact 杨、张 and the limits.
+- SU108P13: movement, cold flash, sword tip aimed at the two, no hesitation and even-if-only-for-show are retained. No blow, injury or verbal threat added. Slave is coercive survival subordination under threatened destruction, not a claim of free consent or a whole institutional legal category. His sense of the role is not narrator endorsement.

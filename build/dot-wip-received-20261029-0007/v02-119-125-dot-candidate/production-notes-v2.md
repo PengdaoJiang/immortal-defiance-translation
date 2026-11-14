@@ -1,0 +1,39 @@
+# M5 / SU119–125 六缺口：累计生产说明
+
+作者 `/root/complete_su220_draft`；调度指定 Astra/xhigh。正式说明位置 `data/editorial/m5/local-20261028/v02-119-125/production-notes.md`。本职候选由 root 唯一正式接入；draft 不等于 approved。
+
+## v1 — SU122《锁国大阵》（2026-10-28）
+
+本次冻结完整47段及题名 **The Great Country-Sealing Formation**。source unit SHA `7E53D3CA8E9CE4DDE4BC08ED61F1491ADACF84F40D682E6B6CC4829EB6DF0C06`。本人已做47段逐源对回、全部连续英文顺读、改处邻接复核；逐段一对一、不空缺。现成 `_current_critical_unit` 核题头/正文与 paragraph manifest 一致，现成只读 `validate_translation_units` 通过。
+
+### 本次实读与继承
+
+先核119/120/121/122/123/125六正式稿皆缺，118/124/126已有稿不重做。本版实际完整读122、123共94段有效中文，及121P40–45、124P1–5必要邻源；尚不把119/120/121/125计为本人全章新读。六章旧 v02af/ag/ah/ai/aj/al 各自 `original-evidence/m4-bilingual-counter-20261018/production-notes-SU*.md` 已完整读，仅继承真实旧作者的停点/有效判断，不冒其全源已读为本人劳动。生成源仍 `data/source/history/zh-critical-B180D6461297.txt`、`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`；不复旧 build，不改中文。既有M5卷合同、本人此前实读未变境阶/魂体/称谓/度量构式继续有效。
+
+### SU122 必要准用边
+
+- **Great Country-Sealing Formation**：实际读 FORMATIONS 当前文化P /6及真实A /6；原P `M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv` L8（SHA `BB950FEB08F51DF3E605389AD57AAF03CF7B0BB838E9489FF443F10B8E5CEBA7`），并以明确 Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb` 消费 `M3-N2N4-20261011-FORMATIONS.cultural-20261022/current-assets/M3-N2N4-20261011-FORMATIONS.final-m2-20261015/exact-P-scope-handoffs.jsonl` L7（SHA `D34F7983D6E83B58A420D29B7709F720FB8E86720CEC95AE9D3045953C04669D`）完整原P及当前后继操作；同域 actual-use-current.jsonl（SHA `7BC47849C79981EFB150FA53FC475BDBF90802D24A8B30ED905B87611629F30E`）L2292–2302当前用途，实际本章锚为题名/P6/P10/P19/P22/P23/P25/P27。保country与realm之别、凡人通行/化神以下有神通者受阻，不称全体不可通行，不与后来赵国护阵并本体。旧3916…锁属非文化地址，不与文化路径混配；技术定位后的准确锁读取成功，不绕断言。
+- **Core-Forged Treasure / P45**：完整重读真实A `data/editorial/pilots/attempts/M4-20261018/m5-danbao-component-20261023/adjudication.md`（SHA `9894CFA9353B4C622D4518F7B0402D85F0E963BAED469317A67A4B72767B1080`），实际读 `data/nomenclature/batches/attempts/M5-local-naming-20261023/danbao-component/original-evidence/m3-final-four-repairs-c-20261018/actual-use-proposals.jsonl` L6–10（SHA `4DDA3011245120530ED3F5B3DFFD8E49C9E749DF7EE7C84A3DD0C6996A1D318E`）完整本批载体/条件；本章P45原样接已准完整英语，P44–46保持同一说者的跨段引号。Core不改Elixir，也不创造Core Formation境界；此处为奖赏承诺，尚非已领取。
+- **Huofen Alliance**：ORGANIZATIONS原 `M3-organizations-20261007-complete/producer-inherited.md` L168及当前文化P/A /14实际读。四派战时联合，不擅改Fireburn Alliance，不升为新国家/永久联邦；四派既准名称继续适用。
+- **Essence-Replenishing Pill / mid-grade spirit stone**：MATERIALS原 `M3-materials-20261007-complete/producer-choices.md` L75/L98及当前文化A /66、/89实际读；补损与培元不混，不定一粒补百年，不把承诺写成已服。百年灵力不是寿元。灵石品级不另造固定兑换。
+- **fire-spirit beast**：SPECIES原 `M3-species-20261007-complete/decisions-inherited.md` L21及当前文化P/A /10实际读，保兽体，不改西式elemental；当地火兽短形只沿本连续岩浆兽链，不全书替换。
+- **Xuanwu / Yang Sen**：PLACES Git242上述同类 exact-P handoff（SHA `EB302A76D017398F74BB5712922645B88B62E22D3746E24EEC624836E20713E4`）L21完整原P/条件、current A /20；0080 Git242 exact-P handoff（SHA `0B58346318A7AEB4760FA0BD6304C0473C6195DDBE2265C0F0159A1E8E824605`）L127–129相关完整姓名选择及六测/限制，当前next-locals A /126–128实际读。本章Yang Sen不与058同拼写凡人镖师合并，Xuanwu是宣武不是玄武异写。宋姓始祖用本作者此前有效 ordinary `ancestral master`，不靠founding补开宗事实。
+
+以上nomenclature路径除完整列出者均在既有 `data/nomenclature/batches/attempts/`。引用的是实际领域原件/明确Git，不依赖临时导航，也不复制整链。
+
+### 声音、张力与未决
+
+P10宋姓人物关于祖先无法预知的辩解，与P19旁白防备火山爆发的说明都保留，不替源消除张力。P5十九含大家族，P24又称四派十九，P43十八加外出的杨森均按当地源数，不重算/修中文。元婴自愿暂存、肉身另行保管、三月期限及将来迎回的承诺分开；不写永久献祭，也不把人物预计上级援助认证成已发生。
+
+火兽追逐转为侵略邻国的伦理变化不软化：宋称“无对错”及“为了生存”仍是人物话语，杀人夺物奖励不是旁白赞许。山峰无活口的范围不吞已逃出的老妪；老妪判断的实力上限不改全书公理。源普通表面异常按清楚局部语境自然组句，不把“收尸归体”另造具名境界/新术名。显性低声/沉声/轻哼/厉喝、神情、数目、时序、条件和模态均已对回。P47五层以上保包含第五层，三种杀敌门槛与两类奖励分开；不以普通新组句缺旧英语为hold。本章无未闭实质命名/源义消费hold。
+
+
+## v2 — SU123《天离丹》（2026-10-28）
+
+新增完整47段及题名 **The Heaven-Parting Pill**，source SHA `BA8A66B592A3477FA750D6E5509866117A69F69A1DFE6F95925F56B11EC83D2B`。本人全源逐段对回与47段连续英文顺读已完成；现成源hash/段序检查及两章94段只读validator通过。v1原字节作为完整前缀保留；SU122冻结稿未动。
+
+- **P7丹宝、P9虹儿**均按已接受完整载体原样接回，逐字串核同；不是只换词头。丹宝沿v1实读真实A及第10行，保此章已经领取、量大质次，不把119黄纸的一次使用推广至全部丹宝。Hong'er实读 `M5-local-naming-20261024/honger/english/producer/english-proposals.jsonl`（SHA `A82259FF60D4B9505D62C6DE84251CBBEBF63B7B728D0B16DC43EC257AAB3AF3`）完整原理由/限制及actual_uses/1、/2，继承本人上批已完整读过且未变的真实A（同域adjudication/adjudication.md，SHA `0BA59AAF3CC4A8DA84FCF6EACB2E0BC96F2EC210BC92A9D4338CAD6FE59A5C34`）。当前0080 next-locals `additional-current-use-projections.jsonl` L2/3与dot A local_use_adjudications/1、/2也实际完整读。此处亲称是转述主语，不是当面称呼；`once said`不补`told me`、具体域外修为或新的亲属事实，也不添温柔声调。
+- **Heaven-Parting Pill**：MATERIALS当前文化P/A /8、原producer-choices.md L17（SHA `0BDF1AE60E0C0CAECA41F0435E40F66470E7C5AFADFDA6B56FC24A1A86692579`）完整六向理由及producer-usage.md相关实际限制已读。不回旧Heavenparting拼写，不从名字增飞升承诺。P3的三十粒、主药断绝、千年保存和效力处于马良记忆；增加机会不等保证结丹，结丹修士晋境后直接稳定不等即时跨一境阶。
+- **Zhang Zili**沿v1实际读取0080 L129的完整姓名选择/条件与current A /128；不在P20未具名前提前命名，不加名字词源/性格因果。黄泉升窍决仍 **Yellow Springs Aperture-Raising Method**，三寒丹用cold cores，不另消费三窍新名；沿本作者上一批实际复核的TECHNIQUES当前P/A /226及既有完整原用法。金丹在P38为体内golden elixir，不是可服灵丹或新Core境阶。土遁按实际低阶逃遁组句，不倒灌真正五行遁术能力。
+
+已核连续声音：凤栾地图交易的冷淡条件、王林的利益判断与至少八成自信、张自力好战贪利/受辱/疑忌分别保留，不让旁白替其担保。地图先50、后战前累计150；已杀12、还差38；八人逃速增长一倍有余为more than doubling；方圆万里/五百里只保区域量，不加radius/diameter/平方单位。原P29先写飞剑穿第一人、P30神识击剩余六人、P31总述七人神识先灭的局部叙述次序保持，不自行把第一人神识攻击提前补入P29。P23粗鄙荒僻地比喻按当地口气写shithole，不literal化尿/屎或另造典故。P38最后润去英语重复thunder，完整该段及邻接复读，无意义改动。两旧当地hold均由真实已准后继闭合；本章无未闭消费hold。

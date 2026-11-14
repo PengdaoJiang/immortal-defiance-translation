@@ -1,0 +1,51 @@
+{
+  "schema": "immortal-defiance-archive-transport-v1",
+  "mode": "binary-parts",
+  "logical_archive": {
+    "name": "immortal-defiance-wip-consolidated-twentyfifth-adca4fc2-20261101-164700.tar.gz",
+    "bytes": 71122253,
+    "sha256": "d0f1568a41a6c8fed107ee7ed0212351383c5019377309a90f8fe64f1c25e3dd"
+  },
+  "materialization_limit_bytes": 33554432,
+  "part_bytes": 16777216,
+  "transport_files": [
+    {
+      "index": 1,
+      "name": "immortal-defiance-wip-consolidated-twentyfifth-adca4fc2-20261101-164700.tar.gz.part001",
+      "bytes": 16777216,
+      "sha256": "6600b60dd1d677afadd409efb13fb766262a6f7cf07c9239afc4883eaff3b240",
+      "drive_id": "private-drive-9b82a4dee356cae436"
+    },
+    {
+      "index": 2,
+      "name": "immortal-defiance-wip-consolidated-twentyfifth-adca4fc2-20261101-164700.tar.gz.part002",
+      "bytes": 16777216,
+      "sha256": "f6fef448a1f84c7f371220bcb2aac68746e377bead8cfe11c83c1a2968184273",
+      "drive_id": "private-drive-6cd3a1a70d24db4acb"
+    },
+    {
+      "index": 3,
+      "name": "immortal-defiance-wip-consolidated-twentyfifth-adca4fc2-20261101-164700.tar.gz.part003",
+      "bytes": 16777216,
+      "sha256": "d42be7c2e78b5d972acb28a6dda67bb4deec2aa6dbebe1d0d6ac85568bb0fcaa",
+      "drive_id": "private-drive-6814167476bd107c49"
+    },
+    {
+      "index": 4,
+      "name": "immortal-defiance-wip-consolidated-twentyfifth-adca4fc2-20261101-164700.tar.gz.part004",
+      "bytes": 16777216,
+      "sha256": "b74911c02d11b5f450a828bbb2428a5b09ebd3969d9b7e3442782548d9a5adf1",
+      "drive_id": "private-drive-83f532e48f97e9f668"
+    },
+    {
+      "index": 5,
+      "name": "immortal-defiance-wip-consolidated-twentyfifth-adca4fc2-20261101-164700.tar.gz.part005",
+      "bytes": 4013389,
+      "sha256": "bacfb04dba48a5fdcfe89f9c148b1c333e1aaaae36c697cf1d7690612b96fb90",
+      "drive_id": "private-drive-87a4b6794e80666967"
+    }
+  ],
+  "restore": "Verify this manifest lock and each listed file, concatenate in index order, verify whole bytes/SHA256, then inspect/extract the single reconstructed tar.gz. A .partNNN is NOT an independent tar.",
+  "lineage": "The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.",
+  "upload_state": "All listed binary parts uploaded to unchanged private folder and independently remote raw downloaded, size/SHA256 and exact bytes verified. This completed manifest still needs its own upload/raw proof; record its returned logical ID separately."
+}

@@ -1,0 +1,65 @@
+# V02 SU067—076 八缺单元：正文作者累计说明
+
+真实作者 `/root/complete_su220_draft`；调度指定 Astra／xhigh。本批只补067、068、069、071、072、074、075、076；070／073现有完整draft只读继承，不覆盖。根唯一正式安放／登记／Git。正式unit统一指 `data/editorial/m5/local-20261028/v02-067-076/production-notes.md`；仓外每次累计交付另存版本，冻结后不原位改。本说明只签下列已完成章，不把已读、working或局部P当整章交付。
+
+## 共享输入及责任边界
+
+本批已核正式目录：八个目标均无旧完整draft；066／070／073有完整draft。当前AGENTS全文实际读，guide／taste及真实M4后继沿本人前批实读且未变的有效判断继承，准确原责任见本人 `data/editorial/m5/local-20261028/v02-six/production-notes.md` 与已接收TR-V01卷级P，不冒其他作者已读。源取已核领域原件 `data/source/history/zh-critical-B180D6461297.txt`（SHA `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`）、`paragraphs-BFB1F7BD9B4C.jsonl`（SHA `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`）、`source-units-8E0A7047DCB2.jsonl`（SHA `8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`）；用现成读取器逐交章核源hash和全部生成段文，不重建build。
+
+本批完整读旧停点 `data/editorial/m5/local-20261022/v02/production-notes-SU67-70.md`、`data/editorial/m5/local-20261022/v02b/original-evidence/m4-bilingual-counter-20261018/production-notes-SU73.md`、同目录 `production-notes-holds.md` 及 `data/editorial/m5/local-20261025/su070-219-221/production-notes-SU070.md`。这些原作者的阅读／生产责任不转签给我；旧hold逐实际边核，不沿全局stale停批。067—069三处新薄P另交独立C/A，071／072四处旧源疑仍局部核查；均不由本章交付解除。三窍／四品质已有真实接受，不因旧停点尚hold而重裁。
+
+## SU074 — A Treasure for Bluffing：52段完整draft
+
+源SHA `51BF6344230ED05214D226DD246580B68FF30AC2FAA7CEE35F44E4019297E9AB`，declared chapter89。本人完整读本章52段，必要前景073末5段及后景075首3段；未读旧073英文正文来仿译。本章全部52段中英逐段对回、完整英语连续顺读完成；自修只校开阖／人物回指／白天语句和幻象的感知归属，复读相关段后完成最后连续读。题名、52/52非空有序单映射、完整源hash与生成段文、schema和现成 `validate_translation_units(validation_only=True)` 均通过，0 errors／0 warnings；临时fixture已删除。这是作者自核，不是新增独立C/A，也不把draft标approved。
+
+下列命名原件以 `data/nomenclature/batches/attempts/` 为前缀。本章实用依赖已实际消费：
+
+- Lesser Lost-Path Formation：`M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-decisions.md` L49—56（SHA `6A68F623B519C54AA371465C3111A8A3E8DD976B7B9ECE5E4C4EBDF525DD0A6F`）及同域 `formation-renderings.tsv` L5完整六测／构式（SHA `BB950FEB08F51DF3E605389AD57AAF03CF7B0BB838E9489FF443F10B8E5CEBA7`），当前 `M3-N2N4-20261011-FORMATIONS.cultural-20261022-adjudication/adjudication.json` item3（SHA `2AA405828C394150451AD3754369D95A66C30424BA7D554526FAF7D812BFD409`）接受继承。本处整块地面被举走，非可收纳随身阵器；formation不添固定几何／镇旗，非新命名。
+- Yellow Springs Aperture-Raising Method：`M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv` L228完整原P（SHA `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`），当前 `M3-N2N4-20261011-TECHNIQUES.m5-eight-source-20261023-adjudication/adjudication.json` item226（SHA `ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959`）接受继承。三窍、反复碎立、九层及结丹机会各有阶段，术名不保证立刻成丹；本章只有第一次冲窍。
+- 三窍实际完整读 `M5-local-naming-20261023/three-apertures/english/producer/english-proposals.jsonl` 三record（6898B，SHA `F88212729BA983E6821D7EAD57FB3C19BA6BAA9CBBB353609DDF11556D36BCB8`）、同域 `aperture-uses-en.jsonl` 本批35完整用途（整文件35002B，SHA `80B1B6FD0FCA5377D045CC49C55C882C6A90E0F01038F09B19715A8B47DAB864`；不声称读其077末项）及 `english/adjudication/adjudication.md` 全文（10232B，SHA `6B4970553966F48D96D53FBACC64C93C6A6F81BC2922128CCDCAB7F92B128BB9`）。真实原P `/root/m3_final_four_repairs_c_20261018`、C `/root/m4_bilingual_counter_astra`、A `/root/m3_final_places_wanglin_a_20261018`。本章P41／42直接回接A所接受的完整 `proposed_english_full`，逐字及源段hash核等，不只借名。cinnabar field／sea of qi／ancestral aperture分别保腹／胸／脑部，非三丹田、不添穴位精确坐标；ancestral不造祖先实体。各位置碎立三次，不把窍和寒丹合为同物或三丹同时形成。
+- cold core：`M3-other-20261007-complete/original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md` L190完整原P（SHA `F0BB3B134C3F598D8DC21E23EBED419F4FFE69C6608DD9A41113F61168012F9D`），并由上述真A完整P42实际载体承接。不是服用药丸、Frost Elixir或已成金丹。
+- chilling yin qi：`M3-cultural-20261011-complete/P-BZ-producer.md` 十三气力完整选择及构式、L20本项（SHA `16596B0CB965E5DC203183CBB178064FB729C4FE20CE4A480D69A80D00E2AAD9`），当前 `M3-N2N4-20261011-CULTURE.cultural-20261022-adjudication/adjudication.json` item17（SHA `EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C`）接受继承。真实可吸摄／凝聚者与单纯冷意分流；本章剑的寒意不是额外一团修炼资源。spiritual power／spiritual consciousness、已准早期境阶、普通flying sword／scabbard／magical treasure及数量构式沿本人前批实际读的未变有效条件，不为常规修辞另造专名审批。
+
+陌生者的身份／语言未明；图示左右分界、右至左的越界威胁、陌生者取阵／回赠和王林先疑后释均按顺序。黄纸的古怪只解释王林不愿决死，不补其术法名称、完整能力或人物真名。圆珠与先前治疗光源／天逆珠不合并；一成拳头大小不擅加直径／体积单位。幻象从约凝气十五层到筑基中期，再至王林无法判断，保观察视角与后揭虚假；不写真高手常驻珠内、主人实际提升到结丹，或按一句喝令订客观等级压制。新增裂纹及耗力保留。P34／35怪人不会使用法宝及城中必有余宝是王林推断，P37可治任何伤势也是其自语，不提升为普遍旁白保证。
+
+后半由滑稽幻象转肉体剧痛；两个月、先蓄阴寒气团、首次开窍和最后才开始吞噬融合依次保留。P49源“石牛如水”保石牛沉水图像，P51“分庭而至”依完整争地／互攻上下文写对垒；未静默修中文、未认证另有批准补字。dark hollow承体内黑洞显象，不加入天体物理。P52只出现变异灵力，尚不先授后章专名／极境结论。本章无剩余实质命名／源义hold。
+
+本人确认冻结本次52段unit及累计v1准确字节；其余七章仍以实际完成后另版追加，本节不提前计交付。
+
+## SU067 — Foundation Seizure (II)：52段完整draft
+
+源SHA `3DCA17C4954F9F505CB134BD90EF31D03A098567B4BF706FCE2235F3D25D7311`，declared chapter82。完整067／068生成中文及066末6段为本人实际读域；题名承066／070已有完整系列题名的元数据，不取其英语正文重译。局部A到齐后接回P43，完成此前未做的最终52段中英对回及完整英语连续读。末次校准P2瞬移承受者、P4上百界限、P9受术措辞及P40既准fierce beast后重读；52/52有序单映射、源hash／段文、题名、schema和只读validator均过，0 errors／0 warnings。
+
+本人已核并全文读 `data/editorial/m5/local-20261028/v02-067-076/local-issues/adjudication/adjudication.md`（14649B，SHA `19C36FB5F82E5100178DE1D58A58D0020BD3ECECEC04CEDBA9ECE7BBEB9B3607`），完整消费三案四载体及全部限制，不仅取accepted标签。真实链P `/root/complete_su220_draft`、C `/root/review_m5_local_names`、A `/root/adjudicate_m5_local_names`。其锁定同域 `producer/proposals.jsonl`（21191B，SHA `FD303E2B71ACC9860224BD2994543FA540A81D6AF630880EC1CD3441395F58A7`）第一record完整目标原样进入P43，逐对象核等。小写a plant that brings lesser devastation保小的相对限度；不判定全书必无正式分类，不造灾级／体积／低风险。毁数国仍属司徒南说法，与P45改认幼枝、应该／或许／传说并存。此处消费hold闭，不意味整章approved或尺度问题已解。另两案留待各章实际完整交付，四个071／072源点不被本A覆盖。
+
+本章新实读的名称边，以下仍以nomenclature attempts为前缀：
+- Teng Li／Chen Zhong：显式Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb`，`M3-N2N4-20261011-0080.final-20261013/exact-P-scope-handoffs.jsonl` L144／145的完整 `effective_sources/complete_selection_source_record`（SHA `0B58346318A7AEB4760FA0BD6304C0473C6195DDBE2265C0F0159A1E8E824605`）及当前 `M3-N2N4-20261011-0080.next-locals-20261025/adjudication/dot-20261028/adjudication.json` items143／144（SHA `90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4`）。姓名结构及中性拼音条件继承，不以字义加品格／个人读音。Old Man Jimo、Zhang Hu、Teng Family City继承本人此前实际完整消费的准确P/A（前批说明有原边），不是新增未裁变体。
+- the wild forest：同Git，`M3-N2N4-20261011-PLACES.cultural-20261022/current-assets/M3-N2N4-20261011-PLACES.final-20261013/exact-P-scope-handoffs.jsonl` L256完整原W L45及空condition_successors（SHA `EB302A76D017398F74BB5712922645B88B62E22D3746E24EEC624836E20713E4`；原W SHA `B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE`），当前PLACES A item255（SHA `08F7F6E7EA0B4FA00451AD6FDBAD33327E58A9F2DCD24119BE523A776787E8BA`）继承。普通描述性地点，不补蛮族／后文另一林名。
+- blue-lined vine／fierce beast：`M3-species-20261007-complete/decisions-inherited.md` L79／14完整选择（SHA `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`）；蓝是纹线，初认／改认、幼枝与成熟区别保，fierce不是统一怪物等级。蓝线藤还实读同Git `M3-N2N4-20261011-SPECIES.cultural-20261022/current-assets/M3-N2N4-20261011-SPECIES.final-20261013/actual-use-current.jsonl` L660—663四完整当地用途（SHA `B30472ACD8ACBFD835A0F0843B59A2B0BF70E857A77690C615E65833FBDAC087`），当前SPECIES A item63 accepted继承，旧投影n4历史标记不撤销真A。
+- second-rank cultivation country：同Git TITLES cultural current-assets内 `M3-N2N4-20261011-TITLES.final-m2-20261015/exact-P-scope-handoffs.jsonl` L15完整strategy_P（SHA `DFC8C8CCDDD4F03B77C4BD9738DF1B4BFA410D272C17568CBF325B4E9FE03FCB`；原AH SHA `4511FF606C1F70447404C362745BE24123BAC49F63520D3991898E769EA39134` L51），当前TITLES A item14（SHA `3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C`）继承；rank不是两个国家，也不决定全体居民修为。MEASURES `M3-measures-20261007-complete/producer.md`（SHA `9764B39B54F78874A0BA6BE83C811536E71B84947718A9DD48C88093B27B2EF4`）共享1—8本轮完整复读：保三天／第二天、千丈／三丈／几十丈／百丈各自界限，不现代换算、不给未知空间轴。
+
+追杀由替友帮忙变为夺宝贪念；所谓可瞬移法宝是藤厉误推，真实司徒南耗元婴精华不混成王林自有瞬移。剑与内甲、其亲称great-grandfather、灵液／补力丹药、三天耗损与观察时序分别保。陈忠五师弟与此前“六弟子”不是必须抹平的排行冲突；本处秘术发现并追踪不据后文改成毒物尚存或新具名术。植物会灭国的陈说不替眼前幼枝认证全部成熟能力；王林不听劝、无灵力挪藤、后点血与藤厉持续施术构成陷阱，但不提前揭下一章受困伤势。两人的感知限度分别几十丈与百丈，不协调为同值。本章无剩余消费hold；本人冻结unit及累计v2，v1完整前缀保留。
+
+## SU068 — Foundation Seizure (III)：56段完整draft
+
+源SHA `3627C505566B6BF8E7F0929615D6057DCFFD20C556B16F0D66270E0E28AE903D`，declared chapter83。本章与前后067／069完整中文均已实际读；最终全56段中英对回、完整英语连续读及两处小自修回读完成。P1葫芦不无据复数，P46擦剑逃离与百丈外重现保持出发／落点关系。56/56有序单映射、源hash与全部生成段文、schema和现成只读validator通过，0 errors／0 warnings。
+
+上节已实读的同批真A `19C36FB5F82E5100178DE1D58A58D0020BD3ECECEC04CEDBA9ECE7BBEB9B3607` 对第二record的联合接受已原样回接：完整T0010.en＋完整T0010.notes＋完整T0011.en，三个字段／两对象均与已冻P核等。yuanbao小写整体保形，正文不删其保命／仅一次攻击／先前未遇必须动用危机／两天前恐死的功能与时间，P11保大半毁、其余全退地下、趁机逃出。完整注留“元宝”、类型及名称义未明、形状／材料／境阶无据；不得安装时删去。family patriarch仅本句普通尊长表达，非新专号／创始事实／精确亲等，不提前补Teng Huayuan。元宝消费hold关闭，不宣词义历史已查清或中文修复。
+
+新增实际名物消费：`data/nomenclature/batches/attempts/m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md` L50完整六测／用法（SHA `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`）及当前ARTIFACTS eight-source A items13／14（SHA `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`）继承green core／explosive core；不是药丸、炸弹状器物或本章刚出现的不同两物。Green Core Method实际读上述TECHNIQUES selections L35完整原P及当前eight-source A item33；golden core实读上述OTHER literary L189，不混作唯一丹药。尸魅实际读上述SPECIES decisions-inherited L80完整原P及当前A item64：corpse spirit有腐肉／骨体与渐生灵智，不用specter／revenant／zombie模板；司徒南关于死前秘法及原国籍／魔道的解释仍should／probably，后续揭示不倒灌本章。当前A项均明确accepted继承，非沿旧P状态重裁。
+
+the devil path实际读 `M3-cultural-20261011-complete/P-BZ-producer.md` L87—100完整节（SHA `16596B0CB965E5DC203183CBB178064FB729C4FE20CE4A480D69A80D00E2AAD9`）、`P-BZ-use-decisions.md` L359—375含本章365（SHA `9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D`）及CU后继限制，当前CULTURE A item14继承。此处修真路向／法门归属，不造非人种族／基督教魔王；三级现场、四级方法与疯子、五级高手不并为同国。单金丹／不限绿丹、数万与上万、结丹对婴变威胁均保司徒南所述，不据其数值建立全书战力定律。
+
+身体右臂受伤、随后左手操剑与金甲衰损完整保；五六日追逐、再五日后的深夜不压成同一时刻。王林反复偷袭、飞剑受损连带吐血、诱双方冲突、见尸魅不济又欲逃的算计不美化。四金字符与后续十多个雷球各自数量／破毁顺序明确。钟先半透明、吐精血才实化、最后破碎而其他防御接续，不合并玉简／钟／内甲。尸体、绿色光影、喷出自爆绿丹各有层次；P33断续威胁不补流畅演说，P49雷球克死物保当处原判断，不转成现代科学。阴魂不散仅咒骂追者不去，非额外鬼魂；P17、P32、P33等可定动作的源面异常不声称中文已校。本章无剩余翻译消费hold；本人冻结unit及累计v3，v2完整前缀保留。
+
+## SU069 — Foundation Seizure (IV)：52段完整draft
+
+源SHA `2D8FFE3CE2985D6652155A3E9EFCBCBDF341A5A4FD332D0C14720E55398FA1CA`，declared chapter84。完整69及68前景本人已实际读；070已成稿不重译，本章尚未完成后续夺基步骤不据070补入。真A到齐接回P18后，最终完整52段中英逐段对回、完整英文连读和局部回读完成。P11／15源“瞬息”保飞剑极速闪现／越防动作，不声称已批准改成瞬移；P14传送承受者和急语不加绝望情绪。52/52有序单映射、源hash／全部生成段文、schema、现成只读validator皆过，0 errors／0 warnings。
+
+完整T0018.en＋T0018.notes与上节已实读真A19C36F…锁定P第三record联合目标逐对象相等。两句正文保同时施术者司徒南、王林被移、蓝光／巨剑下／藤厉身旁；注原字保“面色血色”及两词有限词义、关系未明、不补无／红白／血覆面、不改中文。注不是可删施工说明；源残串仍unresolved，此次只闭该消费hold，后文红润转苍白不倒灌P18。
+
+human crucible已实际读 `data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BL-producer.md` L37—60完整节（SHA `7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4`）、`P-BL-use-decisions.md` L29—59完整共享与当地夺基／夺丹8—10条件（SHA `F11CF34B3658F73D03253F4D1339F671B3DDDD6FFABFCBFDDAA66452B9CF0F65`），当前CULTURE A item15继承。此处男性被活体利用，不写尸体器皿、女性伴侣或双修；前期不得死与冻住保命分别保。spiritual root实际消费同组item-index第104完整原选择及当前A item102；transferable aptitude与本处“多多少少／一些”、年龄才能推断随司徒南声源，不自动保证成为天才。Great Art of Foundation Seizure沿本人057已实读完整TECHNIQUES P/A及步骤条件；魂／精血／七窍构件沿此前本人实读有效选择，七窍在本段明有进入动作，正常列眼耳鼻口，不借此补别章残损。
+
+由猛烈斗法转截杀、冻结搬走、短暂问答，再转冷静施术／痛苦血炼，保速度与停顿对比。剑击只是重伤，藤厉仍作为活人承受法术；司徒南的欣赏及成功收益不洗白王林取人作炉鼎，也不把“合格”升级旁白伦理赞许。藤厉关于瞬移时无法控剑是其赌法，王林事后关于速度的推理是其解释，不能抹成保证无风险；less than three cun与百丈／五十丈／三百丈和半数攻击力各保原值。尸魅退让后取走银剑，王林保绿剑，两剑不合；后者本人没有把银剑也收进袋中。
+
+P49“无神识的惨哼”在被血炼、闭目抽搐的受害者痛声中作involuntary groans of pain，保非自觉痛声，不诊断完全昏迷、神识被抹或写成无灵力发音术；不声称该原串已受中文修订。它与072P38思考阵图时手势的机制歧义是不同局部语境，不将本句常规文学组句当072的批准。P36数洞承刚挖出的树洞、P51符咒为画出之符号，均不添新实体类别。结尾仍在喷雾继续操作，未提前完成全部炼化。本章无剩余阻断性消费hold，P18源张力及必保注不撤；本人冻结本unit与累计v4，v3完整前缀保留。

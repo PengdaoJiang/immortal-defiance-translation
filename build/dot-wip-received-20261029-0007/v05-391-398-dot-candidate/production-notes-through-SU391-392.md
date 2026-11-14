@@ -1,0 +1,33 @@
+# V05 SU391–398：正文制作累计记录
+
+作者 `/root/complete_su219_221_drafts`，Astra/xhigh。正式意向 `data/editorial/m5/local-20261028/v05-391-398/production-notes.md`。本记录只签已经完成的章；draft 不是整章 approved、M6 或卷级接受。
+
+有效中文仍为 source/history 的 zh-critical-B180D6461297.txt、paragraphs-BFB1F7BD9B4C.jsonl、source-units-8E0A7047DCB2.jsonl 三准确原件。本人本批完整新读391–398共574段及八题，另读390P58–78必要尾景；初核八章正式目录均缺稿。本批已读不等八稿完成。没有既有外部英译或平台目录输入；未变已准一般规则继承此前本人的真实阅读。
+
+## SU392 已完成并冻结
+
+2026-10-28T20:49:45Z：全80段及题名 **The Heavenly Dao Descends**。本人完成逐段中文对回，再连续英语顺读；非摘要、样段或程序生成文学判断。391尚有两载体真实局部P待独立审阅，不连坐本章。
+
+- 开头明言王林撒谎，与前章保证相冲突正是叙事；不替其辩解或将牺牲周茹改成已找到两全办法。提前抽魂、死意、元婴未复与天道来临的条件保持，四年苦思仍是其困局。P11补偿承诺是内心，P20–23九人转修的说明留在传闻框架。
+- 周茹沉默、梦话、不同年龄与剩余月份按源，记忆中的四句话不变成此刻清醒对答。动物同伴分别 Little White / Little Violet，it/its，不凭拟人心情补性别；Little White 继承 v04-342-349/local-issues/adjudication/tea-tiger-referee-six.md 第2项完整判断，未冒旧A审过本章。Little Violet 实读 PERSONS cultural P/A /125 及 inherited-decisions.md35，保周茹坐骑与另一虎分开。
+- 新实读 CULTURE 原 P-BZ-producer.md75–76、P-CU-producer.md38、P-BZ-use-decisions.md92/212/258与当前文化P/A18/19/40/51适用范围：the Heavenly Dao 与 Heaven's will 不混；the heavenly cycle of rebirth 保完整构式。使者用普通职指 **the emissary of the heavenly cycle of rebirth**，后短指 the emissary；承 SPECIES producer-inherited.md141 的使者／古神虚影区分，不新增专号或owner、不声称旧A已审完整新句，更不提前称骗局。源写天道手掌仍保，后章怀疑不倒灌。
+- Scroll of Life, Death, and Rebirth：实读 ARTIFACTS m5-eight-source P/A145 与 resumed-natural-producers/artifact-naming.md257（原SHA5340299…），保意境外化与当地收展，未当外来购得法宝；画轴长形按原准构式回接。现有储物袋主称规则继续适用，本章无该称面。
+- Moonworld 实读 PLACES P/A245及原W262/265；Vermilion Bird Planet 与国家分开。Immortal-Forsaken Clan 实读 SPECIES P/A18、原P141；spell adept 实读 TITLES P/A159及AH102/114/120/140，叶级不是血亲、统一职业阶梯或必然口诵。仅实际咒语动作才写出声。四名九叶以上与问鼎比较保原限度。
+- 对打保先一臂被毁、再双臂带红电、原身化三星巨人、合体与轮回力禁锢的先后；P64携卷撤手仍是欲行，不先写夺宝成功。低喝／沉声、目光、只能内心呐喊按源自然表达。天牢为比况 heavenly prison，未立新器物名。
+
+准确冻结单元及本记录的字节/SHA另随交付回报；root唯一正式安装。后续累计版只追加，不回写本冻结版本。
+
+## SU391 已完成并冻结（接回次序在392之后）
+
+2026-10-28T20:59:37Z：全67段及题 **A Shocking Turn** 已由本人逐段中文对回、连续英语顺读。前接390虎衔果归来，后接392开头撒谎揭示；果被丢弃而非服下，李慕婉抗拒吞魂与王林强行促成分别保留。
+
+本批 local-issues-01/adjudication/adjudication.md（8213 B，175FFAFD8E52977F195EE6A07589D212E5FEEB9B22DD396793F76DCB184284CC）已完整消费。有效原P30及P2P36完整 target_en 原字节接回，独立P/C/A两新头闭合，但不升整章approved。life talisman 的选择不排斥 longevity/lifespan 文化对案；A明确后两者无须现实同物或寿数计量才成立。词级取舍不证明符的纸材、储寿机制或肉身吞尽。Immortal-Forsaken Tree不并轮回树／祖树，也不先断绝关系。P36双手施撕、P37金网裂开和后续融入／拜伏顺序保留。
+
+新增准用实读与当地限度：
+- Infant-Shattering Fruit 现MATERIALS文化P/A95＋原producer-choices.md104；对元婴的伤害是王林所述虚弱非必死，不误凡婴。小茹儿391P10自称按0080当前30及明确Git242的final-use89回I；395两处呼称另为little Ru'er，未机械统一。
+- the Xianyi lands按PLACES补用原P159/C21/A additional key21；广域不压为Woods／第一层，不用族名另造地域。Talisman-Script Planet按原W240/265和use297/341/391，源虽在朱雀楚边同场，仍保老者声源，不静并Vermilion Bird Planet。
+- 三宗现ORG文化P/A151–153及原producer-inherited227–229、item-opinions153–155已读。人道仙／人仙道倒置FORM219已有同对象英语处分，均Rendaoxian School，不新设宗派。Chu Yunfei current0080 P/A177，Duntian PERSONS14，Vermilion Bird Master TITLES34及AY244，Pilu PLACES307、朱雀山52：代代职号与本名、国家／宗派／山体各分。
+- 乾风消费当前PERSONS P/A13及其Qian-Feng有效后继完整选择／条件、M3-qianfeng-20261007-english-final/adjudication.md：现主 **Qian Feng**，旧current-decisions21连写只是历史，不能复活。此处无姓名切分新判断、无补受话人或身份揭示。
+- 十一叶之上／十二叶初开、达到问鼎之上却未真正迈步的源张力原样保；不升成另一个固定阶名。四派联盟沿本人此前实际已读现行214条件，草帽男子此处仍未具名。两次两年及最近一年等时间句按源，不补编时间轴。
+
+本版严格保上版3352 B前缀，新增完成章仅391。其余393–398只是已存初稿／制作中，不预签。

@@ -1,0 +1,44 @@
+{
+  "schema": "immortal-defiance-archive-transport-v1",
+  "mode": "binary-parts",
+  "logical_archive": {
+    "name": "cumulative-f265.bundle",
+    "bytes": 53131696,
+    "sha256": "5201480ca8e9021bf4e304d61e110c67914441b3e801202d70a49c63259373f8"
+  },
+  "materialization_limit_bytes": 33554432,
+  "part_bytes": 16777216,
+  "transport_files": [
+    {
+      "index": 1,
+      "name": "cumulative-f265.bundle.part001",
+      "bytes": 16777216,
+      "sha256": "1ee8df5d93a9f579467a33b0d056ac3d8ac2fb7a5ad1684f0bc3299f08e155dc",
+      "drive_id": "private-drive-c381946398c997e7cb"
+    },
+    {
+      "index": 2,
+      "name": "cumulative-f265.bundle.part002",
+      "bytes": 16777216,
+      "sha256": "f23f3d668cb17f7fa2722dc2db446a67a5619962284bec3b99630ff28ac4de4e",
+      "drive_id": "private-drive-3483e7f288a131fdf7"
+    },
+    {
+      "index": 3,
+      "name": "cumulative-f265.bundle.part003",
+      "bytes": 16777216,
+      "sha256": "d9adc1bcf45e6026b6065a5d550966211deee0f02afcdb3d28a85146b0dcc646",
+      "drive_id": "private-drive-418e5af9cf487b2fa7"
+    },
+    {
+      "index": 4,
+      "name": "cumulative-f265.bundle.part004",
+      "bytes": 2800048,
+      "sha256": "d5e01d949d88fbc4dc136fa5b896430c95209442e9269b8a28f9c528e3bbb313",
+      "drive_id": "private-drive-9ca6caf8afee9b001c"
+    }
+  ],
+  "restore": "Verify this manifest lock and each listed file, concatenate in index order, verify whole bytes/SHA256, then inspect/extract the single reconstructed tar.gz. A .partNNN is NOT an independent tar.",
+  "lineage": "The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.",
+  "upload_state": "Not uploaded by this tool. Fill every transport_files[].drive_id, upload the completed manifest, record its returned Drive ID separately. No self-referential manifest hash/ID."
+}

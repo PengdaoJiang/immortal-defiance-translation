@@ -1,0 +1,80 @@
+{
+  "received_date": "2026-11-06",
+  "purpose": "Authorized private Drive synchronization only; local literary construction remains paused",
+  "git": {
+    "before": "a4f7aeb6d0d69b0f06b1808ccffdf8457f7d135c",
+    "after": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+    "tree": "ccb9d92dd2f204543aabe11b476729fa7cb6fc94",
+    "new_commits": 1,
+    "changed_files": 28,
+    "method": "Exact bundle verification, isolated read-only review, scoped synthetic tests, object import and fast-forward only",
+    "connectivity": "passed; no persistent alternates or temporary object-store dependency",
+    "working_tree": "clean after fast-forward",
+    "new_local_commit": false,
+    "pushed": false,
+    "literary_or_source_changes": "None: data/, translation/, AGENTS.md, source baseline and cleaning log are identical to the prior accepted local commit"
+  },
+  "transfer": {
+    "project_root_drive_id": "private-drive-e1183a6a53f816037b",
+    "recovery_drive_id": "1_FyaoUxLCGROw9DYREMq0eqT1DTTLplu",
+    "recovery_modified_utc": "2026-11-04T18:41:43.799Z",
+    "recovery_bytes": 9811,
+    "bundle_drive_id": "private-drive-eaac9694d251cad404",
+    "bundle_bytes": 15404,
+    "bundle_sha256": "1eca1863dba5b23a6159c7f7d3fa2beebb312d9378520b511d5e648fb24adc0e",
+    "downloaded_file_bytes": 25215,
+    "new_wip_payload": false,
+    "large_baseline_or_lfs_redownloaded": false
+  },
+  "formal_status": {
+    "m5_project": "accepted, unchanged",
+    "draft_units": 2079,
+    "source_paragraphs": 120697,
+    "metadata_items": 23,
+    "produced_packages": "14/14",
+    "project_receipts": ["RCP-20261104-4203", "RCP-20261104-4204", "RCP-20261104-4205"],
+    "limit": "Full-draft acceptance only; not M6/M7, per-unit bilingual acceptance, or certified reader edition",
+    "source_uncertainties": "SU2073 P0029/P0034 and SU2074 P0001 remain unresolved in Chinese with existing visible notes and local conditions"
+  },
+  "verification": {
+    "independent_read_only_reviews": ["sync_code_audit_1104", "sync_backup_audit_1104", "sync_boundary_audit_1104"],
+    "default_windows_temp_m5_suite": "33 tests: 20 passed, 7 failed, 3 errored, 3 skipped. Ten failures/errors come from short/long TEMP inconsistencies in new fixtures; not marked passed.",
+    "explicit_long_temp_m5_suite": "Same unmodified 33 tests: 29 passed, 1 failed, 3 skipped. All nine output_transaction fault-injection tests pass. Remaining failure is assertFalse(alias.exists()) for LONGRE~1, which can be the actual Windows 8.3 alias; actual output and relative snapshot assertions passed. Two native symlink tests skipped for WinError 1314; one historical AST comparison skipped only in the isolated export.",
+    "post_merge_dispatch": "All five dispatch tests passed in the real checkout, including exact historical AST equivalence. Mocked/synthetic entry calls only; no production freeze or acceptance.",
+    "default_windows_portable_paths": "10 tests: eight passed, two failed because fixtures compare unnormalized short TEMP against normalized paths.",
+    "explicit_long_temp_portable_paths": "Same unmodified ten tests: nine passed, one native symlink test skipped for WinError 1314.",
+    "synthetic_backup": "23 checks passed with default TEMP, including correct staged-only rejection and successful unstaged control, historical restore and consolidation.",
+    "synthetic_git_chain": "38 checks passed with default TEMP; one native symlink case skipped for WinError 1314. Isolated bundle reconstruction uses no borrowed objects.",
+    "test_environment_change": "Long TEMP used only as a process-local diagnostic control; no global environment or source edits.",
+    "scope": "Windows Python 3.12.14; not a claim of all tests passing on all platforms. No repeated whole-book literary review or production refreeze. Existing locked outputs unchanged."
+  },
+  "technical_result": {
+    "rollback_defect": "Fixed: failed rollback retains recovery backups, restores other outputs independently, and reports original and recovery failures; successful commit cleanup does not roll back outputs.",
+    "backup_paths": "Actual restore/transport now reject Windows drive/ADS/reserved names and case/Unicode collisions; restore/verify no longer depend on current scope or a fixed /tmp path.",
+    "remaining_test_gaps": "Normalize test fixture roots, avoid false LONGRE~1 absence assertion, narrow symlink skip reasons. These gaps were not repaired locally in a synchronization-only task.",
+    "limit": "Catchable-exception recovery is not a guarantee of simultaneous multi-file atomicity across power loss or process termination. A cleanup error after success explicitly means committed outputs, not permission for blind refreeze."
+  },
+  "drive_organization": {
+    "root_files": 363,
+    "root_folders": 4,
+    "formal_git_lfs_files": 32,
+    "necessary_wip_files": 12,
+    "historical_backup_files": 64,
+    "retired_experiment_files": 0,
+    "unique_objects_in_listed_project_tree": 475,
+    "status": "Partial organization only; many historical objects remain at root. New category destinations are in the execution entry. No cloud move or deletion performed by this sync."
+  },
+  "recovery": {
+    "git_route": "Original baseline plus cumulative f265 plus seven increments: nine logical packages; historical LFS reused",
+    "wip_route": "Existing c354 base plus five deltas: six archives, unchanged",
+    "cloud_verification_claim": "Latest recovery record states all six WIP archives restored together in isolation and independently read back: 17551 files, 356396959 bytes, no missing/extra/hash mismatch. This test did not repeat formal Git/LFS restoration.",
+    "local_verification_limit": "No whole six-archive WIP restore rerun locally during this small technical sync; prior downloaded WIP, LFS and uncertain partial packages retained unchanged.",
+    "missing_old_commit": "4e770fc5c8713582d441a7fa1cdb6b02e929052b remains unrecovered",
+    "cleanup_boundary": "No older partial package inferred absorbed or disposable; latest record says historical cleanup is paused."
+  },
+  "local_construction": "paused",
+  "m6_m7_started": false,
+  "production_freeze_or_acceptance_commands_run_locally": false,
+  "sharing_or_credentials_changed": false,
+  "old_backups_deleted": false
+}

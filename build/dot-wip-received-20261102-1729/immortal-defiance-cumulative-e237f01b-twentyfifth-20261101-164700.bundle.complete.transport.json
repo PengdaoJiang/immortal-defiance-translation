@@ -1,0 +1,37 @@
+{
+  "schema": "immortal-defiance-archive-transport-v1",
+  "mode": "binary-parts",
+  "logical_archive": {
+    "name": "immortal-defiance-cumulative-e237f01b-twentyfifth-20261101-164700.bundle",
+    "bytes": 34038738,
+    "sha256": "26dfc7ee51c9865209d3050a1a642da3dde9e3615f27895b5d777686a02af08c"
+  },
+  "materialization_limit_bytes": 33554432,
+  "part_bytes": 16777216,
+  "transport_files": [
+    {
+      "index": 1,
+      "name": "immortal-defiance-cumulative-e237f01b-twentyfifth-20261101-164700.bundle.part001",
+      "bytes": 16777216,
+      "sha256": "7cf5b5bc2cd4b12728bc2ccc6fe9b9e71b489611c6dcbca34a83d00679b285b8",
+      "drive_id": "private-drive-ddf378b469101d4c26"
+    },
+    {
+      "index": 2,
+      "name": "immortal-defiance-cumulative-e237f01b-twentyfifth-20261101-164700.bundle.part002",
+      "bytes": 16777216,
+      "sha256": "7245b48ff8c8092226eb9f973264c1f69241a166773899a2512ca0a2e3b36a43",
+      "drive_id": "private-drive-2a8b75e121894f8c9e"
+    },
+    {
+      "index": 3,
+      "name": "immortal-defiance-cumulative-e237f01b-twentyfifth-20261101-164700.bundle.part003",
+      "bytes": 484306,
+      "sha256": "ea7fe2f5b4aa8d37131f30fd39bc041031b75796dbe5b24df11371c1c49281b8",
+      "drive_id": "private-drive-4d6e8ad03733e34fa2"
+    }
+  ],
+  "restore": "Verify this manifest lock and each listed file, concatenate in index order, verify whole bytes/SHA256, then inspect/extract the single reconstructed tar.gz. A .partNNN is NOT an independent tar.",
+  "lineage": "The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.",
+  "upload_state": "All listed binary parts uploaded to unchanged private folder and independently remote raw downloaded, size/SHA256 and exact bytes verified. This completed manifest still needs its own upload/raw proof; record its returned logical ID separately."
+}
