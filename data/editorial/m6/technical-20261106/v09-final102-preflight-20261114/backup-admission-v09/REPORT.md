@@ -1,0 +1,6 @@
+# Exact V09 parser/source backup admission, inactive
+7 pure tests pass. This extends current actually installed backup helper, including its reviewed PROJECT-stage logic, not an older preproject copy. Exact latest runtime and chain are in BASE.json. Preserve latest BASE/PREV/PREVSHA if runtime advances; do not overwrite a newer verified anchor with this candidate's captured values.
+
+Only three exact repository script before→after byte/hash pairs added: governance, combined_adjudication, scoped_source. Per-commit and checkpoint code checks cover the new scoped_source path explicitly. Other arbitrary scripts/source files/external wrapper remain denied. All previous constants, source admissions, PROJECT state/path/proof rules, caps and chain checks unchanged. Build AST changes only two path-set expressions needed to subject the exact new source-checker path to existing per-commit/cut guards. No build/upload/install.
+
+External wrapper is recovered by committing/backing up its actual full candidate under the existing allowed data/editorial/m6 evidence path plus precise CODE_BEFORE_AFTER/FROZEN identities. External runtime itself is not magically bundled or newly allowed. All candidate hashes must be regenerated/reviewed if any adapter byte changes.

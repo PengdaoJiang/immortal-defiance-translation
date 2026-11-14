@@ -1,0 +1,50 @@
+--- current runtime
++++ V09 candidate
+@@ -77,8 +77,11 @@
+ # Exact V11 final338 candidate pair; activation requires independent review.
+ FINAL338_TRANSITIONS = {'scripts/pipeline_governance.py': {'before': {'bytes': 72505, 'sha256': '38f1f9a58bb3f54c8b70406803e21b7037e40184afa4c138fb16d5cee88d06b2'}, 'after': {'bytes': 73674, 'sha256': 'feb9d718af4aaada1b558f3262dd2aa00818db381b5fe431c0918f0e673d880d'}}, 'scripts/optimized_translation/combined_adjudication.py': {'before': {'bytes': 80880, 'sha256': '5cc4cfaf7f37ec3f95bc1bd4f1328e12a2aef6e3b218da0f26174585ac613f33'}, 'after': {'bytes': 90127, 'sha256': '1f813ec7b907f8ac7f2485fc8c1a5d7226b4854cec0ce5431802b36cd69baca7'}}}
+ 
++# Exact independently-reviewable V09 P102/C102/A102 parser and source-binding versions.
++V09_TRANSITIONS = {'scripts/pipeline_governance.py': {'before': {'bytes': 73674, 'sha256': 'feb9d718af4aaada1b558f3262dd2aa00818db381b5fe431c0918f0e673d880d'}, 'after': {'bytes': 74844, 'sha256': '63966d72f86cf06d8126e08f875fa2122407ba76de67f4766689b5f0439b1d32'}}, 'scripts/optimized_translation/combined_adjudication.py': {'before': {'bytes': 90127, 'sha256': '1f813ec7b907f8ac7f2485fc8c1a5d7226b4854cec0ce5431802b36cd69baca7'}, 'after': {'bytes': 109151, 'sha256': '27be24f073da437b8ddcd7a26f4ce2021b731e29ef2506ea9c65838bf9e15ff0'}}, 'scripts/optimized_translation/scoped_source.py': {'before': {'bytes': 9608, 'sha256': 'ebfe9069e0a9eedd309d93942462d77721d5f266d97190ad4f4a3b8ec46e2f56'}, 'after': {'bytes': 15312, 'sha256': '4f849c75e06d88b0e42a86f75935c5643bf77ddc90c87bfd01c12591c00e8d57'}}}
++
+ def reader_transition(path, status, before, after):
+-    rules = (READER_TRANSITIONS.get(path), FINAL338_TRANSITIONS.get(path))
++    rules = (READER_TRANSITIONS.get(path), FINAL338_TRANSITIONS.get(path), V09_TRANSITIONS.get(path))
+     return any(rule is not None and status == 'M' and type(before) is bytes
+                and type(after) is bytes and len(before) == rule['before']['bytes']
+                and sha(before) == rule['before']['sha256']
+@@ -86,14 +89,14 @@
+                for rule in rules)
+ 
+ def reader_cut(path, data):
+-    rules = (READER_TRANSITIONS.get(path), FINAL338_TRANSITIONS.get(path))
++    rules = (READER_TRANSITIONS.get(path), FINAL338_TRANSITIONS.get(path), V09_TRANSITIONS.get(path))
+     return any(rule is not None and type(data) is bytes
+                and len(data) == rule['after']['bytes'] and sha(data) == rule['after']['sha256']
+                for rule in rules)
+ 
+ 
+ def allowed(path):
+-    return (path in PROJECT_PATHS or path == CORE or path in REVIEWED_SCRIPTS or path in READER_TRANSITIONS or path in EXACT or re.fullmatch(r'translation/en/units/SU-\d{6}\.json', path)
++    return (path in PROJECT_PATHS or path == CORE or path in REVIEWED_SCRIPTS or path in READER_TRANSITIONS or path in V09_TRANSITIONS or path in EXACT or re.fullmatch(r'translation/en/units/SU-\d{6}\.json', path)
+             or path.startswith('data/editorial/m6/')) and not any(
+                 p in ('', '.', '..') for p in path.split('/'))
+ 
+@@ -338,7 +341,7 @@
+                             git(repo, 'show', parents[0]+':'+path) if status == 'M' else None,
+                             git(repo, 'show', c+':'+path)),
+                         'only independently reviewed exact reader transitions')
+-            elif path in READER_TRANSITIONS:
++            elif path in READER_TRANSITIONS or path in V09_TRANSITIONS:
+                 require(reader_transition(path, status,
+                         git(repo, 'show', parents[0]+':'+path) if status == 'M' else None,
+                         git(repo, 'show', c+':'+path)), 'exact V12 reader transition')
+@@ -355,7 +358,7 @@
+         require(sha(git(repo, 'show', head+':'+CORE)) == CORE_AFTER
+                 or reader_cut(CORE, git(repo, 'show', head+':'+CORE)),
+                 'exact reviewed reader must remain at checkpoint cut')
+-    for path in sorted((touched & set(READER_TRANSITIONS)) - {CORE}):
++    for path in sorted((touched & (set(READER_TRANSITIONS) | set(V09_TRANSITIONS))) - {CORE}):
+         require(reader_cut(path, git(repo, 'show', head+':'+path)), 'exact final V12 reader cut')
+     for path in sorted(touched & set(REVIEWED_SCRIPTS)):
+         verify_reviewed_script_cut(path, git(repo, 'show', head+':'+path))

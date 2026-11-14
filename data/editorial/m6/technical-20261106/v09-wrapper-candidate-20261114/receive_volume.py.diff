@@ -1,0 +1,249 @@
+--- installed
++++ candidate
+@@ -166,6 +166,151 @@
+     need(type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}', row['sha256'])
+          and type(row['git_blob']) is str and re.fullmatch('[0-9a-f]{40}', row['git_blob']),
+          'externally supplied lowercase exact domain identities')
++
++
++# Exact real V09 P102/C102/A102; no generic role or unit-note exception.
++V09_ROLE_PATHS = ['data/editorial/m6/v09/volume-producer-final-20261114/output-locks.json', 'data/editorial/m6/v09/volume-counter-restart-20261113/output-locks.json', 'data/editorial/m6/v09/volume-adjudication-restart-20261113/output-locks.json']
++V09_ROLE_CANON = ['73005eddbdcb4a5cc33f92d1e118ad84bb3087efecf14dfb073bbb67580dec8e', 'd799a7b488fecd023b178afb64faf453e52caaa585318bbb727a21238aee49c9', '6c8720e96fb1ecd023bd96edf55964af2c12ae3ab2183ad37312910ee3bb0f2c']
++V09_PINS = {'data/editorial/m6/v09/volume-producer-final-20261114/output-locks.json': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/output-locks.json', 'bytes': 5498, 'sha256': '85d0d808705702e5e696b1dcc81980029236df110edb68219c476886ebcd9c20'}, 'data/editorial/m6/v09/volume-producer-final-20261114/producer-reading.md': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/producer-reading.md', 'bytes': 3687, 'sha256': 'c57fccae2171d1b8edcf2430cab533fcdfddba3062c2b27c67d3589a9d92489e'}, 'data/editorial/m6/v09/volume-producer-final-20261114/reading-scope.md': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/reading-scope.md', 'bytes': 1377, 'sha256': '3e3b1f380ebdf4c61f724d76948648ce0488316c4da7d8f1252e4a2fbb00f355'}, 'data/editorial/m6/v09/volume-producer-final-20261114/input-locks.json': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/input-locks.json', 'bytes': 48827, 'sha256': '2fbda0bbcfeddccd9af9fb26dd78c9963876e21211fee331994575909c20e2ad'}, 'data/editorial/m6/v09/volume-producer-final-20261114/changes.json': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/changes.json', 'bytes': 381016, 'sha256': '1976a90bb1867e95f2dfc8b3277938cc059d3cdcab457fe86aef4942c284ede8'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/output-locks.json', 'bytes': 2998, 'sha256': 'b8a12a2de41973810942c6f32d8bddd798cd0e80d9bb5fd45197c08c22cfe428'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/counter-review.md': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/counter-review.md', 'bytes': 10492, 'sha256': 'b3fd0789676098d8ecb522145766c4636853da848977a8686d887b29ca82ee13'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/reading-scope.md': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/reading-scope.md', 'bytes': 1921, 'sha256': '233520a636ef47496c835c17bd264e9dcc2177aa9746574b331d0da6a5b89139'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/input-locks.json', 'bytes': 4225, 'sha256': 'd2b847511791d84c115f7607fb6a613487677840b9b7df6df3cfed0e25d28adf'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/dispositions.json': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/dispositions.json', 'bytes': 11689, 'sha256': '7205a7a6a732839cc8f5587261a8ae3a11b079fc1b84c7dcbeb6467b2f8de364'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/output-locks.json', 'bytes': 3251, 'sha256': '254666cc37bdb7bbcb270287bf12c27e6dc39f5c75ce37d9f27efb608d34a73a'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/adjudication.md': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/adjudication.md', 'bytes': 12719, 'sha256': '350bcfd2773464698145c31b86f6d5d8e61b27c5d382be3e17c6ca4311625432'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/reading-scope.md': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/reading-scope.md', 'bytes': 1875, 'sha256': 'c6fa47ab7555a75ceff570cd1e2bc5560fa758485a63a12caf40cdf13d62ccdf'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/input-locks.json', 'bytes': 3774, 'sha256': 'be9b7a99664dcc00809013735067569dc5aaa9a600e2606d46b33d5f21a1fb94'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/changes.json': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/changes.json', 'bytes': 10070, 'sha256': '4da00180bca6e93f73e1a1c02eb042f15999f547fa960de2235ee2b42c5529f5'}, 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001390.md': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001390.md', 'bytes': 1369, 'sha256': '8c3e24d2f2f2a1f08acc6a0e83c9bec0c72b589fc0dc97891663bf61c311d48b'}, 'data/editorial/m6/v09/producer-followup-unit-notes-successor-20261113/correction-SU-001395.md': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-successor-20261113/correction-SU-001395.md', 'bytes': 3744, 'sha256': '4ff6a19b1315e9e63f426d5c2b208ac38eec3ea9b13f0ff67be4cd30e1335b36'}, 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001396.md': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001396.md', 'bytes': 2246, 'sha256': '38af27e636e7a116ea302548ea3279459e3fb8e90ad91c0d750a4e3212ced721'}, 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001404.md': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001404.md', 'bytes': 1235, 'sha256': 'a34e47c444efe108ac2ac6c389e1078785c9ce64021dbb3a30ecec9cbf89c553'}, 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001421.md': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001421.md', 'bytes': 1655, 'sha256': 'd138c5336891d4ac3edc1dc56559eb0281c55ea88849d1e89d6317b8401e7603'}, 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001441.md': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001441.md', 'bytes': 1134, 'sha256': 'd72614228d803505644f4d6b0ed9370bee9e5367d3419ea7559125de054746cf'}, 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001442.md': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001442.md', 'bytes': 1283, 'sha256': 'bb0a8374a262578b4f14427fafd11b40c3ffd929309c3204cf35be1b5c94ffe4'}, 'data/editorial/m6/v09/volume-producer-final-20261114/tail-C-working-excerpt.md': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/tail-C-working-excerpt.md', 'bytes': 2808, 'sha256': '78b7ee1f7bf9d2ff46d8f0b30f0aa92d6d23b49ad2eb9e37ca4e1142638b5bd7'}, 'data/editorial/m6/v09/volume-producer-final-20261114/tail-A-working-excerpt.md': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/tail-A-working-excerpt.md', 'bytes': 1418, 'sha256': '45b13647b9431218745adc40cb391c7d2a82546372ef7310e137fa4f0da24b88'}}
++V09_RETENTION = {'path': 'data/editorial/m6/technical-20261106/v09-retained-selection-20261113/SELECTION.json', 'bytes': 912348, 'sha256': 'a70afb31473d20ac18438a19385b90952225d83022a2d90e9963ad0948545fc0'}
++V09_SELECTOR = {'role_input_index': 2, 'pointer': '/__technical_v09_final102_retention__'}
++V09_BASE = '59298333D60D7BA75283C5D21F68D53C4C7A7F595545BCEF6ABC42BF3E572EC4'
++V09_FINAL = '0C6AF5BEFDB2E5B7617A9798628E2D1D1803E0FF37F338B5D28A8830364FD17A'
++V09_UNIT_NOTES = {('translation/en/units/SU-001390.json', '/notes'): {'before_sha256': '4b395c4d06f75e51df01b16a7e57061edc953e777011c4ef15daa9f8da43acae', 'after_sha256': 'dd7f84a47ac2e6618eddd10ed21f908cb19dab9b6d131bf587a0a6d7baade481', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001390.md', 'bytes': 1369, 'sha256': '8c3e24d2f2f2a1f08acc6a0e83c9bec0c72b589fc0dc97891663bf61c311d48b'}}, ('translation/en/units/SU-001395.json', '/notes'): {'before_sha256': 'd0791534e72b63b22c2f6cdde43ae2a0bc04e71066bd93494bd766eba7767ab6', 'after_sha256': 'f10133383d6d16f24a1bd2d2f3976e2f880a6719d6b215fedfa9b308c74ec09f', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-successor-20261113/correction-SU-001395.md', 'bytes': 3744, 'sha256': '4ff6a19b1315e9e63f426d5c2b208ac38eec3ea9b13f0ff67be4cd30e1335b36'}}, ('translation/en/units/SU-001396.json', '/notes'): {'before_sha256': 'e94d7ec9fffc59fdc143456fd5161191170194a00d535739d32a000a0451e8a2', 'after_sha256': '45942a39595d802a37a8a4d0483ed218dfd520d4c8763695982c7a08e3b202f0', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001396.md', 'bytes': 2246, 'sha256': '38af27e636e7a116ea302548ea3279459e3fb8e90ad91c0d750a4e3212ced721'}}, ('translation/en/units/SU-001404.json', '/notes'): {'before_sha256': '3a7ac4d15781e4a7d7908d000da9b903627888d55a39d2aab6050b64d4e4d413', 'after_sha256': 'a474ed5767e949cca76dc77d9a0962ba8e938a66ea7a6e97a2be3655e33a408f', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001404.md', 'bytes': 1235, 'sha256': 'a34e47c444efe108ac2ac6c389e1078785c9ce64021dbb3a30ecec9cbf89c553'}}, ('translation/en/units/SU-001421.json', '/notes'): {'before_sha256': '6ac7e8e4d969a16d5353455a5197903c2263afc0ddb7239718e3007b71b21740', 'after_sha256': '4d7160f48741f249aa754b4ed1a7a556b7ce0ec9bc4c6baaf71bbc5481b9fc73', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001421.md', 'bytes': 1655, 'sha256': 'd138c5336891d4ac3edc1dc56559eb0281c55ea88849d1e89d6317b8401e7603'}}, ('translation/en/units/SU-001441.json', '/notes'): {'before_sha256': '466b8d08eee87d9608526595523b82beb8fec6e6a7a06667e2a57f86db992d3c', 'after_sha256': 'dc72d294b7a648432e067f2e4f3c57946ba8ec45b732b3bfd5f7a0335290b225', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001441.md', 'bytes': 1134, 'sha256': 'd72614228d803505644f4d6b0ed9370bee9e5367d3419ea7559125de054746cf'}}, ('translation/en/units/SU-001442.json', '/notes'): {'before_sha256': '226871edaf08f2a3b123aaa7c2eab9015e071f53adcbd1c7a35069204ed7f6d7', 'after_sha256': '289127b0466b7585a13b3aeb3cb91b5c23adb2cd4512a12106ee61e180794306', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001442.md', 'bytes': 1283, 'sha256': 'bb0a8374a262578b4f14427fafd11b40c3ffd929309c3204cf35be1b5c94ffe4'}}}
++V09_ACCEPT_EXCERPT = '**最终文学处分：接受唯一 final P 的完整整卷组合，采用 102 个完整字段操作（95 EN、7 unit.notes，67 文件），其余正文、题名、完整段注、缺键及有效限制保持。无新增必修，无未解决文学 hold。** 这是真实整卷 A，不是把文学终裁再交主任务的建议；安装、机器验收、收据和项目完成仍属正式出口，本文不宣布它们已完成，不启动 M7。'
++
++def v09_root_exact(root, index):
++    raw = json.dumps(root, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
++    return sha(raw) == V09_ROLE_CANON[index]
++
++
++def v09_verify_roles(snapshot, roots):
++    need(ROLE_PATHS == V09_ROLE_PATHS and len(roots) == 3, 'exact V09 role paths')
++    for row in V09_PINS.values():
++        snapshot.verify(row)
++    for i, root in enumerate(roots):
++        need(v09_root_exact(root, i) and root == snapshot.doc(ROLE_PATHS[i]), 'exact immutable V09 root')
++        need(root['scope_id'] == 'TR-V09', 'V09 genuine whole scope')
++    p, c, a = roots
++    need(c['producer_root'] == V09_PINS[ROLE_PATHS[0]] and
++         a['producer_root'] == V09_PINS[ROLE_PATHS[0]] and
++         a['counter_root'] == V09_PINS[ROLE_PATHS[1]], 'actual V09 P/C/A edges')
++    chosen = snapshot.doc(ROLE_PATHS[2].replace('output-locks.json','changes.json'))
++    need(chosen['selected_operations'] == [{'pointer':'/changes/%d'%i,'disposition':'accept full object'}
++         for i in range(102)], 'actual A all102 full-object acceptance')
++    need(chosen['producer_root'] == V09_PINS[ROLE_PATHS[0]], 'A selected true final P')
++    return True
++
++
++def v09_plan_objects(snapshot):
++    path = V09_ROLE_PATHS[0].replace('output-locks.json','changes.json')
++    snapshot.verify(V09_PINS[path])
++    changes = snapshot.doc(path)['changes']
++    need(len(changes) == 102, 'exact V09 accepted object count')
++    return changes
++
++
++def v09_census(bases, literary, changes, patches):
++    """Full-document inversion: only exact accepted95EN+7unit notes differ.
++
++    Segment-note keys/values, titles, all source mappings, order and lifecycle
++    remain untouched. Unit notes retain full old pointer text plus exact locked
++    factual-correction appendix; no invented segment anchor is admitted.
++    """
++    need(ROLE_PATHS == V09_ROLE_PATHS and VOLUME_ID == 'V09' and
++         COUNTS['changed_unit_notes'] == 7 and len(bases) == len(literary) == 345,
++         'exact V09 full102 census')
++    expected = {}
++    # Constants bind the actual before/after and attachment identities without
++    # reading body/source again. Plan provenance is separately authenticated.
++    for row in changes:
++        need(type(row) is dict and row.get('field_kind') in ('en','unit_notes') and
++             row.get('operation') == 'replace' and row.get('before_present') is True
++             and row.get('after_present') is True, 'V09 exact existing-string replacement')
++        address = (row.get('path'), row.get('pointer'))
++        need(address[0] in UNIT_PATHS and address not in expected, 'unique V09 selected address')
++        if row['field_kind'] == 'en':
++            need(type(address[1]) is str and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en',address[1]),
++                 'V09 exact EN pointer')
++        else:
++            need(address in V09_UNIT_NOTES and row.get('attachment') == V09_UNIT_NOTES[address]['attachment'],
++                 'only seven exact V09 unit-note attachments')
++            pin = V09_UNIT_NOTES[address]
++            need(row['before_sha256'] == pin['before_sha256'] and row['after_sha256'] == pin['after_sha256'],
++                 'V09 exact complete unit-note bytes')
++        expected[address] = row
++    actual=set(); changed_files=set(); en_count=note_count=0
++    for path, old, new in zip(UNIT_PATHS,bases,literary):
++        need(type(old['segments']) is list and type(new['segments']) is list and
++             len(old['segments']) == len(new['segments']), 'V09 complete unchanged segment array')
++        restored=copy.deepcopy(new)
++        for i,(left,right) in enumerate(zip(old['segments'],new['segments'])):
++            need(type(left['en']) is str and type(right['en']) is str, 'V09 exact English strings')
++            if left['en'] == right['en']:continue
++            address=(path,'/segments/%d/en'%i);row=expected.get(address)
++            need(row is not None and row['field_kind']=='en' and
++                 row['before_sha256']==sha(left['en'].encode()) and row['after_sha256']==sha(right['en'].encode()) and
++                 row['target']==left['target_segment_id'] and row['source_ids']==left['source_paragraph_ids'],
++                 'V09 accepted English bytes and original paragraph anchors')
++            actual.add(address);changed_files.add(path);en_count+=1;restored['segments'][i]['en']=left['en']
++        need('notes' in old and 'notes' in new and type(old['notes']) is str and type(new['notes']) is str,
++             'V09 existing complete unit-note string required')
++        if old['notes'] != new['notes']:
++            address=(path,'/notes');row=expected.get(address);pin=V09_UNIT_NOTES.get(address)
++            need(row is not None and pin is not None and row['field_kind']=='unit_notes', 'unaccepted V09 unit note')
++            need(sha(old['notes'].encode())==pin['before_sha256'] and sha(new['notes'].encode())==pin['after_sha256'] and
++                 new['notes']==old['notes']+'\nM6 factual correction: '+pin['attachment']['path'],
++                 'V09 complete old note retained plus exact correction')
++            need(row.get('source_unit_id')==old['source_unit_id'] and row.get('target')==old['source_unit_id'] and
++                 row['source_ids']==[p for seg in old['segments'] for p in seg['source_paragraph_ids']] and
++                 row.get('source_unit_critical_sha256')==old['source_critical_sha256'],
++                 'V09 whole-unit note real complete source binding, not invented single anchor')
++            actual.add(address);changed_files.add(path);note_count+=1;restored['notes']=old['notes']
++        need(restored==old,'V09 changed outside accepted EN/unitnotes: segmentnotes/title/presence/order/source/status')
++    need(actual==set(expected) and en_count==95 and note_count==7 and len(changed_files)==67 and
++         set(patches)==changed_files,'V09 exact95EN7notes67payload conservation')
++
++
++def v09_retained(snapshot, repo, bases, literary, changes, aroot):
++    v09_verify_roles(snapshot,[snapshot.doc(p) for p in ROLE_PATHS])
++    need(v09_root_exact(aroot,2) and CONTRACT['retained_selection']==V09_SELECTOR and
++         COUNTS['retained_installed_afters']==381,'exact V09 technical retention admission')
++    snapshot.verify(V09_RETENTION); selection=snapshot.doc(V09_RETENTION['path'])
++    need(selection['counts']=={'total':389,'en':381,'segment_notes':7,'title':1,
++         'selected_target_files':159,'current_exact_matches':389},'exact old V09 preservation census')
++    paths={V09_RETENTION['path'],*V09_PINS}; verified=set()
++    for row in selection['verified_selected_metadata']:
++        snapshot.verify(row);paths.add(row['path']);verified.add(row['path'])
++    chosen=v09_plan_objects(snapshot)
++    newmap={(x['path'],x['pointer']):(i,x) for i,x in enumerate(chosen)}
++    plan={(x['path'],x['pointer']):x for x in changes}
++    need(len(plan)==102,'V09 exact selected plan cardinality')
++    supers={(x['delta_path'],x['change_index']):x for x in CONTRACT['superseded_afters']}
++    seen=set();used=set();en=notes=titles=0
++    for row in selection['fields']:
++        address=(row['path'],row['pointer']);need(address not in seen and address[0] in UNIT_PATHS,'unique V09 old field')
++        seen.add(address);n=UNIT_PATHS.index(address[0]);old=json_pointer(bases[n],address[1]);new=json_pointer(literary[n],address[1])
++        need(type(old) is str and old==row['after'] and sha(old.encode())==row['after_sha256'], 'V09 old approved after drift')
++        delta=row['delta'];need(delta['path'] in verified,'V09 old delta must have exact metadata verification')
++        rawold=json_pointer(snapshot.doc(delta['path']),row['delta_pointer'])
++        need(rawold['after']==old,'V09 actual selected original after mismatch')
++        kind=row['field_kind'];en+=kind=='en';notes+=kind=='notes';titles+=kind=='chapter_title_en'
++        need(kind in ('en','notes','chapter_title_en'),'V09 old field type')
++        if address in newmap:
++            index,obj=newmap[address]
++            need(kind=='en' and obj['before']==old and obj['after']==new,'V09 exact approved old-after successor')
++            need(address in plan and plan[address]['before_sha256']==sha(old.encode()) and
++                 plan[address]['after_sha256']==sha(new.encode()),'V09 exact new plan bytes')
++            key=(delta['path'],int(row['delta_pointer'].rsplit('/',1)[1]))
++            need(key in supers,'V09 missing actual supersession selection')
++            d=supers[key]; carrier=ROLE_PATHS[2].replace('output-locks.json','adjudication.md')
++            need(d['a_output_path']==carrier and d['excerpt']==V09_ACCEPT_EXCERPT and
++                 V09_ACCEPT_EXCERPT in snapshot.read(carrier).decode(),'V09 actual complete102 A judgment required')
++            used.add(key)
++        else:need(new==old,'V09 unselected approved EN/note/title must remain complete')
++    need((len(seen),en,notes,titles,len(used))==(389,381,7,1,5) and used==set(supers),
++         'V09 old389 partition and exactly5 real accepted successors')
++    return sorted(paths)
+ 
+ 
+ def configure(contract, *, v08_successor_A=False):
+@@ -197,6 +342,9 @@
+     counts = contract['counts']
+     count_keys = {'units', 'paragraphs', 'changed_en', 'changed_unit_files',
+                   'present_segment_notes', 'missing_segment_notes', 'retained_installed_afters'}
++    if scope['volume_id'] == 'V09':
++        count_keys.add('changed_unit_notes')
++        need(counts.get('changed_unit_notes') == 7 and type(counts.get('changed_unit_notes')) is int, 'exact V09 seven unit notes')
+     if scope['volume_id'] in EXISTING_NOTE_REPLACEMENTS:
+         count_keys.add('changed_segment_notes')
+     need(type(counts) is dict and set(counts) == count_keys, 'exact explicit count contract')
+@@ -214,7 +362,7 @@
+          counts['present_segment_notes'] + counts['missing_segment_notes']
+          and counts['changed_en'] <= counts['paragraphs']
+          and counts['changed_unit_files'] <= counts['units']
+-         and (counts['changed_en'] + counts.get('changed_segment_notes', 0) == 0)
++         and (counts['changed_en'] + counts.get('changed_segment_notes', 0) + counts.get('changed_unit_notes', 0) == 0)
+          == (counts['changed_unit_files'] == 0), 'count bounds')
+     for key in ('base_subject_sha256', 'final_subject_sha256'):
+         need(type(contract[key]) is str and re.fullmatch('[0-9A-F]{64}', contract[key]),
+@@ -277,6 +425,10 @@
+     ROLE_INPUT_PATHS = [x['input_lock']['path'] for x in roles]
+     ROLE_SHA = [x['output_lock']['sha256'].upper() for x in roles]
+     P_INPUT_SHA = roles[0]['input_lock']['sha256'].upper()
++    if VOLUME_ID == 'V09':
++        need(ROLE_PATHS == V09_ROLE_PATHS and BASE_SUBJECT == V09_BASE and FINAL_SUBJECT == V09_FINAL, 'only exact V09 whole102 contract')
++        need(COUNTS['changed_en'] == 95 and COUNTS['changed_unit_files'] == 67 and COUNTS['retained_installed_afters'] == 381, 'exact V09 census')
++        need(CONTRACT['retained_selection'] == V09_SELECTOR, 'exact V09 technical selector')
+ 
+ 
+ def same_row(left, right):
+@@ -318,6 +470,8 @@
+ 
+ def census(bases, literary, changes, patches):
+     """Invert complete selected documents; only accepted exact en may differ."""
++    if VOLUME_ID == 'V09':
++        return v09_census(bases, literary, changes, patches)
+     if VOLUME_ID in EXISTING_NOTE_REPLACEMENTS:
+         return census_existing_note(bases, literary, changes, patches)
+     need(len(bases) == len(literary) == COUNTS['units'], 'complete selected census')
+@@ -669,6 +823,8 @@
+ 
+ 
+ def verify_retained_afters(snapshot, repo, bases, literary, changes, aroot):
++    if ROLE_PATHS == V09_ROLE_PATHS:
++        return v09_retained(snapshot, repo, bases, literary, changes, aroot)
+     selection = CONTRACT['retained_selection']
+     if ROLE_PATHS[2] == V11_FINAL338_A_PATH:
+         rows = v11_final338_retained_rows(snapshot, bases, literary, aroot)
+@@ -908,6 +1064,9 @@
+ 
+ def producer_freeze_fields(root, governance, expected_producer_task_id):
+     """Read observed P fields from strict Snapshot.doc/js, never accept prose."""
++    if v09_root_exact(root, 0):
++        need(root['producer_task_id'] == expected_producer_task_id, 'V09 actual producer identity')
++        return root['first_freeze_utc'], root['current_installed_subject_sha256'], root['candidate_subject_sha256']
+     observed = governance._v12_p61_observed_subject(
+         json.dumps(root, ensure_ascii=False, allow_nan=False), expected_producer_task_id)
+     need(type(root) is dict and (root.get('role') == 'actual whole-volume literary producer'
+@@ -1422,6 +1581,7 @@
+     status_check(snapshot)
+     p, governance = load_pipeline(repo)
+     roots = [snapshot.doc(x) for x in ROLE_PATHS]
++    v09_exact = v09_verify_roles(snapshot, roots) if ROLE_PATHS == V09_ROLE_PATHS else False
+     successor = CONTRACT['format'] == V08_SUCCESSOR_FORMAT
+     original_view_paths = ((v08_successor_roles if successor else v08_role_views)(
+         snapshot, repo, governance, roots) if is_v08_combined() else set())
+@@ -1435,21 +1595,24 @@
+         need(type(outputs) is list and sum(same_frozen_input_member(row, CONTRACT['roles'][i]['input_lock'])
+              for row in outputs) == 1, 'one exact frozen role input lock required')
+         frozen = datetime.fromisoformat((producer_fields[0] if i == 0
+-            else root['first_frozen_at_utc']).replace('Z', '+00:00'))
++            else root['first_freeze_utc'] if v09_exact else root['first_frozen_at_utc']).replace('Z', '+00:00'))
+         need(frozen.tzinfo is not None and created >= frozen, 'receipt time predates role freeze')
+-    need([roots[0]['producer_task_id'], roots[1]['counter_reviewer_task_id'],
++    need([roots[0]['producer_task_id'], roots[1]['reviewer_task_id'] if v09_exact else roots[1]['counter_reviewer_task_id'],
+           roots[2]['adjudicator_task_id']] == ROLE_IDS, 'actual distinct P/C/A identities changed')
+     c_input = snapshot.doc(ROLE_INPUT_PATHS[1])
+     a_input = snapshot.doc(ROLE_INPUT_PATHS[2])
+     scope = CONTRACT['scope']
+-    if v11_final338_exact(snapshot, roots[2]):
++    if v09_exact:
++        need(snapshot.doc(ROLE_INPUT_PATHS[0])['scope'] == scope and
++             all(r['scope_id'] == scope['scope_id'] for r in roots), 'V09 actual input scope')
++    elif v11_final338_exact(snapshot, roots[2]):
+         need(roots[0]['scope'] == roots[2]['scope'] == scope and
+              c_input['scope_id'] == scope['scope_id'], 'V11 exact genuine role scope')
+     else:
+         need(roots[0]['scope'] == c_input['scope'] == a_input['scope'] == scope,
+              'P/C/A exact ordered scope disagreement')
+     for root in roots:
+-        if 'scope' in root:
++        if 'scope' in root and not v09_exact:
+             need(root['scope'] == scope, 'role root scope disagrees')
+     need(producer_fields[1] == BASE_SUBJECT and producer_fields[2] == FINAL_SUBJECT,
+          'whole-volume P exact current/candidate literary subject pins')

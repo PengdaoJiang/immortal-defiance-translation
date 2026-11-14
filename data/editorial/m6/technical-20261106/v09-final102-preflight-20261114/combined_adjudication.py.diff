@@ -1,0 +1,310 @@
+--- installed
++++ V09 candidate
+@@ -5,6 +5,7 @@
+ frozen deltas. This is deliberately not a general artifact/schema framework.
+ """
+ import copy
++import json
+ import hashlib
+ import pathlib
+ import re
+@@ -718,6 +719,137 @@
+             all(type(v) is str and b.OID.fullmatch(v) and v == revisions[0] for v in revisions))
+ 
+ 
++# Only the actual accepted V09 P102/C102/A102 originals. No general aliases.
++V09_ROOT_PINS = {'data/editorial/m6/v09/volume-producer-final-20261114/output-locks.json': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/output-locks.json', 'bytes': 5498, 'sha256': '85d0d808705702e5e696b1dcc81980029236df110edb68219c476886ebcd9c20'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/output-locks.json', 'bytes': 2998, 'sha256': 'b8a12a2de41973810942c6f32d8bddd798cd0e80d9bb5fd45197c08c22cfe428'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/output-locks.json', 'bytes': 3251, 'sha256': '254666cc37bdb7bbcb270287bf12c27e6dc39f5c75ce37d9f27efb608d34a73a'}, 'data/editorial/m6/v09/volume-producer-final-20261114/producer-reading.md': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/producer-reading.md', 'bytes': 3687, 'sha256': 'c57fccae2171d1b8edcf2430cab533fcdfddba3062c2b27c67d3589a9d92489e'}, 'data/editorial/m6/v09/volume-producer-final-20261114/reading-scope.md': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/reading-scope.md', 'bytes': 1377, 'sha256': '3e3b1f380ebdf4c61f724d76948648ce0488316c4da7d8f1252e4a2fbb00f355'}, 'data/editorial/m6/v09/volume-producer-final-20261114/input-locks.json': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/input-locks.json', 'bytes': 48827, 'sha256': '2fbda0bbcfeddccd9af9fb26dd78c9963876e21211fee331994575909c20e2ad'}, 'data/editorial/m6/v09/volume-producer-final-20261114/changes.json': {'path': 'data/editorial/m6/v09/volume-producer-final-20261114/changes.json', 'bytes': 381016, 'sha256': '1976a90bb1867e95f2dfc8b3277938cc059d3cdcab457fe86aef4942c284ede8'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/counter-review.md': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/counter-review.md', 'bytes': 10492, 'sha256': 'b3fd0789676098d8ecb522145766c4636853da848977a8686d887b29ca82ee13'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/reading-scope.md': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/reading-scope.md', 'bytes': 1921, 'sha256': '233520a636ef47496c835c17bd264e9dcc2177aa9746574b331d0da6a5b89139'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/input-locks.json', 'bytes': 4225, 'sha256': 'd2b847511791d84c115f7607fb6a613487677840b9b7df6df3cfed0e25d28adf'}, 'data/editorial/m6/v09/volume-counter-restart-20261113/dispositions.json': {'path': 'data/editorial/m6/v09/volume-counter-restart-20261113/dispositions.json', 'bytes': 11689, 'sha256': '7205a7a6a732839cc8f5587261a8ae3a11b079fc1b84c7dcbeb6467b2f8de364'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/adjudication.md': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/adjudication.md', 'bytes': 12719, 'sha256': '350bcfd2773464698145c31b86f6d5d8e61b27c5d382be3e17c6ca4311625432'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/reading-scope.md': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/reading-scope.md', 'bytes': 1875, 'sha256': 'c6fa47ab7555a75ceff570cd1e2bc5560fa758485a63a12caf40cdf13d62ccdf'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/input-locks.json', 'bytes': 3774, 'sha256': 'be9b7a99664dcc00809013735067569dc5aaa9a600e2606d46b33d5f21a1fb94'}, 'data/editorial/m6/v09/volume-adjudication-restart-20261113/changes.json': {'path': 'data/editorial/m6/v09/volume-adjudication-restart-20261113/changes.json', 'bytes': 10070, 'sha256': '4da00180bca6e93f73e1a1c02eb042f15999f547fa960de2235ee2b42c5529f5'}, 'data/editorial/m6/v09/volume-producer-restart-20261112/input-locks.json': {'path': 'data/editorial/m6/v09/volume-producer-restart-20261112/input-locks.json', 'bytes': 101284, 'sha256': 'ab117f2f679a878fa209c09b1f27fabcb01e8ef5dd95e820d15c8feb2626fb38'}}
++V09_P = 'data/editorial/m6/v09/volume-producer-final-20261114/'
++V09_C = 'data/editorial/m6/v09/volume-counter-restart-20261113/'
++V09_A = 'data/editorial/m6/v09/volume-adjudication-restart-20261113/'
++V09_BASE = 'data/editorial/m6/v09/volume-producer-restart-20261112/input-locks.json'
++V09_INTERFACES = [{'path': 'translation/en/units/SU-001122.json', 'bytes': 24515, 'sha256': 'f49f621fe793a7bb266e5c7a066745599a64717414ea8b0707852271b05577f5', 'git_blob': '9eea141d3a177bbbdcdb7b00c03bdb1c087731d6'}, {'path': 'translation/en/units/SU-001468.json', 'bytes': 20077, 'sha256': 'cd19b44ff765b8d0f396ed76bad87022006048dd7dfacf8c940ead3acfa593aa', 'git_blob': '45cc1797667654307fa6f575b5fd4262e822e910'}]
++V09_NOTES = {'translation/en/units/SU-001390.json': {'index': 71, 'before_sha256': '4b395c4d06f75e51df01b16a7e57061edc953e777011c4ef15daa9f8da43acae', 'after_sha256': 'dd7f84a47ac2e6618eddd10ed21f908cb19dab9b6d131bf587a0a6d7baade481', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001390.md', 'bytes': 1369, 'sha256': '8c3e24d2f2f2a1f08acc6a0e83c9bec0c72b589fc0dc97891663bf61c311d48b'}}, 'translation/en/units/SU-001395.json': {'index': 73, 'before_sha256': 'd0791534e72b63b22c2f6cdde43ae2a0bc04e71066bd93494bd766eba7767ab6', 'after_sha256': 'f10133383d6d16f24a1bd2d2f3976e2f880a6719d6b215fedfa9b308c74ec09f', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-successor-20261113/correction-SU-001395.md', 'bytes': 3744, 'sha256': '4ff6a19b1315e9e63f426d5c2b208ac38eec3ea9b13f0ff67be4cd30e1335b36'}}, 'translation/en/units/SU-001396.json': {'index': 74, 'before_sha256': 'e94d7ec9fffc59fdc143456fd5161191170194a00d535739d32a000a0451e8a2', 'after_sha256': '45942a39595d802a37a8a4d0483ed218dfd520d4c8763695982c7a08e3b202f0', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-unit-notes-20261113/correction-SU-001396.md', 'bytes': 2246, 'sha256': '38af27e636e7a116ea302548ea3279459e3fb8e90ad91c0d750a4e3212ced721'}}, 'translation/en/units/SU-001404.json': {'index': 76, 'before_sha256': '3a7ac4d15781e4a7d7908d000da9b903627888d55a39d2aab6050b64d4e4d413', 'after_sha256': 'a474ed5767e949cca76dc77d9a0962ba8e938a66ea7a6e97a2be3655e33a408f', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001404.md', 'bytes': 1235, 'sha256': 'a34e47c444efe108ac2ac6c389e1078785c9ce64021dbb3a30ecec9cbf89c553'}}, 'translation/en/units/SU-001421.json': {'index': 83, 'before_sha256': '6ac7e8e4d969a16d5353455a5197903c2263afc0ddb7239718e3007b71b21740', 'after_sha256': '4d7160f48741f249aa754b4ed1a7a556b7ce0ec9bc4c6baaf71bbc5481b9fc73', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001421.md', 'bytes': 1655, 'sha256': 'd138c5336891d4ac3edc1dc56559eb0281c55ea88849d1e89d6317b8401e7603'}}, 'translation/en/units/SU-001441.json': {'index': 94, 'before_sha256': '466b8d08eee87d9608526595523b82beb8fec6e6a7a06667e2a57f86db992d3c', 'after_sha256': 'dc72d294b7a648432e067f2e4f3c57946ba8ec45b732b3bfd5f7a0335290b225', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001441.md', 'bytes': 1134, 'sha256': 'd72614228d803505644f4d6b0ed9370bee9e5367d3419ea7559125de054746cf'}}, 'translation/en/units/SU-001442.json': {'index': 95, 'before_sha256': '226871edaf08f2a3b123aaa7c2eab9015e071f53adcbd1c7a35069204ed7f6d7', 'after_sha256': '289127b0466b7585a13b3aeb3cb91b5c23adb2cd4512a12106ee61e180794306', 'attachment': {'path': 'data/editorial/m6/v09/producer-followup-tail-notes-20261114/correction-SU-001442.md', 'bytes': 1283, 'sha256': 'bb0a8374a262578b4f14427fafd11b40c3ffd929309c3204cf35be1b5c94ffe4'}}}
++
++def _v09_actual(snapshot, path, a):
++    if path != V09_A + 'output-locks.json':
++        return False
++    for row in V09_ROOT_PINS.values():
++        snapshot.verify(row)
++    b.need(a == snapshot.doc(path), 'V09 exact original A object')
++    return True
++
++
++def _v09_selected(snapshot, a, ai, index):
++    p,c = snapshot.doc(V09_P+'output-locks.json'),snapshot.doc(V09_C+'output-locks.json')
++    pi,ci = snapshot.doc(V09_P+'input-locks.json'),snapshot.doc(V09_C+'input-locks.json')
++    b.need(a['producer_root']==ai['producer_root']==c['producer_root']==ci['producer_root']==V09_ROOT_PINS[V09_P+'output-locks.json'] and
++           a['counter_root']==ai['counter_root']==V09_ROOT_PINS[V09_C+'output-locks.json'], 'V09 actual role edges')
++    b.need(ai['producer_children']==ci['producer_children']==p['files'] and ai['counter_children']==c['files'] and
++           ci['note_attachments']==p['inherited_note_attachments'], 'V09 complete P4/C4 and all7 attachments')
++    b.need(a['candidate_subject_sha256']==p['candidate_subject_sha256']==c['candidate_subject_sha256']==ai['candidate_subject_sha256']==ci['candidate_subject_sha256'], 'V09 exact final subject')
++    deps={}
++    for document in (pi,ci,ai):
++        for row in b.collect_rows(document):
++            path=row['path']; b.need(path not in deps or _same(row,deps[path]), 'V09 selected identity conflict')
++            deps[path]=row
++    for row in p['inherited_note_attachments']+p['independent_working_excerpts']:
++        deps[row['path']]=row
++    _rows(snapshot,list(deps.values()),'V09 finite selected input dependencies')
++    b.need(_same(pi['whole_baseline_binding']['input'],V09_ROOT_PINS[V09_BASE]),'V09 real original baseline')
++    original=snapshot.doc(V09_BASE)
++    b.need(original['source_access']['pinned_index_sha256']==PINNED_SOURCE_INDEX_SHA256,'V09 original authenticated source basis')
++    # Interface identity comes from exact locked C/A access records plus the
++    # actual limited reading declarations, not attribution of access as reading.
++    for key,manifest in (('own_display_access_log_not_reading_proof',ci),('own_access_not_literaryproof',ai)):
++        records=[json.loads(line) for line in snapshot.read(manifest[key]['path']).splitlines() if line.strip()]
++        for ref in V09_INTERFACES:
++            unit=TARGET.fullmatch(ref['path'])[1]
++            b.need(any(r.get('unit')==unit and r.get('target_sha256')==ref['sha256'] for r in records),'V09 actual locked interface identity')
++    selected=snapshot.doc(V09_A+'changes.json')
++    b.need(selected['producer_root']==a['producer_root'] and selected['producer_changes']==V09_ROOT_PINS[V09_P+'changes.json'] and
++           selected['selected_operations']==[{'pointer':'/changes/%d'%n,'disposition':'accept full object'} for n in range(102)],'V09 real full102 accepted selectors')
++    delta=snapshot.doc(V09_P+'changes.json'); b.need(delta['change_count']==len(delta['changes'])==102,'V09 exact102')
++    components_by_root={entry['root']['path']:entry for entry in pi['inherited_component_roots']}
++    b.need(len(components_by_root)==22,'V09 actual22 component roots')
++    for change in delta['changes']:
++        prov=change['inherited_object_provenance']; entry=components_by_root[prov['root']['path']]
++        b.need(prov['root']==entry['root'] and prov['changes'] in entry['locked_children'],'V09 selected own original component')
++        original_object=snapshot.doc(prov['changes']['path'])['changes'][int(CHANGE.fullmatch(prov['pointer'])[1])]
++        b.need(prov['original_object']==original_object and all(change.get(k)==v for k,v in original_object.items()),'V09 complete original object preserved')
++    disposition=snapshot.doc(V09_C+'dispositions.json'); actual={x['source_unit_id']+x['pointer']:x['inherited_object_provenance']['root']['path'] for x in delta['changes']}
++    covered=[]
++    for group in disposition['object_dispositions']:
++        b.need(group['decision']=='support','V09 actual C disposition')
++        for field in group['fields']:
++            b.need(field in actual and actual[field]==group['root'],'V09 C exact selected object');covered.append(field)
++    b.need(len(covered)==len(set(covered))==102 and set(covered)==set(actual) and disposition['must_fix']==disposition['unresolved']==[], 'V09 C complete102 with no pending issue')
++    component={'component_id':'v09-exact-final102','producer_task_id':a['producer_task_id'],'counter_reviewer_task_id':a['counter_reviewer_task_id'],
++        'producer_output_lock':a['producer_root'],'counter_output_lock':a['counter_root'],'change_file':selected['producer_changes'],
++        'accepted_change_pointers':[x['pointer'] for x in selected['selected_operations']]}
++    sources=[{k:row[k] for k in ('path','bytes','sha256','git_blob')} for row in index['files'].values()]
++    return {'target_bases':original['target_bases'],'source_inputs':sources,'interfaces':V09_INTERFACES},[component],deps
++
++
++def _v09_counter_role(snapshot, expected):
++    root=snapshot.doc(V09_C+'output-locks.json')
++    b.need(root['reviewer_task_id']==expected,'V09 exact genuine reviewer alias')
++    outputs=_rows(snapshot,root['files'],'V09 C own four files')
++    return root,outputs,snapshot.doc(V09_C+'input-locks.json')
++
++
++def _v09_change_view(change, bases):
++    # Internal transport only: original raw delta and full original subobjects
++    # remain pinned. No history revision is replaced by consolidation HEAD.
++    result=copy.deepcopy(change);path=result['path']; b.need(path in bases,'V09 target outside whole baseline')
++    if 'base' in result:
++        base=result.pop('base'); b.need(base['path']==path,'V09 nested base address')
++        for dst,src in (('base_git_revision','commit'),('base_file_bytes','bytes'),('base_file_sha256','sha256'),('base_git_blob','git_blob')):
++            b.need(dst not in result or result[dst]==base[src],'V09 base alias conflict');result[dst]=base[src]
++    if 'base_git_blob' not in result:
++        # Byte-identical original345 target row supplies its actual blob;
++        # not an invented author field and not a historical body read.
++        result['base_git_blob']=bases[path]['git_blob']
++    b.need(result['base_file_bytes']==bases[path]['bytes'] and result['base_file_sha256']==bases[path]['sha256'] and
++           result['base_git_blob']==bases[path]['git_blob'] and b.OID.fullmatch(result['base_git_revision']), 'V09 exact per-object current base/provenance')
++    if result['pointer']!='/notes':
++        if 'source_paragraph_id' in result:
++            result['source_paragraph_ids']=[result['source_paragraph_id']]
++        if 'critical_sha256' in result:
++            result['source_critical_sha256']=result['critical_sha256']
++        b.need(type(result['source_paragraph_ids']) is list and len(result['source_paragraph_ids'])==1 and
++               type(result['source_line']) is int and HEX64.fullmatch(result['source_critical_sha256']) and
++               result['source_unit_id']==TARGET.fullmatch(path)[1], 'V09 exact source address/line/hash')
++    return result
++
++
++def _v09_note_guard(snapshot, change, bases, pedges, index):
++    path=change['path'];b.need(path in V09_NOTES and change['pointer']=='/notes','V09 only exact seven unit notes')
++    fixed=V09_NOTES[path];attachment=fixed['attachment']
++    b.need(change['source_unit_id']==TARGET.fullmatch(path)[1] and change['op']=='replace' and
++           change['before_present'] is True and change['after_present'] is True and
++           type(change['before']) is str and type(change['after']) is str and
++           b.sha(change['before'].encode())==fixed['before_sha256'] and b.sha(change['after'].encode())==fixed['after_sha256'] and
++           change['attachment']==attachment['path'] and change['after']==change['before']+'\nM6 factual correction: '+attachment['path'],
++           'V09 exact complete old note path plus approved correction')
++    snapshot.verify(attachment)
++    b.need(path in pedges and _same(pedges[path],bases[path]) and
++           change['base_git_blob']==snapshot.ref(path),'V09 unit-note exact selected current base')
++    for row in index['files'].values():
++        b.need(row['path'] in pedges and _same(pedges[row['path']],row),'V09 unit-note exact authenticated sources')
++
++
++def _v09_note_binding(change, source_unit, paragraphs, document):
++    unit=change['source_unit_id']
++    b.need(unit==source_unit['source_unit_id']==document['source_unit_id'] and
++           source_unit['critical_sha256'].lower()==document['source_critical_sha256'].lower() and
++           'notes' in document and document['notes']==change['before'], 'V09 whole-unit note typed/source basis')
++    # Whole-unit note attachments discuss multiple points. Bind ALL actual unit
++    # paragraphs, not a fabricated single author-selected paragraph anchor.
++    rows=[p for p in paragraphs.values() if p['source_unit_id']==unit]
++    b.need(bool(rows),'V09 whole-unit note source coverage')
++    ids=[p['paragraph_id'] for p in rows]
++    anchors=[{'source_paragraph_id':p['paragraph_id'],'source_line':p['source_line'],'critical_sha256':p['critical_sha256'],'patch_ids':p['patch_ids']} for p in rows]
++    return ids,anchors,source_unit['critical_sha256']
++
++
+ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index_sha256):
+     """Read one explicit final whole-slice A over at most two frozen P deltas.
+ 
+@@ -730,8 +862,9 @@
+     a = snapshot.doc(adjudication_lock)
+     v12_final61 = _v12_final61_observed(snapshot, adjudication_lock, a)
+     v11_final338 = _v11_final338_observed(snapshot, adjudication_lock, a)
+-    b.need(v11_final338 or a.get('format') == FORMAT, 'unsupported combined A format')
+-    b.need(v11_final338 or a.get('status') in FINAL_STATUSES, 'unfinished combined A disposition')
++    v09_final102 = _v09_actual(snapshot, adjudication_lock, a)
++    b.need(v09_final102 or v11_final338 or a.get('format') == FORMAT, 'unsupported combined A format')
++    b.need(v09_final102 or v11_final338 or a.get('status') in FINAL_STATUSES, 'unfinished combined A disposition')
+     adjudicator = a.get('adjudicator_task_id')
+     b.need(type(adjudicator) is str and adjudicator, 'actual adjudicator ID')
+     _id(a, 'adjudicator_task_id', adjudicator)
+@@ -740,13 +873,13 @@
+     confirmation = a.get('author_confirmation', {})
+     reading_fields = ('complete_effective_assigned_P_C_chain_read',
+                       'complete_effective_P_C_two_roots_and_six_children_personally_read')
+-    b.need(v11_final338 or v12_final61 or (type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
++    b.need(v09_final102 or v11_final338 or v12_final61 or (type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
+            and confirmation.get('actual_final_literary_adjudication') is True
+            and any(field in confirmation for field in reading_fields)
+            and all(confirmation[field] is True for field in reading_fields if field in confirmation)),
+            'A author confirmation')
+     two_roots_six_children = reading_fields[1] in confirmation
+-    outputs = _rows(snapshot, a.get('outputs'), 'A output')
++    outputs = _rows(snapshot, a.get('files') if v09_final102 else a.get('outputs'), 'A output')
+     input_paths = [path for path in outputs if path.endswith('/input-locks.json')]
+     b.need(len(outputs) >= 3 and len(input_paths) == 1 and adjudication_lock not in outputs, 'A exact direct outputs and one input manifest')
+     if 'input_lock' in a:
+@@ -757,6 +890,10 @@
+             b.need(type(row['commit']) is str and b.OID.fullmatch(row['commit']), 'A input_lock commit provenance')
+     ai = snapshot.doc(input_paths[0])
+     v11_components = None
++    v09_components = None
++    v09_dependencies = {}
++    if v09_final102:
++        ai, v09_components, v09_dependencies = _v09_selected(snapshot,a,ai,index)
+     if v11_final338:
+         ai, v11_components = _v11_final338_selection(snapshot, a, ai)
+     flat_chain = 'complete_locked_P_C_chain' in ai or 'target_inputs' in ai
+@@ -770,9 +907,9 @@
+     b.need(not (set(interfaces) & set(bases)), 'target base cannot be an interface')
+     candidate = a.get('candidate', {})
+     for field in ('new_mandatory_revisions', 'new_local_holds', 'extra_English_edits'):
+-        b.need(v11_final338 or (type(candidate.get(field)) is int and candidate[field] == 0), 'pending A requirements or extra edits')
+-    b.need(v11_final338 or (candidate.get('pending_requirements') == [] and candidate.get('unresolved_holds') == []), 'pending A requirements or unresolved holds')
+-    components = v11_components if v11_final338 else candidate.get('components')
++        b.need(v09_final102 or v11_final338 or (type(candidate.get(field)) is int and candidate[field] == 0), 'pending A requirements or extra edits')
++    b.need(v09_final102 or v11_final338 or (candidate.get('pending_requirements') == [] and candidate.get('unresolved_holds') == []), 'pending A requirements or unresolved holds')
++    components = v09_components if v09_final102 else (v11_components if v11_final338 else candidate.get('components'))
+     b.need(type(components) is list and 1 <= len(components) <= 2, 'one or two explicit candidate components supported')
+     for field in ('producer_task_id', 'counter_reviewer_task_id'):
+         if field in a:
+@@ -782,9 +919,9 @@
+         b.need(len(components) == 1, 'A two-root/six-child reading requires one component')
+     direct = ai.get('direct_P_C_inputs')
+     role_groups = type(direct) is list and any(type(entry) is dict and 'role' in entry for entry in direct)
+-    b.need(v11_final338 or v12_final61 or flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
++    b.need(v09_final102 or v11_final338 or v12_final61 or flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
+     edge_components = {}
+-    if v11_final338 or v12_final61 or flat_chain or role_groups:
++    if v09_final102 or v11_final338 or v12_final61 or flat_chain or role_groups:
+         b.need(type(components[0]) is dict and type(components[0].get('component_id')) is str, 'role groups require one exact component')
+         edge_components[components[0]['component_id']] = None
+     else:
+@@ -794,6 +931,8 @@
+     evidence_paths = {adjudication_lock, *outputs, *bases, *source_rows, *interfaces}
+     if v11_final338:
+         evidence_paths.update(V11_FINAL338_PINS)
++    if v09_final102:
++        evidence_paths.update(V09_ROOT_PINS);evidence_paths.update(v09_dependencies)
+     role_ids = [adjudicator]
+     component_ids = set()
+     delta_paths = set()
+@@ -813,17 +952,21 @@
+         b.need(len({producer, counter, adjudicator}) == 3, 'three distinct actual P/C/A IDs per component')
+         role_ids.extend([producer, counter])
+         plock, poutputs, pinputs = _role(snapshot, component['producer_output_lock'], producer, 'producer_task_id')
+-        clock, coutputs, cinputs = _role(snapshot, component['counter_output_lock'], counter, 'counter_reviewer_task_id')
++        clock, coutputs, cinputs = (_v09_counter_role(snapshot,counter) if v09_final102 else _role(snapshot, component['counter_output_lock'], counter, 'counter_reviewer_task_id'))
+         if two_roots_six_children or flat_chain:
+             # The observed attestation names two roots and all six own children,
+             # not an arbitrary component count or a shared/partial output set.
+             paths = {component['producer_output_lock']['path'], component['counter_output_lock']['path'], *poutputs, *coutputs}
+             b.need(len(poutputs) == len(coutputs) == 3 and len(paths) == 8,
+                    'A two-root/six-child reading requires two distinct roots and three distinct own children each')
+-        _counter_producer(snapshot, clock, producer, component['producer_output_lock'])
++        if not v09_final102:
++            _counter_producer(snapshot, clock, producer, component['producer_output_lock'])
+         b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
+         selected = edge_components[component_id]
+-        if v11_final338:
++        if v09_final102:
++            pedges = {**v09_dependencies,**bases,**source_rows,**interfaces}
++            cedges = dict(pedges)
++        elif v11_final338:
+             pedges, cedges = _v11_final338_edges(snapshot, bases, source_rows, interfaces)
+         elif v12_final61:
+             pedges, cedges = _v12_final61_edges(snapshot, ai, component, plock, poutputs, pinputs,
+@@ -881,11 +1024,14 @@
+         for pointer in accepted:
+             change = changes[int(CHANGE.fullmatch(pointer)[1])]
+             b.need(type(change) is dict, 'change record')
+-            change = _nested_base_view(change, delta.get('base_git_revision'))
+-            change = _flat_patch_view(change, delta.get('base_git_revision'))
++            if v09_final102:
++                change = _v09_change_view(change,bases)
++            else:
++                change = _nested_base_view(change, delta.get('base_git_revision'))
++                change = _flat_patch_view(change, delta.get('base_git_revision'))
+             v04_fields = {'source_anchors', 'base_git_revision', 'base_file_bytes', 'base_file_sha256'}
+             b.need(not any(key.startswith('base_file_') and key not in v04_fields for key in change), 'unsupported explicit base file identity field')
+-            if set(change) & v04_fields:
++            if set(change) & v04_fields and not (v09_final102 and change['pointer']=='/notes'):
+                 # V07 spells the per-change revision base_commit. Accept it only
+                 # in the same complete source/base group, checking every alias.
+                 revisions = [change[key] for key in ('base_git_revision', 'base_commit') if key in change]
+@@ -902,14 +1048,19 @@
+                                        record.get('source_line') == change['source_line'] and
+                                        record.get('critical_sha256', '').lower() == change['source_critical_sha256'].lower() and
+                                        record.get('zh_critical') == change['zh_critical'])
++                if v09_final102:
++                    complete_anchor = (flat_fields - {'patch_ids'}) <= change.keys()
+                 b.need(complete_anchor and revisions, 'complete observed V04 source/base identity fields or V12 flat source/base identity fields required')
+-                b.need((_v11_final338_revision(change, changes[int(CHANGE.fullmatch(pointer)[1])], revisions) if v11_final338 else all(type(value) is str and b.OID.fullmatch(value) and value == delta.get('base_git_revision') for value in revisions)), 'change and delta base revision provenance conflict')
++                b.need((change == _v09_change_view(changes[int(CHANGE.fullmatch(pointer)[1])],bases) and all(type(v) is str and b.OID.fullmatch(v) and v==revisions[0] for v in revisions) if v09_final102 else (_v11_final338_revision(change, changes[int(CHANGE.fullmatch(pointer)[1])], revisions) if v11_final338 else all(type(value) is str and b.OID.fullmatch(value) and value == delta.get('base_git_revision') for value in revisions))), 'change and delta base revision provenance conflict')
+             path = change.get('path')
+             field_pointer = change.get('pointer', change.get('field'))
+             b.need(type(path) is str and TARGET.fullmatch(path) and path in bases, 'change outside exact target allowlist')
+             b.need(type(field_pointer) is str and (b.FIELD.fullmatch(field_pointer) or field_pointer == '/notes'), 'scoped segment content or exact unit-note replacement only')
+             if field_pointer == '/notes':
+-                _unit_note_change(snapshot, change, pedges, bases, index)
++                if v09_final102:
++                    _v09_note_guard(snapshot,change,bases,pedges,index)
++                else:
++                    _unit_note_change(snapshot, change, pedges, bases, index)
+             key = (path, field_pointer)
+             b.need(key not in occupied, 'duplicate or overlapping changes')
+             occupied.add(key)
+@@ -951,7 +1102,13 @@
+         pointer = change.get('pointer', change.get('field'))
+         if pointer == '/notes':
+             unit = TARGET.fullmatch(path)[1]
+-            operation = _unit_note_operation(change, source_units[unit], paragraphs, base_docs[path])
++            if v09_final102:
++                ids,anchors,unit_hash = _v09_note_binding(change,source_units[unit],paragraphs,base_docs[path])
++                # Derived runtime source binding, not fictional frozen author fields.
++                change = dict(change,source_paragraph_ids=ids,source_anchors=anchors,source_unit_critical_sha256=unit_hash)
++                operation = {k:change[k] for k in ('op','pointer','before_present','before','after_present','after')}
++            else:
++                operation = _unit_note_operation(change, source_units[unit], paragraphs, base_docs[path])
+             output[path] = b.apply_content_changes(output[path], [operation])
+             normalized.append({'path': path, 'pointer': '/notes', 'field_kind': 'unit_notes',
+                                'operation': 'replace', 'before_present': True, 'after_present': True,
+@@ -966,6 +1123,8 @@
+                                'delta_pointer': delta_pointer, 'native_mutation_supported': False,
+                                'base_git_revision_provenance': change['base_git_revision'],
+                                'historical_base_object_read': False})
++            if v09_final102:
++                normalized[-1].update(source_unit_id=unit,attachment=V09_NOTES[path]['attachment'],source_binding='v09-exact-whole-unit-attachment/v1')
+             continue
+         match = b.FIELD.fullmatch(pointer)
+         segment_index = int(match[1])
