@@ -1,0 +1,125 @@
+{
+  "valid": true,
+  "errors": [],
+  "reads": [
+    "data/governance/task-receipts.tsv",
+    "data/editorial/m5/project-20261104/producer-dossier.md",
+    "data/editorial/m5/project-20261104/counter-review.md",
+    "data/editorial/m5/project-20261104/adjudication.md"
+  ],
+  "rows": {
+    "RCP-20261104-4203": {
+      "historical": {
+        "receipt_id": "RCP-20261104-4203",
+        "task_id": "/root/prepare_full_draft_acceptance",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "PROJECT",
+        "input_sha256": "AD14C3B80935AA3E37A8A2DA19F62F98E3CB4A5061F21AA385DB979C43EA43E5",
+        "output_path": "data/editorial/m5/project-20261104/producer-dossier.md",
+        "output_sha256": "3C7534F73C7D69D0C10540B4A798483D8B9F7C09CAB72250211F99413D240048",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-11-04T14:15:09Z",
+        "notes": "Actual PROJECT producer consumed frozen target; inherited valid unchanged work; no acceptance."
+      },
+      "report": {
+        "receipt_id": "RCP-20261104-4203",
+        "task_id": "/root/prepare_full_draft_acceptance",
+        "role": "producer",
+        "stage": "M5",
+        "scope_id": "PROJECT",
+        "input_sha256": "AD14C3B80935AA3E37A8A2DA19F62F98E3CB4A5061F21AA385DB979C43EA43E5",
+        "output_path": "data/editorial/m5/project-20261104/producer-dossier.md",
+        "output_sha256": "3C7534F73C7D69D0C10540B4A798483D8B9F7C09CAB72250211F99413D240048",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-11-04T14:15:09Z",
+        "notes": "Actual PROJECT producer consumed frozen target; inherited valid unchanged work; no acceptance.",
+        "_created_at_datetime": "2026-11-04 14:15:09+00:00",
+        "_subject_sha256": "2CC52C7F8C5575A7AAF8AB593C343171511963EDB72F0081916A697E36E7070A"
+      },
+      "extra_keys": [
+        "_created_at_datetime",
+        "_subject_sha256"
+      ],
+      "raw_field_differences": {}
+    },
+    "RCP-20261104-4204": {
+      "historical": {
+        "receipt_id": "RCP-20261104-4204",
+        "task_id": "/root/prepare_project_counter_review",
+        "role": "counter-reviewer",
+        "stage": "M5",
+        "scope_id": "PROJECT",
+        "input_sha256": "3C7534F73C7D69D0C10540B4A798483D8B9F7C09CAB72250211F99413D240048",
+        "output_path": "data/editorial/m5/project-20261104/counter-review.md",
+        "output_sha256": "66F31F922C15BD607CF1B8C4FD9ED98D10EB5448496767F8699B7584FD4D6AE7",
+        "review_of_receipt_id": "RCP-20261104-4203",
+        "context_policy": "isolated-context",
+        "status": "completed",
+        "created_at": "2026-11-04T14:26:09Z",
+        "notes": "Actual independent PROJECT C; supports exact M5 full-draft object with inherited conditions; no new mandatory rework, no acceptance or M6/M7."
+      },
+      "report": {
+        "receipt_id": "RCP-20261104-4204",
+        "task_id": "/root/prepare_project_counter_review",
+        "role": "counter-reviewer",
+        "stage": "M5",
+        "scope_id": "PROJECT",
+        "input_sha256": "3C7534F73C7D69D0C10540B4A798483D8B9F7C09CAB72250211F99413D240048",
+        "output_path": "data/editorial/m5/project-20261104/counter-review.md",
+        "output_sha256": "66F31F922C15BD607CF1B8C4FD9ED98D10EB5448496767F8699B7584FD4D6AE7",
+        "review_of_receipt_id": "RCP-20261104-4203",
+        "context_policy": "isolated-context",
+        "status": "completed",
+        "created_at": "2026-11-04T14:26:09Z",
+        "notes": "Actual independent PROJECT C; supports exact M5 full-draft object with inherited conditions; no new mandatory rework, no acceptance or M6/M7.",
+        "_created_at_datetime": "2026-11-04 14:26:09+00:00"
+      },
+      "extra_keys": [
+        "_created_at_datetime"
+      ],
+      "raw_field_differences": {}
+    },
+    "RCP-20261104-4205": {
+      "historical": {
+        "receipt_id": "RCP-20261104-4205",
+        "task_id": "/root/prepare_project_adjudication",
+        "role": "adjudicator",
+        "stage": "M5",
+        "scope_id": "PROJECT",
+        "input_sha256": "66F31F922C15BD607CF1B8C4FD9ED98D10EB5448496767F8699B7584FD4D6AE7",
+        "output_path": "data/editorial/m5/project-20261104/adjudication.md",
+        "output_sha256": "82A0BD4E373A854AC175DA16AA07DDEB0F253EB247E0B43EB2F6B9AB2C59FC66",
+        "review_of_receipt_id": "RCP-20261104-4204",
+        "context_policy": "full-context",
+        "status": "accepted",
+        "created_at": "2026-11-04T14:39:36Z",
+        "notes": "Actual independent PROJECT A accepts exact frozen full-draft object with source-note and reader-edition limitations; no M6/M7."
+      },
+      "report": {
+        "receipt_id": "RCP-20261104-4205",
+        "task_id": "/root/prepare_project_adjudication",
+        "role": "adjudicator",
+        "stage": "M5",
+        "scope_id": "PROJECT",
+        "input_sha256": "66F31F922C15BD607CF1B8C4FD9ED98D10EB5448496767F8699B7584FD4D6AE7",
+        "output_path": "data/editorial/m5/project-20261104/adjudication.md",
+        "output_sha256": "82A0BD4E373A854AC175DA16AA07DDEB0F253EB247E0B43EB2F6B9AB2C59FC66",
+        "review_of_receipt_id": "RCP-20261104-4204",
+        "context_policy": "full-context",
+        "status": "accepted",
+        "created_at": "2026-11-04T14:39:36Z",
+        "notes": "Actual independent PROJECT A accepts exact frozen full-draft object with source-note and reader-edition limitations; no M6/M7.",
+        "_created_at_datetime": "2026-11-04 14:39:36+00:00"
+      },
+      "extra_keys": [
+        "_created_at_datetime"
+      ],
+      "raw_field_differences": {}
+    }
+  }
+}

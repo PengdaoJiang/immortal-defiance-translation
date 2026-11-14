@@ -1,0 +1,30 @@
+--- runtime-next.py
++++ candidate-next.py
+@@ -53,7 +53,16 @@
+ 
+ REVIEWED_SCRIPTS = {'scripts/novel_pipeline.py': {'before': {'bytes': 1386515, 'sha256': '0ecf023d1d45d0dc3853f11144625fd690aef636a9de4297e573a7e94e0b7f6d'}, 'after': {'bytes': 1384739, 'sha256': 'dd21cd773eac371e1889b614fc6e8ae65844b33003c2cf42180a70aa370a830b'}}, 'scripts/m6_final_reuse.py': {'before': None, 'after': {'bytes': 19680, 'sha256': '7ce671c3789f635af0b6d644820711bc66f944e2b81ebfd3be944e56d84a63c8'}}, 'scripts/reuse_kernel.py': {'before': None, 'after': {'bytes': 11064, 'sha256': '33cd33d43f39a6e503455b1cfd2aaa6f7c664128e2c93295d92b1c2546eb0cfe'}}, 'scripts/capture_archive.py': {'before': None, 'after': {'bytes': 2315, 'sha256': 'b6bc4f8949ae0a8bc0d720dd559c9e7a71380f0a911a9c20e7067a21147a27c2'}}, 'scripts/status_relations.py': {'before': None, 'after': {'bytes': 3295, 'sha256': '821d2def7d0ffe283fa63aef00484c739c8e1b4f42458a5d55a9290f3312ff25'}}, 'scripts/historical_m5.py': {'before': None, 'after': {'bytes': 7125, 'sha256': 'a2740e5a2aa48e43764df8ac4d446d5c78be46bb45c831897eb4c0877fb2a763'}}}
+ 
++M5_ROW_TRANSITION = {'path': 'scripts/historical_m5.py', 'before': {'bytes': 7125, 'sha256': 'a2740e5a2aa48e43764df8ac4d446d5c78be46bb45c831897eb4c0877fb2a763'}, 'after': {'bytes': 9379, 'sha256': '81ec963e2e2634a1cc779a4d1040e6b195ebd33691de3c5d6ed92bc9743aba0a'}}
++
+ def verify_reviewed_script(path, status, before, after):
++    if path == M5_ROW_TRANSITION["path"] and status == "M":
++        rule = M5_ROW_TRANSITION
++        require(type(before) is bytes and len(before) == rule["before"]["bytes"]
++                and sha(before) == rule["before"]["sha256"], "exact M5 row helper predecessor")
++        require(type(after) is bytes and len(after) == rule["after"]["bytes"]
++                and sha(after) == rule["after"]["sha256"], "exact M5 row helper successor")
++        return
+     require(path in REVIEWED_SCRIPTS, 'unreviewed script path')
+     rule = REVIEWED_SCRIPTS[path]
+     require(status == ('M' if rule['before'] is not None else 'A'), 'only exact reviewed script add/transition')
+@@ -66,6 +75,10 @@
+             and sha(after) == rule['after']['sha256'], 'reviewed script final bytes mismatch')
+ 
+ def verify_reviewed_script_cut(path, data):
++    if path == M5_ROW_TRANSITION["path"] and type(data) is bytes:
++        pin = M5_ROW_TRANSITION["after"]
++        if len(data) == pin["bytes"] and sha(data) == pin["sha256"]:
++            return
+     require(path in REVIEWED_SCRIPTS, 'unreviewed script checkpoint path')
+     pin = REVIEWED_SCRIPTS[path]['after']
+     require(type(data) is bytes and len(data) == pin['bytes'] and sha(data) == pin['sha256'],

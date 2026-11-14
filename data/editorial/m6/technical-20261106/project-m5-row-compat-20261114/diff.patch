@@ -1,0 +1,64 @@
+--- scripts/historical_m5.py
++++ candidate/historical_m5.py
+@@ -8,6 +8,7 @@
+ import csv
+ import io
+ import json
++from datetime import datetime, timezone
+ try:
+     from .reuse_kernel import need
+ except ImportError:
+@@ -36,6 +37,39 @@
+         aa=next(n for n in a.body if isinstance(n,ast.FunctionDef) and n.name==name)
+         bb=next(n for n in b.body if isinstance(n,ast.FunctionDef) and n.name==name)
+         need(ast.dump(aa)==ast.dump(bb),'original M5 row/fact algorithm changed')
++
++def _same_original_receipt(original, reported, producer_subject):
++    """Compare all original columns, then exactly the validator's typed additions.
++
++    Only the authenticated original three M5 PROJECT rows are eligible. Unknown
++    additions are rejected, not ignored as arbitrary private/underscore keys.
++    """
++    columns = {'receipt_id', 'task_id', 'role', 'stage', 'scope_id',
++        'input_sha256', 'output_path', 'output_sha256', 'review_of_receipt_id',
++        'context_policy', 'status', 'created_at', 'notes'}
++    need(isinstance(original, dict) and isinstance(reported, dict)
++         and set(original) == columns, 'original M5 registry schema changed')
++    roles = dict(zip(M5_IDS, ('producer', 'counter-reviewer', 'adjudicator')))
++    rid = original['receipt_id']
++    need(rid in roles and original['role'] == roles[rid]
++         and original['stage'] == 'M5' and original['scope_id'] == 'PROJECT',
++         'not an original M5 PROJECT receipt')
++    extras = {'_created_at_datetime'}
++    if rid == M5_IDS[0]:
++        extras.add('_subject_sha256')
++    need(set(reported) == columns | extras,
++         'original M5 validator representation changed')
++    need(all(type(reported[key]) is str and reported[key] == original[key]
++             for key in columns), 'original M5 registry row or identity changed')
++    expected_time = datetime.strptime(original['created_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
++    actual_time = reported['_created_at_datetime']
++    need(type(actual_time) is datetime and actual_time.tzinfo is timezone.utc
++         and actual_time == expected_time, 'original M5 derived timestamp changed')
++    if rid == M5_IDS[0]:
++        need(type(producer_subject) is str and len(producer_subject) == 64
++             and all(c in '0123456789ABCDEF' for c in producer_subject)
++             and reported['_subject_sha256'] == producer_subject,
++             'original M5 derived producer subject changed')
+ 
+ def prepare(p,accepted,current,guard,bounded_helpers):
+     """Prepare inherited M5 row through exact originals and actual current chain.
+@@ -85,8 +119,12 @@
+     original_rows={row['receipt_id']:row for row in csv.DictReader(io.StringIO(original_registry),delimiter='\t') if row['receipt_id'] in M5_IDS}
+     k=tuple(M5_IDS)
+     need(set(original_rows)==set(k),'original actual M5 three registry rows missing')
++    original_producer = original_rows[M5_IDS[0]]
++    producer_subject = p._pipeline_governance._parse_dossier_subject_sha256(
++        accepted.read(original_producer['output_path']).decode('utf-8'), suffix='.md',
++        expected_producer_task_id=original_producer['task_id'])
+     for rid in k:
+-        need(receipt_report['by_id'][rid]==original_rows[rid],'original M5 registry row or identity changed')
++        _same_original_receipt(original_rows[rid], receipt_report['by_id'][rid], producer_subject)
+     report=p.validate_delivery_approval(p.FULL_DRAFT_APPROVAL_PATH,entry_authorized=True,
+         machine_evidence_complete=all(facts.values()),critical_sha256=snapshot['source_critical_sha256'],
+         translation_snapshot=snapshot['translation_snapshot_sha256'],historical_acceptance=True)
