@@ -1,0 +1,259 @@
+"""Read one chapter or the metadata of a local bilingual master as HTML."""
+import html
+import json
+import re
+
+if __package__:
+    from .translation_presentation import en_hash, need, render_segment
+else:
+    from translation_presentation import en_hash, need, render_segment
+
+
+_TARGET = r'(?:SU-[0-9]{6}-(?:T[0-9]{4}|H)|META-EN-T[0-9]{4})'
+_PARAGRAPH = r'SU-[0-9]{6}-T[0-9]{4}'
+_SHA = r'[0-9a-f]{64}'
+
+
+def _matches(value, pattern):
+    return isinstance(value, str) and re.fullmatch(pattern, value) is not None
+
+
+def _anchor(target, sources, *, paragraph=False):
+    need(_matches(target, _PARAGRAPH if paragraph else _TARGET)
+         and isinstance(sources, list) and sources
+         and all(isinstance(s, str) and s.strip() for s in sources)
+         and len(set(sources)) == len(sources), 'invalid deferred reader-note anchor')
+    return target, tuple(sources)
+
+
+def _deferred_origin_before(origin, release):
+    # Exact same-unit order is validated by the canonical exporter from actual
+    # row sequence, not inferred from a target's printed label.
+    return origin.startswith('META-') or (origin != release and origin[:9] <= release[:9])
+
+
+def _deferred(row):
+    """Exact origin-only refs contain no prose. Only the later paragraph carries it."""
+    refs = row.get('reader_note_refs', [])
+    releases = row.get('released_reader_notes', [])
+    if 'reader_note_refs' in row:
+        need(isinstance(refs, list) and refs, 'invalid deferred reader-note references')
+    if 'released_reader_notes' in row:
+        need(row.get('kind') == 'paragraph' and isinstance(releases, list) and releases,
+             'invalid or misplaced released reader notes')
+    if not refs and not releases:
+        return refs, releases
+    current, _ = _anchor(row.get('target_segment_id'), row.get('source_ids'), paragraph=bool(releases))
+    seen = set()
+    for ref in refs:
+        need(isinstance(ref, dict) and set(ref) == {'after_target_id','after_source_ids','reader_sha256'},
+             'invalid deferred reader-note reference fields')
+        after, _ = _anchor(ref['after_target_id'], ref['after_source_ids'], paragraph=True)
+        digest = ref['reader_sha256']
+        need(_deferred_origin_before(current, after) and _matches(digest, _SHA) and digest not in seen,
+             'invalid or duplicate deferred reader-note reference')
+        seen.add(digest)
+    for release in releases:
+        need(isinstance(release, dict) and set(release) == {'origins','text','reader_sha256'},
+             'invalid released reader-note fields')
+        digest, text, origins = release['reader_sha256'], release['text'], release['origins']
+        need(isinstance(text, str) and text.strip() and _matches(digest, _SHA) and en_hash(text) == digest,
+             'invalid released reader-note text or hash')
+        need(digest not in seen and isinstance(origins, list) and origins, 'duplicate or unanchored released reader note')
+        seen.add(digest)
+        targets = set()
+        for origin in origins:
+            need(isinstance(origin, dict) and set(origin) == {'target_id','source_ids'}, 'invalid released note origin fields')
+            target, _ = _anchor(origin['target_id'], origin['source_ids'])
+            need(_deferred_origin_before(target, current) and target not in targets, 'invalid or duplicate released note origin')
+            targets.add(target)
+    return refs, releases
+
+
+def _notes(row, chapter_end=None, local_refs=None):
+    need(not ('reader_note' in row and 'reader_notes' in row), 'ambiguous reader notes')
+    if 'reader_notes' in row:
+        values = row['reader_notes']
+        need(isinstance(values, list) and values, 'invalid reader notes')
+    elif 'reader_note' in row:
+        values = [row['reader_note']]
+    else:
+        values = []
+    delayed = row.get('chapter_end_reader_notes', [])
+    if 'chapter_end_reader_notes' in row:
+        need(chapter_end is not None and isinstance(delayed, list) and delayed,
+             'invalid or misplaced chapter-end reader notes')
+    seen = set()
+    def note_text(value):
+        need(isinstance(value, str) and value.strip(), 'invalid reader note')
+        key = value.strip()
+        need(key not in seen and key not in row['en'], 'duplicate or embedded reader note')
+        seen.add(key)
+        return html.escape(value)
+    refs, releases = _deferred(row)
+    if local_refs is not None and (refs or releases):
+        current = _anchor(row['target_segment_id'], row['source_ids'])
+        unit = current[0][:9]
+        for ref in refs:
+            if ref['after_target_id'][:9] == unit:
+                local_refs[(current, ref['reader_sha256'])] = (ref['after_target_id'], tuple(ref['after_source_ids']))
+        for release in releases:
+            for o in release['origins']:
+                if o['target_id'][:9] == unit:
+                    pair = (_anchor(o['target_id'], o['source_ids']), release['reader_sha256'])
+                    need(local_refs.pop(pair, None) == current, 'missing or mismatched earlier in-chapter note reference')
+    released = ''.join('<aside aria-label="Released reader note">Note to ' +
+                       ', '.join(html.escape(o['target_id']) for o in r['origins']) + ': ' +
+                       note_text(r['text']) + '</aside>' for r in releases)
+    inline = ''.join('<aside aria-label="Reader note">' + note_text(v) + '</aside>' for v in values)
+    for v in delayed:
+        target = html.escape(row['target_segment_id'], quote=True)
+        chapter_end.append('<aside aria-label="Chapter-end reader note"><a href="#%s">%s</a>: %s</aside>'
+                           % (target, target, note_text(v)))
+    neutral = []
+    for ref in refs:
+        need(all(en_hash(v) != ref['reader_sha256'] for v in values + delayed),
+             'deferred reader note is already present at origin')
+        neutral.append('<small>Reader note follows %s. Optional early lookup (spoilers): '
+                       '<code>--lookup-note %s --note-sha256 %s</code></small>' %
+                       (html.escape(ref['after_target_id']), html.escape(row['target_segment_id']), ref['reader_sha256']))
+    return released + inline + ''.join(neutral)
+
+
+def _document(title, body):
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>%s</title><style>body{max-width:44rem;margin:2rem auto;padding:0 1rem;'
+            'font:1.2rem/1.6 Georgia,serif}p,aside{white-space:pre-wrap}i{font-style:italic}'
+            'aside{border-left:2px solid;padding-left:1em;font-size:.9em}</style></head>'
+            '<body><main>%s</main></body></html>\n' % (html.escape(title), body)).encode('utf-8')
+
+
+def render_master_chapter(lines, unit):
+    """Read one ordered chapter from canonical bilingual JSONL; not an acceptance check."""
+    need(isinstance(unit, str) and re.fullmatch(r'SU-[0-9]{6}', unit), 'expected unit such as SU-000216')
+    title = None
+    heading = ''
+    paragraphs = []
+    chapter_end = []
+    local_refs = {}
+    seen = set()
+    for line in lines:
+        row = json.loads(line)
+        need(isinstance(row, dict), 'expected a bilingual JSONL object')
+        if row.get('kind') == 'chapter-heading':
+            if title is not None:
+                need(row.get('target_segment_id') != unit + '-H', 'duplicate chapter heading')
+                break
+            if row.get('target_segment_id') == unit + '-H':
+                need(row.get('source_ids') == [unit] and isinstance(row.get('en'), str)
+                     and row['en'].strip(), 'invalid selected chapter heading')
+                title = row['en']
+                heading = ('<h1 id="%s-H">%s</h1>' % (unit, render_segment(row))) + _notes(row, chapter_end, local_refs)
+        elif title is not None:
+            target = row.get('target_segment_id')
+            need(row.get('kind') == 'paragraph' and isinstance(target, str)
+                 and re.fullmatch(unit + r'-T[0-9]{4}', target), 'unexpected selected chapter row')
+            need(target not in seen, 'duplicate selected paragraph')
+            seen.add(target)
+            need(isinstance(row.get('en'), str) and row['en'].strip(), 'missing paragraph English')
+            paragraphs.append('<section><p id="%s">%s</p>%s</section>' %
+                              (html.escape(target, quote=True), render_segment(row), _notes(row, chapter_end, local_refs)))
+    need(title is not None, 'chapter not found: ' + unit)
+    need(paragraphs, 'selected chapter contains no paragraphs')
+    need(not local_refs, 'missing selected in-chapter release')
+    endnotes = ('<section><h2>Chapter notes</h2>' + ''.join(chapter_end) + '</section>') if chapter_end else ''
+    return _document(title, heading + '\n'.join(paragraphs) + endnotes)
+
+
+def render_master_metadata(lines):
+    """Canonical JSONL starts with all metadata in source order, before chapter 1."""
+    items = []
+    seen = set()
+    for line in lines:
+        row = json.loads(line)
+        need(isinstance(row, dict), 'expected a bilingual JSONL object')
+        if row.get('kind') == 'chapter-heading':
+            break
+        target = row.get('target_segment_id')
+        need(row.get('kind') == 'metadata' and isinstance(target, str) and target
+             and isinstance(row.get('source_ids'), list) and row['source_ids']
+             and all(isinstance(s, str) and s for s in row['source_ids'])
+             and isinstance(row.get('en'), str) and row['en'].strip(), 'invalid metadata row')
+        need(target not in seen, 'duplicate metadata target')
+        seen.add(target)
+        items.append('<section><p id="%s">%s</p>%s</section>' %
+                     (html.escape(target, quote=True), render_segment(row), _notes(row)))
+    need(items, 'no metadata rows')
+    return _document('Book metadata', '<h1>Book metadata</h1>' + '\n'.join(items))
+
+
+def lookup_master_note(lines, origin, sha=None):
+    """Explicit spoiler lookup: authenticate the exact origin ↔ release edges from this JSONL."""
+    need(_matches(origin, _TARGET), 'invalid lookup origin')
+    need(sha is None or _matches(sha, _SHA), 'invalid lookup note hash')
+    pending = {}
+    results = []
+    origin_anchor = None
+    for line in lines:
+        row = json.loads(line)
+        need(isinstance(row, dict), 'expected a bilingual JSONL object')
+        target = row.get('target_segment_id')
+        if target == origin:
+            need(origin_anchor is None, 'duplicate lookup origin')
+            origin_anchor = _anchor(target, row.get('source_ids'))
+            refs, _ = _deferred(row)
+            pending = {r['reader_sha256']: _anchor(r['after_target_id'], r['after_source_ids'], paragraph=True)
+                       for r in refs if sha is None or r['reader_sha256'] == sha}
+            need(pending, 'no matching deferred note on this origin')
+        elif pending:
+            due = [d for d, (after, _) in pending.items() if after == target]
+            if not due:
+                continue
+            anchor = _anchor(target, row.get('source_ids'), paragraph=True)
+            _, releases = _deferred(row)
+            by_hash = {r['reader_sha256']:r for r in releases}
+            for digest in due:
+                need(anchor == pending[digest], 'lookup release source mismatch')
+                release = by_hash.get(digest)
+                need(release is not None and origin_anchor in
+                     [_anchor(o['target_id'], o['source_ids']) for o in release['origins']],
+                     'missing or mismatched lookup release')
+                results.append('<aside>Note to %s (normally after %s): %s</aside>' %
+                               (html.escape(origin), html.escape(target), html.escape(release['text'])))
+                del pending[digest]
+            if not pending:
+                break
+    need(origin_anchor is not None and not pending, 'lookup origin or later release not found')
+    title = 'Deliberate reader-note lookup (spoilers)'
+    return _document(title, '<h1>' + title + '</h1>' + ''.join(results))
+
+
+if __name__ == '__main__':
+    import argparse
+    import sys
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description='Read one chapter or the metadata of a local bilingual master as HTML; does not publish or approve it.')
+    parser.add_argument('bilingual_jsonl', type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--unit', help='source unit, e.g. SU-000216')
+    mode.add_argument('--metadata', action='store_true', help='book/volume metadata in canonical order')
+    mode.add_argument('--lookup-note', metavar='ORIGIN_TARGET_ID', help='deliberately reveal deferred notes at their original anchor (spoilers)')
+    parser.add_argument('--note-sha256', help='limit explicit lookup to one note digest')
+    parser.add_argument('--output', type=Path, help='new local HTML file (default: UTF-8 stdout)')
+    args = parser.parse_args()
+    try:
+        need(args.note_sha256 is None or args.lookup_note is not None, '--note-sha256 requires --lookup-note')
+        with args.bilingual_jsonl.open(encoding='utf-8') as source:
+            if args.lookup_note is not None:
+                chapter = lookup_master_note(source, args.lookup_note, args.note_sha256)
+            else:
+                chapter = render_master_metadata(source) if args.metadata else render_master_chapter(source, args.unit)
+        if args.output is None:
+            sys.stdout.buffer.write(chapter)
+        else:
+            with args.output.open('xb') as destination:
+                destination.write(chapter)
+    except (OSError, UnicodeError, ValueError) as exc:
+        parser.exit(1, f'{parser.prog}: {exc}\n')
