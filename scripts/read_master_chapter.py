@@ -154,11 +154,18 @@ def _notes(row, chapter_end=None, local_refs=None):
                        '</aside>' for r in releases)
     origin = (row['target_segment_id'],)
     inline = ''.join('<aside aria-label="Reader note">' + note_text(v, origin) + '</aside>' for v in values)
+    neutral = []
     for v in delayed:
         target = html.escape(row['target_segment_id'], quote=True)
-        chapter_end.append('<aside aria-label="Chapter-end reader note"><a href="#%s">%s</a>: %s</aside>'
-                           % (target, target, note_text(v, origin)))
-    neutral = []
+        rendered = note_text(v, origin)
+        digest = note_digest(v)
+        note_id = 'chapter-note-' + target + '-' + digest
+        chapter_end.append('<aside id="%s" aria-label="Chapter-end reader note"><a href="#%s">%s</a>: %s</aside>'
+                           % (note_id, target, target, rendered))
+        # No note content in the origin, tooltip or hidden disclosure layer.
+        neutral.append('<small><a href="#%s">Reader note at chapter end.</a> '
+                       'Optional early lookup (spoilers): <code>--lookup-note %s --note-sha256 %s</code></small>'
+                       % (note_id, target, digest))
     for ref in refs:
         need(all(note_digest(v) != ref['reader_sha256'] for v in values + delayed),
              'deferred reader note is already present at origin')
@@ -259,7 +266,17 @@ def _lookup(lines, origin, sha, *, original):
                                             r.get('original_sha256'))
                        for r in refs if (sha is None or r['reader_sha256'] == sha)
                        and (not original or 'original_sha256' in r)}
-            need(pending, 'no matching deferred note on this origin')
+            chapter_notes = row.get('chapter_end_reader_notes', [])
+            if not original and chapter_notes:
+                need(row.get('kind') in ('paragraph', 'chapter-heading') and origin.startswith('SU-'),
+                     'invalid chapter-end lookup origin')
+                # Reuse the reader's complete shape, duplicate and embedded checks.
+                _notes(row, [], {})
+                for value in chapter_notes:
+                    if sha is None or note_digest(value) == sha:
+                        results.append('<aside>Note to %s (normally at chapter end): %s</aside>' %
+                                       (html.escape(origin), _note_html(value, (origin,))))
+            need(pending or results, 'no matching deferred note on this origin')
         elif pending:
             due = [d for d, ((after, _), _) in pending.items() if after == target]
             if not due:
