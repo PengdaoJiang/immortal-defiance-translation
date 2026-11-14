@@ -1,0 +1,1 @@
+Installed only the independently reviewed exact archive capacity candidate into the backup helper. Preserved latest verified chain anchors and all other size limits. Actual M6 frozen artifact is 12034188 bytes; PROJECT remains unaccepted. No backup has yet been built with this candidate.

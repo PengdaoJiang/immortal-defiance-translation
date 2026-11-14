@@ -1,0 +1,66 @@
+--- runtime-next.py
++++ candidate-next.py
+@@ -164,17 +164,39 @@
+ PROJECT_GATE = 'data/editorial/delivery-gate.json'
+ PROJECT_RECEIPTS = 'data/governance/task-receipts.tsv'
+ 
++ARCHIVE_CAP_EXCEPTION = {'path': 'data/editorial/history/M6-bilingual-approved.zip', 'bytes': 12034188, 'sha256': '4c584a967e52d7f3bade1f1cc2ca8a9aabc3d20768b149261f7897c081dbd38a', 'git_blob': '94571bfab63435f60aeefd7460dc345b44056c74'}
++
++def object_identity_cap(path, size, digest=None):
++    if type(size) is not int or size < 0:
++        return False
++    return size <= MAX_OBJECT or (path == ARCHIVE_CAP_EXCEPTION['path']
++        and size == ARCHIVE_CAP_EXCEPTION['bytes']
++        and (digest is None or digest == ARCHIVE_CAP_EXCEPTION['sha256']))
++
++def verify_object_payload_cap(path, raw):
++    require(type(raw) is bytes and object_identity_cap(path, len(raw), sha(raw)),
++            'object exceeds cap without exact reviewed archive identity')
++
++def verify_git_object_caps(info):
++    rows = [line.split() for line in info]
++    require(all(len(row) == 3 for row in rows), 'Git object size schema')
++    require(all(int(row[2]) <= MAX_OBJECT or (row[0] == ARCHIVE_CAP_EXCEPTION['git_blob']
++        and row[1] == 'blob' and int(row[2]) == ARCHIVE_CAP_EXCEPTION['bytes'])
++        for row in rows) and sum(int(row[2]) for row in rows) <= MAX_TOTAL, 'object-size cap')
++
+ def project_read(repo, head, path):
+     if not git(repo, 'ls-tree', head, '--', path).strip():
+         return None
+     size = int(git(repo, 'cat-file', '-s', head+':'+path))
+-    require(size <= MAX_OBJECT, 'PROJECT artifact exceeds existing 8MiB object cap: '+path)
+-    return git(repo, 'show', head+':'+path)
++    require(object_identity_cap(path, size), 'PROJECT artifact size outside exact admission: '+path)
++    raw = git(repo, 'show', head+':'+path)
++    verify_object_payload_cap(path, raw)
++    return raw
+ 
+ def project_row(read, row):
+     require(type(row) is dict and set(row) == {'path','bytes','sha256'} and
+             type(row['path']) is str and allowed(row['path']) and
+-            type(row['bytes']) is int and 0 <= row['bytes'] <= MAX_OBJECT and
++            object_identity_cap(row['path'], row['bytes'], row['sha256']) and
+             type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}', row['sha256']),
+             'exact bounded PROJECT evidence identity')
+     raw = read(row['path'])
+@@ -364,6 +386,10 @@
+                     git(repo, 'show', c+':'+path))
+             mode = git(repo, 'ls-tree', c, '--', path).decode().split()[0]
+             require(mode in ('100644', '100755'), 'nonregular intermediate member')
++            size = int(git(repo, 'cat-file', '-s', c+':'+path))
++            require(object_identity_cap(path, size), 'large intermediate path not admitted')
++            if size > MAX_OBJECT:
++                verify_object_payload_cap(path, git(repo, 'show', c+':'+path))
+             touched.add(path)
+     if admission is not None:
+         require(set(admission['cuts']) == project_cuts | {head}, 'no omitted or unused PROJECT cut admission')
+@@ -379,8 +405,7 @@
+     ids = git(repo, 'rev-list', '--objects', '--no-object-names', f'{BASE}..{head}').splitlines()
+     require(len(ids) <= 10000, 'object-count cap')
+     info = git(repo, 'cat-file', '--batch-check=%(objectname) %(objecttype) %(objectsize)', data=b'\n'.join(ids)+b'\n').decode().splitlines()
+-    sizes = [int(line.split()[2]) for line in info]
+-    require(all(s <= MAX_OBJECT for s in sizes) and sum(sizes) <= MAX_TOTAL, 'object-size cap')
++    verify_git_object_caps(info)
+     manifest = []
+     for status, path in changes(repo, BASE, head):
+         blob = git(repo, 'rev-parse', f'{head}:{path}').decode().strip()

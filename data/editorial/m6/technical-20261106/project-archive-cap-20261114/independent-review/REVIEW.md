@@ -1,0 +1,20 @@
+# Independent actual frozen-pending backup admission
+
+Verdict: exact archive-cap candidate approved; actual cbd3915a49211afb695430ef3a9e68bd1eb9f1c9 pending admission independently accepted for backup only. Not PROJECT literary acceptance and not a completed backup. Candidate next.py34662B SHA1a9cd5b89154e30fd14a71093e32a9d52e64c24971333d9bbe4cdd0757388e47; frozen1758B SHA76fe3930177ae50065c9573eaea5f12c8c7a90fe6a97a1fe64f964573cb7201d. All members verified.
+
+Approved current admission ADMISSION.json1464B SHA252ec16510c8328bd8876a98f5ef1df3e1484326b947021d0dfeb1c56373583d binds exact HEAD cbd3915a49211afb695430ef3a9e68bd1eb9f1c9 and BASE0171f6558d9b15561eb07673f48bc49249fb69aa, prior Driveprivate-drive-671354aa4bb0e6737a/SHA c5b1c24c208cbbce9a1f0d40c855742659bede895c98d7b563a9c73c3932f910. A later HEAD requires a separate new exact admission, not editing this frozen one or blindly reusing its SHA.
+
+## Actual evidence, not self-reported approval
+Parent observed genuine bounded freeze success; independently checked committed actual-freeze-input/result/frozen-inputs/projection and all five referenced raw identities, including archive12034188B SHA4c584a967e52d7f3bade1f1cc2ca8a9aabc3d20768b149261f7897c081dbd38a. Actual freeze input selected5391898c8f3d227e009917595c6514a9ca350c48. Snapshot2083 and six machine facts match retained actual result. These facts are reused real machine output, not recomputed by this review. Gate/approval/14 package controls byte-identical to freeze base, all13+META approved; formal approval remains not-started, M6 gate false and M7 false. Proposed project subject projection is not installed approval.
+
+Collector independently re-executed in memory against exact immutable cut and reproduced ADMISSION and CUT_VALIDATION bytes. Its output is only mechanical evidence; independent comparison with actual freeze provenance supplies authorization of this specific cut. Its phase remains frozen-reviewing, accepted=false and accepted_run=null. No invented accepted report. Original producer/counter/adjudicator PROJECT work is separate.
+
+## Capacity equivalence
+Single exception is exact M6 archive path,12034188-byte size,SHA256 and Git blob94571bfab63435f60aeefd7460dc345b44056c74. All other files retain8MiB cap. project_read checks permitted size before read and exact payload identity afterward; project_row requires precise path/size/hash before reader. Every included commit now checks oversized path identity, and object inventory exception requires exact blob ID/type/size. This prevents renaming the oversized archive to another allowed path or admitting another large object under the same filename. Generic8MiB,aggregate32MiB,bundle16MiB,ZIP17MiB,path2000 and commit300 restrictions remain, as do source/code/PROJECT/chain/regular-file guards. AST comparison confirms only declared cap-related functions/build changed; other functions/constants untouched.
+
+Independently checked real70-object inventory totaling12,898,924 bytes; cap verification passes. Bundle and outer ZIP not built, so their remaining size/strict-pack/member checks are not claimed passed. Final backup must actually execute them. Install must preserve latest runtime anchors; do not roll back a newer verified chain to this candidate's snapshot.
+
+## Tests and boundaries
+Seven independent and seven author tests passed: all candidate pins; exact collector reproduction; actual blob; false pending accepted_run and changed snapshot identity; path/size/type aliases; wrong SHA rejected before reader; actual inventory and unrecognized oversize rejection; prior cap/AST/phase tests. Raw archive bytes hashed and central member names checked by existing pending verifier; no2083 member payload QA or current target/source body reads. No PROJECT prepare/freeze/status/QA, install, commit, build or upload.
+
+Next requested operation: after parent commits only technical evidence/helper bytes, generate a distinct new-path admission for that new HEAD, verify cut set and unchanged frozen controls, and fix its SHA. This review does not pre-approve an unknown future HEAD.

@@ -1,0 +1,20 @@
+# Exact actual M6 archive capacity exception, candidate only
+
+The actual archive was independently read and hashed: data/editorial/history/M6-bilingual-approved.zip, 12,034,188 bytes, SHA-256 4c584a967e52d7f3bade1f1cc2ca8a9aabc3d20768b149261f7897c081dbd38a, Git blob 94571bfab63435f60aeefd7460dc345b44056c74. No ZIP member payloads were decompressed/re-QAed. The existing pending-state checker inspects central member names only.
+
+## Exact bounded exception
+The default MAX_OBJECT remains 8 MiB. Only this actual archive's precise path, byte count and content SHA are admitted above it. project_read first bounds size before reading, then verifies exact SHA; project_row requires the same actual pin. Per-commit changed paths also enforce the ordinary cap or this exact archive identity, preventing a same-content alias on another path. Git object inventory allows only the exact blob/type/size above 8 MiB, still counting it toward the unchanged total cap. All source/path, per-commit, PROJECT, M5/V09 code-admission, previous-package and chain checks remain.
+
+MAX_TOTAL=32 MiB, MAX_BUNDLE=16 MiB, MAX_ZIP=17 MiB, MAX_PATHS=2000, commit count and object count limits are unchanged. Candidate is based on installed helper including the reviewed M5-row fix, not a stale predecessor. BASE/PREV/PREVSHA remain 0171f6558d9b15561eb07673f48bc49249fb69aa / private-drive-671354aa4bb0e6737a / c5b1c24c208cbbce9a1f0d40c855742659bede895c98d7b563a9c73c3932f910.
+
+## Actual pending-cut admission
+ADMISSION.json mechanically binds actual commit cbd3915a49211afb695430ef3a9e68bd1eb9f1c9. It includes every commit since BASE that changes any of the four PROJECT artifact paths, plus the selected head; for this exact interval they are the same single commit. Each cut pins actual approval, snapshot, ZIP and delivery gate bytes. Actual project_state passes `frozen-reviewing`, accepted=false, all 13 body packages and META approved, actual PROJECT approval still not-started, gatefalse/M7false, no accepted_run. This is not project acceptance and does not invent receipts. The true snapshot/archive correspondence and upstream delivery information remain enforced by the unmodified project_state.
+
+`prepare_admission.py REPO FULL_HEAD` is a bounded binding tool, not a backup builder. It reads the four committed artifacts and package control at explicitly selected cuts and baseline gate; it refuses treating approved PROJECT as pending. It does not infer any literary approval. If later commits are selected, regenerate a successor admission for that exact head, retaining this real frozen cut and any further PROJECT-changing cut, then obtain independent review of the successor. Do not reuse this admission with a different head or reset the chain anchor.
+
+Arguments for a later authorized build: `head=cbd3915a49211afb695430ef3a9e68bd1eb9f1c9`, `project_admission=<this directory>/ADMISSION.json`, `project_admission_sha256=252ec16510c8328bd8876a98f5ef1df3e1484326b947021d0dfeb1c56373583d`. Parent supplies actual previous ZIP matching saved prior hash, output location, coverage 2079/120697, and a truthful pending—not accepted—summary. No build/upload performed here.
+
+## Validation and limits
+7 tests pass: actual archive cap and exact project_row, actual frozen-pending project_state, fake accepted/notstarted/accepted_run rejection, changed path/size/hash/content rejection, wrong Git type/blob/size and total overflow rejection, unchanged other AST/limits, exact admission loading. All other top-level AST except the three added cap helpers, project_read/project_row/build and fixed exception is identical to runtime. Changed build hunks are only per-commit size/content guard and object inventory cap helper.
+
+Actual interval has 70 Git objects totaling 12,898,924 bytes; only the precisely pinned archive exceeds 8 MiB. This is below the unchanged total cap. Actual bundle/outer-ZIP size is not yet known because no backup was built; original 16/17 MiB gates must still pass at the authorized real build. No production scripts or runtime helper installed, no formal project files written, no QA/capture/PROJECT freeze/status, commit, backup build or upload.
