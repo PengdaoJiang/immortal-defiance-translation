@@ -1,0 +1,122 @@
+--- prepare.py
++++ prepare.py
+@@ -22,6 +22,7 @@
+ INDEX = "data/editorial/m6/technical-20261106/disaster-runtime-assets-20261111/pinned-source-index-v2.json"
+ INDEX_SHA = "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+ BASE_REV = "f4c902e75c1f226fde45d24832091b477adb6bd8"
++V13_A_LOCK_SHA = "9d81c5a1ce1d63362ceb5083b2bb4faac0ed479516320c58c919a61a8842c405"
+ V12_A_LOCK_SHA = "9f915bb4536fc7717f55eb6eba341fc0222396c4107baf01858610f86efdb090"
+ ACCEPTED_SUCCESSOR_FILES = {
+     "translation/en/units/SU-000920.json": "64912248f193455a2ec62dcf4e24130b2f02b65422f0983c72ed9ab489c9cb57",
+@@ -975,20 +976,81 @@
+ 
+ 
+ def process_v13(rows, holds):
++    """Consume frozen A mechanically; never promote other groups or install."""
+     group = "v13"
+-    selection = obj(str(BASE / group / FROZEN[group][0]))
+-    for unit in selection["units"]:
++    prefix = str(BASE / group)
++    a_path = prefix + "/adjudication/job-01/disposition.json"
++    a_lock = prefix + "/adjudication/job-01/output-locks.json"
++    if digest(read(a_lock)) != V13_A_LOCK_SHA:
++        raise ValueError("V13 A lock identity drift")
++    locked(a_path, a_lock)
++    a = obj(a_path)
++    if a["status"] != "final_volume_reader_selection_adjudicated" or a["holds"] or a["open_reader_revisions"]:
++        raise ValueError("V13 A unresolved/status mismatch")
++    def verified(ref):
++        raw = read(ref["path"])
++        if len(raw) != ref["bytes"] or digest(raw) != ref["sha256"].lower():
++            raise ValueError("V13 frozen reference drift: " + ref["path"])
++        value = json.loads(raw)
++        return ptr(value, ref["pointer"]) if "pointer" in ref else value
++    # Direct effective manifests and their frozen outputs only, not historical replay.
++    for ref in obj(a_lock)["input_manifests"]:
++        manifest = verified(ref)
++        for output in manifest["outputs"]:
++            raw = read(output["path"])
++            if len(raw) != output["bytes"] or digest(raw) != output["sha256"].lower():
++                raise ValueError("V13 upstream output drift: " + output["path"])
++    for ref in a["inputs"].values():
++        verified(ref)
++    assembly = a["assembly"]
++    units = verified(assembly["base"])
++    chapter_end = verified(assembly["ordinary_placement"]["chapter_end_target_ids"])
++    removed = set(assembly["remove_original_field_targets"])
++    if len(removed) != 5:
++        raise ValueError("V13 five-return closure drift")
++    placements = []
++    for unit in units:
+         uid, path = unit["unit"], unit["path"]
+-        for kind in ("reader_full", "reader_choice"):
++        guard_target_file(path)
++        document = obj(path)
++        for kind in assembly["selected_categories"]:
+             for n in unit.get(kind, []):
+                 tid = f"{uid}-T{n:04d}"
+-                add(rows, holds, group, path, f"/segments/{n-1}/notes", tid,
+-                    [f"{uid}-P{n:04d}"], position="chapter-end",
+-                    label=f"frozen P {kind} candidate; C/A not accepted")
+-    for r in selection["titles"]:
+-        body = r["reader_verbatim_including_Title_note_label"]
+-        add_title(rows, holds, group, r["unit"], body["utf8"], expected=body["sha256"],
+-                  label="frozen P title candidate; C/A not accepted")
++                if tid in removed:
++                    continue
++                seg = document["segments"][n-1]
++                placements.append({"target_id": tid, "source_ids": seg["source_paragraph_ids"],
++                    "en_sha256": digest(seg["en"].encode()),
++                    "reader_sha256": digest(seg["notes"].encode()),
++                    "source": {"path": path, "sha256": digest(read(path)), "pointer": f"/segments/{n-1}/notes"},
++                    "position": "chapter-end" if tid in chapter_end else "adjacent"})
++    replacements = verified(assembly["replace_four_with_exact_rows"])
++    suppressed = a["dispositions"]["suppressed_false_count"]["target_id"]
++    if len(replacements) != 4 or {p["target_id"] for p in replacements} != removed - {suppressed}:
++        raise ValueError("V13 four replacements and suppression do not close five returns")
++    placements.extend(replacements)
++    placements.extend(verified(assembly["append_title_rows"]))
++    placements.extend(assembly["append_placements"])
++    placements.sort(key=lambda p: p["target_id"])
++    if digest(json.dumps(placements, ensure_ascii=False, separators=(",", ":")).encode()) != assembly["expanded_array_digest"]["sha256"].lower():
++        raise ValueError("V13 exact expanded A array drift")
++    if len(placements) != 235 or len({p["target_id"] for p in placements}) != 235 or suppressed in {p["target_id"] for p in placements}:
++        raise ValueError("V13 235 distinct external owners mismatch")
++    if {pos: sum(p["position"] == pos for p in placements) for pos in ("adjacent", "chapter-end")} != {"adjacent": 187, "chapter-end": 48}:
++        raise ValueError("V13 positions mismatch")
++    embedded = verified(a["embedded"]["selector"])
++    if len(embedded) != 3:
++        raise ValueError("V13 embedded count mismatch")
++    for item, size in zip(embedded, a["embedded"]["full_en_bytes"]):
++        path, pointer = item["en"].split("#")
++        guard_target_file(path)
++        raw = ptr(obj(path), pointer).encode()
++        if len(raw) != size or item["keep_once_whole"]["utf8"] != [0, size] or digest(raw) != item["keep_once_whole"]["sha256"].lower():
++            raise ValueError("V13 complete embedded string drift")
++    for placement in placements:
++        validate_placement_actual(placement)
++        rows.append({"group": group, "status": "V13 A adjudicated; awaiting sole formal integration",
++                     "placement": placement, "recommended_outlet": "placements; V13 A"})
+ 
+ 
+ def bounded_preview(rows, segments, unit_ids):
+@@ -1121,7 +1183,7 @@
+             note = ptr(obj(source["path"]), source["pointer"])
+             segments[p["target_id"]] = digest((segment["en"] + "\0" + note).encode())
+             continue
+-        if route in ("placements; V10 A", "placements; V11 A", "placements; V12 A"):
++        if route in ("placements; V10 A", "placements; V11 A", "placements; V12 A", "placements; V13 A"):
+             validate_placement_actual(p)
+             placements.append(p)
+             continue
+@@ -1176,8 +1238,9 @@
+                 pipeline._master_external_text(placement, cache)
+     result = {"coverage": "partial", "status": "mechanical assembly only; listed A scopes verified, other scopes await effective C/A; not formally installed",
+               "groups": args.groups, "rows": rows, "holds": holds,
+-              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v10", "v11", "v12") if g in args.groups],
++              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v10", "v11", "v12", "v13") if g in args.groups],
+               "non_note_dispositions": non_note_dispositions(args.groups),
++              "responsibility_holds": [g for g in ("v09", "v06-v08") if g in args.groups],
+               "late_groups": {g: {"selection": str(BASE / g / p),
+                                   "reason": "no P output lock observed; excluded from frozen preview"}
+                               for g, (p, lock) in FROZEN.items() if not (ROOT / BASE / g / lock).is_file()},

@@ -1,0 +1,23 @@
+--- prepare.py
++++ prepare.py
+@@ -814,11 +814,17 @@
+                 pin = payloads[path]
+                 raw = read(path)
+                 if len(raw) != pin["bytes"] or digest(raw) != pin["sha256"].lower():
+-                    if (path != "translation/en/units/SU-001740.json"
++                    if (path not in ("translation/en/units/SU-001740.json",
++                                     "translation/en/units/SU-001761.json")
+                             or digest(raw) != ACCEPTED_SUCCESSOR_FILES[path]):
+                         raise ValueError(f"V11 accepted unit-file pin drift: {path}")
+-                    verify_special_field(path, "/segments/37/notes")
+-                    verify_special_field(path, "/segments/40/notes")
++                    baseline_raw, _ = special_baseline(path)
++                    if (len(baseline_raw) != pin["bytes"]
++                            or digest(baseline_raw) != pin["sha256"].lower()):
++                        raise ValueError(f"V11 successor baseline differs from A reception pin: {path}")
++                    # Exact approved whole-file successor and ONLY its named en edit.
++                    # add() separately binds unchanged notes to current whole-file SHA.
++                    verify_special_field(path, f"/segments/{index}/notes")
+                 seen_files.add(path)
+             overlay = overlay_by_id.get(tid)
+             position = overlay["position"] if overlay else "adjacent"
