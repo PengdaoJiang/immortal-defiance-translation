@@ -1,0 +1,1698 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -2577,6 +2577,18 @@
+ def validate_patch_ledger(
+     patch_doc: dict[str, Any], config: dict[str, Any]
+ ) -> list[dict[str, Any]]:
++    issues_path = ROOT / "data" / "editorial" / "issues.tsv"
++    try:
++        issue_raw = issues_path.read_bytes()
++    except FileNotFoundError as exc:
++        raise PipelineError(f"Issue ledger is missing: {issues_path}") from exc
++    return _validate_patch_ledger_with_issues(patch_doc, config, issue_raw)
++
++
++def _validate_patch_ledger_with_issues(
++    patch_doc: dict[str, Any], config: dict[str, Any], issue_raw: bytes,
++) -> list[dict[str, Any]]:
++    """Run the unchanged patch checks against explicitly read issue bytes."""
+     if patch_doc.get("schema_version") != 1:
+         raise PipelineError("Patch ledger schema_version must be 1")
+     if patch_doc.get("application_model") != "line-anchored-first-then-ordered-global":
+@@ -2599,12 +2611,9 @@
+         "reason",
+         "depends_on",
+     }
+-    issues_path = ROOT / "data" / "editorial" / "issues.tsv"
+-    try:
+-        with issues_path.open("r", encoding="utf-8", newline="") as handle:
+-            raw_issue_rows = list(csv.reader(handle, delimiter="\t"))
+-    except FileNotFoundError as exc:
+-        raise PipelineError(f"Issue ledger is missing: {issues_path}") from exc
++    if not isinstance(issue_raw, bytes):
++        raise PipelineError("Explicit issue input must be bytes")
++    raw_issue_rows = list(csv.reader(io.StringIO(issue_raw.decode("utf-8"), newline=""), delimiter="\t"))
+     if not raw_issue_rows or tuple(raw_issue_rows[0]) != ISSUE_HEADER:
+         raise PipelineError("Issue ledger header does not match the required schema")
+     known_issue_ids: set[str] = set()
+@@ -2725,7 +2734,23 @@
+     original_lines: list[str], config: dict[str, Any]
+ ) -> tuple[list[LineRecord], list[dict[str, Any]]]:
+     patch_doc = load_json(ROOT / config["patches_path"])
+-    approved = validate_patch_ledger(patch_doc, config)
++    issues_path = ROOT / "data/editorial/issues.tsv"
++    try:
++        issue_raw = issues_path.read_bytes()
++    except FileNotFoundError as exc:
++        raise PipelineError(f"Issue ledger is missing: {issues_path}") from exc
++    return _apply_patch_document(original_lines, config, patch_doc, issue_raw)
++
++
++def _apply_patch_document(
++    original_lines: list[str], config: dict[str, Any], patch_doc: dict[str, Any], issue_raw: bytes,
++) -> tuple[list[LineRecord], list[dict[str, Any]]]:
++    """Apply the same complete source algorithm to an already-read ledger.
++
++    This is a pure data boundary, not an acceptance or inheritance grant. The
++    caller owns byte provenance; every original patch check still runs here.
++    """
++    approved = _validate_patch_ledger_with_issues(patch_doc, config, issue_raw)
+     records = [
+         LineRecord(source_line=index, raw=line, text=line)
+         for index, line in enumerate(original_lines, start=1)
+@@ -4708,7 +4733,8 @@
+ 
+ 
+ def chinese_alignment_batch_input_manifest(
+-    corpus: Corpus, batch: dict[str, Any]
++    corpus: Corpus, batch: dict[str, Any], *,
++    _locked_ledgers: dict[str, bytes] | None = None,
+ ) -> dict[str, Any]:
+     """Build the canonical locked-input manifest for one M1 production task."""
+     scopes = chinese_alignment_scopes(corpus)
+@@ -4750,10 +4776,14 @@
+                 "patch_ids": evidence[scope_id]["patch_ids"],
+             }
+         )
++    if _locked_ledgers is not None and (set(_locked_ledgers) != set(M1_ALIGNMENT_INPUT_PATHS)
++            or any(not isinstance(raw, bytes) for raw in _locked_ledgers.values())):
++        raise PipelineError("Explicit M1 input view requires all four exact ledger byte sets")
+     locked_inputs = [
+         {
+             "path": relative_path,
+-            "sha256": sha256_bytes((ROOT / relative_path).read_bytes()),
++            "sha256": sha256_bytes((ROOT / relative_path).read_bytes() if _locked_ledgers is None
++                                   else _locked_ledgers[relative_path]),
+         }
+         for relative_path in M1_ALIGNMENT_INPUT_PATHS
+     ]
+@@ -4827,6 +4857,171 @@
+     return additions
+ 
+ 
++def _source_preserved_issue_delta(
++    before_ledgers: dict[str, bytes], after_ledgers: dict[str, bytes],
++    reviewed: dict[str, Any], *,
++    before_source: dict[str, bytes], after_source: dict[str, bytes],
++    before_alignment: bytes, after_alignment: bytes,
++    batch_scope_ids: Sequence[str],
++) -> dict[str, Any]:
++    """Compare an exact, source-preserving issue append; grant no acceptance.
++
++    This pure checker has no filesystem reads, writes, receipt fabrication,
++    reconstructor token or active successor call site. The eventual caller
++    must obtain reviewed bytes from the actual frozen P/C/A, validate the real
++    predecessor and current batch chains, and prove each inherited manifest.
++    Equal source bytes alone do not validate past ledger changes. In particular
++    this does not replace the existing eight-patch source/M1 precheck.
++    """
++    def reject(message: str) -> None:
++        raise PipelineError("Preserved-source issue delta: " + message)
++
++    def rows(raw: bytes, header: Sequence[str], label: str) -> list[dict[str, str]]:
++        if not isinstance(raw, bytes) or not raw.endswith(b"\n"):
++            reject(label + " requires complete newline-terminated UTF-8 bytes")
++        try:
++            values = list(csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter="\t"))
++        except (UnicodeError, csv.Error) as exc:
++            reject(label + " is not a valid TSV: " + str(exc))
++        if not values or tuple(values[0]) != tuple(header):
++            reject(label + " has a different header")
++        if any(len(row) != len(header) or any(c in value for value in row for c in "\t\r\n")
++               for row in values[1:]):
++            reject(label + " has malformed or multiline fields")
++        return [dict(zip(header, row, strict=True)) for row in values[1:]]
++
++    ledger_names = set(M1_ALIGNMENT_INPUT_PATHS)
++    if (set(before_ledgers) != ledger_names or set(after_ledgers) != ledger_names
++            or any(not isinstance(raw, bytes) for raw in [*before_ledgers.values(), *after_ledgers.values()])):
++        reject("requires the exact four before/after ledger byte sets")
++    for name in ("data/editorial/patches.json", "data/editorial/typo-candidates.tsv"):
++        if before_ledgers[name] != after_ledgers[name]:
++            reject(name + " must remain byte-identical")
++
++    source_names = {"baseline", "critical", "paragraphs", "source_units"}
++    if (set(before_source) != source_names or set(after_source) != source_names
++            or any(not isinstance(raw, bytes) or not raw for raw in before_source.values())
++            or before_source != after_source):
++        reject("baseline, critical text and complete source projections must be byte-identical")
++    required = {"schema_version", "source_sha256s", "issues", "issue_scopes", "anchors", "scope_notes"}
++    if (not isinstance(reviewed, dict) or set(reviewed) != required
++            or type(reviewed["schema_version"]) is not int or reviewed["schema_version"] != 1
++            or reviewed["source_sha256s"] != {name: sha256_bytes(before_source[name]) for name in source_names}):
++        reject("reviewed declaration does not bind these exact source bytes")
++
++    appended: dict[str, list[dict[str, str]]] = {}
++    for name, header, key in (("data/editorial/issues.tsv", ISSUE_HEADER, "issues"),
++                              ("data/editorial/issue-scopes.tsv", ISSUE_SCOPE_HEADER, "issue_scopes")):
++        old, new = before_ledgers[name], after_ledgers[name]
++        prior_rows, current_rows = rows(old, header, name), rows(new, header, name)
++        expected = reviewed[key]
++        if (not isinstance(expected, list) or not expected
++                or any(not isinstance(row, dict) or set(row) != set(header)
++                       or any(not isinstance(value, str) for value in row.values()) for row in expected)
++                or not new.startswith(old)
++                or current_rows != [*prior_rows, *expected]):
++            reject(name + " must preserve every old byte and append exactly the reviewed rows")
++        appended[key] = expected
++    issues = appended["issues"]
++    links = appended["issue_scopes"]
++    ids = [row["issue_id"] for row in issues]
++    prior_ids = {row["issue_id"] for row in rows(before_ledgers["data/editorial/issues.tsv"], ISSUE_HEADER, "prior issues")}
++    if (len(set(ids)) != len(ids) or set(ids) & prior_ids
++            or any(not re.fullmatch(r"ISSUE-[A-Z0-9-]+", value) for value in ids)):
++        reject("issue IDs must be unique, fresh and canonical")
++    if any(row["category"] != "interpretive" or row["status"] != "accepted"
++           or row["severity"] != "high" or row["confidence"] not in {"low", "medium", "high"}
++           or any(not row[key].strip() for key in ("observed", "proposal", "evidence_or_next_action", "notes"))
++           for row in issues):
++        reject("this bounded branch requires complete high-severity accepted interpretive records")
++    if (len(links) != len(ids) or {row["issue_id"] for row in links} != set(ids)
++            or any(row["relation"] != "unresolved-source-condition" or not row["notes"].strip() for row in links)):
++        reject("each new issue must have exactly one reviewed unresolved-source-condition link")
++    by_issue = {row["issue_id"]: row for row in issues}
++    by_link = {row["issue_id"]: row for row in links}
++
++    anchors = reviewed["anchors"]
++    anchor_keys = {"issue_id", "paragraph_id", "source_line", "start", "end", "observed", "paragraph_sha256"}
++    if (not isinstance(anchors, list) or len(anchors) != len(ids)
++            or any(not isinstance(anchor, dict) or set(anchor) != anchor_keys
++                   or any(not isinstance(anchor[key], str) for key in ("issue_id", "paragraph_id", "observed", "paragraph_sha256"))
++                   for anchor in anchors)
++            or {anchor["issue_id"] for anchor in anchors} != set(ids)):
++        reject("reviewed anchors must identify each new issue exactly once")
++    try:
++        baseline_lines = before_source["baseline"].decode("utf-8").splitlines()
++        paragraphs = [json.loads(line) for line in before_source["paragraphs"].decode("utf-8").splitlines()]
++    except (UnicodeError, ValueError) as exc:
++        reject("source evidence is malformed: " + str(exc))
++    if any(not isinstance(row, dict) or not isinstance(row.get("paragraph_id"), str) for row in paragraphs):
++        reject("paragraph projection has malformed identities")
++    by_paragraph = {row["paragraph_id"]: row for row in paragraphs}
++    if len(by_paragraph) != len(paragraphs):
++        reject("paragraph projection has duplicate identities")
++    seen_spans: set[tuple[str, int, int]] = set()
++    for anchor in anchors:
++        pid, line, start, end = (anchor[key] for key in ("paragraph_id", "source_line", "start", "end"))
++        if (not isinstance(pid, str) or not re.fullmatch(r"SU-[0-9]{6}-P[0-9]{4}", pid)
++                or any(type(value) is not int for value in (line, start, end))
++                or not 1 <= line <= len(baseline_lines) or not 0 <= start < end):
++            reject("anchor must use a stable paragraph and exact integer offsets")
++        span = (pid, start, end)
++        if span in seen_spans:
++            reject("duplicate source anchor")
++        seen_spans.add(span)
++        paragraph = by_paragraph.get(pid, {})
++        original = baseline_lines[line - 1]
++        issue_id = anchor["issue_id"]
++        if (paragraph.get("source_line") != line or paragraph.get("source_unit_id") != pid.rsplit("-P", 1)[0]
++                or paragraph.get("zh_diplomatic") != original or paragraph.get("zh_critical") != original
++                or paragraph.get("diplomatic_sha256") != sha256_text(original)
++                or paragraph.get("critical_sha256") != sha256_text(original)
++                or anchor["paragraph_sha256"] != sha256_text(original)
++                or end > len(original) or original[start:end] != anchor["observed"]
++                or anchor["observed"] not in by_issue[issue_id]["observed"]
++                or by_issue[issue_id]["source_location"] != str(line)
++                or by_link[issue_id]["scope_id"] != paragraph.get("source_unit_id")):
++            reject("anchor, baseline, diplomatic/critical paragraph and issue link disagree")
++
++    prior_rows = rows(before_alignment, CHINESE_REVIEW_HEADER, "prior alignment")
++    current_rows = rows(after_alignment, CHINESE_REVIEW_HEADER, "candidate alignment")
++    prior_ids = [row["scope_id"] for row in prior_rows]
++    if (len(set(prior_ids)) != len(prior_ids)
++            or prior_ids != [row["scope_id"] for row in current_rows]):
++        reject("alignment must preserve the complete ordered scope identities")
++    batch_ids = list(batch_scope_ids)
++    changed = {row["scope_id"] for row in links}
++    notes = reviewed["scope_notes"]
++    if (not batch_ids or len(set(batch_ids)) != len(batch_ids)
++            or not set(batch_ids) <= set(prior_ids) or not changed <= set(batch_ids)
++            or not isinstance(notes, dict) or set(notes) != changed
++            or any(not isinstance(value, str) or not value.strip() or any(c in value for c in "\t\r\n") for value in notes.values())):
++        reject("changed scopes and exact notes must be bounded by the supplied canonical batch")
++    changed_subjects = []
++    for old, new in zip(prior_rows, current_rows, strict=True):
++        sid = old["scope_id"]
++        if sid not in batch_ids:
++            if old != new:
++                reject("unaffected batches must retain their entire governance rows")
++            continue
++        expected = governed_subject_payload(old, exclude_status=False)
++        if sid in changed:
++            if old["review_status"] != "approved" or old["issue_ids"]:
++                reject("this bounded branch requires previously approved scopes without issue IDs")
++            expected.update(review_status="unresolvable", notes=notes[sid],
++                            issue_ids=";".join(row["issue_id"] for row in links if row["scope_id"] == sid))
++        if governed_subject_payload(new, exclude_status=False) != expected:
++            reject("scope payload differs beyond the exact reviewed unresolved disposition")
++        if sid in changed:
++            changed_subjects.append({"scope_id": sid,
++                "before": governed_subject_sha256(old, exclude_status=False),
++                "after": governed_subject_sha256(new, exclude_status=False)})
++    return {"checked_delta_only": True, "source_unchanged": True,
++            "issue_ids": ids, "changed_scopes": changed_subjects,
++            "before_ledger_locks": [{"path": name, "sha256": sha256_bytes(before_ledgers[name])} for name in M1_ALIGNMENT_INPUT_PATHS],
++            "after_ledger_locks": [{"path": name, "sha256": sha256_bytes(after_ledgers[name])} for name in M1_ALIGNMENT_INPUT_PATHS]}
++
++
+ def _m1_reconstruct_unchanged_input_sha256(
+     *, current: dict[str, Any], predecessor: dict[str, Any],
+     producer: dict[str, Any], receipts: dict[str, Any],
+@@ -4883,7 +5078,8 @@
+ 
+ 
+ def _m1_source_successor_reconstructor(
+-    corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Path, Path, Path],
++    corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Any, Any, Any],
++    *, evidence_view: Any = None, _locked_ledgers: dict[str, bytes] | None = None,
+ ) -> Any:
+     """Check the real source/M1 successor once, then reconstruct only old locks.
+ 
+@@ -4892,11 +5088,42 @@
+     The four actual accepted M1 chains and their current canonical inputs are
+     mandatory. No M2/M3 permission or acceptance is produced here.
+     """
+-    if (not receipts.get("valid") or not isinstance(inputs, tuple) or len(inputs) != 3
+-            or any(not isinstance(path, _NativePath) or not path.resolve().is_relative_to(ROOT.resolve())
+-                   or not path.is_file() for path in inputs)):
+-        raise PipelineError("M1 source successor requires its exact three evidence paths")
+-    witness = load_json(inputs[0])
++    if not receipts.get("valid") or not isinstance(inputs, tuple) or len(inputs) != 3:
++        raise PipelineError("M1 source successor requires its exact three evidence inputs")
++    if evidence_view is None:
++        if any(not isinstance(path, _NativePath) or not path.resolve().is_relative_to(ROOT.resolve())
++               or not path.is_file() for path in inputs):
++            raise PipelineError("M1 source successor requires its exact three evidence paths")
++        input_refs = tuple({"path": path.relative_to(ROOT).as_posix(), "sha256": sha256_bytes(path.read_bytes())} for path in inputs)
++    else:
++        if __package__:
++            from . import editorial_delta as editorial
++        else:
++            import editorial_delta as editorial
++        if (type(evidence_view) not in {editorial.PinnedEditorialView, editorial.GitPinnedEditorialView}
++                or evidence_view._root != _NativePath(ROOT).resolve()):
++            raise PipelineError("M1 source evidence must be an explicit same-root pinned view, not a callback")
++        input_refs = inputs
++        evidence_view.verify()
++    def read_locked(ref):
++        if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
++                or not isinstance(ref.get("path"), str) or not isinstance(ref.get("sha256"), str)
++                or not re.fullmatch(r"[A-F0-9]{64}", ref["sha256"])):
++            raise PipelineError("M1 source evidence requires an exact signed reference")
++        raw = (_m2_locked_reference(ref).read_bytes() if evidence_view is None
++               else evidence_view.read_bytes(ref["path"]))
++        if sha256_bytes(raw) != ref["sha256"]:
++            raise PipelineError("M1 source evidence differs from the original locked bytes")
++        return raw
++    def read_json(ref):
++        return json.loads(read_locked(ref))
++    def read_rows(ref):
++        values = list(csv.reader(io.StringIO(read_locked(ref).decode("utf-8")), delimiter="\t"))
++        if (not values or tuple(values[0]) != CHINESE_REVIEW_HEADER
++                or len(values) < 2 or any(len(row) != len(CHINESE_REVIEW_HEADER) for row in values[1:])):
++            raise PipelineError("M1 source successor governed-row TSV differs")
++        return [dict(zip(CHINESE_REVIEW_HEADER, row, strict=True)) for row in values[1:]]
++    witness = read_json(input_refs[0])
+     packages = witness.get("m1_packages")
+     if (not isinstance(packages, list) or len(packages) != 4
+             or len({row.get("batch_id") for row in packages if isinstance(row, dict)}) != 4):
+@@ -4920,8 +5147,8 @@
+         ids = [producer_id, review_id, adjudication_id]
+         row = receipts["by_id"][ids[0]]
+         producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
+-        canonical = chinese_alignment_batch_input_manifest(corpus, batch)
+-        signed_input = load_json(_m2_locked_reference(package["canonical_input"]))
++        canonical = chinese_alignment_batch_input_manifest(corpus, batch, _locked_ledgers=_locked_ledgers)
++        signed_input = read_json(package["canonical_input"])
+         digest = canonical_payload_sha256(canonical)
+         if (canonical != signed_input or digest != package.get("input_manifest_sha256")
+                 or producer.get("input_manifest_sha256") != digest or row.get("input_sha256") != digest
+@@ -4931,18 +5158,18 @@
+             raise PipelineError("M1 source successor canonical input/real P binding differs")
+         # The existing complete validator checks actual C/A, every scope subject,
+         # source hash, issue set and disposition. No synthetic accepted fallback.
+-        scope_rows = _read_exact_tsv_rows(_m2_locked_reference(package["blank_governance_rows"]),
+-            CHINESE_REVIEW_HEADER, label="M1 source successor governed rows", require_rows=True)
++        scope_rows = read_rows(package["blank_governance_rows"])
+         rows_by_scope = {value["scope_id"]: value for value in scope_rows}
+         if (len(rows_by_scope) != len(scope_rows) or set(rows_by_scope) != set(batch["scope_ids"])
+                 or chinese_alignment_batch_subject_sha256(batch["scope_ids"], rows_by_scope) != package["subject_sha256"]):
+             raise PipelineError("M1 source successor complete governed scope differs")
+-        errors = validate_m1_alignment_batch_artifacts(corpus, batch=batch, rows_by_scope=rows_by_scope,
++        errors = _validate_m1_alignment_batch_artifacts_against_manifest(corpus, batch=batch, rows_by_scope=rows_by_scope,
+             receipts=receipts, producer_receipt_id=ids[0], review_receipt_id=ids[1], adjudication_receipt_id=ids[2],
+-            dossier_path=row["output_path"], subject_sha256=package["subject_sha256"])
++            dossier_path=row["output_path"], subject_sha256=package["subject_sha256"],
++            input_manifest=canonical)
+         if errors:
+             raise PipelineError("M1 source successor actual P/C/A artifacts differ: " + "; ".join(errors[:4]))
+-        prior = load_json(_m2_locked_reference(producer.get("inheritance", {}).get("actual_prior_input")))
++        prior = read_json(producer.get("inheritance", {}).get("actual_prior_input"))
+         prior_ref = producer.get("inheritance", {}).get("actual_prior_P")
+         prior_producer = load_json(_m2_locked_reference(prior_ref))
+         historical = [value for value in receipts.get("by_id", {}).values()
+@@ -4972,12 +5199,12 @@
+             ref = refs[lock["path"]]
+             if ref.get("sha256") != lock["sha256"]:
+                 raise PipelineError("M1 source successor ledger witness is not signed by the real M1 input")
+-            _m2_locked_reference(ref)
++            read_locked(ref)
+     config = load_config()
+     before_patch_ref = witness["before_ledgers"]["data/editorial/patches.json"]
+     after_patch_ref = witness["candidate_ledgers"]["data/editorial/patches.json"]
+-    before_patch, after_patch = [load_json(_m2_locked_reference(ref)) for ref in (before_patch_ref, after_patch_ref)]
+-    delta = _source_anchored_patch_delta(before_patch, after_patch, load_json(inputs[1]), config)
++    before_patch, after_patch = [read_json(ref) for ref in (before_patch_ref, after_patch_ref)]
++    delta = _source_anchored_patch_delta(before_patch, after_patch, read_json(input_refs[1]), config)
+     if (len(delta) != 8 or sorted(row["source_line"] for row in delta) != witness.get("changed_source_lines")
+             or len(expected_changed) != 5):
+         raise PipelineError("M1 source successor is not the exact eight-line/five-unit delta")
+@@ -4985,7 +5212,7 @@
+     for logical in M1_ALIGNMENT_INPUT_PATHS:
+         if not logical.endswith(".tsv"):
+             continue
+-        before_raw, after_raw = [_m2_locked_reference(witness[key][logical]).read_bytes()
++        before_raw, after_raw = [read_locked(witness[key][logical])
+                                  for key in ("before_ledgers", "candidate_ledgers")]
+         prior_rows = list(csv.DictReader(io.StringIO(before_raw.decode("utf-8-sig")), delimiter="\t"))
+         current_rows = list(csv.DictReader(io.StringIO(after_raw.decode("utf-8-sig")), delimiter="\t"))
+@@ -5003,20 +5230,24 @@
+         raise PipelineError("M1 source successor typo/scope append exceeds the exact changed lines/units")
+     # Standard source processing only. No run_build, QA, gate or receipt writes.
+     baseline_raw, _, original_lines, _ = read_and_validate_baseline(config)
+-    if _m2_locked_reference(witness.get("baseline")).read_bytes() != baseline_raw:
++    if read_locked(witness.get("baseline")) != baseline_raw:
+         raise PipelineError("M1 source successor immutable baseline differs")
+     corpora = []
+-    for ref in (before_patch_ref, after_patch_ref):
+-        records, _ = apply_patches(original_lines, {**config, "patches_path": ref["path"]})
++    for key, ref in (("before_ledgers", before_patch_ref), ("candidate_ledgers", after_patch_ref)):
++        if evidence_view is None:
++            records, _ = apply_patches(original_lines, {**config, "patches_path": ref["path"]})
++        else:
++            records, _ = _apply_patch_document(original_lines, config, read_json(ref),
++                                                read_locked(witness[key]["data/editorial/issues.tsv"]))
+         raw = ("\r\n".join(record.text for record in records) + "\r\n").encode("utf-8")
+         if ref is before_patch_ref:
+             if (sha256_bytes(raw) != witness.get("before_critical_sha256")
+-                    or inputs[2].read_bytes() != raw):
++                    or read_locked(input_refs[2]) != raw):
+                 raise PipelineError("M1 source successor exact old critical reproduction differs")
+         else:
+             critical_ref = witness["source_generated_outputs"]["critical"]
+             if (sha256_bytes(raw) != witness.get("after_critical_sha256")
+-                    or _m2_locked_reference(critical_ref).read_bytes() != raw):
++                    or read_locked(critical_ref) != raw):
+                 raise PipelineError("M1 source successor exact new critical reproduction differs")
+         corpora.append(segment_corpus(records, original_lines, config))
+     if corpora[1] != corpus or chinese_alignment_batches(corpora[0]) != chinese_alignment_batches(corpus):
+@@ -5027,7 +5258,14 @@
+             or {key for key in current_scopes if current_scopes[key] != before_scopes[key]} != expected_changed):
+         raise PipelineError("M1 source successor changed scopes exceed the accepted four packages")
+     changed_batches = {row["batch_id"] for row in packages}
++    if evidence_view is not None:
++        evidence_view.verify()
++        if any(sha256_bytes((ROOT / lock["path"]).read_bytes() if _locked_ledgers is None
++                           else _locked_ledgers[lock["path"]]) != lock["sha256"] for lock in after_locks):
++            raise PipelineError("M1 current ledger changed during source-evidence verification")
+     def reconstruct(current: dict[str, Any], producer: dict[str, Any], ids: tuple[str, str, str]) -> str:
++        if evidence_view is not None:
++            evidence_view.verify()
+         if current.get("batch_id") in changed_batches or current.get("locked_inputs") != after_locks:
+             raise PipelineError("M1 source inheritance cannot replace a changed package or unbound ledger")
+         predecessor = {**current, "locked_inputs": prior_locks}
+@@ -5036,38 +5274,54 @@
+     return reconstruct
+ 
+ 
+-def _m1_bind_source_reconstructor_issuer(precheck: Any) -> tuple[Any, Any]:
+-    """Bind consumption to the exact closure issued by this real precheck.
+-
+-    Issuance is private to the wrapper; there is no public token or registrar
+-    that can authorize an arbitrary callback. Weak keys keep this invocation's
+-    evidence alive only while its issued reconstructor is still held.
+-    """
++def _m1_preserved_source_precheck(corpus: Corpus, receipts: dict[str, Any]) -> Any:
++    if __package__:
++        from . import source_preserved_successor as preserved
++    else:
++        import source_preserved_successor as preserved
++    return preserved._verified_reconstructor(corpus, receipts)
++
++
++def _m1_bind_source_reconstructor_issuer(historical_precheck: Any, preserved_precheck: Any) -> tuple[Any, Any, Any, Any]:
++    """Seal only these two complete prechecks, with no registration escape hatch."""
+     from weakref import WeakKeyDictionary, ref
+     issued: Any = WeakKeyDictionary()
+     missing = object()
+-    def checked_precheck(corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Path, Path, Path]) -> Any:
+-        reconstruct = precheck(corpus, receipts, inputs)
++    def issue(reconstruct, prior_registry=None):
+         credential = object()
+-        issued[reconstruct] = (ref(reconstruct), credential)
++        issued[reconstruct] = (ref(reconstruct), credential, prior_registry)
+         return reconstruct, credential
+-    def consume(value: Any, current: dict[str, Any], producer: dict[str, Any], ids: tuple[str, str, str]) -> str:
++    def checked_historical(corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Any, Any, Any], *, evidence_view: Any = None, _locked_ledgers: dict[str, bytes] | None = None) -> Any:
++        return issue(historical_precheck(corpus, receipts, inputs, evidence_view=evidence_view, _locked_ledgers=_locked_ledgers))
++    def checked_preserved(corpus: Corpus, receipts: dict[str, Any]) -> Any:
++        reconstruct, prior_registry = preserved_precheck(corpus, receipts)
++        return issue(reconstruct, prior_registry)
++    def binding(value):
+         if not isinstance(value, tuple) or len(value) != 2 or not callable(value[0]):
+             raise PipelineError("M1 source inheritance lacks actual verified source/M1 evidence")
+         try:
+-            binding = issued.get(value[0], missing)
++            found = issued.get(value[0], missing)
+         except TypeError:
+-            binding = missing
+-        if binding is missing or binding[0]() is not value[0] or binding[1] is not value[1]:
++            found = missing
++        if found is missing or found[0]() is not value[0] or found[1] is not value[1]:
+             raise PipelineError("M1 source inheritance reconstructor was not issued by this real precheck")
++        return found
++    def consume(value: Any, current: dict[str, Any], producer: dict[str, Any], ids: tuple[str, str, str]) -> str:
++        binding(value)
+         return value[0](current, producer, ids)
+-    return checked_precheck, consume
+-
+-
+-_m1_source_successor_reconstructor, _m1_use_source_reconstructor = _m1_bind_source_reconstructor_issuer(
+-    _m1_source_successor_reconstructor,
++    def consume_registry(value: Any) -> tuple[bytes, str]:
++        found = binding(value)
++        if found[2] is None:
++            raise PipelineError("M1 historical source proof cannot authorize a preserved-source registry transition")
++        return found[2]()
++    return checked_historical, checked_preserved, consume, consume_registry
++
++
++(_m1_source_successor_reconstructor, _m1_preserved_source_reconstructor,
++ _m1_use_source_reconstructor, _m1_use_preserved_source_registry) = _m1_bind_source_reconstructor_issuer(
++    _m1_source_successor_reconstructor, _m1_preserved_source_precheck,
+ )
+-del _m1_bind_source_reconstructor_issuer
++del _m1_bind_source_reconstructor_issuer, _m1_preserved_source_precheck
+ 
+ 
+ def _m1_source_input_references(declaration: Any, critical_sha256: str) -> tuple[Path, Path, Path] | None:
+@@ -5138,12 +5392,82 @@
+ 
+ 
+ 
++def _m1_has_registered_preserved_source(receipts: dict[str, Any]) -> bool:
++    ids = [row["receipt_id"] for row in receipts.get("by_id", {}).values()
++           if row.get("stage") == "M1" and row.get("scope_id") == "M1-V13-07"
++           and row.get("role") == "adjudicator" and row.get("status") == "accepted"]
++    if len(ids) != 1:
++        return False
++    review = receipts["by_id"].get(receipts["by_id"][ids[0]]["review_of_receipt_id"], {})
++    producer = receipts["by_id"].get(review.get("review_of_receipt_id"), {})
++    if not producer:
++        return False
++    raw = _m2_locked_reference({"path": producer["output_path"], "sha256": producer["output_sha256"]})
++    return "source_preserved_successor" in load_json(raw)
++
++
++def _m1_current_scope_receipts(corpus: Corpus) -> dict[str, Any]:
++    """Validate all registry structure and actual current M1 chain outputs.
++
++    Unrelated stale M2/M3 output bytes are not an M1 consumption dependency.
++    Every actual M1 output and inherited source dependency is still checked.
++    """
++    registry_path = ROOT / "data/governance/task-receipts.tsv"
++    raw = registry_path.read_bytes()
++    values = list(csv.reader(io.StringIO(raw.decode("utf-8")), delimiter="\t"))
++    if not values or tuple(values[0]) != TASK_RECEIPT_HEADER or any(len(r) != len(TASK_RECEIPT_HEADER) for r in values[1:]):
++        raise PipelineError("M1 cannot select outputs from a malformed receipt registry")
++    rows = [dict(zip(TASK_RECEIPT_HEADER, r, strict=True)) for r in values[1:]]
++    selected = {row["receipt_id"] for row in rows if row["stage"] == "M1"
++                and row["role"] == "adjudicator" and row["status"] == "accepted"}
++    report = _pipeline_governance.validate_selected_task_receipts(selected, workspace_root=ROOT, include_review_ancestors=True)
++    expected = {batch["batch_id"] for batch in chinese_alignment_batches(corpus)}
++    actual = [row["scope_id"] for row in report.get("by_id", {}).values()
++              if row.get("stage") == "M1" and row.get("role") == "adjudicator" and row.get("status") == "accepted"]
++    if set(actual) != expected or len(actual) != len(expected):
++        report["valid"] = False
++        report["errors"].append("M1 current accepted chains must cover each canonical batch exactly once")
++    if registry_path.read_bytes() != raw:
++        raise PipelineError("M1 registry changed during selected output validation")
++    return report
++
++
+ def _m1_alignment_reconstructor(corpus: Corpus, receipts: dict[str, Any],
+     source_inputs: tuple[Path, Path, Path] | None = None) -> Any:
+-    if source_inputs is None:
++    if _m1_has_registered_preserved_source(receipts):
++        # The new precheck internally composes the actual eight-patch precheck.
++        # It is not an OR alternative that can omit the source predecessor.
++        return _m1_preserved_source_reconstructor(corpus, receipts)
++    if source_inputs is not None:
++        return _m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++    retained = ROOT / "data/nomenclature/discovery/attempts/m2-eight-source-successor-20261023/PROJECT-input-manifest.json"
++    if not retained.is_file():
+         source_inputs = _m1_registered_source_inputs(receipts)
+-    return (_m1_source_successor_reconstructor(corpus, receipts, source_inputs)
+-            if source_inputs is not None else None)
++        return (_m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++                if source_inputs is not None else None)
++    if __package__:
++        from . import source_preserved_successor as preserved
++    else:
++        import source_preserved_successor as preserved
++    view, refs = preserved._load_exact_source_history()
++    return _m1_source_successor_reconstructor(corpus, receipts, refs, evidence_view=view)
++
++
++def _m1_preserved_source_history_registry(receipts: dict[str, Any], critical_sha256: str) -> tuple[bytes, Any]:
++    """Expose a predecessor registry only through a complete sealed transition."""
++    *_, corpus, actual_critical = _current_corpus_for_assembly()
++    current = _m1_current_scope_receipts(corpus)
++    header_rows = lambda report: [{key: row[key] for key in TASK_RECEIPT_HEADER}
++        for row in report.get("by_id", {}).values() if row.get("stage") == "M1"]
++    if (actual_critical != critical_sha256 or not current.get("valid")
++            or header_rows(current) != header_rows(receipts)
++            or not _m1_has_registered_preserved_source(current)):
++        raise PipelineError("M2 M1-history consumption lacks the exact current preserved-source chain")
++    proof = _m1_preserved_source_reconstructor(corpus, current)
++    raw, source_sha = _m1_use_preserved_source_registry(proof)
++    if source_sha != critical_sha256:
++        raise PipelineError("M2 M1-history consumption would cross source text")
++    return raw, proof
+ 
+ 
+ def _is_timezone_aware_iso8601(value: Any) -> bool:
+@@ -5307,11 +5631,37 @@
+     subject_sha256: str,
+     _input_reconstructor: Any = None,
+ ) -> list[str]:
+-    """Validate M1 artifacts against the current governed scopes and input manifest.
+-
+-    The existing contract locks global editorial ledgers, ordered scopes,
+-    neighboring source hashes, paragraph hashes, and patch IDs. Historical
+-    manifests remain evidence; a current chain must bind the recomputed manifest.
++    """Validate against physical current inputs or a real sealed reconstructor."""
++    try:
++        manifest = chinese_alignment_batch_input_manifest(corpus, batch)
++    except OSError as exc:
++        return [f"M1 batch locked input is unavailable: {exc}"]
++    return _validate_m1_alignment_batch_artifacts_against_manifest(
++        corpus, batch=batch, rows_by_scope=rows_by_scope, receipts=receipts,
++        producer_receipt_id=producer_receipt_id, review_receipt_id=review_receipt_id,
++        adjudication_receipt_id=adjudication_receipt_id, dossier_path=dossier_path,
++        subject_sha256=subject_sha256, input_manifest=manifest,
++        _input_reconstructor=_input_reconstructor)
++
++
++def _validate_m1_alignment_batch_artifacts_against_manifest(
++    corpus: Corpus,
++    *,
++    batch: dict[str, Any],
++    rows_by_scope: dict[str, dict[str, str]],
++    receipts: dict[str, Any],
++    producer_receipt_id: str,
++    review_receipt_id: str,
++    adjudication_receipt_id: str,
++    dossier_path: str,
++    subject_sha256: str,
++    _input_reconstructor: Any = None,
++    input_manifest: dict[str, Any],
++) -> list[str]:
++    """Compare artifacts with a previously verified input document.
++
++    This internal historical comparison grants no current-input acceptance.
++    The public validator always computes physical current inputs itself.
+     """
+     errors: list[str] = []
+     by_id = receipts.get("by_id", {})
+@@ -5327,11 +5677,7 @@
+     assert review_receipt is not None
+     assert adjudication_receipt is not None
+ 
+-    try:
+-        input_manifest = chinese_alignment_batch_input_manifest(corpus, batch)
+-        input_manifest_sha256 = canonical_payload_sha256(input_manifest)
+-    except OSError as exc:
+-        return [f"M1 batch locked input is unavailable: {exc}"]
++    input_manifest_sha256 = canonical_payload_sha256(input_manifest)
+     producer, producer_errors = _read_m1_json_artifact(
+         dossier_path, label="M1 producer dossier"
+     )
+@@ -5569,7 +5915,7 @@
+     """Validate the coverage ledger for systematic Chinese-source review."""
+     errors: list[str] = []
+     warnings: list[str] = []
+-    receipts = validate_task_receipts()
++    receipts = _m1_current_scope_receipts(corpus)
+     if not receipts["valid"]:
+         errors.extend(
+             f"Codex task receipts: {message}" for message in receipts["errors"]
+@@ -11804,6 +12150,8 @@
+     watched: list[dict[str, str]] = []
+     seen: set[str] = set()
+     history_registry: bytes | None = None
++    preserved_m1_proof = None
++    comparison_m1 = None
+     header_row = lambda row: {key: row[key] for key in TASK_RECEIPT_HEADER}
+     current_m1 = [header_row(row) for row in receipts.get("by_id", {}).values() if row.get("stage") == "M1"]
+     while True:
+@@ -11866,6 +12214,8 @@
+                 if not receipts.get("valid"):
+                     raise PipelineError("M2 source evidence endpoint lacks the actual source/M1 outputs")
+                 watched.extend({"path": receipts["by_id"][rid]["output_path"], "sha256": receipts["by_id"][rid]["output_sha256"]} for rid in selected_ids)
++            if preserved_m1_proof is not None:
++                _m1_use_preserved_source_registry(preserved_m1_proof)
+             return document, receipts, candidate_root, originals, watched
+         if old.get("source_critical_sha256") != critical_sha256:
+             raise PipelineError("M2 source evidence cannot cross source without that P's signed source inputs")
+@@ -11873,8 +12223,16 @@
+             raise PipelineError("cyclic M2 source evidence predecessor inheritance")
+         seen.add(old_hash)
+         old_rows = list(csv.DictReader(io.StringIO(originals[TASK_RECEIPTS_PATH].decode("utf-8-sig")), delimiter="\t"))
+-        if [row for row in old_rows if row.get("stage") == "M1"] != current_m1:
+-            raise PipelineError("M2 same-source evidence inheritance cannot change the actual M1 chains")
++        if comparison_m1 is None:
++            comparison_m1 = current_m1
++        if [row for row in old_rows if row.get("stage") == "M1"] != comparison_m1:
++            if preserved_m1_proof is not None:
++                raise PipelineError("M2 same-source history differs from the proven M1 predecessor")
++            prior_registry, preserved_m1_proof = _m1_preserved_source_history_registry(receipts, critical_sha256)
++            prior_rows = list(csv.DictReader(io.StringIO(prior_registry.decode("utf-8")), delimiter="\t"))
++            comparison_m1 = [row for row in prior_rows if row.get("stage") == "M1"]
++            if [row for row in old_rows if row.get("stage") == "M1"] != comparison_m1:
++                raise PipelineError("M2 same-source evidence does not equal the sealed exact M1 predecessor")
+         # Read historical statuses only from this P's exact immutable registry.
+         # They are never installed or merged into the live receipt report.
+         selected_ids = _accepted_control_chain_ids(old_rows, old, "M2", "PROJECT")
+@@ -12998,32 +13356,65 @@
+ 
+ def _m2_source_predecessor_corpus(
+     corpus: Corpus, critical_sha256: str, receipts: dict[str, Any],
+-    source_inputs: tuple[Path, Path, Path], *, prior_critical_sha256: str,
++    source_inputs: tuple[Any, Any, Any], *, prior_critical_sha256: str,
++    evidence_view: Any = None,
+ ) -> tuple[Corpus, str]:
+-    """Select the exact old source only after the actual source/M1 precheck.
+-
+-    This returns data for historical validation, not a guard result or a new
+-    M2/M3/M4 acceptance. Callers must still validate all signed old controls.
++    """Reconstruct old source from exact locked bytes, never from a search.
++
++    The strict actual source/M1 precheck is mandatory; this is not acceptance.
++    When supplied, the same-root pinned view owns all historical source reads.
+     """
+-    if (not isinstance(source_inputs, tuple) or len(source_inputs) != 3
+-            or any(not isinstance(path, _NativePath) or not path.resolve().is_relative_to(ROOT.resolve())
+-                   or not path.is_file() for path in source_inputs)):
+-        raise PipelineError("M2 source predecessor requires the exact three source evidence paths")
+-    witness = load_json(source_inputs[0])
++    if evidence_view is None:
++        if (not isinstance(source_inputs, tuple) or len(source_inputs) != 3
++                or any(not isinstance(path, _NativePath) or not path.resolve().is_relative_to(ROOT.resolve())
++                       or not path.is_file() for path in source_inputs)):
++            raise PipelineError("M2 source predecessor requires the exact three source evidence paths")
++        witness = load_json(source_inputs[0])
++    else:
++        if __package__:
++            from . import editorial_delta as editorial
++        else:
++            import editorial_delta as editorial
++        if (type(evidence_view) not in {editorial.PinnedEditorialView, editorial.GitPinnedEditorialView}
++                or evidence_view._root != _NativePath(ROOT).resolve()
++                or not isinstance(source_inputs, tuple) or len(source_inputs) != 3):
++            raise PipelineError("M2 historical source requires an exact same-root pinned view")
++        def read_locked(ref):
++            if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
++                    or not isinstance(ref.get("sha256"), str)
++                    or not re.fullmatch(r"[A-F0-9]{64}", ref["sha256"])):
++                raise PipelineError("M2 historical source requires exact locked references")
++            raw = evidence_view.read_bytes(ref["path"])
++            if sha256_bytes(raw) != ref["sha256"]:
++                raise PipelineError("M2 historical source bytes differ from their lock")
++            return raw
++        evidence_view.verify()
++        witness = json.loads(read_locked(source_inputs[0]))
+     if (witness.get("before_critical_sha256") != prior_critical_sha256
+             or witness.get("after_critical_sha256") != critical_sha256
+             or prior_critical_sha256 == critical_sha256):
+         raise PipelineError("M2 source predecessor old/new critical binding differs")
+     # Never replace this real precheck with a boolean or validator callback.
+-    _m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++    if evidence_view is None:
++        _m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++    else:
++        _m1_source_successor_reconstructor(corpus, receipts, source_inputs, evidence_view=evidence_view)
+     config = load_config()
+     _, _, lines, _ = read_and_validate_baseline(config)
+     before_ref = witness["before_ledgers"]["data/editorial/patches.json"]
+-    before_path = _m2_locked_reference(before_ref)
+-    records, _ = apply_patches(lines, {**config, "patches_path": before_path.relative_to(ROOT).as_posix()})
++    if evidence_view is None:
++        before_path = _m2_locked_reference(before_ref)
++        records, _ = apply_patches(lines, {**config, "patches_path": before_path.relative_to(ROOT).as_posix()})
++        critical_bytes = source_inputs[2].read_bytes()
++    else:
++        issue_ref = witness["before_ledgers"]["data/editorial/issues.tsv"]
++        records, _ = _apply_patch_document(lines, config, json.loads(read_locked(before_ref)), read_locked(issue_ref))
++        critical_bytes = read_locked(source_inputs[2])
+     raw = ("\r\n".join(record.text for record in records) + "\r\n").encode("utf-8")
+-    if (sha256_bytes(raw) != prior_critical_sha256 or source_inputs[2].read_bytes() != raw):
++    if sha256_bytes(raw) != prior_critical_sha256 or critical_bytes != raw:
+         raise PipelineError("M2 source predecessor standard reconstruction differs from the exact old critical")
++    if evidence_view is not None:
++        evidence_view.verify()
+     return segment_corpus(records, lines, config), prior_critical_sha256
+ 
+ 
+@@ -13066,35 +13457,59 @@
+ 
+ 
+ def _m2_source_generated_metadata(
+-    old_corpus: Corpus, corpus: Corpus, old_critical_path: Path,
++    old_corpus: Corpus, corpus: Corpus, old_critical_path: Path | None = None,
++    *, evidence_view: Any = None, metadata_refs: dict[str, dict[str, str]] | None = None,
+ ) -> list[dict[str, str]]:
+-    """Check exactly the two standard metadata projections; write nothing."""
+-    def projection(path: Path, records: Any) -> str:
+-        path = path.resolve()
+-        if not path.is_relative_to(ROOT.resolve()) or not path.is_file():
+-            raise PipelineError("M2 generated-source witness path is missing or outside the workspace")
++    """Check standard projections against explicit locked originals; write nothing."""
++    def projection(raw: bytes, records: Any, label: str) -> str:
++        handle = io.BytesIO(raw)
+         digest = hashlib.sha256()
+-        with path.open("rb") as handle:
+-            for record in records:
+-                # Exact existing write_jsonl(asdict(record)) format, streamed
+-                # against the original file instead of copying an 80MB tree.
+-                expected = (json.dumps(asdict(record), ensure_ascii=False) + "\n").encode("utf-8")
+-                if handle.readline() != expected:
+-                    raise PipelineError("M2 generated-source witness is not its exact standard corpus projection: " + path.relative_to(ROOT).as_posix())
+-                digest.update(expected)
+-            if handle.read(1):
+-                raise PipelineError("M2 generated-source witness has extra projection rows")
++        for record in records:
++            expected = (json.dumps(asdict(record), ensure_ascii=False) + "\n").encode("utf-8")
++            if handle.readline() != expected:
++                raise PipelineError("M2 generated-source witness is not its exact standard corpus projection: " + label)
++            digest.update(expected)
++        if handle.read(1):
++            raise PipelineError("M2 generated-source witness has extra projection rows")
+         return digest.hexdigest().upper()
++    logicals = {"build/manifests/paragraphs.jsonl": "paragraphs",
++                "build/manifests/source-units.jsonl": "units"}
++    if evidence_view is not None:
++        if __package__:
++            from . import editorial_delta as editorial
++        else:
++            import editorial_delta as editorial
++        if (type(evidence_view) not in {editorial.PinnedEditorialView, editorial.GitPinnedEditorialView}
++                or evidence_view._root != _NativePath(ROOT).resolve()
++                or not isinstance(metadata_refs, dict) or set(metadata_refs) != set(logicals)):
++            raise PipelineError("M2 generated-source witnesses require exact same-root pinned references")
++        evidence_view.verify()
++    elif metadata_refs is not None or not isinstance(old_critical_path, _NativePath):
++        raise PipelineError("M2 generated-source witnesses require explicit original paths")
+     result = []
+-    for logical, attribute in (("build/manifests/paragraphs.jsonl", "paragraphs"),
+-                               ("build/manifests/source-units.jsonl", "units")):
+-        # This is the known standard build layout rooted at the signed old
+-        # critical; no directory search or arbitrary sibling alias is accepted.
+-        old_path = old_critical_path.parent / Path(logical).relative_to("build")
+-        old_sha = projection(old_path, getattr(old_corpus, attribute))
+-        current_sha = projection(ROOT / logical, getattr(corpus, attribute))
+-        result.append({"logical": logical, "path": old_path.relative_to(ROOT).as_posix(),
+-            "sha256": old_sha, "current_sha256": current_sha})
++    for logical, attribute in logicals.items():
++        if evidence_view is None:
++            old_path = (old_critical_path.parent / Path(logical).relative_to("build")).resolve()
++            if not old_path.is_relative_to(ROOT.resolve()) or not old_path.is_file():
++                raise PipelineError("M2 generated-source witness path is missing or outside the workspace")
++            old_raw, old_label = old_path.read_bytes(), old_path.relative_to(ROOT).as_posix()
++        else:
++            ref = metadata_refs[logical]
++            if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
++                    or not isinstance(ref.get("sha256"), str)
++                    or not re.fullmatch(r"[A-F0-9]{64}", ref["sha256"])):
++                raise PipelineError("M2 generated-source witness needs an exact locked reference")
++            old_raw, old_label = evidence_view.read_bytes(ref["path"]), ref["path"]
++            if sha256_bytes(old_raw) != ref["sha256"]:
++                raise PipelineError("M2 generated-source witness differs from its lock")
++        current_path = (ROOT / logical).resolve()
++        if not current_path.is_relative_to(ROOT.resolve()) or not current_path.is_file():
++            raise PipelineError("M2 current generated-source witness is missing")
++        old_sha = projection(old_raw, getattr(old_corpus, attribute), old_label)
++        current_sha = projection(current_path.read_bytes(), getattr(corpus, attribute), logical)
++        result.append({"logical": logical, "path": old_label, "sha256": old_sha, "current_sha256": current_sha})
++    if evidence_view is not None:
++        evidence_view.verify()
+     return result
+ 
+ 
+@@ -20106,7 +20521,7 @@
+     its exact producer, counter-review, adjudication, subject, and locked-input
+     checks and the assembled candidate itself passes the normal M1 validator.
+     """
+-    receipts = validate_task_receipts()
++    receipts = _m1_current_scope_receipts(corpus)
+     if not receipts["valid"]:
+         raise PipelineError(
+             "Cannot assemble M1 from an invalid receipt registry: "
+--- /dev/null
++++ b/scripts/source_preserved_successor.py
+@@ -0,0 +1,394 @@
++"""Read-only preflight for the three SU2073/2074 source-retaining decisions.
++
++No CLI, receipt write, reconstructor credential or acceptance route is added.
++The registered P owns the exact delta and prior references. Callers supply no
++source bytes, rows, scope set, receipt IDs or reviewed issue list to this entry.
++"""
++from __future__ import annotations
++
++import csv
++import io
++import json
++from dataclasses import asdict
++from typing import Any
++
++if __package__:
++    from . import novel_pipeline as p
++else:
++    import sys
++    from pathlib import Path
++    main = sys.modules.get("__main__")
++    if (getattr(main, "__file__", None)
++            and Path(main.__file__).resolve() == Path(__file__).with_name("novel_pipeline.py").resolve()):
++        p = main
++    else:
++        import novel_pipeline as p
++
++BATCH_ID = "M1-V13-07"
++PREDECESSOR_SLOTS = (*p.M1_ALIGNMENT_INPUT_PATHS,
++                     "data/alignment/zh-review.tsv", "data/governance/task-receipts.tsv")
++ANCHORS = (
++    ("ISSUE-M5-20261104-SU2073-P0029", "SU-002073-P0029", 126563, 61, 63, "犯人",
++     "4F7144359BCF1CCE6C883E1FC753BBAE3EDD852A5F9F08DAA533DF7413CB1461"),
++    ("ISSUE-M5-20261104-SU2073-P0034", "SU-002073-P0034", 126568, 40, 44, "一切未知",
++     "B5E14C1E8FB4D23D8C1DEAF4CEEA6460D582E42241373337D09E70B7BFF7CD13"),
++    ("ISSUE-M5-20261104-SU2074-P0001", "SU-002074-P0001", 126601, 53, 55, "凄后",
++     "3179C1244E85966165C75770C557C4986579431ED728D26682FE51287996F3DB"),
++)
++
++
++def _fail(message):
++    raise p.PipelineError("Registered preserved-source preflight: " + message)
++
++
++def _rows(raw, header, label):
++    try:
++        rows = list(csv.reader(io.StringIO(raw.decode("utf-8")), delimiter="\t"))
++    except (UnicodeError, csv.Error) as exc:
++        _fail(label + " cannot be read: " + str(exc))
++    if not rows or tuple(rows[0]) != tuple(header) or any(len(r) != len(header) for r in rows[1:]):
++        _fail(label + " does not have its complete canonical columns")
++    return [dict(zip(header, r, strict=True)) for r in rows[1:]]
++
++
++def _chain_ids(rows, batch_id):
++    by_id = {r["receipt_id"]: r for r in rows}
++    accepted = [r for r in rows if r["stage"] == "M1" and r["scope_id"] == batch_id
++                and r["role"] == "adjudicator" and r["status"] == "accepted"]
++    if len(accepted) != 1:
++        _fail(batch_id + " requires exactly one actual accepted chain")
++    a = accepted[0]
++    c = by_id.get(a["review_of_receipt_id"], {})
++    producer = by_id.get(c.get("review_of_receipt_id"), {})
++    if not producer or not c:
++        _fail(batch_id + " has no complete registered P/C/A chain")
++    return producer["receipt_id"], c["receipt_id"], a["receipt_id"]
++
++
++def _exact_three_anchors(reviewed):
++    expected = [dict(zip(("issue_id", "paragraph_id", "source_line", "start", "end",
++                         "observed", "paragraph_sha256"), row, strict=True)) for row in ANCHORS]
++    if not isinstance(reviewed, dict) or reviewed.get("anchors") != expected:
++        _fail("the actual registered P must bind exactly the three adjudicated anchors")
++
++
++def _registry_transition(before, after, previous_ids, current_ids):
++    if len(after) != len(before) + 3 or set(previous_ids) & set(current_ids):
++        _fail("registry must retain all old rows and add exactly one distinct three-role chain")
++    if tuple(r["receipt_id"] for r in after[len(before):]) != current_ids:
++        _fail("the only appended registry rows must be the actual new P/C/A, in order")
++    old_id_set = {r["receipt_id"] for r in before}
++    if set(current_ids) & old_id_set:
++        _fail("the new chain cannot reuse a historical receipt ID")
++    for old, new in zip(before, after[:len(before)], strict=True):
++        expected = dict(old)
++        if old["receipt_id"] in previous_ids:
++            expected["status"] = "superseded"
++        if new != expected:
++            _fail("unrelated registry metadata or prior responsibility has changed")
++
++
++def _canonical_rows(rows, scopes, label):
++    if [r["scope_id"] for r in rows] != [s["scope_id"] for s in scopes]:
++        _fail(label + " must contain the entire canonical ordered source scope set")
++    for row, scope in zip(rows, scopes, strict=True):
++        if any(row.get(key) != value for key, value in scope.items()):
++            _fail(label + " differs from the independently reconstructed source projection")
++
++
++def _governance_rows(rows_by_scope, batch, receipts, ids):
++    producer, _, adjudicator = (receipts["by_id"][i] for i in ids)
++    expected = dict(producer_receipt_id=ids[0], review_receipt_id=ids[1],
++                    adjudication_receipt_id=ids[2], dossier_path=producer["output_path"],
++                    updated_at=adjudicator["created_at"])
++    for sid in batch["scope_ids"]:
++        if any(rows_by_scope[sid].get(k) != v for k, v in expected.items()):
++            _fail(batch["batch_id"] + " contains invented or mismatched governance fields")
++
++
++def _direct_dossier_references(document):
++    """Check declared direct references, without expanding historical dossiers."""
++    selected = {}
++    def visit(value):
++        if isinstance(value, dict):
++            if "path" in value and "sha256" in value:
++                ref = {key: value[key] for key in ("path", "sha256")}
++                raw = p._m2_locked_reference(ref).read_bytes()
++                if "bytes" in value and (type(value["bytes"]) is not int or len(raw) != value["bytes"]):
++                    _fail("new dossier direct reference byte count differs")
++                selected[(ref["path"], ref["sha256"])] = ref
++                return
++            for child in value.values(): visit(child)
++        elif isinstance(value, list):
++            for child in value: visit(child)
++    visit(document)
++    return list(selected.values())
++
++
++def _checked_transition(*, historical_evidence_view,
++                        historical_source_inputs: tuple[dict[str, str], ...]):
++    """Verify the registered exact transition; do not grant installation.
++
++    The historical view can only name immutable original evidence. The existing
++    strict eight-patch precheck authenticates every selected original against
++    the four actual predecessor chains. It is composed, never OR-replaced.
++    """
++    bound_root = p._NativePath(p.ROOT).resolve(strict=True)
++    config_raw = p.CONFIG_PATH.read_bytes()
++    config = p.load_config()
++    baseline, _, lines, _ = p.read_and_validate_baseline(config)
++    records, _ = p.apply_patches(lines, config)
++    corpus = p.segment_corpus(records, lines, config)
++    batches = p.chinese_alignment_batches(corpus)
++    scopes = p.chinese_alignment_scopes(corpus)
++    if len(batches) != 182 or len(scopes) != 2093:
++        _fail("this bounded transition requires the actual 182-batch/2093-scope partition")
++    batch = next((b for b in batches if b["batch_id"] == BATCH_ID), None)
++    if batch is None:
++        _fail("the canonical target batch is absent")
++    current_registry_raw = (p.ROOT / "data/governance/task-receipts.tsv").read_bytes()
++    current_registry = _rows(current_registry_raw, p._pipeline_governance.TASK_RECEIPT_HEADER, "registry")
++    selected = {i for b in batches for i in _chain_ids(current_registry, b["batch_id"])}
++    current_receipts = p._pipeline_governance.validate_selected_task_receipts(selected, workspace_root=p.ROOT)
++    if not current_receipts["valid"]:
++        _fail("actual current receipt/output validation failed: " + "; ".join(current_receipts["errors"][:4]))
++    current_output_refs = [{"path": current_receipts["by_id"][i]["output_path"],
++                            "sha256": current_receipts["by_id"][i]["output_sha256"]} for i in selected]
++    ids = _chain_ids(current_registry, BATCH_ID)
++    producer_row = current_receipts["by_id"][ids[0]]
++    producer_ref = {"path": producer_row["output_path"], "sha256": producer_row["output_sha256"]}
++    producer = p.load_json(p._m2_locked_reference(producer_ref))
++    declaration = producer.get("source_preserved_successor")
++    if (not isinstance(declaration, dict) or set(declaration) != {"schema_version", "reviewed_delta", "predecessor_files"}
++            or type(declaration["schema_version"]) is not int or declaration["schema_version"] != 1):
++        _fail("actual new P lacks the frozen preserved-source declaration")
++    source_refs = producer.get("source_disposition_refs")
++    if not isinstance(source_refs, list) or not source_refs:
++        _fail("actual new P must retain its exact source disposition references")
++    dossier_refs = []
++    for rid in ids:
++        record = current_receipts["by_id"][rid]
++        document = p.load_json(p._m2_locked_reference({"path":record["output_path"], "sha256":record["output_sha256"]}))
++        dossier_refs.extend(_direct_dossier_references(document))
++    input_ref = {"path": producer.get("input_manifest_path"), "sha256": producer.get("input_manifest_file_sha256")}
++    p._m2_locked_reference(input_ref)
++    dossier_refs.append(input_ref)
++    reviewed = declaration["reviewed_delta"]
++    _exact_three_anchors(reviewed)
++    refs = declaration["predecessor_files"]
++    if not isinstance(refs, dict) or set(refs) != set(PREDECESSOR_SLOTS):
++        _fail("actual P must bind the exact six predecessor slots")
++    before = {logical: p._m2_locked_reference(refs[logical]).read_bytes() for logical in PREDECESSOR_SLOTS}
++    before_registry = _rows(before[PREDECESSOR_SLOTS[-1]], p._pipeline_governance.TASK_RECEIPT_HEADER, "predecessor registry")
++    previous_ids = _chain_ids(before_registry, BATCH_ID)
++    _registry_transition(before_registry, current_registry, previous_ids, ids)
++    old_by_id = {r["receipt_id"]: r for r in before_registry}
++    selected_old = {i for b in batches for i in _chain_ids(before_registry, b["batch_id"])}
++    old_output_refs = {r["output_path"]: {"path": r["output_path"], "sha256": r["output_sha256"]}
++                       for r in before_registry if r["receipt_id"] in selected_old}
++    def old_reader(logical):
++        if logical == "data/governance/task-receipts.tsv":
++            return before[logical]
++        if logical not in old_output_refs:
++            _fail("predecessor read escaped the selected actual M1 chain")
++        return p._m2_locked_reference(old_output_refs[logical]).read_bytes()
++    old_receipts = p._pipeline_governance.validate_selected_task_receipts(
++        selected_old, workspace_root=p.ROOT, byte_reader=old_reader)
++    if not old_receipts["valid"]:
++        _fail("exact predecessor M1 receipt validation failed: " + "; ".join(old_receipts["errors"][:4]))
++    current_alignment_raw = (p.ROOT / "data/alignment/zh-review.tsv").read_bytes()
++    old_rows = _rows(before["data/alignment/zh-review.tsv"], p.CHINESE_REVIEW_HEADER, "predecessor alignment")
++    _canonical_rows(old_rows, scopes, "predecessor alignment")
++    old_rows_by_id = {r["scope_id"]: r for r in old_rows}
++    errors = []
++    indexed = p._records_by_declared_scope_set(producer.get("scope_records"), batch["scope_ids"],
++                label="new source P scope_records", errors=errors)
++    if errors:
++        _fail("new source P does not cover its canonical batch: " + "; ".join(errors))
++    current_rows_by_id = {sid: dict(row) for sid, row in old_rows_by_id.items()}
++    scope_by_id = {row["scope_id"]: row for row in scopes}
++    for sid in batch["scope_ids"]:
++        record = indexed[sid][1]
++        issue_ids = record.get("issue_ids")
++        if not isinstance(issue_ids, list) or any(not isinstance(i, str) for i in issue_ids):
++            _fail("new P scope issue IDs are malformed")
++        candidate = {**scope_by_id[sid], "review_status": record.get("review_status", ""),
++            "issue_ids": ";".join(issue_ids), "notes": record.get("notes", ""),
++            "producer_receipt_id": ids[0], "review_receipt_id": ids[1], "adjudication_receipt_id": ids[2],
++            "dossier_path": producer_row["output_path"],
++            "updated_at": current_receipts["by_id"][ids[2]]["created_at"]}
++        if p.governed_subject_sha256(candidate, exclude_status=False) != record.get("scope_subject_sha256"):
++            with_prior = {**candidate, "notes": old_rows_by_id[sid]["notes"]}
++            if p.governed_subject_sha256(with_prior, exclude_status=False) != record.get("scope_subject_sha256"):
++                _fail("new P scope cannot produce its exact governed subject")
++            candidate = with_prior
++        current_rows_by_id[sid] = candidate
++    current_rows = [current_rows_by_id[row["scope_id"]] for row in old_rows]
++    _canonical_rows(current_rows, scopes, "new P candidate alignment")
++    projected_alignment = ("\t".join(p.CHINESE_REVIEW_HEADER) + "\n" + "".join(
++        "\t".join(row[key] for key in p.CHINESE_REVIEW_HEADER) + "\n" for row in current_rows)).encode("utf-8")
++    if current_alignment_raw not in (before["data/alignment/zh-review.tsv"], projected_alignment):
++        _fail("physical M1 ledger is neither the exact predecessor nor the exact new P projection")
++    old_ledgers = {name: before[name] for name in p.M1_ALIGNMENT_INPUT_PATHS}
++    current_ledgers = {name: (p.ROOT / name).read_bytes() for name in p.M1_ALIGNMENT_INPUT_PATHS}
++    # The identical patch ledger is independently applied by the ordinary source algorithm.
++    if old_ledgers["data/editorial/patches.json"] != current_ledgers["data/editorial/patches.json"]:
++        _fail("this route cannot change source patches")
++    source = {"baseline": baseline,
++              "critical": (p.ROOT / "data/source/history/zh-critical-B180D6461297.txt").read_bytes(),
++              "paragraphs": (p.ROOT / "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl").read_bytes(),
++              "source_units": (p.ROOT / "data/source/history/source-units-8E0A7047DCB2.jsonl").read_bytes()}
++    critical = ("\r\n".join(r.text for r in records) + "\r\n").encode("utf-8")
++    if source["critical"] != critical:
++        _fail("retained critical original does not equal standard reconstruction")
++    for name, values in (("paragraphs", corpus.paragraphs), ("source_units", corpus.units)):
++        if [json.loads(line) for line in source[name].decode("utf-8").splitlines()] != [asdict(v) for v in values]:
++            _fail(name + " is not the complete independently reconstructed projection")
++    delta = p._source_preserved_issue_delta(old_ledgers, current_ledgers, reviewed,
++        before_source=source, after_source=source,
++        before_alignment=before["data/alignment/zh-review.tsv"], after_alignment=projected_alignment,
++        batch_scope_ids=batch["scope_ids"])
++    # Every old batch is checked against the real old input domain. The eight
++    # source packages validate normally; other batches must use the real sealed
++    # historic proof, never a fabricated acceptance or arbitrary callback.
++    old_proof = p._m1_source_successor_reconstructor(corpus, old_receipts,
++        historical_source_inputs, evidence_view=historical_evidence_view, _locked_ledgers=old_ledgers)
++    old_manifests = {}
++    for old_batch in batches:
++        old_ids = _chain_ids(before_registry, old_batch["batch_id"])
++        _governance_rows(old_rows_by_id, old_batch, old_receipts, old_ids)
++        subject = p.chinese_alignment_batch_subject_sha256(old_batch["scope_ids"], old_rows_by_id)
++        dossier = old_by_id[old_ids[0]]["output_path"]
++        errors = p.validate_receipt_chain(old_receipts, producer_receipt_id=old_ids[0],
++            review_receipt_id=old_ids[1], adjudication_receipt_id=old_ids[2], stage="M1",
++            scope_id=old_batch["batch_id"], dossier_path=dossier, subject_sha256=subject)
++        old_manifest = p.chinese_alignment_batch_input_manifest(corpus, old_batch, _locked_ledgers=old_ledgers)
++        old_manifests[old_batch["batch_id"]] = old_manifest
++        errors += p._validate_m1_alignment_batch_artifacts_against_manifest(corpus, batch=old_batch,
++            rows_by_scope=old_rows_by_id, receipts=old_receipts, producer_receipt_id=old_ids[0],
++            review_receipt_id=old_ids[1], adjudication_receipt_id=old_ids[2], dossier_path=dossier,
++            subject_sha256=subject, _input_reconstructor=old_proof,
++            input_manifest=old_manifest)
++        if errors:
++            _fail("real predecessor batch failed: " + old_batch["batch_id"] + "; " + "; ".join(errors[:4]))
++    _governance_rows(current_rows_by_id, batch, current_receipts, ids)
++    subject = p.chinese_alignment_batch_subject_sha256(batch["scope_ids"], current_rows_by_id)
++    errors = p.validate_receipt_chain(current_receipts, producer_receipt_id=ids[0],
++        review_receipt_id=ids[1], adjudication_receipt_id=ids[2], stage="M1", scope_id=BATCH_ID,
++        dossier_path=producer_row["output_path"], subject_sha256=subject)
++    errors += p.validate_m1_alignment_batch_artifacts(corpus, batch=batch, rows_by_scope=current_rows_by_id,
++        receipts=current_receipts, producer_receipt_id=ids[0], review_receipt_id=ids[1],
++        adjudication_receipt_id=ids[2], dossier_path=producer_row["output_path"], subject_sha256=subject)
++    if errors:
++        _fail("new exact batch contract failed: " + "; ".join(errors[:4]))
++    def verify_readset():
++        if p._NativePath(p.ROOT).resolve(strict=True) != bound_root:
++            _fail("proof consumer changed its project root")
++        # Recheck every live input and retained reference before exposing a report.
++        if ((p.ROOT / "data/governance/task-receipts.tsv").read_bytes() != current_registry_raw
++                or (p.ROOT / "data/alignment/zh-review.tsv").read_bytes() != current_alignment_raw
++                or any((p.ROOT / name).read_bytes() != raw for name, raw in current_ledgers.items())):
++            _fail("current input drifted during the preflight")
++        for logical in PREDECESSOR_SLOTS:
++            if p._m2_locked_reference(refs[logical]).read_bytes() != before[logical]:
++                _fail("predecessor original drifted during the preflight")
++        for ref in [*current_output_refs, *old_output_refs.values(), *dossier_refs]:
++            p._m2_locked_reference(ref)
++        if (p.CONFIG_PATH.read_bytes() != config_raw
++                or (p.ROOT / config["source_path"]).read_bytes() != source["baseline"]
++                or (p.ROOT / "data/source/history/zh-critical-B180D6461297.txt").read_bytes() != source["critical"]
++                or (p.ROOT / "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl").read_bytes() != source["paragraphs"]
++                or (p.ROOT / "data/source/history/source-units-8E0A7047DCB2.jsonl").read_bytes() != source["source_units"]):
++            _fail("source originals or configuration drifted during the preflight")
++        historical_evidence_view.verify()
++    verify_readset()
++    def reconstruct(current, signed_producer, responsibility_ids):
++        verify_readset()
++        bid = current.get("batch_id")
++        if bid == BATCH_ID or bid not in old_manifests:
++            _fail("new-source batch or unknown batch cannot receive inherited acceptance")
++        expected = {**old_manifests[bid], "locked_inputs": delta["after_ledger_locks"]}
++        prior_ids = _chain_ids(before_registry, bid)
++        if current != expected or tuple(responsibility_ids) != prior_ids:
++            _fail("inherited manifest or actual retained responsibility differs")
++        prior_manifest = old_manifests[bid]
++        if p.canonical_payload_sha256(prior_manifest) == signed_producer.get("input_manifest_sha256"):
++            return p._m1_reconstruct_unchanged_input_sha256(current=current, predecessor=prior_manifest,
++                producer=signed_producer, receipts=current_receipts, producer_receipt_id=prior_ids[0],
++                review_receipt_id=prior_ids[1], adjudication_receipt_id=prior_ids[2])
++        return p._m1_use_source_reconstructor(old_proof, prior_manifest, signed_producer, prior_ids)
++    def predecessor_registry():
++        verify_readset()
++        if current_alignment_raw != projected_alignment:
++            _fail("M2 may consume this transition only after exact M1 assembly")
++        return before["data/governance/task-receipts.tsv"], p.sha256_bytes(critical)
++    report = dict(verified_delta_only=True, installation_authorized=False,
++                  old_batches_verified=len(batches), scopes_verified=len(scopes),
++                  candidate_alignment_sha256=p.sha256_bytes(projected_alignment),
++                  current_alignment_is_assembled=(current_alignment_raw == projected_alignment),
++                  prior_receipt_ids=list(previous_ids), current_receipt_ids=list(ids), delta=delta)
++    return report, reconstruct, predecessor_registry, corpus, current_registry
++
++
++def check_registered_preserved_successor(*, historical_evidence_view,
++                                        historical_source_inputs: tuple[dict[str, str], ...]):
++    """Expose the checked facts only, never a raw inheritance capability."""
++    return _checked_transition(historical_evidence_view=historical_evidence_view,
++                               historical_source_inputs=historical_source_inputs)[0]
++
++
++def _load_exact_source_history():
++    if __package__:
++        from . import editorial_delta as editorial
++    else:
++        import editorial_delta as editorial
++    root = p.ROOT
++    root = p._NativePath(root).resolve(strict=True)
++    commit="d87ca7881adb59d9269a7d08a58112b113168153"
++    project = json.loads((root / "data/nomenclature/discovery/attempts/m2-eight-source-successor-20261023/PROJECT-input-manifest.json").read_bytes())
++    refs = tuple(project["accepted_successor"]["source_inputs"])
++    witness_path = "data/nomenclature/discovery/attempts/m2-eight-source-successor-20261023/inputs/tp-source-migration-20261023/materialization-results.json"
++    witness_raw = (root / witness_path).read_bytes()
++    if p.sha256_bytes(witness_raw) != refs[0]["sha256"]:
++        _fail("historical materialization locator drifted from its original lock")
++    witness = json.loads(witness_raw)
++    bindings = []
++    def bind(ref, storage):
++        bindings.append({"path": ref["path"], "sha256": ref["sha256"], "storage_path": storage})
++    bind(refs[0], witness_path)
++    bind(refs[1], "data/editorial/history/m5-local-successors-20261022/eight-source-allocation/m3-final-combination-astra-20261013/patches.append.json")
++    bind(refs[2], "data/source/history/critical-D9A4BA1E983D/zh-critical.txt")
++    bind(witness["baseline"], "仙逆.txt")
++    bind(witness["source_generated_outputs"]["critical"], "data/source/history/zh-critical-B180D6461297.txt")
++    prior_slots = {
++        "data/editorial/patches.json": "candidate-patches-EDEE72D5AE94.json",
++        "data/editorial/issues.tsv": "issues-DE4ADCE2C32E.tsv",
++        "data/editorial/issue-scopes.tsv": "issue-scopes-1F5F92A5F054.tsv",
++        "data/editorial/typo-candidates.tsv": "typo-candidates-F141003D6ED2.tsv",
++    }
++    for logical, filename in prior_slots.items():
++        bind(witness["before_ledgers"][logical], "data/editorial/history/m1-m2-source-installation/locked-inputs/" + filename)
++        bind(witness["candidate_ledgers"][logical], logical)
++    domain = "data/editorial/m5/local-20261023/eight-source-materialization/original-evidence/m3-install-compatibility-independent-sol-20261018/"
++    for package in witness["m1_packages"]:
++        bid = package["batch_id"]
++        bind(package["canonical_input"], domain + "m1/manifests/" + bid + ".json")
++        bind(package["blank_governance_rows"], domain + "m1/rows/" + bid + ".tsv")
++        producer = json.loads((root / f"data/alignment/batches/{bid}.m5-eight-source-20261023.production.json").read_bytes())
++        old_input = producer["inheritance"]["actual_prior_input"]
++        bind(old_input, old_input["path"])
++    
++    view = editorial.GitPinnedEditorialView(root, bindings, commit_oid=commit)
++    view.verify()
++    return view, refs
++
++
++def _verified_reconstructor(corpus, receipts):
++    view, refs = _load_exact_source_history()
++    _, reconstruct, prior_registry, rebuilt, registry = _checked_transition(
++        historical_evidence_view=view, historical_source_inputs=refs)
++    header = p._pipeline_governance.TASK_RECEIPT_HEADER
++    supplied = [{key: row[key] for key in header} for row in receipts.get("by_id", {}).values()]
++    if corpus != rebuilt or not receipts.get("valid") or supplied != registry:
++        _fail("standard consumer does not name the same checked current source/registry")
++    return reconstruct, prior_registry
+--- /dev/null
++++ b/tests/test_source_preserved_issue_delta.py
+@@ -0,0 +1,232 @@
++"""Synthetic byte comparisons only: no real receipts or literary acceptance."""
++from __future__ import annotations
++
++import copy
++import io
++import json
++import unittest
++from contextlib import redirect_stdout
++from pathlib import Path
++from unittest import mock
++
++from scripts import novel_pipeline as p
++
++
++def tsv(header, rows):
++    return ("\t".join(header) + "\n" + "".join(
++        "\t".join(row[key] for key in header) + "\n" for row in rows)).encode()
++
++
++class PreservedSourceIssueDeltaTests(unittest.TestCase):
++    def setUp(self):
++        self.lines = ["　　甲犯人乙", "　　甲一切未知乙", "　　甲凄后乙"]
++        specifications = [("SU-000001-P0001", 1, "犯人", 3, 5),
++                          ("SU-000001-P0002", 2, "一切未知", 3, 7),
++                          ("SU-000002-P0001", 3, "凄后", 3, 5)]
++        paragraphs, issues, links, anchors = [], [], [], []
++        for index, (pid, line, observed, start, end) in enumerate(specifications, 1):
++            sid = pid.rsplit("-P", 1)[0]
++            value = self.lines[line - 1]
++            issue_id = f"ISSUE-TEST-{index:04d}"
++            paragraphs.append(dict(paragraph_id=pid, source_unit_id=sid, source_line=line,
++                zh_diplomatic=value, zh_critical=value, diplomatic_sha256=p.sha256_text(value),
++                critical_sha256=p.sha256_text(value)))
++            issues.append(dict(zip(p.ISSUE_HEADER, [issue_id, "high", "interpretive", "accepted",
++                str(line), observed, "Synthetic retained reading, not a source judgment.", "high",
++                "Synthetic test evidence only.", "No receipt or acceptance is created."])))
++            links.append(dict(zip(p.ISSUE_SCOPE_HEADER,
++                [issue_id, sid, "unresolved-source-condition", "Synthetic comparison fixture."])))
++            anchors.append(dict(issue_id=issue_id, paragraph_id=pid, source_line=line,
++                start=start, end=end, observed=observed, paragraph_sha256=p.sha256_text(value)))
++        source = {"baseline": ("\r\n".join(self.lines) + "\r\n").encode(),
++                  "critical": ("\r\n".join(self.lines) + "\r\n").encode(),
++                  "paragraphs": ("\n".join(json.dumps(row, ensure_ascii=False) for row in paragraphs) + "\n").encode(),
++                  "source_units": b'{"test": "non-production source projection"}\n'}
++        before = {"data/editorial/patches.json": b'{"patches": []}\n',
++                  "data/editorial/typo-candidates.tsv": b"candidate_id\tstatus\n",
++                  "data/editorial/issues.tsv": tsv(p.ISSUE_HEADER, []),
++                  "data/editorial/issue-scopes.tsv": tsv(p.ISSUE_SCOPE_HEADER, [])}
++        after = dict(before)
++        after["data/editorial/issues.tsv"] = tsv(p.ISSUE_HEADER, issues)
++        after["data/editorial/issue-scopes.tsv"] = tsv(p.ISSUE_SCOPE_HEADER, links)
++        self.prior_rows = [dict(zip(p.CHINESE_REVIEW_HEADER, [
++            f"SU-{number:06d}", "source-unit", "V01", str(number), "1", "approved", "A" * 64,
++            "", "", "", "", "", "", "Existing synthetic scope payload."])) for number in range(1, 5)]
++        self.next_rows = copy.deepcopy(self.prior_rows)
++        notes = {"SU-000001": "Two synthetic retained readings.", "SU-000002": "One synthetic retained reading."}
++        for row in self.next_rows:
++            sid = row["scope_id"]
++            if sid in notes:
++                row.update(review_status="unresolvable", notes=notes[sid],
++                           issue_ids=";".join(link["issue_id"] for link in links if link["scope_id"] == sid))
++        self.kw = dict(before_ledgers=before, after_ledgers=after,
++            reviewed=dict(schema_version=1, source_sha256s={key: p.sha256_bytes(raw) for key, raw in source.items()},
++                          issues=issues, issue_scopes=links, anchors=anchors, scope_notes=notes),
++            before_source=source, after_source=dict(source),
++            before_alignment=tsv(p.CHINESE_REVIEW_HEADER, self.prior_rows),
++            after_alignment=tsv(p.CHINESE_REVIEW_HEADER, self.next_rows),
++            batch_scope_ids=["SU-000001", "SU-000002", "SU-000003"])
++
++    def check(self):
++        return p._source_preserved_issue_delta(**self.kw)
++
++    def reseal_rows(self):
++        self.kw["after_alignment"] = tsv(p.CHINESE_REVIEW_HEADER, self.next_rows)
++
++    def reseal_appends(self):
++        self.kw["after_ledgers"]["data/editorial/issues.tsv"] = tsv(p.ISSUE_HEADER, self.kw["reviewed"]["issues"])
++        self.kw["after_ledgers"]["data/editorial/issue-scopes.tsv"] = tsv(p.ISSUE_SCOPE_HEADER, self.kw["reviewed"]["issue_scopes"])
++
++    def test_exact_three_issue_delta_is_only_a_comparison(self):
++        result = self.check()
++        self.assertTrue(result["checked_delta_only"])
++        self.assertTrue(result["source_unchanged"])
++        self.assertEqual(len(result["issue_ids"]), 3)
++        self.assertEqual([row["scope_id"] for row in result["changed_scopes"]], ["SU-000001", "SU-000002"])
++        self.assertNotIn("accepted", result)
++        self.assertNotIn("valid", result)
++        self.assertEqual(len(result["before_ledger_locks"]), 4)
++
++    def test_pure_no_io_no_input_mutation(self):
++        before = copy.deepcopy(self.kw)
++        with mock.patch.object(Path, "open", side_effect=AssertionError("unexpected IO")), \
++                mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("unexpected receipts")):
++            self.check()
++        self.assertEqual(self.kw, before)
++
++    def test_each_source_class_change_is_rejected(self):
++        for name in self.kw["after_source"]:
++            with self.subTest(name=name):
++                old = self.kw["after_source"][name]
++                self.kw["after_source"][name] += b" "
++                with self.assertRaises(p.PipelineError): self.check()
++                self.kw["after_source"][name] = old
++
++    def test_source_identity_must_match_reviewed_hash(self):
++        self.kw["reviewed"]["source_sha256s"]["critical"] = "F" * 64
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_unchanged_patch_and_typo_bytes_required(self):
++        for name in ("data/editorial/patches.json", "data/editorial/typo-candidates.tsv"):
++            with self.subTest(name=name):
++                old = self.kw["after_ledgers"][name]
++                self.kw["after_ledgers"][name] += b"\n"
++                with self.assertRaises(p.PipelineError): self.check()
++                self.kw["after_ledgers"][name] = old
++
++    def test_old_ledger_bytes_cannot_be_reserialized(self):
++        self.kw["after_ledgers"]["data/editorial/issues.tsv"] = self.kw["after_ledgers"]["data/editorial/issues.tsv"].replace(b"\n", b"\r\n")
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_unreviewed_extra_append_is_rejected(self):
++        self.kw["after_ledgers"]["data/editorial/issues.tsv"] += tsv(p.ISSUE_HEADER, [self.kw["reviewed"]["issues"][0]]).split(b"\n", 1)[1]
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_unreviewed_proposal_edit_is_rejected(self):
++        self.kw["after_ledgers"]["data/editorial/issues.tsv"] = self.kw["after_ledgers"]["data/editorial/issues.tsv"].replace(b"retained reading", b"invented correction", 1)
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_duplicate_fresh_ids_are_rejected(self):
++        self.kw["reviewed"]["issues"][1]["issue_id"] = self.kw["reviewed"]["issues"][0]["issue_id"]
++        self.reseal_appends()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_preexisting_issue_id_is_not_fresh(self):
++        self.kw["before_ledgers"]["data/editorial/issues.tsv"] = tsv(p.ISSUE_HEADER, [self.kw["reviewed"]["issues"][0]])
++        self.kw["after_ledgers"]["data/editorial/issues.tsv"] = tsv(p.ISSUE_HEADER, [self.kw["reviewed"]["issues"][0], *self.kw["reviewed"]["issues"]])
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_wrong_issue_category_or_disposition_rejected(self):
++        for field, value in (("category", "variant"), ("status", "approved"), ("status", "open")):
++            with self.subTest(field=field, value=value):
++                original = self.kw["reviewed"]["issues"][0][field]
++                self.kw["reviewed"]["issues"][0][field] = value
++                self.reseal_appends()
++                with self.assertRaises(p.PipelineError): self.check()
++                self.kw["reviewed"]["issues"][0][field] = original
++                self.reseal_appends()
++
++    def test_approved_repair_link_rejected(self):
++        self.kw["reviewed"]["issue_scopes"][0]["relation"] = "repair-applied"
++        self.reseal_appends()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_misrouted_link_rejected(self):
++        self.kw["reviewed"]["issue_scopes"][0]["scope_id"] = "SU-000003"
++        self.reseal_appends()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_anchor_offsets_keep_fullwidth_indent(self):
++        self.kw["reviewed"]["anchors"][0]["start"] -= 2
++        self.kw["reviewed"]["anchors"][0]["end"] -= 2
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_wrong_line_hash_or_observed_text_rejected(self):
++        for field, value in (("source_line", 2), ("paragraph_sha256", "0" * 64), ("observed", "凡人"), ("start", True)):
++            with self.subTest(field=field):
++                old = self.kw["reviewed"]["anchors"][0][field]
++                self.kw["reviewed"]["anchors"][0][field] = value
++                with self.assertRaises(p.PipelineError): self.check()
++                self.kw["reviewed"]["anchors"][0][field] = old
++
++    def test_missing_or_duplicate_anchor_rejected(self):
++        anchors = self.kw["reviewed"]["anchors"]
++        self.kw["reviewed"]["anchors"] = anchors[:-1]
++        with self.assertRaises(p.PipelineError): self.check()
++        self.kw["reviewed"]["anchors"] = [anchors[0], anchors[0], anchors[2]]
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_unreviewed_notes_rejected(self):
++        self.next_rows[0]["notes"] += " An extra conclusion."
++        self.reseal_rows()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_other_batch_governance_must_be_byte_projectively_unchanged(self):
++        self.next_rows[3]["producer_receipt_id"] = "not-an-issued-receipt"
++        self.reseal_rows()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_other_local_scope_payload_cannot_change(self):
++        self.next_rows[2]["notes"] = "Changed unrelated judgment."
++        self.reseal_rows()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_new_source_hash_cannot_be_hidden(self):
++        self.next_rows[0]["source_critical_sha256"] = "F" * 64
++        self.reseal_rows()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_no_repaired_status_shortcut(self):
++        self.next_rows[0]["review_status"] = "repaired"
++        self.reseal_rows()
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_scope_order_coverage_and_batch_boundary(self):
++        raw = self.kw["after_alignment"]
++        self.next_rows.reverse()
++        self.reseal_rows()
++        with self.assertRaises(p.PipelineError): self.check()
++        self.kw["after_alignment"] = raw
++        self.kw["batch_scope_ids"] = ["SU-000001", "SU-000003"]
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_empty_notes_and_multiline_fields_rejected(self):
++        self.kw["reviewed"]["scope_notes"]["SU-000001"] = ""
++        with self.assertRaises(p.PipelineError): self.check()
++        self.kw["reviewed"]["scope_notes"]["SU-000001"] = "bad\nnotes"
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_malformed_anchor_identity_is_pipeline_error(self):
++        self.kw["reviewed"]["anchors"][0]["issue_id"] = []
++        with self.assertRaises(p.PipelineError): self.check()
++
++    def test_no_active_reconstructor_wiring_is_added(self):
++        import ast
++        module = ast.parse(Path(p.__file__).read_text())
++        call_sites = [node for node in ast.walk(module) if isinstance(node, ast.Call)
++                      and isinstance(node.func, ast.Name) and node.func.id == "_source_preserved_issue_delta"]
++        self.assertEqual(call_sites, [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/tests/test_source_successor_boundaries.py
+@@ -0,0 +1,137 @@
++"""Mechanical boundary tests only, not manufactured literary acceptance."""
++import copy
++import inspect
++import json
++from concurrent.futures import ThreadPoolExecutor
++from threading import Barrier
++from pathlib import Path
++import unittest
++from unittest import mock
++from scripts import novel_pipeline as p
++from scripts import source_preserved_successor as bound
++
++
++class PurePatchApplicationTests(unittest.TestCase):
++    def setUp(self):
++        self.config={"expected_source":{"sha256":"F"*64,"crlf_count":1},"patches_path":"patches.json"}
++        self.doc={"schema_version":1,"application_model":"line-anchored-first-then-ordered-global",
++                  "baseline_sha256":"F"*64,"patches":[dict(patch_id="PATCH-TEST-0001",
++                  issue_id="ISSUE-TEST-0001",status="approved",kind="replace_line",source_line=1,
++                  expected="甲",replacement=["乙"],reason="Synthetic test only.",depends_on=[])]}
++        values=["ISSUE-TEST-0001","high","structural","accepted","1","甲","Synthetic","high","Synthetic","Synthetic"]
++        self.issues=("\t".join(p.ISSUE_HEADER)+"\n"+"\t".join(values)+"\n").encode()
++
++    def test_no_path_hooks_or_io_are_used(self):
++        old=p.Path.open;native=Path.open
++        with mock.patch.object(p.Path,"open",side_effect=AssertionError("IO forbidden")):
++            rows,_=p._apply_patch_document(["甲"],self.config,self.doc,self.issues)
++        self.assertEqual(rows[0].text,"乙")
++        self.assertIs(p.Path.open,old);self.assertIs(Path.open,native)
++        self.assertFalse(hasattr(p,"_m1_source_ledger_reads"))
++
++    def test_two_interleaved_read_domains_are_independent(self):
++        barrier=Barrier(2);old=p.Path.open
++        def apply(value):
++            doc=copy.deepcopy(self.doc);doc["patches"][0]["replacement"]=[value]
++            barrier.wait(timeout=5)
++            results=[]
++            for _ in range(30):
++                rows,_=p._apply_patch_document(["甲"],self.config,doc,self.issues)
++                results.append(rows[0].text)
++            barrier.wait(timeout=5)
++            return results
++        with ThreadPoolExecutor(max_workers=2) as pool:
++            a=pool.submit(apply,"A");b=pool.submit(apply,"B")
++            self.assertEqual(a.result(),["A"]*30);self.assertEqual(b.result(),["B"]*30)
++        self.assertIs(p.Path.open,old)
++
++    def test_exception_cannot_leave_a_reader_or_mutate_input(self):
++        doc=copy.deepcopy(self.doc);doc["patches"][0]["expected"]="不符"
++        old=p.Path.open;before=copy.deepcopy(doc)
++        with self.assertRaises(p.PipelineError):p._apply_patch_document(["甲"],self.config,doc,self.issues)
++        self.assertIs(p.Path.open,old);self.assertEqual(doc,before)
++        self.assertEqual(p._apply_patch_document(["甲"],self.config,self.doc,self.issues)[0][0].text,"乙")
++
++    def test_exact_issue_domain_is_not_replaced_by_live_superset(self):
++        missing=("\t".join(p.ISSUE_HEADER)+"\n").encode()
++        with self.assertRaisesRegex(p.PipelineError,"unknown issue_id"):
++            p._apply_patch_document(["甲"],self.config,self.doc,missing)
++
++    def test_public_missing_issue_error_contract_is_retained(self):
++        import tempfile
++        with tempfile.TemporaryDirectory() as directory:
++            with mock.patch.object(p,"ROOT",p.Path(directory)), mock.patch.object(p,"load_json",return_value=self.doc):
++                with self.assertRaisesRegex(p.PipelineError,"Issue ledger is missing"):
++                    p.apply_patches(["甲"],self.config)
++
++    def test_original_patch_guards_remain(self):
++        for field,value in [("baseline_sha256","A"*64),("application_model","anything")]:
++            doc=copy.deepcopy(self.doc);doc[field]=value
++            with self.assertRaises(p.PipelineError):p._apply_patch_document(["甲"],self.config,doc,self.issues)
++
++
++class RegisteredBoundaryTests(unittest.TestCase):
++    def setUp(self):
++        self.reviewed={"anchors":[dict(zip(("issue_id","paragraph_id","source_line","start","end","observed","paragraph_sha256"),row)) for row in bound.ANCHORS]}
++
++    def test_only_exact_three_real_anchors_allowed(self):
++        bound._exact_three_anchors(self.reviewed)
++        for count in [1,2,4]:
++            reviewed=copy.deepcopy(self.reviewed)
++            reviewed["anchors"]=(reviewed["anchors"]*2)[:count]
++            with self.assertRaises(p.PipelineError):bound._exact_three_anchors(reviewed)
++
++    def test_forged_or_malformed_anchor_rejected(self):
++        for value in ["INVENTED",[],None]:
++            reviewed=copy.deepcopy(self.reviewed);reviewed["anchors"][0]["issue_id"]=value
++            with self.assertRaises(p.PipelineError):bound._exact_three_anchors(reviewed)
++
++    def test_full_scope_set_is_independent_of_two_sided_omission(self):
++        canonical=[{"scope_id":"A"},{"scope_id":"B"}]
++        bound._canonical_rows(canonical,canonical,"test")
++        with self.assertRaises(p.PipelineError):bound._canonical_rows(canonical[:1],canonical,"test")
++        with self.assertRaises(p.PipelineError):bound._canonical_rows(canonical[::-1],canonical,"test")
++
++    def test_fake_batch_governance_and_path_rejected(self):
++        ids=("P","C","A");receipts={"by_id":{"P":{"output_path":"real"},"C":{},"A":{"created_at":"now"}}}
++        rows={"S":dict(producer_receipt_id="P",review_receipt_id="C",adjudication_receipt_id="A",dossier_path="real",updated_at="now")}
++        batch={"batch_id":"TEST","scope_ids":["S"]}
++        bound._governance_rows(rows,batch,receipts,ids)
++        for key in rows["S"]:
++            changed=copy.deepcopy(rows);changed["S"][key]="MADE-UP"
++            with self.assertRaises(p.PipelineError):bound._governance_rows(changed,batch,receipts,ids)
++
++    def test_only_actual_chain_lifecycle_change_and_append_allowed(self):
++        oldids=("P1","C1","A1");newids=("P2","C2","A2")
++        before=[{"receipt_id":i,"status":s,"other":"kept"} for i,s in zip(oldids,("completed","completed","accepted"))]
++        after=[{**r,"status":"superseded"} for r in before]+[{"receipt_id":i} for i in newids]
++        bound._registry_transition(before,after,oldids,newids)
++        for altered in [after[:-1], after+[dict(receipt_id="EXTRA")], [{**after[0],"other":"forged"},*after[1:]]]:
++            with self.assertRaises(p.PipelineError):bound._registry_transition(before,altered,oldids,newids)
++
++    def test_public_validator_cannot_receive_old_raw_ledgers(self):
++        params=inspect.signature(p.validate_m1_alignment_batch_artifacts).parameters
++        self.assertNotIn("_locked_ledgers",params)
++        self.assertNotIn("input_manifest",params)
++
++    def test_entry_cannot_receive_caller_scope_source_or_receipt_parameters(self):
++        params=set(inspect.signature(bound.check_registered_preserved_successor).parameters)
++        self.assertEqual(params,{"historical_evidence_view","historical_source_inputs"})
++
++    def test_arbitrary_history_callback_cannot_issue_reconstructor(self):
++        with self.assertRaises(p.PipelineError):
++            p._m1_source_successor_reconstructor(None,{"valid":True},({}, {}, {}),evidence_view=lambda _:b"fake")
++
++    def test_fake_report_or_callback_cannot_authorize_m2_history(self):
++        for value in [{"verified_delta_only":True}, (lambda *_:b"fake",object()), True]:
++            with self.assertRaises(p.PipelineError):p._m1_use_preserved_source_registry(value)
++
++    def test_sealed_issuer_cannot_be_registered_by_a_caller(self):
++        self.assertFalse(hasattr(p,"_m1_bind_source_reconstructor_issuer"))
++        self.assertFalse(hasattr(p,"_m1_preserved_source_precheck"))
++
++    def test_fake_reconstructor_remains_rejected(self):
++        with self.assertRaises(p.PipelineError):p._m1_use_source_reconstructor((lambda *_:"A"*64,object()),{}, {},("P","C","A"))
++
++
++if __name__=="__main__":unittest.main()
+--- /dev/null
++++ b/tests/test_m2_exact_history_readers.py
+@@ -0,0 +1,63 @@
++import hashlib
++import json
++import subprocess
++import tempfile
++import unittest
++from dataclasses import dataclass, asdict
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from scripts import novel_pipeline as p
++from scripts import editorial_delta as editorial
++
++@dataclass
++class Row:
++    key: str
++
++class ExplicitProjectionTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.root = Path(self.tmp.name)
++        subprocess.run(['git','init','-q',str(self.root)],check=True)
++        old=SimpleNamespace(paragraphs=[Row('old')],units=[Row('unit')])
++        self.old=old; self.current=SimpleNamespace(paragraphs=[Row('new')],units=[Row('unit')])
++        self.refs={}
++        for logical, attr in [('build/manifests/paragraphs.jsonl','paragraphs'),('build/manifests/source-units.jsonl','units')]:
++            original='data/source/history/'+Path(logical).name
++            raw=''.join(json.dumps(asdict(x),ensure_ascii=False)+'\n' for x in getattr(old,attr)).encode()
++            target=self.root/original;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
++            self.refs[logical]={'path':original,'sha256':hashlib.sha256(raw).hexdigest().upper()}
++            current=self.root/logical;current.parent.mkdir(parents=True,exist_ok=True)
++            current.write_text(''.join(json.dumps(asdict(x),ensure_ascii=False)+'\n' for x in getattr(self.current,attr)),encoding='utf-8')
++        subprocess.run(['git','-C',str(self.root),'add','data'],check=True)
++        subprocess.run(['git','-C',str(self.root),'-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],check=True)
++        oid=subprocess.check_output(['git','-C',str(self.root),'rev-parse','HEAD'],text=True).strip()
++        self.view=editorial.GitPinnedEditorialView(self.root,[dict(v,storage_path=v['path']) for v in self.refs.values()],commit_oid=oid)
++        self.patch=patch.object(p,'ROOT',p.Path(self.root));self.patch.start()
++    def tearDown(self):
++        self.patch.stop();self.tmp.cleanup()
++    def verify(self,**kw):
++        return p._m2_source_generated_metadata(self.old,self.current,evidence_view=self.view,metadata_refs=kw.get('refs',self.refs))
++    def test_git_originals_not_critical_siblings(self):
++        result=self.verify()
++        self.assertEqual([x['sha256'] for x in result],[self.refs[x['logical']]['sha256'] for x in result])
++        self.assertFalse((self.root/'build/zh-critical.txt').exists())
++    def test_wrong_signed_hash_is_rejected(self):
++        refs={k:dict(v) for k,v in self.refs.items()};refs[next(iter(refs))]['sha256']='0'*64
++        with self.assertRaises(p.PipelineError):self.verify(refs=refs)
++    def test_missing_or_extra_metadata_ref_rejected(self):
++        refs=dict(self.refs);refs.pop(next(iter(refs)))
++        with self.assertRaises(p.PipelineError):self.verify(refs=refs)
++    def test_current_metadata_extra_row_rejected(self):
++        path=self.root/'build/manifests/paragraphs.jsonl';path.write_bytes(path.read_bytes()+b'{}\n')
++        with self.assertRaises(p.PipelineError):self.verify()
++    def test_different_root_view_rejected(self):
++        with tempfile.TemporaryDirectory() as other:
++            with patch.object(p,'ROOT',p.Path(other)):
++                with self.assertRaises(p.PipelineError):self.verify()
++    def test_predecessor_rejects_callback_in_place_of_pinned_view(self):
++        with self.assertRaises(p.PipelineError):
++            p._m2_source_predecessor_corpus(None,'x',{},({}, {}, {}),prior_critical_sha256='y',evidence_view=lambda *_: b'')
++
++if __name__ == '__main__':unittest.main()
