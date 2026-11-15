@@ -11,6 +11,8 @@ python -B scripts/restore_master.py --repository .
 
 第一条核对现存成品；第二条从接受输入补齐缺件。两条命令直接使用领域原件，现存文件有差异时报告问题。
 
+完工维护核对实际接受的 M7 成品及必要输入。M2→M3 准入检查属于另行授权的 M3 施工，不是成品阅读或恢复的前置；其隔离小样例仍用于维护相应生产工具。旧暂停现场的整包测试保存在 Git 历史，当前测试改为检查真实母版、明确拒绝母版差异和准确历史读取。
+
 运行环境为 Python 3.11+ 和 Git；检索工具另用标准库 SQLite 的 FTS5/trigram。完整历史备份包括 Git 历史、必要领域原件和 LFS 正文。按需执行 `git lfs install --local`、`git lfs fetch --all origin`，随后增量同步；普通阅读直接使用当前成品。历史 LFS 的 `git show` 结果是对象指针，对应正文由 LFS 获取。原件的换行和字节身份按仓库属性保存。
 
 Windows 克隆的长路径设置：
@@ -30,6 +32,14 @@ git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defian
 | `--m2-predecessor-commit` | `ce592febedd70fd88947b8b4da36a708eea02119`：特定 M2 前态 |
 
 各命令核对选定版本及原锁；差异会作为读取错误报告。M2 旧根账、M5 历史输入及特定接收路径见[历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d911749b552072ff45b337026d8edf76a2e576b2/README.md#L178-L229)。清理批次和恢复实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
+
+例如，M2 已签候选锁中的 `build/.../candidate-root/nomenclature/dossiers.tsv` 是当时的路径身份；其准确原件可直接从以下 Git 版本读取。读取器先核对完整原件，再返回所选行；当前正式表已有后续变化，不能替代这个历史版本。
+
+```text
+python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.tsv --evidence-commit e237f01bb8ce60911514b29dbae5487f9e495177 --evidence-sha256 78D1A9BB10BAE34B2BBA1C5D6DF00F7B50A2404FF3920F46EDB497500BB1C047 --line 1
+```
+
+这条读取直接使用 Git 原件，旧 `build/` 地址只保留在签定记录中作为来源信息。
 
 完工后退役的旧 M2 全量工作表、收据整表、代码候选和接续副本，完整版本保存在 `751264b91861b96d92d6be52f457be552adc5896` 的原路径。已有锁的历史原件可沿用 `editorial_delta.py --read-evidence PATH --evidence-commit 751264b91861b96d92d6be52f457be552adc5896 --evidence-sha256 LOCKED_SHA`；普通文档可直接查看该提交。现有 M2 历史输入测试仍使用其原固定提交 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436`。
 

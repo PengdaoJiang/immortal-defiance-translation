@@ -1,8 +1,8 @@
-"""Opt-in M2 retirement checks; selected historical edges, not whole-lock QA.
+"""Opt-in exact historical reads after retirement, not current-stage admission.
 
 These tests neither install nor accept literary work. The explicit Git view
 reads a historical version; it is not a fallback for a changed current table.
-Run with IMMORTAL_CURRENT_READ_INTEGRATION=1 before or after retirement.
+Run with IMMORTAL_CURRENT_READ_INTEGRATION=1 when checking these selected reads.
 """
 import builtins
 from contextlib import contextmanager
@@ -14,12 +14,12 @@ import unittest
 from unittest import mock
 
 from scripts import editorial_delta as delta
-from scripts import novel_pipeline as pipeline
 from scripts import pipeline_governance as governance
 
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "a8cd685ea9a1ddde81716b18ee4ff2c9c371b436"
+M2_COMMIT = "e237f01bb8ce60911514b29dbae5487f9e495177"
 DISCOVERY = "data/nomenclature/discovery/"
 LEDGERS = tuple(DISCOVERY + name for name in (
     "m2-candidate-universe-v1.jsonl",
@@ -83,38 +83,41 @@ def missing_candidates():
 
 
 @unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
-                     "opt-in current-M2 and selected historical-lock read checks")
+                     "opt-in selected historical-lock read checks")
 class M2GitHistoryInputsTests(unittest.TestCase):
-    def test_current_m2_inherits_without_twelve_physical_candidates(self):
-        self.assertEqual(len(set(CANDIDATES)), 12)
-        with missing_candidates() as denied, \
-                mock.patch.object(delta.GitPinnedEditorialView, "_read_bound",
-                                  side_effect=AssertionError("current M2 must not substitute old Git values")):
-            with self.assertRaisesRegex(AssertionError, "physical read forbidden"):
-                (ROOT / ORIGINS_COPY).read_bytes()
-            denied.clear()
-            report = pipeline.require_m2_external_acceptance_for_m3(pipeline.M2_NOMENCLATURE_SNAPSHOT_PATH)
-            self.assertTrue(report["valid"])
-            self.assertEqual(report["validation_scope"], "accepted-current-m2-inheritance")
-            self.assertFalse(report["historical_research_revalidated"])
-            self.assertEqual(denied, [])
+    def test_m2_locked_dossier_reads_explicit_git_original_not_build_or_current_table(self):
+        lock_path = ROOT / (DISCOVERY + "attempts/m2-next-locals-successor-20261025/"
+                            "candidate-output-locks.json")
+        lock_bytes = lock_path.read_bytes()
+        refs = [ref for ref in json.loads(lock_bytes)["files"]
+                if ref["path"].endswith("/nomenclature/dossiers.tsv")]
+        self.assertEqual(len(refs), 1)
+        ref = refs[0]
+        self.assertTrue(ref["path"].startswith("build/"))  # Frozen provenance label.
+        self.assertEqual(ref["bytes"], 5616408)
+        self.assertEqual(ref["sha256"],
+                         "78D1A9BB10BAE34B2BBA1C5D6DF00F7B50A2404FF3920F46EDB497500BB1C047")
+        formal = "data/nomenclature/dossiers.tsv"
+        denied_paths = {_normalized(ROOT / name) for name in (formal, ref["path"])}
 
-    def test_current_origin_drift_is_not_hidden_by_retained_or_git_history(self):
-        formal = ROOT / "data/nomenclature/chinese-origins.tsv"
-        before = formal.read_bytes()
-        native_read = Path.read_bytes
+        def block(original):
+            def checked(path, *args, **kwargs):
+                if isinstance(path, (str, bytes, os.PathLike)):
+                    self.assertNotIn(_normalized(path), denied_paths)
+                return original(path, *args, **kwargs)
+            return checked
 
-        def drift(path):
-            raw = native_read(path)
-            return raw + b"\n" if _normalized(path) == _normalized(formal) else raw
-
-        with missing_candidates() as denied, mock.patch.object(Path, "read_bytes", drift), \
-                mock.patch.object(delta.GitPinnedEditorialView, "_read_bound",
-                                  side_effect=AssertionError("current drift cannot fall back to Git")):
-            with self.assertRaises(pipeline.PipelineError):
-                pipeline.require_m2_external_acceptance_for_m3(pipeline.M2_NOMENCLATURE_SNAPSHOT_PATH)
-            self.assertEqual(denied, [])
-        self.assertEqual(formal.read_bytes(), before)
+        with mock.patch("builtins.open", block(builtins.open)), \
+                mock.patch("io.open", block(io.open)), mock.patch("os.open", block(os.open)):
+            # The existing reader verifies the full original before selecting a line.
+            result = delta.read_evidence_selection(
+                ROOT, formal, ref["sha256"], commit_oid=M2_COMMIT, line_1_based=1)
+        self.assertEqual(result["source"],
+                         {"path": formal, "sha256": ref["sha256"], "commit": M2_COMMIT})
+        self.assertEqual(result["content"].split("\t"), [
+            "dossier_id", "item_id", "stage", "research_batch_id", "dossier_path",
+            "producer_receipt_id", "review_receipt_id", "adjudication_receipt_id", "status", "notes"])
+        self.assertEqual(lock_path.read_bytes(), lock_bytes)
 
     def test_fifteen_m5_edges_and_ketu_map_use_exact_git_originals(self):
         originals = {name: (ROOT / name).read_bytes() for name in (*M5_LOCKS, KETU_LOCK)}

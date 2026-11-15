@@ -441,67 +441,6 @@ class GConsumerCompatibilityTests(unittest.TestCase):
                 "\n".join(input_result["errors"]),
             )
 
-    def test_current_m1_or_m2_nonacceptance_still_blocks_m3(self):
-        required = (
-            "local_source_structure_policy_accepted",
-            "target_language_confirmed",
-            "intended_use_confirmed",
-            "full_text_alignment_completed",
-            "chinese_nomenclature_research_completed",
-        )
-        for rejected_decision in (
-            "full_text_alignment_completed",
-            "chinese_nomenclature_research_completed",
-        ):
-            with self.subTest(decision=rejected_decision):
-                decisions = {name: True for name in required}
-                decisions[rejected_decision] = False
-                with (
-                    mock.patch.object(
-                        pipeline,
-                        "_current_corpus_for_assembly",
-                        return_value=(None, None, None, None, object(), "A" * 64),
-                    ),
-                    mock.patch.object(
-                        pipeline,
-                        "validate_nomenclature",
-                        return_value={"valid": True},
-                    ),
-                    mock.patch.object(
-                        pipeline,
-                        "validate_m2_nomenclature_snapshot",
-                        return_value={"complete": True},
-                    ),
-                    mock.patch.object(pipeline, "load_json", return_value={}),
-                    mock.patch.object(
-                        pipeline, "validate_editorial_decisions", return_value=decisions
-                    ),
-                    mock.patch.object(
-                        pipeline,
-                        "validate_gate_artifact_locks",
-                        return_value={"verified": {name: True for name in required}},
-                    ),
-                    mock.patch.object(
-                        pipeline,
-                        "validate_chinese_alignment",
-                        return_value={"valid": True, "complete_for_translation": True},
-                    ),
-                    mock.patch.object(
-                        pipeline, "validate_task_receipts", return_value={"valid": True}
-                    ),
-                    mock.patch(
-                        "scripts.m2_recovery_successor.m0_external_route_compatibility",
-                        return_value={"valid": True},
-                    ),
-                ):
-                    with self.assertRaisesRegex(
-                        pipeline.PipelineError,
-                        "requires independently accepted current M1 and M2",
-                    ):
-                        pipeline.require_m2_external_acceptance_for_m3(
-                            pipeline.M2_NOMENCLATURE_SNAPSHOT_PATH
-                        )
-
     def test_seed_table_restriction_is_only_external_v2_english_history(self):
         source = inspect.getsource(pipeline.validate_nomenclature)
         self.assertIn('("entities", "terms")', source)

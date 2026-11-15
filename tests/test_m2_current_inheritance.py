@@ -179,12 +179,18 @@ class CurrentM2InheritanceTests(unittest.TestCase):
         self.assertTrue(self.run_guard()["valid"])
 
     def test_source_and_gate_drift_reject(self):
+        self.assertTrue(self.run_guard()["valid"])
         with mock.patch.object(p, "_current_corpus_for_assembly", return_value=(None, "F" * 64)):
             with self.assertRaisesRegex(p.PipelineError, "source changed"):
                 self.run_guard()
-        self.decisions["full_text_alignment_completed"] = False
-        with self.assertRaisesRegex(p.PipelineError, "gate locks"):
-            self.run_guard()
+        for decision in ("full_text_alignment_completed", "chinese_nomenclature_research_completed"):
+            with self.subTest(decision=decision):
+                self.decisions[decision] = False
+                try:
+                    with self.assertRaisesRegex(p.PipelineError, "gate locks"):
+                        self.run_guard()
+                finally:
+                    self.decisions[decision] = True
 
     def test_changed_shared_source_metadata_rejects(self):
         changed = {**self.source, "title": "unaccepted title"}

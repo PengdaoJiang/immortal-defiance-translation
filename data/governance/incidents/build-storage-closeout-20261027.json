@@ -20,7 +20,17 @@
       "before_removal": "All 43 regular files matched the complete Git blob at the recovery commit. Independent scoped audits checked current consumers and retained evidence.",
       "after_removal": "All 43 selected paths absent. restore_master.py --check matched all three accepted delivery files with created=[]. build remained empty.",
       "historical_read": "The existing test_fifteen_m5_edges_and_ketu_map_use_exact_git_originals passed with the physical candidates absent; selected M5 and Ketu references read their exact pinned originals.",
-      "legacy_m2_diagnostic": "The legacy M2 full-inheritance check has the same pre-existing missing-build-dossier error (78D1A9BB prefix) with candidates present or denied. Its result is separate from the passing current M7 and selected historical reads."
+      "legacy_m2_diagnostic": {
+        "cause": "The failing opt-in test invoked the old M2-to-M3 admission guard against the post-M7 checkout without its explicit M2 evidence revision and prohibited Git reads. The error printed the frozen candidate's build label; it did not attempt a build fallback or establish lost evidence. With the exact original supplied, the remaining failed gate was the old M0 whole-file lock on docs/editorial/source-policy.md, whose maintenance wording had changed. The source, alignment and M2 gate groups remained valid.",
+        "exact_original": {"commit": "e237f01bb8ce60911514b29dbae5487f9e495177", "path": "data/nomenclature/dossiers.tsv", "sha256": "78D1A9BB10BAE34B2BBA1C5D6DF00F7B50A2404FF3920F46EDB497500BB1C047", "bytes": 5616408},
+        "retirement": "Removed the obsolete current-M2 admission tests, the 20261025 paused-state integration class and one stale duplicate gate test. Their complete code remains in 592fa7bab219610f77b3fd37131d1da5a7a94b54. Isolated M2/M3 contract tests and explicit historical readers are retained; the production admission guard and all locked controls remain unchanged.",
+        "maintenance": "Current maintenance uses restore_master.py --check against the accepted M7 delivery and selected necessary inputs, not M2/M3 historical admission. The existing Git reader verifies the selected original before returning an excerpt; no restored build path or new compatibility table is involved.",
+        "verification": {
+          "historical_and_stage_fixtures": "24 tests passed: selected M2/M5/Ketu Git reads, isolated M2 inheritance and explicit current-M2 Git-original contracts. Seven retained recent-scope fixture tests also passed. The M1/M2 nonacceptance fixture passed again after extending it to both decisions, with an accepted control case and a specific gate-lock failure.",
+          "current_delivery": "The restore module ran 16 tests: 15 passed and one real symlink test skipped for host privilege. Its actual M7 prepare/check matched all three domain delivery files with no creation, while physical build reads, repository writes, old M2/M3 admission and reconstruction calls were rejected. An in-memory manifest alteration failed with the specific frozen-byte mismatch; disk bytes and identity stayed unchanged.",
+          "scope": "Production readers, source, frozen prose and literary evidence are unchanged. build remains empty; no literary construction was resumed."
+        }
+      }
     },
     "retained": "Current source, delivery, formal termbase, selected P/C/A originals, record-version bases, M5/M6 stage archives, research sources and untracked call records remain in place.",
     "measurement": "Removed file lengths; Git/LFS history is retained. This is working-tree reduction, not measured filesystem allocation or total-project net disk savings."

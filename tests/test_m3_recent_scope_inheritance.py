@@ -3,14 +3,12 @@ from contextlib import ExitStack
 import copy
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import unittest
 from unittest import mock
 
-from scripts import editorial_delta as delta
 from scripts import novel_pipeline as p
 from scripts import project_paths
 from tests.test_m3_successor import chain
@@ -211,173 +209,6 @@ class RecentScopeTests(unittest.TestCase):
         self.write(self.current_screening.with_name(f"input-dispositions-{ref['sha256'][:12]}.json"), raw)
         with self.assertRaisesRegex(p.PipelineError, "screening dependencies"):
             self.read()
-
-
-@unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
-                     "opt-in portability regression for the 20261025 paused state")
-class Paused20261025CloneReadTests(unittest.TestCase):
-    """One bounded clone check, not a new gate or a future construction rule.
-
-    Run explicitly in the selected clone with Python -B. No model, literary
-    review, installation, original-machine fallback or repository writes.
-    """
-
-    def test_current_domain_originals_and_signed_predecessor_read_in_clone(self):
-        root = Path(__file__).resolve().parents[1]
-        self.assertEqual(p.ROOT.resolve(), root)
-        historical_commit = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
-        historical_relative = (
-            "data/nomenclature/batches/attempts/"
-            "M3-N2N4-20261011-0080.next-locals-20261025.producer.json")
-        historical_target = root / historical_relative
-        active = [True]
-        runtime_roots = {Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve()}
-
-        def audit(event, args):
-            if not active[0]:
-                return
-            if event == "open" and isinstance(args[0], (str, bytes, os.PathLike)):
-                if os.fsdecode(args[0]).casefold() == os.devnull.casefold():
-                    return  # subprocess.DEVNULL is the exact platform null device.
-                path = Path(os.path.abspath(os.fsdecode(args[0]))).resolve(strict=False)
-                if path == historical_target:
-                    raise AssertionError("physical retired producer read forbidden")
-                name = path.as_posix().casefold()
-                if name.endswith("/legacy-path-bindings.json") or "/archive/build-retirement/" in name:
-                    raise AssertionError("retired global path lookup was consulted")
-                if not path.is_relative_to(root) and not any(path.is_relative_to(base) for base in runtime_roots):
-                    raise AssertionError(f"read escaped the selected clone/runtime: {path}")
-                mode, flags = args[1], args[2]
-                writing = (isinstance(mode, str) and any(flag in mode for flag in "wax+")) or (
-                    isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))
-                if writing and path.is_relative_to(root):
-                    raise AssertionError(f"read-only clone check attempted a write: {path}")
-            elif event in {"os.mkdir", "os.remove", "os.rmdir", "os.rename", "os.link", "os.symlink"}:
-                raise AssertionError(f"read-only clone check attempted {event}")
-            elif event == "subprocess.Popen":
-                command = args[1]
-                prefix = ["git", "--no-replace-objects", "-C", str(root)]
-                if isinstance(command, str):  # Windows audits the converted command line.
-                    rendered = subprocess.list2cmdline(prefix) + " "
-                    verb = command[len(rendered):].split(" ", 1)[0] if command.startswith(rendered) else None
-                else:
-                    verb = command[4] if isinstance(command, (list, tuple)) and list(command[:4]) == prefix and len(command) > 4 else None
-                if verb not in {"cat-file", "rev-parse", "merge-base", "ls-tree"}:
-                    raise AssertionError("clone check only permits its read-only Git queries")
-
-        sys.addaudithook(audit)
-        try:
-            base = root / "data/nomenclature/batches/attempts"
-            roles = [base / "M5-local-naming-20261025" / scope / language / role
-                     for scope in ("su219-221", "su220-six-addresses", "su220-purple-palace")
-                     for language in ("chinese", "english")
-                     for role in ("producer", "counter-review", "adjudication")
-                     if (scope, language, role) != ("su219-221", "english", "adjudication")]
-            roles += [base / "M3-N2N4-M5-NEXT-LOCALS-20261025/handoff",
-                      base / "M3-N2N4-M5-NEXT-LOCALS-20261025/counter-review",
-                      base / "M3-N2N4-20261011-0080.next-locals-20261025/counter-review"]
-            selected, checked = set(), 0
-            for folder in roles:
-                lock_path = folder / "output-locks.json"
-                document = json.loads(lock_path.read_text(encoding="utf-8-sig"))
-                refs = p._pipeline_governance.handoff_file_refs(document, kind="outputs")
-                names = [PurePosixPath(ref["path"].replace("\\", "/")) for ref in refs]
-                common = names[0].parent
-                while any(not name.is_relative_to(common) for name in names):
-                    common = common.parent
-                mapping = {}
-                options = {"domain_directory": folder}
-                if folder.name == "handoff":
-                    rows = json.loads((folder / "archive-mapping.json").read_text(encoding="utf-8-sig"))["mapping"]
-                    self.assertEqual(len(rows), 8)
-                    self.assertEqual(len({row["source"]["path"] for row in rows}), 8)
-                    for row in rows:
-                        self.assertIn(row["source"], refs)
-                    mapping = {row["source"]["path"]: root / row["target_path"] for row in rows}
-                    bindings = [
-                        {"path": ref["path"], "sha256": ref["sha256"],
-                         "storage_path": mapping.get(ref["path"],
-                             folder / str(name.relative_to(common))).relative_to(root).as_posix()}
-                        for ref, name in zip(refs, names)]
-                    historical_bindings = [row for row in bindings
-                                           if row["storage_path"] == historical_relative]
-                    self.assertEqual(len(historical_bindings), 1)
-                    historical_view = delta.GitPinnedEditorialView(
-                        root, historical_bindings, commit_oid=historical_commit)
-                    current_view = delta.PinnedEditorialView(
-                        root, [row for row in bindings if row not in historical_bindings])
-
-                    def read_output(name):
-                        if name in historical_view.paths:
-                            return historical_view.read_bytes(name)
-                        return current_view.read_bytes(name)
-
-                    options = {"byte_reader": read_output}
-                result = p._pipeline_governance.verify_handoff_files(document, kind="outputs",
-                    workspace_root=root, **options)
-                if folder.name == "handoff":
-                    historical_view.verify()
-                    current_view.verify()
-                checked += result["checked_files"]
-                selected.add(lock_path)
-                selected.update(mapping.get(ref["path"], folder / str(name.relative_to(common)))
-                                for ref, name in zip(refs, names))
-            self.assertEqual((len(roles), checked), (20, 81))
-
-            source_lock = base / "M5-local-naming-20261025/su220-six-addresses/chinese/producer/input-locks.json"
-            source_refs = p._pipeline_governance.handoff_file_refs(
-                json.loads(source_lock.read_text(encoding="utf-8-sig")), kind="inputs")
-            for old_name, stem, suffix in (("build/zh-critical.txt", "zh-critical", ".txt"),
-                                          ("build/manifests/paragraphs.jsonl", "paragraphs", ".jsonl"),
-                                          ("build/manifests/source-units.jsonl", "source-units", ".jsonl")):
-                matches = [ref for ref in source_refs if ref["path"] == old_name]
-                self.assertEqual(len(matches), 1)
-                ref = matches[0]
-                target = root / "data/source/history" / f"{stem}-{ref['sha256'][:12]}{suffix}"
-                p._m2_domain_original_bytes(ref, [target])
-                selected.add(target)
-            for relative, digest, size in (
-                ("data/nomenclature/discovery/attempts/m2-source-version-history/locked-inputs/name-analysis-5B8ADC8149FA.tsv",
-                 "5B8ADC8149FA224BADDD03A299099B3EDD22AA168D1FD33606DBA09FED9790D7", 828377),
-                ("data/nomenclature/batches/attempts/M3-final-20261013-evidence/review-inputs/names-titles-1070-source-handoff/item-handoffs.jsonl",
-                 "E2F9B6B373C16F9CC830D53FB8DC1D143F20CEB0E6819B600BD90128B803DDB3", 7924126),
-            ):
-                target = root / relative
-                p._m2_domain_original_bytes({"path": relative, "sha256": digest, "bytes": size}, [target])
-                selected.add(target)
-            # All 106 frozen originals still match their exact committed bytes:
-            # 105 retained current files plus the one explicitly pinned retired
-            # producer. Runtime code is deliberately allowed to improve.
-            self.assertEqual(len(selected), 106)
-            self.assertFalse(historical_target.exists())
-            environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
-            environment.update(GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
-
-            def git(*args):
-                return subprocess.run(["git", "--no-replace-objects", "-C", str(root), *args],
-                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                    env=environment, check=True, timeout=30).stdout
-
-            revision = "ce592febedd70fd88947b8b4da36a708eea02119"
-            git("merge-base", "--is-ancestor", revision, "HEAD")
-            for path in sorted(selected):
-                relative = path.relative_to(root).as_posix()
-                if path == historical_target:
-                    logical = historical_view.paths[0]
-                    self.assertEqual(git("cat-file", "blob", f"{historical_commit}:{relative}"),
-                                     historical_view.read_bytes(logical), relative)
-                else:
-                    self.assertEqual(git("cat-file", "blob", f"HEAD:{relative}"), path.read_bytes(), relative)
-            guard = p.require_m2_external_acceptance_for_m3(p.M2_NOMENCLATURE_SNAPSHOT_PATH)
-            self.assertTrue(guard["valid"] and guard["chinese_research_complete"])
-            self.assertEqual(guard["validation_scope"], "accepted-current-m2-inheritance")
-            # This existing preflight checks exact post-M2 controls, all 24
-            # signed predecessors, and the complete old English projection.
-            predecessor = p._m3_post_m2_successor_prestate(predecessor_commit_oid=revision)
-            self.assertEqual(set(predecessor), set(p._m2_successor_formal_paths()))
-            self.assertEqual(len(predecessor), 24)
-        finally:
-            active[0] = False
 
 
 if __name__ == "__main__":

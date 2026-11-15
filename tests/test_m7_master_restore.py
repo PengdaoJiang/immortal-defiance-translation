@@ -3,14 +3,17 @@ import json
 import io
 import os
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-from contextlib import redirect_stdout
+from contextlib import ExitStack, contextmanager, redirect_stdout
 
 from scripts import restore_master as r
 from scripts import m5_bounded_freeze as bounded
+from scripts import novel_pipeline as p
 from scripts.novel_pipeline import atomic_write_bytes
 from scripts.optimized_translation.runtime.platform_api import publish_noreplace
 
@@ -232,6 +235,81 @@ class RestoreTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "drifted"):
                 r.restore_files(guard, control, artifacts, **{**operations, "boundary": changed_input})
             self.assertFalse(list((guard.root / r.MASTER_DIR).glob("*")))
+
+
+@unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
+                     "opt-in accepted M7 delivery read checks")
+class CurrentMasterReadTests(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+
+    @contextmanager
+    def read_only(self):
+        """Observe real IO; allow only reads and the adapter's Git HEAD query."""
+        active = [True]
+        root = os.path.normcase(str(self.root))
+        build = os.path.join(root, "build")
+        def inside(value, base):
+            if not isinstance(value, (str, bytes, os.PathLike)):
+                return False
+            name = os.path.normcase(os.path.abspath(os.fsdecode(value)))
+            return name == base or name.startswith(base + os.sep)
+        def audit(event, args):
+            if not active[0]:
+                return
+            if event == "open":
+                self.assertFalse(inside(args[0], build), "physical build read")
+                mode, flags = args[1:3]
+                writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or (
+                    isinstance(flags, int) and flags & (
+                        os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))
+                self.assertFalse(writing and inside(args[0], root), "repository write")
+            elif event in {"os.mkdir", "os.remove", "os.rmdir", "os.rename", "os.link",
+                           "os.symlink", "os.chmod", "os.utime", "os.truncate"}:
+                paths = args[:2] if event in {"os.rename", "os.link", "os.symlink"} else args[:1]
+                self.assertFalse(any(inside(name, root) for name in paths), "repository mutation")
+            elif event == "subprocess.Popen":
+                expected = ["git", "rev-parse", "--verify", "HEAD^{commit}"]
+                command = args[1]
+                self.assertEqual(command, subprocess.list2cmdline(expected)
+                                 if isinstance(command, str) else expected,
+                                 "only the read-only HEAD query is needed")
+        sys.addaudithook(audit)
+        try:
+            yield
+        finally:
+            active[0] = False
+
+    def test_current_master_reads_without_old_stage_gates_or_reconstruction(self):
+        with self.read_only(), ExitStack() as stack:
+            for name in ("require_m2_external_acceptance_for_m3", "_m3_post_m2_successor_prestate",
+                         "validate_nomenclature", "run_build", "build_expected_master_artifacts"):
+                stack.enter_context(patch.object(p, name, side_effect=AssertionError(name + " was called")))
+            guard, control, artifacts, operations = r.prepare(self.root, check=True)
+            self.assertIsNone(artifacts)
+            result = r.check_files(guard, control, boundary=operations["boundary"])
+            self.assertEqual(result, {"status": "checked", "created": [],
+                "matched": sorted(r.domain_name(name) for name in r.CANONICAL)})
+            self.assertEqual(len(result["matched"]), 3)
+
+    def test_current_manifest_drift_is_specific_and_never_written(self):
+        target = self.root / r.MASTER_DIR / "manifest.json"
+        original = target.read_bytes()
+        signature = bounded.ReadGuard._signature(target.stat())
+        native_read = Path.read_bytes
+        changed = []
+        def drift(path):
+            raw = native_read(path)
+            if path == target:
+                changed.append(True)
+                return raw + b"\n"
+            return raw
+        with self.read_only(), patch.object(Path, "read_bytes", drift):
+            with self.assertRaisesRegex(ValueError,
+                    r"^existing master differs from frozen bytes: build/master/manifest\.json$"):
+                r.prepare(self.root, check=True)
+        self.assertEqual(changed, [True])
+        self.assertEqual(target.read_bytes(), original)
+        self.assertEqual(bounded.ReadGuard._signature(target.stat()), signature)
 
 
 if __name__ == "__main__":
