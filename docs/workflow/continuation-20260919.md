@@ -29,4 +29,6 @@ python -B scripts/restore_master.py --check
 - [原 AGENTS.md](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d180c36720b4adbef902276899a363781e64daa2/AGENTS.md)
 - [原施工接续记录](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d180c36720b4adbef902276899a363781e64daa2/docs/workflow/continuation-20260919.md)
 
+此前单独存放的 24 份旧入口全文及暂停副本，已归入 [Git 历史目录](https://github.com/PengdaoJiang/immortal-defiance-translation/tree/751264b91861b96d92d6be52f457be552adc5896/docs/workflow/history)。
+
 历史取证读取相应原锁或请求指定的准确版本。领域原件保留各自责任和上下文，清理实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。

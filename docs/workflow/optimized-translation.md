@@ -31,6 +31,8 @@ git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defian
 
 各命令核对选定版本及原锁；差异会作为读取错误报告。M2 旧根账、M5 历史输入及特定接收路径见[历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d911749b552072ff45b337026d8edf76a2e576b2/README.md#L178-L229)。清理批次和恢复实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
 
+完工后退役的旧 M2 全量工作表、收据整表、代码候选和接续副本，完整版本保存在 `751264b91861b96d92d6be52f457be552adc5896` 的原路径。已有锁的历史原件可沿用 `editorial_delta.py --read-evidence PATH --evidence-commit 751264b91861b96d92d6be52f457be552adc5896 --evidence-sha256 LOCKED_SHA`；普通文档可直接查看该提交。现有 M2 历史输入测试仍使用其原固定提交 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436`。
+
 生产工具按用途调用：`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 会生成或重建 `build/`，`search` 可生成派生物，`doctor` 包含项目诊断；`translation-qa` 检查现存正文结构。assemble／capture／freeze／master 等命令用于相应生产任务。成品阅读使用本页开头的直接文件与恢复工具。
 
 ## 运行时与技术记录
