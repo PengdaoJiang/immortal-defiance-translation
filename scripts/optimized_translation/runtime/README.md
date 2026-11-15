@@ -1,19 +1,19 @@
-# Capability-driven runtime candidate, no default query cache
+# Capability-driven runtime
 
-This is an isolated new runtime, not a patch to any sealed v42 runtime or literary repository. The project targets semantic capabilities rather than a list of operating systems. Python/Git storage and host operations must establish the capabilities they use; unsupported strong semantics fail explicitly. No untested platform is certified by these results.
+This runtime release implements semantic storage and host capabilities. Python/Git operations establish the capabilities they use and report unavailable semantics explicitly. Its release identity is separate from the sealed v42 runtime; the validation section records the tested environment and scope.
 
 ## Architecture
 
 - The thirteen domain/core modules retain their source-data encoding, native schema, provenance rules, UNKNOWN semantics, bounded owner processing and checkpoint identities.
 - `platform_api.py` owns file flush/directory flush, exclusive creation, atomic no-replace publication, atomic replacement, cooperative mutex and process/resource governance. Its exact bytes participate in the native and compound execution pins, the bundle manifest and host verification.
-- Mutexes use SQLite EXCLUSIVE transactions rather than importing a specific OS locking module. Real-process contention and lock release after a killed holder are tested.
-- Git transport diagnostics use bounded queues and reader threads, not OS-specific pipe selectors. The persistent object probe also uses a bounded diagnostic reader with complete process/pipe cleanup.
-- A reference CAS is not considered durable merely because Git accepted a configuration flag. The core verifies the directly addressable ref, flushes its exact file and directory chain, then checks the root again. Before-CAS capability failures stop publication. A post-CAS fence failure returns no success; the real ref may already have advanced. Existing journal/intent recovery repeats the same fence, including when the candidate is already current.
-- `host_checkpoint.py` exposes `h.platform`, so provisioning code can use the same authenticated implementation instead of importing an unpinned helper.
+- Mutexes use SQLite EXCLUSIVE transactions. Real-process contention and lock release after a killed holder are tested.
+- Git transport diagnostics use bounded queues and reader threads. The persistent object probe uses a bounded diagnostic reader with complete process/pipe cleanup.
+- Durable reference CAS verifies the directly addressable ref, flushes its exact file and directory chain, then checks the root again. A capability failure before CAS stops publication; a fence failure after CAS reports failure with a potentially advanced ref. Journal/intent recovery repeats the fence, including when the candidate is already current.
+- `host_checkpoint.py` exposes `h.platform` so provisioning uses the same authenticated implementation.
 
-Whole domain and host modules import successfully in a subprocess with optional OS-specific modules and primitives removed. Core build/query does not require the resource-limit module. Requesting a missing strong storage or governance operation raises `CapabilityUnavailable`; there is no silent weaker fallback.
+Domain and host modules import successfully with optional OS-specific modules and primitives removed. Core build/query operates independently of the resource-limit module. A requested unavailable storage or governance operation raises `CapabilityUnavailable`.
 
-The current bundled provider is capability-tested standard-library code. Future providers must be vendored, reviewed, added to the closed registry and included in a new release identity. Runtime hot-loading of arbitrary external providers under an old execution pin is not supported. This is an implementation boundary, not a claim that all environments currently provide every required capability.
+The bundled provider is capability-tested standard-library code. A new provider is vendored, reviewed, added to the source-local registry and included in a new release identity. Each environment supplies its own capability-probe results.
 
 ## Capability API
 
@@ -22,9 +22,9 @@ See `PLATFORM_API.md` for exact behavior. Main entry points:
 - `write_exclusive(path, bytes)` performs short-write checks and file flush. The caller must also sync the containing directory for namespace durability.
 - `sync_directory(path)`, `open_read(path)`, `publish_noreplace(src, dst)`, `atomic_replace(src, dst)`.
 - `repository_lock(path, timeout=30.0)` coordinates cooperating processes. It uses a separate SQLite lock database.
-- `set_worker_limits(memory_bytes=..., cpu_seconds=..., file_bytes=...)` returns JSON-compatible requested and observed values. The scope is inherited per-process limits, not an aggregate process-tree quota.
+- `set_worker_limits(memory_bytes=..., cpu_seconds=..., file_bytes=...)` returns JSON-compatible requested and observed inherited per-process limits.
 - `spawn_supervised(command, **kwargs)` and `terminate_and_reap(process)` provide the exact supported supervision scope.
-- `resource_snapshot()` reports units honestly without guessing from an OS name.
+- `resource_snapshot()` reports the observed resource values and their declared units.
 - `probe(directory, required=[...])` performs actual disposable operations on that filesystem. The result includes per-capability availability and limitations. A required failure raises with its complete report.
 
 Capability names are `exclusive_create`, `nofollow_read`, `file_sync`, `directory_sync`, `publish_noreplace`, `atomic_replace`, `repository_lock`, `worker_limits`, `resource_snapshot`, and `process_group_supervision`.
@@ -34,21 +34,21 @@ python -B host_checkpoint.py capabilities --directory /selected/workspace
 python -B host_checkpoint.py verify-bundle
 ```
 
-The existing explicit-root `admit` and `query` CLI/API contracts remain. The hot query path does not enumerate the object store or run cold/replay as a fallback. Host inputs still require external expected latest, exact checkpoint/host authentication, a same-instance repository and the correct execution pin.
+The explicit-root `admit` and `query` CLI/API contracts use external expected latest, exact checkpoint/host authentication, a same-instance repository and the matching execution pin. Hot query reads the required bounded objects directly.
 
 ## Query storage policy
 
-The only core change from the frozen platform candidate is `query(..., cache=False, ...)` rather than `cache=True`. Ordinary native and host queries do not open or write the `query-cache.sqlite` result database. Existing diagnostic cache files are left untouched. The bounded verified-object memory caches and small cooperative lock database are separate and unchanged.
+The one-line core change from the frozen platform candidate sets `query(..., cache=False, ...)`. Ordinary native and host queries use bounded verified-object memory caches and the small cooperative lock database. Existing diagnostic result databases remain separate.
 
-An explicit low-level `cache=True` remains a diagnostic option. It writes full query results and has no eviction bound or read-path benefit; it must not be enabled for ordinary operation. No host CLI option enables it. The new execution identity does not rebind or modify old checkpoints.
+The low-level diagnostic option `cache=True` writes full query results with unbounded retention and no read-path benefit. The host CLI uses `cache=False`. Each checkpoint retains the execution identity under which it was created.
 
 `QUERY_CACHE_MINIMAL_DIFF_PROOF.json` and `QUERY_CACHE_MINIMAL_DIFF.patch` record the complete one-line core difference. The prior frozen candidate remains unchanged.
 
 ## New identities and roots
 
-The platform adapter changes the native and compound execution pins. Old sessions/checkpoints must not be rewritten to claim the new pin.
+The platform adapter has new native and compound execution pins. Sessions and checkpoints retain their original pins.
 
-The native schema, raw data, encoders and initial native tree are unchanged. Differential synthetic tests confirm identical N0. Compound M embeds the execution pin and therefore changes. `derive_expected_roots.py` independently calculates the new expected M using only three bounded objects from an already authenticated old M. It imports neither runtime and consumes no new builder report.
+The native schema, raw data, encoders and initial native tree retain their original identities. Differential synthetic tests confirm identical N0. Compound M embeds the execution pin and therefore changes. `derive_expected_roots.py` independently calculates the new expected M from three bounded objects in an authenticated old M, using its own derivation rather than either runtime or a builder report.
 
 For the authenticated fullbook baseline:
 
@@ -56,7 +56,7 @@ For the authenticated fullbook baseline:
 - Expected new M: `1296168aa686fe1a65fd09019e5cb0274aaf7db9`.
 - Exact evidence: `EXPECTED_ROOTS.json` and `DOMAIN_DIFF_PROOF.json`.
 
-A new fullbook run must match these independently computed roots. The final integration run passed against these exact pins; see docs/workflow/optimized-translation-validation.md for its separately authenticated evidence. Its native payload must remain UNKNOWN where the technical schema requires UNKNOWN; existing literary Git facts, P/C/A and formal installation state are separate and are not overwritten by technical success.
+A fresh fullbook run is checked against these independently computed roots. The final integration run passed against these pins; [validation evidence](../../../docs/workflow/optimized-translation-validation.md) records the result. Native responsibility fields use the schema's `UNKNOWN` value; literary decisions, P/C/A and formal installation are recorded in Git domain originals.
 
 ## Validation
 
@@ -71,12 +71,12 @@ All final reports refer to the same source identity:
 
 - 4 query-cache policy checks, covering 136 ordinary reads across eight roots and eight targets, existing-cache non-growth, opt-in diagnostic equivalence and fresh-process reopen.
 
-Total: 127 passing checks. `DOMAIN_DIFF_PROOF.json` also compares eighteen unchanged encoder/genesis/replay functions structurally. These results do not replace the required external authorization or literary adjudication.
+Total: 127 passing checks. `DOMAIN_DIFF_PROOF.json` also compares eighteen unchanged encoder/genesis/replay functions structurally.
 
-## Exact limits
+## Operational scope
 
-Observed fsync success is an operating-system/filesystem contract, not power-loss or device-cache certification. SQLite locking is cooperative and local; distributed filesystem locking is not certified. The bundled supervisor covers a newly created process group, not descendants that deliberately escape it. Memory/CPU/file limits are per process, not an aggregate tree or cgroup. The current reference fence requires directly syncable files refs and rejects unsupported reference storage semantics.
+Storage durability follows the operating-system/filesystem fsync contract; power-loss and device-cache behavior were outside the test scope. SQLite locking coordinates cooperating local processes. The supervisor covers one newly created process group, and memory/CPU/file limits apply per process. Descendants outside that group and distributed-filesystem locking require separate implementation support. The reference fence uses directly syncable file refs and reports unsupported reference storage semantics.
 
-Only this execution environment and explicit injected failures were tested. Other implementations or environments require the same capability probes and conformance tests. Unsupported capability reports are actionable failures, not an instruction to silently disable durability, mutexes or requested limits.
+The reported checks cover the recorded execution environment and explicit injected failures. Other implementations and environments use the same capability probes and conformance tests. Unavailable required capabilities stop the corresponding operation with a specific report.
 
-Changing authenticated source requires a new reviewed release identity and independently derived expected roots. Recalculating a manifest cannot make changed code satisfy a previously authenticated release pin.
+Changed authenticated source receives a reviewed release identity and independently derived expected roots.
