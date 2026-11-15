@@ -1,5 +1,42 @@
 # 优化接入：领域原件与有界运行时
 
+## 完工维护与历史取证
+
+M7 已完成，文学施工已停止；准确接收状态见[现有 M7 接收记录](../../data/editorial/m7/master/reception/installed-master.json)。成品在 [`translation/en/master/`](../../translation/en/master/)，阅读、核对和补缺恢复均不复工、不重做文学审裁。仓库根运行：
+
+```text
+python -B scripts/restore_master.py --repository . --check
+python -B scripts/restore_master.py --repository .
+```
+
+第一条只读核对；第二条仅在成品缺失时使用，核准冻结字节后只补缺件，不覆盖漂移文件或改锁。两者均不依赖或生成 `build/`。
+
+维护使用 Python 3.11+ 和 Git；原有检索工具另需标准库 SQLite 支持 FTS5/trigram。保留正常 Git 历史及必要领域原件，不用浅克隆或源码 ZIP 冒充完整可恢复仓库。仅做当前成品阅读不需取齐历史 LFS；确需完整历史备份时使用 `git lfs install --local`、`git lfs fetch --all origin`，已齐备则增量同步。三份历史 LFS 原件的正文不等于 `git show` 返回的指针；按明确版本取回前确认对应对象已齐备且目标没有新改动。不要批量转换原件换行或重新规范化锁稿。
+
+Windows 克隆需允许仓库已有的长路径；以下配置仅作用于该克隆，不改全机设置：
+
+```text
+git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defiance-translation.git
+```
+
+历史取证只选必要原件及准确版本，不自动搜索历史或重建旧树。现有 `scripts/editorial_delta.py --read-evidence PATH --evidence-sha256 LOCKED_SHA` 可只读原件；已有基底／变化表示的 JSONL 再显式给 `--record-bundle BUNDLE --record-version VERSION`，可用 `--line`／`--json-pointer` 限定读取。上述大写值必须来自实际原锁和明确表示，不能猜测；[原 README 的准确示例](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d911749b552072ff45b337026d8edf76a2e576b2/README.md#L100-L116)保留操作细节，不是运行时转接表。
+
+确需旧安装／审裁原件的命令，沿用各自明确参数，不把下表变成日常读取前置：
+
+| 显式参数 | 准确 Git 版本及用途 |
+| --- | --- |
+| `--m3-evidence-commit` | `242df26b1efe6139c420bf3d34b7f1e602ccaccb`：缺席的已锁 M3 附件、必要前代稿及登记输出 |
+| `--m2-evidence-commit` | `e237f01bb8ce60911514b29dbae5487f9e495177`：适用接收入口中的准确 M2 签定原件，不替代现存领域原件 |
+| `--m2-predecessor-commit` | `ce592febedd70fd88947b8b4da36a708eea02119`：特定 M2 前态；不能拿前两种版本替代 |
+
+参数是否适用看相应命令；现存原件漂移或版本／原锁不符仍拒绝。M2 旧根账、历史 M5 输入和特定接收路径的细节按需查[原 README 历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d911749b552072ff45b337026d8edf76a2e576b2/README.md#L178-L229)。清退批次、恢复范围和实测记录留在[既有清退记录](../../data/governance/incidents/build-storage-closeout-20261027.json)与 Git 历史，不在本页复制流水账。
+
+`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 等全局操作会生成或重建 `build/`；`search` 也可能生成派生物，`doctor` 不是纯环境探测。它们都不是成品阅读入口。普通 `translation-qa` 只读现存正文，不能替代文学验收；assemble／capture／freeze／master 等写入命令仍需相应授权。
+
+## 历史 M6 优化投影：已测范围与限制
+
+以下正文原样保留其当时的 M6 实测范围、版本与限制；其中“当前”、未安装状态和新实例命令均指该历史技术场景，不是今天的派工或 M7 成品恢复前置。不要为阅读已接受母版重新构建 native 实例或复跑全书准入。
+
 这是 GitHub 项目内的实现，不以某一种操作系统、某一台电脑或旧实验目录为领域契约。Python、Git 与 SQLite 是显式运行依赖；操作系统机制位于独立平台适配层。内容身份、P/C/A、源绑定、note presence、当前版本与恢复语义不随适配器改变。能力探测判断具体文件系统/进程能力；不能满足某项写入保证时，应在写入前明确拒绝，不冒成功，也不暗中退回日常全书重校验。
 
 ## 硬边界
