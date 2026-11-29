@@ -24,11 +24,13 @@ python -B scripts/restore_master.py --check
 
 ## 历史记录
 
-旧规则、派工、暂停与接管过程保存在 Git 提交 `d180c36720b4adbef902276899a363781e64daa2`：
+旧规则、派工、暂停与接管过程保存在 Git 提交 `fb53e17577ff0ab2dd03b00f7c6a3297360d7dd3`：
 
-- [原 AGENTS.md](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d180c36720b4adbef902276899a363781e64daa2/AGENTS.md)
-- [原施工接续记录](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d180c36720b4adbef902276899a363781e64daa2/docs/workflow/continuation-20260919.md)
+- [原 AGENTS.md](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb53e17577ff0ab2dd03b00f7c6a3297360d7dd3/AGENTS.md)
+- [原施工接续记录](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb53e17577ff0ab2dd03b00f7c6a3297360d7dd3/docs/workflow/continuation-20260919.md)
 
-此前单独存放的 24 份旧入口全文及暂停副本，已归入 [Git 历史目录](https://github.com/PengdaoJiang/immortal-defiance-translation/tree/751264b91861b96d92d6be52f457be552adc5896/docs/workflow/history)。
+此前单独存放的 24 份旧入口全文及暂停副本，已归入 [Git 历史目录](https://github.com/PengdaoJiang/immortal-defiance-translation/tree/71aab30a5373830f6816cd61e07e406a42c1fe06/docs/workflow/history)。
 
-历史取证读取相应原锁或请求指定的准确版本。领域原件保留各自责任和上下文，清理实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
+2026-11-30 的隐私清理保留提交顺序、文学判断、历史稿与正式成品；其中私人邮箱、机器路径和私有定位按实际命中脱敏。上方链接指向处理后的历史版本。历史锁和旧接收记录仍标识清理前的原件，不用派生内容重新签署；需要按旧提交号或旧摘要重放时，使用私下保全的原始对象。处理后仓库中的正式 M7 母版仍按上方恢复入口独立核验。
+
+领域原件保留各自责任和上下文，清理实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。

@@ -21,7 +21,7 @@ M1 校勘原文，TP 提供翻译导向的书内准备，M2 补齐影响译名�
 
 正式 JSON、表和收据承载最终接受结果，可读主稿负责对象、范围、版本、逐项判断和证据。机械投影忠实保留主稿与真实责任，正式接受前完成锁定链和必要检查。依赖迁移、包装整理与文学判断分别处理；旧锁原样保留，未变部分继承，实际变化补审。
 
-分包 A 与该结论 P/C 使用真实独立身份，读取所裁范围的完整有效链，覆盖全部拟采用结论和实际用法；已裁未变部分按精确范围继承，新版本建立对应新链。P 确认并冻结自身准确输出，主任务负责跨包接口与唯一正式写入。原日期派工、模型配置及停点见[本文历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/1e55d2629f94591e1721f990de84d9bbc15b01de/docs/workflow/nomenclature-research.md)。
+分包 A 与该结论 P/C 使用真实独立身份，读取所裁范围的完整有效链，覆盖全部拟采用结论和实际用法；已裁未变部分按精确范围继承，新版本建立对应新链。P 确认并冻结自身准确输出，主任务负责跨包接口与唯一正式写入。原日期派工、模型配置及停点见[本文历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d43a3f964fc20da876c9ebacfc6c9876ba6c37d9/docs/workflow/nomenclature-research.md)。
 
 ### M2 收口与受控装配
 

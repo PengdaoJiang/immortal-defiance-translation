@@ -2,7 +2,7 @@
 
 本项目依赖 M0→M1/M2→M3→M4→M5→M6→M7。M1 与 M2 分别接受后进入 M3；M2 承接 TP 的书内准备及既有条目，M4 为全面翻译提供阶段条件。排程可重叠，各阶段按自身的机器完整性、可读文学判断、独立审理链与锁定证据接受。
 
-M7 已接受，项目处于完工维护。当前授权与成品入口见[维护入口](continuation-20260919.md#当前执行入口)；本页保存阶段合同，原派工与阶段停点见[历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/1e55d2629f94591e1721f990de84d9bbc15b01de/docs/workflow/milestones.md)。
+M7 已接受，项目处于完工维护。当前授权与成品入口见[维护入口](continuation-20260919.md#当前执行入口)；本页保存阶段合同，原派工与阶段停点见[历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d43a3f964fc20da876c9ebacfc6c9876ba6c37d9/docs/workflow/milestones.md)。
 
 ## 定义与运行状态分离
 
@@ -36,7 +36,7 @@ M7 已接受，项目处于完工维护。当前授权与成品入口见[维护�
 
 `translation-qa.valid` 描述文件结构有效性。阶段接受还核对各自范围：M4 的试译类别覆盖，M5/M6 的正文总数、元数据、状态与非空段落，以及 M7 的全书级报告和母版清单。
 
-2026-10-04 迁移记录见[独立技术反审](../../data/governance/incidents/m2-external-route-20261004.counter-review.md)及[本文准确历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/1e55d2629f94591e1721f990de84d9bbc15b01de/docs/workflow/milestones.md)。旧 profile、N0 报告、复验范围及当时采用记录按其历史身份保留；当前接受依据为现行输入及有效文学责任链。
+2026-10-04 迁移记录见[独立技术反审](../../data/governance/incidents/m2-external-route-20261004.counter-review.md)及[本文准确历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d43a3f964fc20da876c9ebacfc6c9876ba6c37d9/docs/workflow/milestones.md)。旧 profile、N0 报告、复验范围及当时采用记录按其历史身份保留；当前接受依据为现行输入及有效文学责任链。
 
 ## M0　基线、治理与工作区基础
 
@@ -122,7 +122,7 @@ M3 通过；因此 M1 与 M2 也已经分别通过。
 2. 将 [TP5](../research/translation-preparation/milestones.md#tp5-在既有-m4-内验证实际译效) 配对片段纳入同一矩阵。两组均使用当前已接受的 M3 和相同查证能力，在独立上下文中比较额外 TP 材料的边际效果；先对照中文和匿名译文判断，再解释材料使用与成本。生产者确认准确合成稿，集合按独立 P/C/A 链接受。
 3. 处置问题后回读受影响完整样本，形成批准范例、反例及材料取用结论；pilot 与 style-freeze 各自完成合同要求的责任链和锁定。上游新问题保留证据并进入其局部后继，未变判断直接继承。
 
-工作量按已裁／总数、未结问题和所处环节报告。代表性试译和 TP5 结论按实际样本范围解释；全书质量由 M6/M7 的全文审理支持。原阶段样本数量、派工和停点见[历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/1e55d2629f94591e1721f990de84d9bbc15b01de/docs/workflow/milestones.md)。
+工作量按已裁／总数、未结问题和所处环节报告。代表性试译和 TP5 结论按实际样本范围解释；全书质量由 M6/M7 的全文审理支持。原阶段样本数量、派工和停点见[历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d43a3f964fc20da876c9ebacfc6c9876ba6c37d9/docs/workflow/milestones.md)。
 
 ### Exit
 
