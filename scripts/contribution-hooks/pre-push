@@ -1,0 +1,3 @@
+#!/bin/sh
+# Optional local hook; privacy check completes before Git LFS receives the refs.
+exec python -I -S -B scripts/check_contribution_privacy.py --pre-push "$@"

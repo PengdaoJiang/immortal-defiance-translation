@@ -56,6 +56,7 @@ TXT、JSONL、原 manifest 及绑定阅读器共同承载完整成果，单章�
 - 中文依据：[不可变原文](仙逆.txt)、[已审中文补丁](data/editorial/patches.json)、[源文政策](docs/editorial/source-policy.md)。
 - 翻译与研究：[术语政策](docs/editorial/termbase-policy.md)、[名词考据与命名](docs/workflow/nomenclature-research.md)、[翻译风格](docs/editorial/translation-style-guide.md)。
 - 项目维护：[工作规则](AGENTS.md)、[里程碑合同](docs/workflow/milestones.md)、[技术说明](docs/workflow/optimized-translation.md)。
+- 投稿与隐私：[贡献指南](CONTRIBUTING.md)。
 - 历史追溯：[原件与清退记录](data/governance/incidents/build-storage-closeout-20261027.json)、[独立责任记录](data/governance/task-receipts.tsv)及 Git 历史。
 
 ## 候选编辑与技术验证

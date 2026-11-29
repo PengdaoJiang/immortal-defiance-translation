@@ -21,7 +21,7 @@ Windows 克隆的长路径设置：
 git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defiance-translation.git
 ```
 
-历史取证按准确版本选择所需原件。命令 `scripts/editorial_delta.py --read-evidence PATH --evidence-sha256 LOCKED_SHA` 读取指定原件；基底／变化表示的 JSONL 另给 `--record-bundle BUNDLE --record-version VERSION`，并可用 `--line`／`--json-pointer` 限定范围。参数取自实际原锁和对应表示，[原 README 示例](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/02937ccbb3890b5eea2a17a3d105c488aba845ac/README.md#L100-L116)提供细节。
+历史取证按准确版本选择所需原件。命令 `scripts/editorial_delta.py --read-evidence PATH --evidence-sha256 LOCKED_SHA` 读取指定原件；基底／变化表示的 JSONL 另给 `--record-bundle BUNDLE --record-version VERSION`，并可用 `--line`／`--json-pointer` 限定范围。参数取自实际原锁和对应表示，[原 README 示例](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/4463fe38e3e2a4962684103452cb9fb1ebe3398e/README.md#L100-L116)提供细节。
 
 旧安装或审裁读取器的可选参数：
 
@@ -31,7 +31,7 @@ git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defian
 | `--m2-evidence-commit` | `e237f01bb8ce60911514b29dbae5487f9e495177`：相应接收入口选定的 M2 签定原件 |
 | `--m2-predecessor-commit` | `ce592febedd70fd88947b8b4da36a708eea02119`：特定 M2 前态 |
 
-各命令核对选定版本及原锁；差异会作为读取错误报告。M2 旧根账、M5 历史输入及特定接收路径见[历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/02937ccbb3890b5eea2a17a3d105c488aba845ac/README.md#L178-L229)。清理批次和恢复实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
+各命令核对选定版本及原锁；差异会作为读取错误报告。M2 旧根账、M5 历史输入及特定接收路径见[历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/4463fe38e3e2a4962684103452cb9fb1ebe3398e/README.md#L178-L229)。清理批次和恢复实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
 
 例如，M2 已签候选锁中的 `build/.../candidate-root/nomenclature/dossiers.tsv` 是当时的路径身份；其准确原件可直接从以下 Git 版本读取。读取器先核对完整原件，再返回所选行；当前正式表已有后续变化，不能替代这个历史版本。
 
@@ -49,4 +49,4 @@ python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.
 
 [运行时说明](../../scripts/optimized_translation/runtime/README.md)和[平台接口](../../scripts/optimized_translation/runtime/PLATFORM_API.md)介绍有界读取、增量存储、恢复及实际能力。
 
-M6 接入过程、固定版本命令和逐批性能记录保存在[此文档的历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d43a3f964fc20da876c9ebacfc6c9876ba6c37d9/docs/workflow/optimized-translation.md#历史-m6-优化投影已测范围与限制)。[技术验收记录](optimized-translation-validation.md)保留当时的测试数据与适用范围。
+M6 接入过程、固定版本命令和逐批性能记录保存在[此文档的历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/c736bea7138ac1bd4f43f2158ac0ac01dc92584a/docs/workflow/optimized-translation.md#历史-m6-优化投影已测范围与限制)。[技术验收记录](optimized-translation-validation.md)保留当时的测试数据与适用范围。

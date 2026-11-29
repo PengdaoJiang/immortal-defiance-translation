@@ -123,7 +123,7 @@ M5、M6 各自冻结当时的全书事实，记录状态、工作包、问题账
 
 历史快照由 `python -X utf8 scripts/novel_pipeline.py freeze-stage M5`／`freeze-stage M6` 形成确定性归档，阶段 QA 可据此复核。当前日常维护读取领域成品及其必要证据；真实变更按实际影响处理新版本，完整未变判断和原有责任继承。
 
-原生产合同与当时状态可从 [Git 历史](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb53e17577ff0ab2dd03b00f7c6a3297360d7dd3/docs/workflow/translation-production.md) 准确读取。以下日期明确的实测记录保留原文。
+原生产合同与当时状态可从 [Git 历史](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/f5d831817c330e29e4a2cb12c9aa84b9a7035762/docs/workflow/translation-production.md) 准确读取。以下日期明确的实测记录保留原文。
 
 ## 实际源准备的等价优化（2026-11-06）
 
