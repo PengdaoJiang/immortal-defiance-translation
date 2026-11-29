@@ -1,0 +1,86 @@
+{
+  "scope": "same unchanged build 217 real full-book Linux replay and Windows comparison; no formal cutover or new literary acceptance",
+  "runtime_archive_sha256": "d6dc508470272413d4ae9419aa24a9f1c0cfd05a2da8c9206518094ba269fe32",
+  "linux_environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "temporary_filesystem": "tmpfs"
+  },
+  "windows_environment": {
+    "python": "3.13.7",
+    "filesystem": "NTFS fixed C: drive for repository and task temporary directory"
+  },
+  "input_provenance": {
+    "original_source_head": "f8a22e368f749be87b925dc216e5224ab3ea0aca",
+    "isolated_snapshot_git_head": "7438dff6d24ca3e4ab81075539e27852b51b31cc",
+    "original_history_transferred": false,
+    "files": 2150,
+    "bytes": 148950595,
+    "manifest_sha256": "cf57a6395d600dbaa3b516302bcf4f04a17c9c5eb019085dc7a5861a1bbeb06d"
+  },
+  "input_preservation": {
+    "all_2150_file_hashes_independently_verified_unchanged": true,
+    "original_windows_repo_not_modified": true,
+    "linux_git_status_is_isolated_snapshot_not_original_history": true
+  },
+  "linux_replay": {
+    "scope": "source-first import and previously reviewed two-sentence candidate through new installed consumer and rollback; no formal acceptance or legacy repointing",
+    "literary_case": "existing local preference reused, not newly judged",
+    "input_git_head": "7438dff6d24ca3e4ab81075539e27852b51b31cc",
+    "source_import_seconds": 10.78262556700065,
+    "known_decision_to_installed_candidate_seconds": 7.369776527997601,
+    "original_note_origin": "SU-000461-T0019",
+    "consumer_bundle_with_chapter_and_note_lookups_seconds": 0.513862005998817,
+    "entrypoint_replay": {
+      "legacy_cli_views": [
+        {
+          "view": "--unit",
+          "bytes": 8172,
+          "sha256": "2df56a26ec18cf86c5f04ee5222dcad33cd785152359d86d2ac094bd3b873f29"
+        },
+        {
+          "view": "--metadata",
+          "bytes": 3270,
+          "sha256": "0be22b7eef12e8279825e7fa2c06e121f3cc7898c482a5dba8c040cda0116696"
+        },
+        {
+          "view": "--lookup-note",
+          "bytes": 1015,
+          "sha256": "85c9270afd3227e30b2d5e64c45969d2e7b335dc4c86acacfa4e51d99cc69860"
+        },
+        {
+          "view": "--lookup-original",
+          "bytes": 616,
+          "sha256": "8399e457fd69496fb36d3812b1e2c125cb020c47f936762e3b4fd4245f07a6a9"
+        }
+      ],
+      "candidate_cli_views_match": true,
+      "linked_member_count": 7,
+      "snapshot_bytes": 84400006,
+      "snapshot_cli_views_match": true,
+      "edition_id": "3a41d5416ef24b90bcf883f25331d648",
+      "formal_switch_performed": false,
+      "new_literary_acceptance": false
+    },
+    "entrypoint_replay_seconds": 2.9624212919989077,
+    "explicit_rollback_seconds": 0.326002879999578,
+    "rollback_restored_same_original_edition": true,
+    "archive_bytes": 27458002,
+    "record_count": 122799,
+    "source_correction_count": 1164,
+    "formal_files_unchanged": true,
+    "git_status_unchanged": true
+  },
+  "windows_comparison": {
+    "four_canonical_view_bytes_and_sha256_exactly_equal": true,
+    "record_and_correction_counts_equal": true,
+    "static_snapshot_bytes_equal": true,
+    "candidate_and_snapshot_parity_both_platforms": true,
+    "rollback_both_platforms": true
+  },
+  "cleanup": {
+    "linux_temp_inputs": "verified removed: isolated repo, synthetic git, transfer manifest, replay temp outputs and both downloaded corpus archives; result metadata retained only",
+    "windows_temp_inputs": "verified removed: task transfer staging, this task downloaded package and generated replay temp outputs; original repository HEAD/status unchanged",
+    "drive_temp_objects": "completed after explicit user confirmation: both task TEMP objects delete_file success and subsequent metadata 404 NOT_FOUND; no other Drive objects changed"
+  }
+}

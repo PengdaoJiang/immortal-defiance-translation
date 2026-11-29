@@ -57,3 +57,13 @@ TXT、JSONL、原 manifest 及绑定阅读器共同承载完整成果，单章�
 - 翻译与研究：[术语政策](docs/editorial/termbase-policy.md)、[名词考据与命名](docs/workflow/nomenclature-research.md)、[翻译风格](docs/editorial/translation-style-guide.md)。
 - 项目维护：[工作规则](AGENTS.md)、[里程碑合同](docs/workflow/milestones.md)、[技术说明](docs/workflow/optimized-translation.md)。
 - 历史追溯：[原件与清退记录](data/governance/incidents/build-storage-closeout-20261027.json)、[独立责任记录](data/governance/task-receipts.tsv)及 Git 历史。
+
+## 候选编辑与技术验证
+
+新的[候选工作流工具](tools/edition_core/INTEGRATION.md)用于后续编辑和技术验证；以上已接受三母版、正式词典、阅读命令及接受记录不变。工具接入不修改正文，也不等于新增文学验收。
+
+候选 archive 可直接用 `tools/edition_core/read_edition.py` 读取，须显式指定草稿检查与预期版本；不会悄悄替换当前已接受作品。测试、平台支持范围及可逆接入说明见工具目录。
+
+### 已配置工作流的阅读入口
+
+已在本机登记的工作流可用 `python -I -S -B tools/edition_workflow/entry.py --chapter SU-000216` 阅读其选定版本。其[用法](tools/edition_workflow/USAGE.md)依赖该机器的部署记录和独立状态目录；新克隆不携带这些记录，也不会自动启用此入口。普通读者直接使用上方的冻结母版和按章阅读命令。
