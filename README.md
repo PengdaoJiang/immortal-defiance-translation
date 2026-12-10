@@ -59,6 +59,14 @@ TXT、JSONL、原 manifest 及绑定阅读器共同承载完整成果，单章�
 - 投稿与隐私：[贡献指南](CONTRIBUTING.md)。
 - 历史追溯：[原件与清退记录](data/governance/incidents/build-storage-closeout-20261027.json)、[独立责任记录](data/governance/task-receipts.tsv)及 Git 历史。
 
+## 许可 / License
+
+本项目有权授权的贡献均采用 [MIT 许可证](LICENSE)，包括英文译文中的项目原创表达、词库、考据、审裁记录、数据、文档和代码。许可证中的 “Software” 在此指上述贡献，不限于程序。
+
+《仙逆》中文原著不纳入 MIT，无论是全文、摘录，还是中英对照、样例和证据文件中的中文原文。第三方材料沿用其各自的许可或权利声明。对项目贡献的授权不授予原著或其他第三方权利。
+
+The [MIT License](LICENSE) applies to all contributions this project has the right to license, including the project's original expression in the English translation, as well as its glossary, research, editorial records, data, documentation, and code. “Software” in the license refers to these contributions, not just code. The original Chinese text of *Xian Ni* is excluded wherever it appears, including in excerpts, bilingual files, samples, and evidence files. Third-party material remains subject to its own terms. This license grants no rights in the underlying work or other third-party content.
+
 ## 候选编辑与技术验证
 
 新的[候选工作流工具](tools/edition_core/INTEGRATION.md)用于后续编辑和技术验证；以上已接受三母版、正式词典、阅读命令及接受记录不变。工具接入不修改正文，也不等于新增文学验收。
