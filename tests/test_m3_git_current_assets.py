@@ -159,7 +159,7 @@ class M3GitRefreshCliTests(unittest.TestCase):
     def test_all_other_build_commands_forward_only_an_explicit_revision(self):
         # Stop at the mocked build boundary: freeze/master production and all
         # filesystem writes are intentionally outside these CLI wiring tests.
-        for command in (["audit"], ["chinese-qa"], ["freeze-stage", "M5"], ["master"]):
+        for command in (["audit"], ["chinese-qa"], ["freeze-stage", "M5"], ["master", "--full-stage"]):
             for revision in (None, "2" * 40):
                 with self.subTest(command=command, revision=revision):
                     args = p.build_parser().parse_args(command +
@@ -174,7 +174,10 @@ class M3GitRefreshCliTests(unittest.TestCase):
                             bounded.assert_called_once()
                             build.assert_not_called()
                         continue
-                    with mock.patch.object(p, "run_build", side_effect=RuntimeError("stopped at build")) as build:
+                    with (mock.patch.object(p, "_master_reader_notes", return_value=({}, {})),
+                          mock.patch.object(p, "LOCAL_MASTER_CHECKSUMS_PATH") as historical_control,
+                          mock.patch.object(p, "run_build", side_effect=RuntimeError("stopped at build")) as build):
+                        historical_control.is_file.return_value = True
                         with self.assertRaisesRegex(RuntimeError, "stopped at build"):
                             args.func(args)
                     expected = {"quiet": True}

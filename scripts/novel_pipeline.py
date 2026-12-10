@@ -1664,7 +1664,7 @@ def build_input_fingerprint(
         M6_TARGET_ARCHIVE_PATH,
         BOOK_MASTER_APPROVAL_PATH,
         LOCAL_MASTER_CHECKSUMS_PATH,
-        ROOT / "data/editorial/m7/reader-notes.json",
+        ROOT / "translation/en/reader-notes.json",
         Path(__file__).with_name("translation_presentation.py").resolve(),
         Path(__file__).with_name("master_note_text.py").resolve(),
         Path(__file__).with_name("read_master_chapter.py").resolve(),
@@ -1915,7 +1915,7 @@ def build_input_fingerprint(
                         raise
                     current_m3_evidence[key] = "<missing-current-m3-original>"
     master_root = ROOT / "build" / "master"
-    if (ROOT / "data/editorial/m7/reader-notes.json").is_file():
+    if (ROOT / "translation/en/reader-notes.json").is_file():
         _, placed = _master_reader_notes(preview=True)
         paths.extend(_master_note_domain_path(name) for name in {
             part["source"]["path"] for rows in placed.values() for row in rows
@@ -1934,7 +1934,9 @@ def build_input_fingerprint(
                             candidate = Path(lock["path"])
                             if not candidate.is_absolute():
                                 paths.append(ROOT / candidate)
-    master_checksum_document = load_json(LOCAL_MASTER_CHECKSUMS_PATH)
+    # Global-stage fingerprints include the historical control (or its missing
+    # marker) above. It is not an input to the maintenance edition.
+    master_checksum_document = load_json(LOCAL_MASTER_CHECKSUMS_PATH) if LOCAL_MASTER_CHECKSUMS_PATH.is_file() else {}
     master_files = master_checksum_document.get("files", [])
     if isinstance(master_files, list):
         for row in master_files:
@@ -18593,7 +18595,7 @@ def _unique_master_keys(pairs):
 
 
 def _read_master_selection():
-    path = ROOT / "data/editorial/m7/reader-notes.json"
+    path = ROOT / "translation/en/reader-notes.json"
     try:
         doc = json.loads(path.read_bytes().decode("utf-8"), object_pairs_hook=_unique_master_keys)
     except (OSError, UnicodeError, ValueError) as exc:
@@ -18606,6 +18608,8 @@ def _read_master_selection():
 def _master_note_domain_path(name):
     try:
         parts = _project_paths._relative(name)
+        if parts[:3] == ["translation", "en", "master"]:
+            raise PipelineError("a master output cannot be a reader-note origin")
         if not (parts[:2] in (["data", "editorial"], ["translation", "en"])):
             raise PipelineError("reader-note origin must be in the editorial or target domain")
         return _project_paths._safe_physical(ROOT.joinpath(*parts), ROOT)
@@ -18618,10 +18622,19 @@ def _master_hex(value):
 
 
 def _master_validate_note_source(ref, key):
-    if (not isinstance(ref, dict) or not {"path", "sha256"} <= ref.keys()
-            or set(ref) - {"path", "sha256", "pointer", "utf8_range"} or not _master_hex(ref["sha256"])):
+    if (not isinstance(ref, dict) or not isinstance(ref.get("path"), str)
+            or set(ref) - {"path", "sha256", "pointer", "utf8_range"}):
         raise PipelineError(f"invalid master reader-note origin: {key}")
     _master_note_domain_path(ref["path"])
+    # A pointer into a living unit binds the selected note, not every other
+    # paragraph in its chapter. The excerpt hash is always checked below.
+    if "sha256" in ref:
+        if not _master_hex(ref["sha256"]):
+            raise PipelineError(f"invalid master reader-note origin digest: {key}")
+    elif not (re.fullmatch(r"translation/en/units/SU-[0-9]{6}\.json", ref["path"])
+              and isinstance(ref.get("pointer"), str)
+              and re.fullmatch(r"/(?:segments/(?:0|[1-9][0-9]*)/)?notes", ref["pointer"])):
+        raise PipelineError(f"master reader-note origin requires a file digest: {key}")
     if "pointer" in ref and (not isinstance(ref["pointer"], str) or not ref["pointer"].startswith("/")
                              or re.search(r"~(?![01])", ref["pointer"])):
         raise PipelineError(f"invalid reader-note JSON pointer: {key}")
@@ -18720,7 +18733,7 @@ def _master_external_text(row, cache):
             raw = _master_note_domain_path(path).read_bytes()
             cache[path] = (raw, hashlib.sha256(raw).hexdigest(), None)
         raw, digest, obj = cache[path]
-        if digest != ref["sha256"]:
+        if "sha256" in ref and digest != ref["sha256"]:
             raise PipelineError(f"reader-note origin drift: {path}")
         if "pointer" in ref:
             if obj is None:
@@ -18759,8 +18772,11 @@ def build_expected_master_artifacts(
     critical_sha256: str,
     translation_snapshot: str,
     preview: bool = False,
+    artifact_dir: str = "build/master",
 ) -> dict[str, bytes]:
-    """Render the canonical local master deterministically from approved targets."""
+    """Render from structured targets. artifact_dir labels paths; nothing is written."""
+    if artifact_dir not in {"translation/en/master", "build/master"}:
+        raise PipelineError("unknown master artifact directory")
     selected, placed = _master_reader_notes(preview=preview)
     emitted_notes: set[str] = set()
     note_sources = {}
@@ -19076,7 +19092,7 @@ def build_expected_master_artifacts(
         raise PipelineError("missing reader-note release paragraph")
     if original_lookup_used:
         english_blocks.append("Original notes (optional): From the project folder, run "
-                              "python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl "
+                              f"python scripts/read_master_chapter.py {artifact_dir}/immortal-defiance.bilingual.jsonl "
                               "--lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, "
                               "including --note-sha256 if shown.")
     english_bytes = ("\n\n".join(english_blocks) + "\n").encode("utf-8")
@@ -19095,11 +19111,11 @@ def build_expected_master_artifacts(
         "bilingual_records": len(bilingual_rows),
         "files": [
             {
-                "path": "build/master/immortal-defiance.en.txt",
+                "path": f"{artifact_dir}/immortal-defiance.en.txt",
                 "sha256": sha256_bytes(english_bytes),
             },
             {
-                "path": "build/master/immortal-defiance.bilingual.jsonl",
+                "path": f"{artifact_dir}/immortal-defiance.bilingual.jsonl",
                 "sha256": sha256_bytes(bilingual_bytes),
             },
         ],
@@ -19108,9 +19124,9 @@ def build_expected_master_artifacts(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
     ).encode("utf-8")
     return {
-        "build/master/immortal-defiance.en.txt": english_bytes,
-        "build/master/immortal-defiance.bilingual.jsonl": bilingual_bytes,
-        "build/master/manifest.json": manifest_bytes,
+        f"{artifact_dir}/immortal-defiance.en.txt": english_bytes,
+        f"{artifact_dir}/immortal-defiance.bilingual.jsonl": bilingual_bytes,
+        f"{artifact_dir}/manifest.json": manifest_bytes,
     }
 
 
@@ -19123,7 +19139,15 @@ def validate_local_master_artifacts(
     translation_issues: dict[str, Any],
 ) -> dict[str, Any]:
     errors: list[str] = []
-    checksum_document = load_json(LOCAL_MASTER_CHECKSUMS_PATH)
+    try:
+        checksum_document = load_json(LOCAL_MASTER_CHECKSUMS_PATH)
+    except PipelineError as exc:
+        if isinstance(exc.__cause__, FileNotFoundError):
+            raise PipelineError(
+                "Historical M7 checks require the original production checkout and its controls. "
+                "Use doctor to check the current reader edition."
+            ) from exc
+        raise
     checksum_keys = {
         "schema_version",
         "status",
@@ -26894,18 +26918,25 @@ def command_m3_snapshot_capture(args: argparse.Namespace) -> int:
     return 0 if report["complete"] else 1
 
 
-def command_doctor(args: argparse.Namespace) -> int:
-    if getattr(args, "full_stage", False):
-        return _command_doctor_full_stage(args)
+def _current_master_command(args: argparse.Namespace, *, check: bool) -> int:
     if any(getattr(args, name, None) for name in (
         "m3_evidence_commit", "m3_record_bundle", "m3_judgment_view"
     )):
-        raise PipelineError("historical evidence options require doctor --full-stage")
+        raise PipelineError(f"historical evidence options require {args.command} --full-stage")
     try:
         from scripts import restore_master
     except ModuleNotFoundError:
         import restore_master
-    return restore_master.main(["--repository", str(ROOT), "--check"])
+    options = ["--repository", str(ROOT)]
+    if check:
+        options.append("--check")
+    return restore_master.main(options)
+
+
+def command_doctor(args: argparse.Namespace) -> int:
+    if getattr(args, "full_stage", False):
+        return _command_doctor_full_stage(args)
+    return _current_master_command(args, check=True)
 
 
 @_with_m3_evidence_storage
@@ -27562,14 +27593,10 @@ def command_translation_qa(args: argparse.Namespace) -> int:
         )
         report = audit["translation_qa"]
     else:
-        # Saved text QA is intentionally read-only and grants no production or
-        # stage permission. Actual local naming/meaning holds remain in force.
-        validate_baseline_manifest(load_config())
+        # Assembly verifies the immutable source bytes and anchored patches. The
+        # archived cleaning dossier and stage permissions are not target data.
         _, _, _, _, corpus, _ = _current_corpus_for_assembly()
-        report = validate_translation_units(
-            corpus, pilot_entry_authorized=False, formal_entry_authorized=False,
-            validation_only=True,
-        )
+        report = validate_translation_units(corpus, validation_only=True)
         print("Saved-unit mechanical QA only; no production authorization, hold release, or stage acceptance.")
     metadata = report.get("metadata", {})
     print(
@@ -27902,7 +27929,17 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
 
 
 def command_master(args: argparse.Namespace) -> int:
+    if not getattr(args, "full_stage", False):
+        return _current_master_command(args, check=False)
+    return _command_master_full_stage(args)
+
+
+def _command_master_full_stage(args: argparse.Namespace) -> int:
+    """Historical M7 packaging, in an original production checkout only."""
     _master_reader_notes(preview=False)  # Fail before heavy build or writes.
+    if not LOCAL_MASTER_CHECKSUMS_PATH.is_file():
+        raise PipelineError("Historical M7 packaging requires the original checkout and its stage controls; "
+                            "use master without --full-stage for the current reader files.")
     audit, corpus = run_build(quiet=True,
         **({"m3_evidence_commit_oid": args.m3_evidence_commit}
            if getattr(args, "m3_evidence_commit", None) is not None else {}))
@@ -27988,7 +28025,7 @@ def build_parser() -> argparse.ArgumentParser:
         description="Prepare, audit, align, and search the immutable Chinese novel source."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
-    doctor = subparsers.add_parser("doctor", help="Check the accepted edition; historical stage diagnostics are opt-in")
+    doctor = subparsers.add_parser("doctor", help="Check the reader files against a fresh render of the current edition")
     doctor.add_argument("--full-stage", action="store_true",
                         help="run the historical production checks on a checkout with its exact evidence")
     doctor.add_argument("--m3-evidence-commit", default=None,
@@ -28267,7 +28304,7 @@ def build_parser() -> argparse.ArgumentParser:
     current_read.set_defaults(func=command_editorial_current_read)
     milestones = subparsers.add_parser(
         "milestones",
-        help="Show computed project milestone states and evidence progress",
+        help="Show historical production milestone states and evidence progress (not current edition validation)",
     )
     milestones.add_argument("--m5-only", action="store_true",
                             help="read-only M5 status using the signed current bounded M4 inheritance; does not evaluate M0-M4, M6 or M7")
@@ -28294,10 +28331,12 @@ def build_parser() -> argparse.ArgumentParser:
     freeze_stage.set_defaults(func=command_freeze_stage)
     master = subparsers.add_parser(
         "master",
-        help="Render the canonical local master from an accepted M6 target tree",
+        help="Regenerate the reader files from the current structured translation",
     )
+    master.add_argument("--full-stage", action="store_true",
+                        help="run historical M7 packaging in its original production checkout")
     master.add_argument("--m3-evidence-commit", default=None,
-                        help="exact local Git revision for absent locked M3 attachment originals; no change to master prerequisites")
+                        help="with --full-stage, exact local Git revision for absent locked M3 attachments")
     master.set_defaults(func=command_master)
     for name in ("build", "doctor", "audit", "gate", "translation-qa", "chinese-qa",
                  "m3-assemble", "m3-receipts-assemble", "m3-snapshot-capture",
@@ -28318,7 +28357,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        if args.command == "doctor" and not args.full_stage:
+        if args.command in {"doctor", "master"} and not args.full_stage:
             return int(args.func(args))
         args.editorial_store = _resolve_editorial_store(args)
         if (args.command == "editorial-revision-check" and args.editorial_store is None

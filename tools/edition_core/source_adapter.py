@@ -72,19 +72,19 @@ class SourceBookAdapter(BookAdapter):
         original=p.build_expected_master_artifacts
         renderer=FunctionType(original.__code__,{**original.__globals__,'load_json':bound_load},original.__name__,original.__defaults__,original.__closure__)
         renderer.__kwdefaults__=original.__kwdefaults__
-        return renderer(self.corpus,critical_sha256=self.critical_sha256,translation_snapshot='source-first-reuse-unaccepted')
+        return renderer(self.corpus,critical_sha256=self.critical_sha256,translation_snapshot='source-first-reuse-unaccepted',artifact_dir='translation/en/master')
 
     def load_project(self):
         if not hasattr(self,'corpus'):self.load_source()
         p=self.pipeline
         # Book-specific renderer only, no milestone admission/review gates.
         artifacts=self.render_reused_targets()
-        raw=artifacts['build/master/immortal-defiance.bilingual.jsonl'];rows=[json.loads(x) for x in raw.splitlines()]
+        raw=artifacts['translation/en/master/immortal-defiance.bilingual.jsonl'];rows=[json.loads(x) for x in raw.splitlines()]
         expected={x.paragraph_id:x.zh_critical for x in self.corpus.paragraphs}
         expected.update({x.source_unit_id:x.heading_critical for x in self.corpus.units})
         expected.update({x['source_id']:x['zh_critical'] for x in p.build_metadata_source(self.corpus)['items']})
         self.require_complete_source_coverage(rows,expected)
         terms={n:(self.repo/'data/termbase'/n).read_bytes() for n in ('entities.tsv','terms.tsv','aliases.tsv')}
         volumes={u.source_unit_id:u.volume_id for u in self.corpus.units}
-        return raw,rows,terms,volumes,artifacts['build/master/immortal-defiance.en.txt']
+        return raw,rows,terms,volumes,artifacts['translation/en/master/immortal-defiance.en.txt']
 

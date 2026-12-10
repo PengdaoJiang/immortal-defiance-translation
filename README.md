@@ -1,6 +1,6 @@
 # 《仙逆》文学英译项目
 
-本项目以中文校勘、文化考据和文学英译为主体，关注语义、人物声音与叙事节奏。文学判断由 Codex 承担，程序辅助对齐与完整性检查。目标语言为英语。
+这是耳根《仙逆》的全本英语文学翻译。初版由 Codex 完成校勘、考据、翻译与独立审读；读者和贡献者可以继续订正文字、考证译名和改进工具。
 
 **快速入口：**[英文全文](translation/en/master/immortal-defiance.en.txt) · [中英对照](translation/en/master/immortal-defiance.bilingual.jsonl) · [人物／地名译名](data/termbase/entities.tsv) · [术语译名](data/termbase/terms.tsv) · [别名／称号](data/termbase/aliases.tsv)
 
@@ -10,9 +10,9 @@
 | --- | --- |
 | [英文全文](translation/en/master/immortal-defiance.en.txt) | 连续英文正文及默认读者注，TXT，可直接下载阅读 |
 | [完整中英对照](translation/en/master/immortal-defiance.bilingual.jsonl) | 全书中英对齐、段落标识、原注及样式信息；结构化 JSONL，可按章导出阅读 |
-| [母版说明](translation/en/master/manifest.json) | 已接受母版的范围和原始身份；准确字节见[冻结清单](data/editorial/local-master-checksums.json) |
+| [版本清单](translation/en/master/manifest.json) | 本次生成的覆盖范围及英文全文、中英对照的文件摘要 |
 
-上面的 TXT 和中英对照是 M7 冻结版。要看之后的修订，请读[按单元保存的英文正文](translation/en/units/)和下方译名词典。例如，[第 1555 单元的修订稿](translation/en/units/SU-001555.json)校正了结丹、元婴的译法，可用段落 ID 与冻结版对照。
+全文和中英对照都是此 Git 版本的译文，由同一份[单元正文](translation/en/units/)、[书名、简介及卷题](translation/en/metadata.json)、[读者注清单](translation/en/reader-notes.json)和校勘后的中文生成。两种格式随修订一同更新。例如，结丹、元婴的译法可以在[第 1555 单元](translation/en/units/SU-001555.json)与本版全文中对读；要比较改译前的措辞，请查看该文件的 Git 历史。
 
 原文包含 13 卷、2,079 个物理单元、120,697 个源段落。显示章号到 2088，范围题头和重号沿用本地原文；每个物理单元另有稳定 ID。
 
@@ -28,21 +28,19 @@
 
 词典以 TSV 提供，可用文本或表格工具搜索。[英文先例](data/nomenclature/english-precedents.tsv)与[译名候选](data/nomenclature/rendering-candidates.tsv)记录研究过程及各方案的处置。
 
-## 完成状态
+## 初版与修订
 
-M7 已于 **2026-11-14** 完成全书总校与本地主母版验收，文学施工已停止。正式状态及独立责任见 [M7 接收记录](data/editorial/m7/master/reception/installed-master.json)。
+2026-11-14，初版完成全书总校和 M7 验收；[接收记录](data/editorial/m7/master/reception/installed-master.json)记载的是当时的文本与审读责任。后续修订通过普通 PR 进入同一部译文；旧版保存在 Git 历史中。改译、勘误与查证方法见[贡献指南](CONTRIBUTING.md)。
 
-冻结成品保存在 `translation/en/master/`；项目已进入完工维护。
+## 本地阅读与核对
 
-## 本地阅读与恢复
-
-阅读全文或查表，直接打开上面的文件即可。技术核对需要 Python 3.11 及以上、Git 和所需领域原件；在仓库根运行：
+阅读全文或查表，直接打开上面的文件即可，无需部署。要核对成品是否与当前输入一致，在仓库根目录用 Python 3.11 或以上版本运行：
 
 ```text
 python -B scripts/restore_master.py --check
 ```
 
-成品缺失时去掉 `--check`，从当前 Git 提交按冻结字节补齐 `translation/en/master/`。现存差异只报告、不覆盖。需要从原输入重新渲染时，使用[技术说明中的历史重放入口](docs/workflow/optimized-translation.md#完工维护与历史取证)。
+`--check` 只读。正文或元数据改动后，运行 `python -B scripts/restore_master.py`，用当前输入重新生成 `translation/en/master/` 的三份文件；缺件也用这个命令补齐。不要直接改生成的 TXT、JSONL 或清单。
 
 按章阅读和主动查阅原注的示例：
 
@@ -51,7 +49,7 @@ python -B scripts/read_master_chapter.py translation/en/master/immortal-defiance
 python -B scripts/read_master_chapter.py translation/en/master/immortal-defiance.bilingual.jsonl --lookup-original SU-001122-T0024
 ```
 
-TXT、JSONL、原 manifest 及绑定阅读器共同承载完整成果，单章导出便于局部阅读。克隆、Windows 长路径、历史 Git/LFS 取证和维护命令见[技术说明](docs/workflow/optimized-translation.md)。
+克隆、Windows 长路径、旧版 Git/LFS 取证和维护命令见[技术说明](docs/workflow/optimized-translation.md)。
 
 ## 资料与维护
 
@@ -68,13 +66,3 @@ TXT、JSONL、原 manifest 及绑定阅读器共同承载完整成果，单章�
 《仙逆》中文原著不纳入 MIT，无论是全文、摘录，还是中英对照、样例和证据文件中的中文原文。第三方材料沿用其各自的许可或权利声明。对项目贡献的授权不授予原著或其他第三方权利。
 
 The [MIT License](LICENSE) applies to all contributions this project has the right to license, including the project's original expression in the English translation, as well as its glossary, research, editorial records, data, documentation, and code. “Software” in the license refers to these contributions, not just code. The original Chinese text of *Xian Ni* is excluded wherever it appears, including in excerpts, bilingual files, samples, and evidence files. Third-party material remains subject to its own terms. This license grants no rights in the underlying work or other third-party content.
-
-## 候选编辑与技术验证
-
-新的[候选工作流工具](tools/edition_core/INTEGRATION.md)用于后续编辑和技术验证；以上已接受三母版、正式词典、阅读命令及接受记录不变。工具接入不修改正文，也不等于新增文学验收。
-
-候选 archive 可直接用 `tools/edition_core/read_edition.py` 读取，须显式指定草稿检查与预期版本；不会悄悄替换当前已接受作品。测试、平台支持范围及可逆接入说明见工具目录。
-
-### 已配置工作流的阅读入口
-
-已在本机登记的工作流可用 `python -I -S -B tools/edition_workflow/entry.py --chapter SU-000216` 阅读其选定版本。其[用法](tools/edition_workflow/USAGE.md)依赖该机器的部署记录和独立状态目录；新克隆不携带这些记录，也不会自动启用此入口。普通读者直接使用上方的冻结母版和按章阅读命令。

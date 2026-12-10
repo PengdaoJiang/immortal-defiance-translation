@@ -45,6 +45,22 @@ class CurrentInputFingerprintTests(unittest.TestCase):
         with mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("full history read")):
             return p.build_input_fingerprint(self.config)
 
+    def test_current_note_selection_and_its_sources_are_fingerprinted(self):
+        selected = self.root / "translation/en/reader-notes.json"
+        source = "data/editorial/commentary.json"
+        target = self.root / source
+        self.write(target, {"note": "A reading."})
+        before = self.fingerprint()
+        self.write(selected, {"coverage": "whole-book", "segments": {}, "placements": [{
+            "target_id": "SU-000001-T0001", "source_ids": ["SU-000001-P0001"],
+            "position": "adjacent", "en_sha256": "a"*64, "reader_sha256": "b"*64,
+            "source": {"path": source, "sha256": p.sha256_bytes(target.read_bytes()).lower(), "pointer": "/note"},
+        }]})
+        selected_fingerprint = self.fingerprint()
+        self.assertNotEqual(selected_fingerprint, before)
+        self.write(target, {"note": "A changed reading."})
+        self.assertNotEqual(self.fingerprint(), selected_fingerprint)
+
     def test_unselected_history_drift_and_removal_do_not_invalidate_current_cache(self):
         before = self.fingerprint()
         for row in self.workspace._rows[3:]:
@@ -289,15 +305,13 @@ class DailyTranslationQATests(unittest.TestCase):
         corpus = object()
         result = {"valid": True, "translation_files": 99, "errors": [], "warnings": []}
         with mock.patch.object(p, "run_build", side_effect=AssertionError("global build")), \
-                mock.patch.object(p, "validate_baseline_manifest"), \
-                mock.patch.object(p, "load_config", return_value={}), \
+                mock.patch.object(p, "validate_baseline_manifest", side_effect=AssertionError("historical evidence")), \
                 mock.patch.object(p, "_current_corpus_for_assembly", return_value=({}, "", [], [], corpus, "A" * 64)), \
                 mock.patch.object(p, "validate_translation_units", return_value=result) as validate, \
                 redirect_stdout(io.StringIO()) as output:
             self.assertEqual(p.command_translation_qa(SimpleNamespace(editorial_store=None, full_stage=False)), 0)
         self.assertEqual(validate.call_args.args, (corpus,))
-        self.assertEqual(validate.call_args.kwargs, {
-            "pilot_entry_authorized": False, "formal_entry_authorized": False, "validation_only": True})
+        self.assertEqual(validate.call_args.kwargs, {"validation_only": True})
         self.assertIn("no production authorization, hold release, or stage acceptance", output.getvalue())
         self.assertNotIn("metadata:", output.getvalue())
 

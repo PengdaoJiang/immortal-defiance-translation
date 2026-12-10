@@ -37,7 +37,7 @@ class PlatformContractTests(unittest.TestCase):
                 r=subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('read_edition.py').resolve()),str(archive),'--inspect-draft','--expected-edition',d['edition_id'],'--chapter','SU-000001'],cwd=cwd,capture_output=True)
             self.assertEqual(r.returncode,0,r.stderr);self.assertIn(b'The Seal fell.',r.stdout)
             self.assertIn(d['edition_id'].encode(),r.stderr)
-            old=('Original notes (optional): From the project folder, run python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, including --note-sha256 if shown.')
+            from book_adapter import NOTE_FOOTER as old
             with InstalledReader(archive,inspect_draft=True) as reader:
                 with patch.object(reader,'member',return_value=old.encode()):text=reader.english().decode()
             command=text.split(', use ',1)[1].split('. Include --note-sha256',1)[0]

@@ -14,6 +14,7 @@ import sys
 import zipfile
 from pathlib import Path
 from common import Conflict, Pending
+from book_adapter import NOTE_FOOTER
 from edition_outlet import EditionOutlet
 from session import Artifact
 from reference_reader import read_master_chapter as renderer
@@ -64,7 +65,6 @@ class InstalledReader:
         data = self.member('UNACCEPTED/master.en.txt')
         # Update only the known non-literary navigation footer, never prose or
         # archived evidence. Pin later note lookups to this exact edition ID.
-        old = ('Original notes (optional): From the project folder, run python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, including --note-sha256 if shown.')
         argv=[sys.executable,str(Path(__file__).resolve()),str(self.archive.resolve()),
               '--inspect-draft','--expected-edition',self._descriptor['edition_id'],
               '--lookup-original','TARGET_ID']
@@ -72,7 +72,7 @@ class InstalledReader:
         shell='PowerShell' if os.name=='nt' else 'a POSIX shell'
         new = ('Original notes (optional): In ' + shell + ', use ' + command +
                '. Include --note-sha256 if shown. A changed edition is refused rather than silently using another version.')
-        return data.replace(old.encode(), new.encode())
+        return data.replace(NOTE_FOOTER.encode(), new.encode())
 
     def _lines(self):
         # Existing renderer iterates complete input, but retains only requested

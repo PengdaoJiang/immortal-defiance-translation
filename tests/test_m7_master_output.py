@@ -41,9 +41,29 @@ class MasterOutput(unittest.TestCase):
         patch.object(p, "build_metadata_source", return_value={"items": [
             {"source_id":"V01-H", "kind":"volume-heading", "zh_critical":"卷一"}]}).start()
 
-    def render(self, preview=True):
+    def render(self, preview=True, artifact_dir="build/master"):
         return p.build_expected_master_artifacts(self.corpus, critical_sha256="src",
-                                                 translation_snapshot="target", preview=preview)
+                                                 translation_snapshot="target", preview=preview,
+                                                 artifact_dir=artifact_dir)
+
+    def test_current_prose_revision_reaches_both_reader_files_and_their_manifest(self):
+        directory = "translation/en/master"
+        updated = "The wound had healed."
+        segment = self.unit["segments"][1]  # Not a selected reader-note anchor.
+        original = self.render(artifact_dir=directory)
+        segment["en"] = updated
+        rendered = self.render(artifact_dir=directory)
+        manifest_name = f"{directory}/manifest.json"
+        manifest = json.loads(rendered[manifest_name])
+        paths = [entry["path"] for entry in manifest["files"]]
+        self.assertEqual(paths, [f"{directory}/immortal-defiance.en.txt",
+                                 f"{directory}/immortal-defiance.bilingual.jsonl"])
+        self.assertEqual(set(rendered), {*paths, manifest_name})
+        self.assertIn(updated, rendered[paths[0]].decode())
+        self.assertEqual(json.loads(rendered[paths[1]].splitlines()[-1])["en"], updated)
+        for entry in manifest["files"]:
+            self.assertEqual(entry["sha256"].lower(), hashlib.sha256(rendered[entry["path"]]).hexdigest())
+        self.assertTrue(all(rendered[name] != original[name] for name in rendered))
 
     def test_pass_exact_selected_and_embedded_notes_not_internal(self):
         out = self.render()
@@ -69,7 +89,7 @@ class MasterOutput(unittest.TestCase):
     def test_partial_refused_before_build(self):
         with patch.object(p, "run_build", side_effect=AssertionError("heavy build started")):
             with self.assertRaisesRegex(p.PipelineError, "partial"):
-                p.command_master(NS())
+                p.command_master(NS(full_stage=True))
 
     def origin(self):
         tmp = tempfile.TemporaryDirectory()
@@ -118,6 +138,20 @@ class MasterOutput(unittest.TestCase):
         path.unlink()
         with self.assertRaisesRegex(p.PipelineError, "cannot read selected"):
             self.render()
+
+    def test_current_unit_note_depends_on_its_excerpt_not_unrelated_prose(self):
+        place, note, _ = self.origin()
+        relative = "translation/en/units/SU-000001.json"
+        carrier = p.ROOT / relative
+        carrier.parent.mkdir(parents=True)
+        place["source"] = {"path": relative, "pointer": "/segments/0/notes"}
+        for prose in ("Before.", "After."):
+            carrier.write_text(json.dumps({"segments": [{"notes": note}, {"en": prose}]}), encoding="utf-8")
+            current = self.render(artifact_dir="translation/en/master")
+            self.assertIn(note, current["translation/en/master/immortal-defiance.en.txt"].decode())
+        carrier.write_text(json.dumps({"segments": [{"notes": "Changed note."}]}), encoding="utf-8")
+        with self.assertRaisesRegex(p.PipelineError, "reader-note text drift"):
+            self.render(artifact_dir="translation/en/master")
 
     def test_misplaced_delayed_meta_and_duplicate_selection_keys(self):
         place, _, _ = self.origin()
@@ -214,6 +248,12 @@ class MasterOutput(unittest.TestCase):
         self.assertNotIn(place["reader_sha256"], plain)
         self.assertIn(f"[Original: {self.key}]", plain)
         self.assertEqual(rows[-1]["released_reader_notes"][0]["originals"], {digest:raw.decode()})
+        directory = "translation/en/master"
+        current = self.render(artifact_dir=directory)
+        current_plain = current[f"{directory}/immortal-defiance.en.txt"].decode()
+        self.assertNotIn("build/master/", current_plain)
+        self.assertIn("python scripts/read_master_chapter.py translation/en/master/immortal-defiance.bilingual.jsonl "
+                      "--lookup-original TARGET_ID", current_plain)
         for change in ({"reader_sha256":"9"*64}, {"source":dict(source, sha256="9"*64)},
                        {"source":dict(source, path="../outside.txt")}, {"extra":True}):
             with self.subTest(change=change), patch.dict(binding,change), self.assertRaises(p.PipelineError):

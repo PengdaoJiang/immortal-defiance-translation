@@ -2,7 +2,9 @@
 
 翻译、考据与工具改进都欢迎。用普通 PR 提交，说明改了什么、对应段落或术语、怎样核对。错字、排版、文档和工具修正走常规评审；改变译义、人物声线或正式术语的提案，由独立读者核对实际用法，维护者记录取舍及理由。贡献者不需要数字签名、Codex 任务 ID、另填收据或重验旧里程碑。
 
-译文提案改相应的[结构化正文](translation/en/units/)或[术语表](data/termbase/)，以相对路径或稳定 ID 定位。冻结母版是已有成品，不是投稿草稿。提案核对本次变更；核查已接受的成品才用 `python -B scripts/restore_master.py --check`。
+改译时请编辑对应的[单元正文](translation/en/units/)或[书名、简介及卷题](translation/en/metadata.json)，用单元和段落 ID 定位；读者注的选用及显示位置见[读者注清单](translation/en/reader-notes.json)。改正式译名时更新[术语表](data/termbase/)，并核对实际受影响的用例。中文勘误写入[补丁账本](data/editorial/patches.json)，不要改原始底本。说明原文、旧译、拟改译文和理由即可。
+
+输出会随输入更新：在仓库根目录运行 `python -B scripts/restore_master.py` 重新生成全文、对照和清单，再运行 `python -B scripts/restore_master.py --check` 做只读核对。将有变化的源文件和生成文件放进同一个 PR，不要手改生成文件或早期验收记录。查旧译用 Git 历史，纯文档等不影响成品的改动无需重新生成。
 
 ## 上传前在本机检查
 

@@ -29,7 +29,7 @@ case=json.loads((here/'literary_case/case.json').read_text(encoding='utf-8'))
 report={'scope':'source-first import and previously reviewed two-sentence candidate through new installed consumer and rollback; no formal acceptance or legacy repointing', 'literary_case':'existing local preference reused, not newly judged','input_git_head':subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()}
 watched=[repo/'translation/en/master/immortal-defiance.bilingual.jsonl',repo/'translation/en/master/immortal-defiance.en.txt',repo/'translation/en/master/manifest.json']+[repo/'data/termbase'/n for n in ('terms.tsv','entities.tsv','aliases.tsv')]
 watched += [repo/'README.md'] + [repo/'scripts'/n for n in ('read_master_chapter.py','master_note_text.py','translation_presentation.py','restore_master.py') if (repo/'scripts'/n).is_file()]
-watched += [repo/'data/editorial'/n for n in ('local-master-checksums.json','delivery-gate.json','final-qa.json','book-master-approval.json','m7/master/reception/installed-master.json','m7/master/producer/input-manifest.json')]
+watched += [repo/'translation/en/reader-notes.json']
 before={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in watched}
 status_before=subprocess.check_output(['git','-C',str(repo),'status','--porcelain','-uall'])
 with tempfile.TemporaryDirectory(prefix='source-consumer-replay-') as td:

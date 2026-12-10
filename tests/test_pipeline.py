@@ -117,7 +117,11 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(len(self.patch_log), len(approved))
 
     def test_empty_translation_workspace_is_valid(self) -> None:
-        report = pipeline.validate_translation_units(self.corpus)
+        with tempfile.TemporaryDirectory() as temporary:
+            temp = Path(temporary)
+            report = pipeline.validate_translation_units(
+                self.corpus, translation_dir=temp / "units", status_path=temp / "status.tsv"
+            )
         self.assertTrue(report["valid"], report["errors"])
         self.assertEqual(report["translation_files"], 0)
 
@@ -170,22 +174,12 @@ class IntegrationTests(unittest.TestCase):
     def test_work_package_scope_and_receipt_cap_are_derived_from_the_plan(self) -> None:
         volume_plan = pipeline.validate_translation_volume_plan(self.corpus)
         metadata_source = pipeline.build_metadata_source(self.corpus)
-        translation_report = pipeline.validate_translation_units(self.corpus)
-        metadata_report = pipeline.validate_metadata_translation(metadata_source)
-        report = pipeline.validate_translation_work_packages(
-            self.corpus,
-            volume_plan,
-            metadata_source,
-            translation_report,
-            metadata_report,
-        )
-        self.assertTrue(report["valid"], report["errors"])
+        scopes = pipeline.translation_work_package_scopes(volume_plan, metadata_source)
         expected_packages = len(volume_plan["rows"]) + 1
-        self.assertEqual(report["expected_packages"], expected_packages)
-        self.assertEqual(report["m5_produced_packages"], 0)
-        self.assertEqual(report["m6_approved_packages"], 0)
+        self.assertEqual(len(scopes), expected_packages)
+        self.assertEqual(scopes[-1]["scope_id"], "TR-META")
         self.assertEqual(
-            report["receipt_upper_bound"],
+            pipeline.translation_receipt_upper_bound(len(scopes)),
             {
                 "m5_package_producers": expected_packages,
                 "m6_package_three_task_chains": expected_packages * 3,
@@ -605,15 +599,21 @@ class IntegrationTests(unittest.TestCase):
                 {"editorial_decisions": invalid}
             )
 
-    def test_true_gate_decisions_are_bound_to_current_artifacts(self) -> None:
-        gate = pipeline.load_json(pipeline.GATE_PATH)
-        decisions = pipeline.validate_editorial_decisions(gate)
-        locks = pipeline.validate_gate_artifact_locks(gate, decisions)
-        for name, enabled in decisions.items():
-            if enabled:
-                with self.subTest(decision=name):
-                    self.assertTrue(locks["verified"][name])
-                    self.assertTrue(locks["details"][name])
+    def test_historical_gate_decision_is_bound_to_its_own_artifact(self) -> None:
+        decision = "intended_use_confirmed"
+        decisions = {name: name == decision for name in pipeline.REQUIRED_EDITORIAL_DECISIONS}
+        locks = {name: [] for name in decisions}
+        name = "data/editorial/use-scope.json"
+        original = b'{"scope":"fixture"}'
+        locks[decision] = [{"path": name, "sha256": pipeline.sha256_bytes(original)}]
+        gate = {"editorial_decisions": decisions, "artifact_locks": locks}
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(pipeline, "ROOT", Path(temporary)):
+            artifact = pipeline.ROOT / name
+            artifact.parent.mkdir(parents=True)
+            artifact.write_bytes(original)
+            self.assertTrue(pipeline.validate_gate_artifact_locks(gate, decisions)["verified"][decision])
+            artifact.write_bytes(b'{}')
+            self.assertFalse(pipeline.validate_gate_artifact_locks(gate, decisions)["verified"][decision])
 
     def test_gate_decisions_require_semantically_relevant_artifact_locks(self) -> None:
         gate = pipeline.load_json(pipeline.GATE_PATH)

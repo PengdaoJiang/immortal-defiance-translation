@@ -136,15 +136,15 @@ class Core:
 
     def import_project(self):
         self.root.mkdir(parents=True, exist_ok=True)
-        raw, rs, terms, vols, frozen_plain = self.adapter.load_project()
+        raw, rs, terms, vols, reference_plain = self.adapter.load_project()
         ids = [r['target_segment_id'] for r in rs]
         if len(ids) != len(set(ids)):
             raise Conflict('duplicate normalized ID')
         self.adapter.validate_affected_views({r['target_segment_id']: r for r in rs}, set(ids))
         graph = self.graph(rs)
         plain = self.plain(rs, vols)
-        if frozen_plain is not None and plain != frozen_plain:
-            raise Conflict('plain rendering differs from frozen baseline')
+        if reference_plain is not None and plain != reference_plain:
+            raise Conflict('plain rendering differs from the supplied text')
         with self.lock():
             if (self.root / 'CURRENT').exists():
                 raise Conflict('already imported')

@@ -1,8 +1,8 @@
 # 项目里程碑
 
-本项目依赖 M0→M1/M2→M3→M4→M5→M6→M7。M1 与 M2 分别接受后进入 M3；M2 承接 TP 的书内准备及既有条目，M4 为全面翻译提供阶段条件。排程可重叠，各阶段按自身的机器完整性、可读文学判断、独立审理链与锁定证据接受。
+初版按 M0→M1/M2→M3→M4→M5→M6→M7 推进。M1 与 M2 分别接受后进入 M3；M2 承接 TP 的书内准备及既有条目，M4 为全面翻译提供阶段条件。各阶段按当时的机器完整性、文学判断、独立审理链和锁定证据验收。
 
-M7 已接受，项目处于完工维护。当前授权与成品入口见[维护入口](continuation-20260919.md#当前执行入口)；本页保存阶段合同，原派工与阶段停点见[历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/78c613ee6c228f747430b4dc8ca287118528a78b/docs/workflow/milestones.md)。
+本页是初版的阶段合同；下文的准入条件、Codex 收据和机器状态均依当时版本解释。初版 M7 已接受，后续更正按[贡献指南](../../CONTRIBUTING.md)审具体改动，无需重新通过这些阶段。现行成品见[维护入口](continuation-20260919.md#当前执行入口)，原派工与阶段停点见[历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/78c613ee6c228f747430b4dc8ca287118528a78b/docs/workflow/milestones.md)。
 
 ## 定义与运行状态分离
 
@@ -171,7 +171,7 @@ M5 表示全书初稿完整，可进入 M6 双语编辑。
 
 ## M7　全书总校与本地主母版冻结
 
-**2026-11-15 完工存储收尾：**2026-11-14 的接受事实与原冻结字节不变。以下 `build/master/` 描述接受时的生成位置；当前永久交付改在 `translation/en/master/`，三个同名成品以原冻结身份核对，不修改原控制或重新授予接受。日常读取与 `scripts/restore_master.py --check` 使用当前成品位置，缺件恢复也只写该位置。原生成／安装代码及旧路径留作历史验收依据，不作为要求重建施工目录的维护入口。必要证据归位、当前读取验证后，`build/` 必须清空，完成交接不遗留施工缓存或在途副本。
+2026-11-14 的验收清单以 `build/master/` 为生成位置。次日存储收尾时，三个同名成品移至 `translation/en/master/`。原验收清单和原生成位置仍只解释初版；后续 Git 版本在 `translation/en/master/` 提供从各自源文件生成的现行成品。
 
 ### Entry
 

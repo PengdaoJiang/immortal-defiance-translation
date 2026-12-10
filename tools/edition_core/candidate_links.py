@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import quote
 from common import Conflict, Pending
+from book_adapter import NOTE_FOOTER
 from read_edition import InstalledReader
 
 
@@ -30,9 +31,8 @@ def export_links(archive, destination, *, inspect_draft=False, expected_edition=
         for name in descriptor['members']:
             data = reader.member(name)
             if name == 'UNACCEPTED/master.en.txt':
-                old = b'Original notes (optional): From the project folder, run python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, including --note-sha256 if shown.'
                 new = b'Original notes (optional): From this UNACCEPTED snapshot folder, run python snapshot_reader.py --lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, including --note-sha256 if shown. Use the local Python interpreter. This reads only this frozen candidate snapshot.'
-                data = data.replace(old, new)
+                data = data.replace(NOTE_FOOTER.encode(), new)
             path = destination / name
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open('xb') as out:

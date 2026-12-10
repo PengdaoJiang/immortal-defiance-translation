@@ -1,19 +1,23 @@
 # 领域原件与有界运行时
 
-## 完工维护与历史取证
+## 核对与更新当前译文
 
-M7 已完成，项目进入维护。[接收记录](../../data/editorial/m7/master/reception/installed-master.json)记载完成事实，成品位于 [`translation/en/master/`](../../translation/en/master/)。从仓库根运行：
+[`translation/en/master/`](../../translation/en/master/) 提供此 Git 版本的英文全文、中英对照及清单。三份文件由结构化译文、元数据、校勘后的中文和[读者注清单](../../translation/en/reader-notes.json)等输入生成。从仓库根运行：
 
 ```text
-python -B scripts/restore_master.py --repository . --check
-python -B scripts/restore_master.py --repository .
+python -B scripts/restore_master.py --check
+python -B scripts/restore_master.py
 ```
 
-第一条核对现存成品；第二条从当前 Git 提交的正式成品补齐缺件。只补与 M7 清单逐字节匹配的成品，不覆盖现存差异，也不调用原生产渲染器。
+第一条只比较当前输入的渲染结果与现存成品。第二条从当前输入重新生成成品，既能补缺，也能更新旧输出。对生成文件的手工修改不会保留；请改源文件，再核对生成差异。
 
-完工维护核对实际接受的 M7 成品及必要输入；`python -B scripts/novel_pipeline.py doctor` 使用同一个只读核对，不读取旧收据、旧阶段准入或本机登记的候选版本。普通 PR 检查本次改动和必要依赖。
+`python -B scripts/novel_pipeline.py doctor` 使用同一个只读核对，不读取旧阶段准入或本机登记的候选版本。投稿另按[贡献指南](../../CONTRIBUTING.md)核对改动及其必要依赖，程序比对不代替文学审读。
 
-历史生产诊断用 `doctor --full-stage` 和精确原件；在早期检出中，使用该版原有的 `doctor`。重新从原输入渲染母版用 `restore_master.py --repository <原版检出> --rebuild`。旧诊断仍按原规则核查收据和阶段控制；脱敏档案供阅读，其字节不能代替原收据核验的原件。两者都不是阅读、投稿或补齐已发布文件的前置。
+## 历史取证
+
+查旧译可用 `git log -- translation/en/units/SU-001555.json` 找到对应提交，再用 `git show <提交>:translation/en/units/SU-001555.json` 阅读该稿，不需改变当前检出。M7 的[接收记录](../../data/editorial/m7/master/reception/installed-master.json)和[该版校验清单](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb82d6346e3c1e7a070d033dc5c0457c670b2907/data/editorial/local-master-checksums.json)只证明初版。
+
+若需重放某一历史阶段，在该 Git 版本的独立检出中使用该版脚本、准确输入及当时的说明。历史全阶段诊断按其原规则核查收据和阶段控制；脱敏资料可阅读，但不能冒充原锁标识的字节。日常阅读、投稿和生成现行版均不需要这一步。
 
 运行环境为 Python 3.11+ 和 Git；检索工具另用标准库 SQLite 的 FTS5/trigram。完整历史备份包括 Git 历史、必要领域原件和 LFS 正文。按需执行 `git lfs install --local`、`git lfs fetch --all origin`，随后增量同步；普通阅读直接使用当前成品。历史 LFS 的 `git show` 结果是对象指针，对应正文由 LFS 获取。原件的换行和字节身份按仓库属性保存。
 
@@ -45,9 +49,11 @@ python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.
 
 完工后退役的旧 M2 全量工作表、收据整表、代码候选和接续副本，完整版本保存在 `7e6ac5efca2a9f9a4c1bd54257160de0de7976c0` 的原路径。已有锁的历史原件可沿用 `editorial_delta.py --read-evidence PATH --evidence-commit 7e6ac5efca2a9f9a4c1bd54257160de0de7976c0 --evidence-sha256 LOCKED_SHA`；普通文档可直接查看该提交。现有 M2 历史输入测试仍使用其原固定提交 `acdcf2abd1084372cb044e5f64595624ec482653`。
 
-生产工具按用途调用：`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 会生成或重建 `build/`，`search` 可生成派生物；`translation-qa` 检查现存正文结构。assemble／capture／freeze／master 等命令用于相应生产任务。成品阅读使用本页开头的直接文件与恢复工具。
+生产工具按用途调用：`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 会生成或重建 `build/`，`search` 可生成派生物；`translation-qa` 检查现存正文结构。`python -B scripts/novel_pipeline.py master` 和本页开头不带参数的生成命令都更新现行成品；`master --full-stage` 属于历史阶段重放。
 
 ## 运行时与技术记录
+
+[候选工作流工具](../../tools/edition_core/INTEGRATION.md)及[可选的本机部署](../../tools/edition_workflow/README.md)用于开发和验证候选稿；二者不决定项目当前版本，阅读或投稿无需配置它们。
 
 [运行时说明](../../scripts/optimized_translation/runtime/README.md)和[平台接口](../../scripts/optimized_translation/runtime/PLATFORM_API.md)介绍有界读取、增量存储、恢复及实际能力。
 

@@ -1,14 +1,14 @@
 # 正式翻译生产与卷级交付
 
-M4—M7 均已完成，M7 母版已验收，文学施工已停止。本页说明已经采用的覆盖、责任和交付合同；当前维护范围见 [执行入口](continuation-20260919.md#当前执行入口)。后续文学修改按用户的当次授权处理。
+本页记录初版从 M4 试译到 M7 验收的覆盖、责任和交付合同。这里的卷级状态、Codex 任务和收据属于初版生产；今天提出勘误或改译按[贡献指南](../../CONTRIBUTING.md)核读实际改动。
 
-当前三份母版位于 `translation/en/master/`，阅读入口见 [README](../../README.md)。冻结控制中的 `build/master/` 是原逻辑身份；当前成品读取、检查与缺件恢复均使用领域位置。
+当前译文的全文、对照和清单位于 `translation/en/master/`，阅读入口见[首页](../../README.md)，输入与更新命令见[维护入口](continuation-20260919.md#当前执行入口)。
 
 ## 文学范围与独立责任
 
 `data/editorial/translation-volume-plan.tsv` 定义十三卷 `TR-V01`—`TR-V13` 的连续稳定 `SU-*` 集合；metadata／paratext 使用 `TR-META`，工作包登记在 `data/editorial/translation-work-packages.json`。单元 JSON 保存译文、源锚、源哈希和段落覆盖，卷包承载连续文学责任。
 
-Codex 承担生产、双语反审和裁定，三种角色使用真实、彼此不同的任务身份。卷内工作沿连续场景、人物声音和叙事弧组织，可以跨章共读。全体源段落进入翻译及独立双语反审；高风险内容展开反证和译法比较，低风险内容保留简明而完整的判断。
+初版由 Codex 承担生产、双语反审和裁定，三种角色使用不同任务身份。卷内工作沿连续场景、人物声音和叙事弧组织，可以跨章共读。全体源段落进入翻译及独立双语反审；高风险内容展开反证和译法比较，低风险内容保留简明而完整的判断。
 
 M5 每个卷包及 `TR-META` 有 producer 收据与实质 dossier，全书 M5 由独立 PROJECT P→C→A 验收。M6 每个包及全书 PROJECT 各有完整独立链。收据使用 `RCP-YYYYMMDD-NNNN`，在 `data/governance/task-receipts.tsv` 绑定真实任务；dossier 保存具体语义、声音、连续性、异议和处置。内部场景包组织工作，正式覆盖与交付由卷包确认。
 
@@ -107,15 +107,15 @@ M7 以 M6 accepted 为阶段前提，完成以下交付：
 - 源文本、卷结构、命名、风格、卷级批准和最终 QA 的实际输入与对应版本一致。
 - 最终 QA 和文学总校各保留真实独立 P→C→A 及实质论证，母版接受已记录。
 
-当前交付的三份文件：
+收尾时的三种交付文件沿用以下路径：
 
 - `translation/en/master/immortal-defiance.en.txt`
 - `translation/en/master/immortal-defiance.bilingual.jsonl`
 - `translation/en/master/manifest.json`
 
-`data/editorial/local-master-checksums.json` 保留原冻结的三项字节身份及整树值；其中历史 `build/master/` 名称对应上述三个固定 basename。领域成品与冻结字节一致，清单覆盖三份完整文件。当前核对使用 `python -B scripts/restore_master.py --check`；缺件恢复使用同一命令去掉 `--check`，只补准确缺件，现有不同字节保留并报出差异。
+[初版校验清单](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb82d6346e3c1e7a070d033dc5c0457c670b2907/data/editorial/local-master-checksums.json)记录当时三项成品的字节身份及整树值；其中的 `build/master/` 是当时的路径。以后改译时，更新 `translation/en/master/` 下的成品，不回写历史校验值。
 
-M7 的实际接受见 [正式安装记录](../../data/editorial/m7/master/reception/installed-master.json)。仓库现为私有、多端授权交换；公开发布、分发、印刷或商业使用另按用户授权办理。
+M7 验收事实见[当时的安装记录](../../data/editorial/m7/master/reception/installed-master.json)。作品的授权范围见[首页许可说明](../../README.md#许可--license)。
 
 ## 历史交付与版本继承
 

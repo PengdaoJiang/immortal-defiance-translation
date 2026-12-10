@@ -33,7 +33,7 @@ class EditorialCurrentCommandParserTests(unittest.TestCase):
                     pipeline.build_parser().parse_args(arguments)
                 self.assertEqual(caught.exception.code, 2)
 
-    def test_without_store_existing_build_dispatch_and_exit_status_are_unchanged(self):
+    def test_without_store_full_stage_build_dispatch_and_exit_status_are_unchanged(self):
         # These reports are dispatch sentinels, never proof of acceptance.
         reports = {
             "translation-qa": {"translation_qa": {"valid": True, "translation_files": 0,
@@ -47,7 +47,8 @@ class EditorialCurrentCommandParserTests(unittest.TestCase):
                     mock.patch.object(pipeline, "run_build", return_value=(audit, None)) as build, \
                     mock.patch.object(delta, "load_editorial_version_inputs", side_effect=AssertionError("new path called")), \
                     contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(pipeline.main([command]), 0 if command == "translation-qa" else 1)
+                args = [command, "--full-stage"] if command == "translation-qa" else [command]
+                self.assertEqual(pipeline.main(args), 0 if command == "translation-qa" else 1)
                 build.assert_called_once_with(quiet=True)
 
     def test_missing_store_keeps_legacy_gate_milestones_dispatch_without_claiming_user_authority(self):
@@ -434,7 +435,7 @@ class EditorialDefaultSourceTests(unittest.TestCase):
                 self.assertIsNone(report)
                 self.assertIn("ERROR:", error)
 
-    def test_missing_default_preserves_legacy_dispatch_not_a_new_acceptance_proof(self):
+    def test_missing_default_preserves_full_stage_dispatch_not_a_new_acceptance_proof(self):
         self.configure({"schema_version": 1})
         # This is only a dispatch sentinel, not a mock proof of acceptance.
         audit = {"translation_qa": {"valid": False, "translation_files": 0,
@@ -443,7 +444,7 @@ class EditorialDefaultSourceTests(unittest.TestCase):
                 mock.patch.object(pipeline, "run_build", return_value=(audit, None)) as build, \
                 mock.patch.object(delta, "load_editorial_version_inputs", side_effect=AssertionError("must stay legacy")), \
                 contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(pipeline.main(["translation-qa"]), 2)
+            self.assertEqual(pipeline.main(["translation-qa", "--full-stage"]), 2)
             build.assert_called_once_with(quiet=True)
         code, report, error = self.invoke(["editorial-revision-check"])
         self.assertEqual(code, 2)
@@ -471,7 +472,7 @@ class EditorialDefaultSourceTests(unittest.TestCase):
     def test_unconnected_commands_are_rejected_before_their_handlers(self):
         calls = [(["build"], "command_build"), (["audit"], "command_audit"),
                  (["doctor", "--full-stage"], "command_doctor"), (["chinese-qa"], "command_chinese_qa"),
-                 (["freeze-stage", "M5"], "command_freeze_stage"), (["master"], "command_master"),
+                 (["freeze-stage", "M5"], "command_freeze_stage"), (["master", "--full-stage"], "command_master"),
                  (["m1-assemble"], "command_m1_assemble"), (["m2-n0-assemble"], "command_m2_n0_assemble"),
                  (["m2-n1-assemble"], "command_m2_n1_assemble"),
                  (["m2-snapshot-capture"], "command_m2_snapshot_capture")]
@@ -726,7 +727,10 @@ class EditorialCurrentReadScopeCommandTests(unittest.TestCase):
             if isinstance(value, dict) and value.get("kind") == "current-literary-inputs":
                 scope = delta._ACTIVE_READ_SCOPE.get()
                 self.assertIsNotNone(scope)
-                self.assertIn((self.root, storage, expected), scope.bytes)
+                # The request must already have consumed the expected bytes,
+                # independent of its cache-key shape or namespace.
+                self.assertIn(raw, scope.bytes.values())
+                self.assertEqual(pipeline.sha256_bytes(raw), expected)
                 self.assertFalse(changed)
                 # The actual locked condition file changes after all inner
                 # readers returned. Only the outer physical recheck can reject.

@@ -1,10 +1,14 @@
 from common import *
 
+NOTE_FOOTER = ('Original notes (optional): From the project folder, run python scripts/read_master_chapter.py '
+               'translation/en/master/immortal-defiance.bilingual.jsonl --lookup-original TARGET_ID. '
+               'Replace TARGET_ID with the reference after Original:, including --note-sha256 if shown.')
+
 class BookAdapter:
-    identity = 'immortal-defiance-frozen-normalized-v1'
+    identity = 'immortal-defiance-current-export-v1'
     dependency_fields = ('reader_note_refs', 'released_reader_notes')
     english_ignored_fields = ('zh_critical', 'source_correction_metadata')
-    inherits_frozen_original = True
+    inherits_frozen_original = False
 
     def __init__(self, repo):
         self.repo = Path(repo)
@@ -94,7 +98,7 @@ class BookAdapter:
                 end.append('Chapter-end note (' + r['target_segment_id'] + '): ' + '\n\n'.join(self.parts(n)))
         blocks.extend(end)
         if used_original:
-            blocks.append('Original notes (optional): From the project folder, run python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, including --note-sha256 if shown.')
+            blocks.append(NOTE_FOOTER)
         return ('\n\n'.join(blocks) + '\n').encode()
 
     def validate_affected_views(self, rows, closure):
@@ -114,8 +118,8 @@ class BookAdapter:
         rows = [json.loads(x) for x in raw.splitlines()]
         terms = {name: (self.repo / 'data/termbase' / name).read_bytes() for name in ('entities.tsv', 'terms.tsv', 'aliases.tsv')}
         volumes = {r['source_unit_id']: r['volume_id'] for r in tsv_rows((self.repo / 'data/alignment/status.tsv').read_bytes())}
-        frozen_plain = (self.repo / 'translation/en/master/immortal-defiance.en.txt').read_bytes()
-        return (raw, rows, terms, volumes, frozen_plain)
+        current_plain = (self.repo / 'translation/en/master/immortal-defiance.en.txt').read_bytes()
+        return (raw, rows, terms, volumes, current_plain)
 
     def chapter(self, rows, unit):
         return self.reader.render_master_chapter((enc(r) for r in rows.values()), unit)

@@ -1,8 +1,9 @@
-"""Real M6 carriers in an in-memory M7 preview; no literary selection is installed."""
+"""Historical M7 previews use the archived M6 targets, not today's prose."""
 import hashlib
 import html
 import json
 import unittest
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import patch
@@ -38,6 +39,26 @@ def frozen_markdown_fragment(fragment):
 
 
 class RealMasterDomainWitness(unittest.TestCase):
+    def setUp(self):
+        archive = zipfile.ZipFile(pipeline.M6_TARGET_ARCHIVE_PATH)
+        self.addCleanup(archive.close)
+        self.targets = zipfile.Path(archive)
+        source_path = pipeline._master_note_domain_path
+
+        def historical_source(name):
+            if name.startswith("translation/en/"):
+                return self.targets / name
+            return source_path(name)
+
+        for attribute, value in (
+            ("TRANSLATION_DIR", self.targets / "translation/en/units"),
+            ("METADATA_TRANSLATION_PATH", self.targets / "translation/en/metadata.json"),
+            ("_master_note_domain_path", historical_source),
+        ):
+            redirect = patch.object(pipeline, attribute, value)
+            redirect.start()
+            self.addCleanup(redirect.stop)
+
     def corpus(self, ids=IDS):
         # Reuse the accepted range index. No source rebuild or whole-book scan.
         raw = (ROOT / INDEX).read_bytes()
@@ -64,7 +85,7 @@ class RealMasterDomainWitness(unittest.TestCase):
                   volumes=volumes, paratext_paragraphs=paratext)
 
     def test_real_missing_keys_and_mixed_unit_title_without_touching_originals(self):
-        originals = {uid: (ROOT / "translation/en/units" / (uid + ".json")).read_bytes() for uid in IDS}
+        originals = {uid: (pipeline.TRANSLATION_DIR / (uid + ".json")).read_bytes() for uid in IDS}
         original_417 = json.loads(originals["SU-000417"])["segments"][57]
         original_457 = json.loads(originals["SU-000457"])["segments"][19]
         self.assertEqual(original_417["target_segment_id"], "SU-000417-T0058")
@@ -119,7 +140,7 @@ class RealMasterDomainWitness(unittest.TestCase):
             self.assertNotIn(private_line, output)
         self.assertNotIn(private_line, artifacts["build/master/immortal-defiance.bilingual.jsonl"].decode())
         for uid, raw in originals.items():
-            self.assertEqual((ROOT / "translation/en/units" / (uid + ".json")).read_bytes(), raw)
+            self.assertEqual((pipeline.TRANSLATION_DIR / (uid + ".json")).read_bytes(), raw)
 
     def test_exact_paragraph_disclosure_in_one_and_across_chapters(self):
         # These placements are actual P/P2 *proposals*. Exercise the readers with
@@ -147,7 +168,7 @@ class RealMasterDomainWitness(unittest.TestCase):
         prose = {}
         for unit in units:
             relative = "translation/en/units/" + unit + ".json"
-            raw = (ROOT / relative).read_bytes()
+            raw = (self.targets / relative).read_bytes()
             self.assertEqual(sha(raw), locked[relative])
             prose.update((s["target_segment_id"], s) for s in json.loads(raw)["segments"])
 
@@ -216,7 +237,7 @@ class RealMasterDomainWitness(unittest.TestCase):
         prose = {}
         for uid in units:
             path = "translation/en/units/" + uid + ".json"
-            raw = (ROOT / path).read_bytes()
+            raw = (self.targets / path).read_bytes()
             self.assertEqual(sha(raw), locked[path])
             segments = json.loads(raw)["segments"]
             if uid == end[:9]:
@@ -348,7 +369,7 @@ class RealMasterDomainWitness(unittest.TestCase):
         prose = {}
         for uid in units:
             path = "translation/en/units/" + uid + ".json"
-            raw = (ROOT / path).read_bytes()
+            raw = (self.targets / path).read_bytes()
             self.assertEqual(sha(raw), locked[path])
             segments = json.loads(raw)["segments"]
             for end in ends.values():

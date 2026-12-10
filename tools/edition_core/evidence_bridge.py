@@ -5,7 +5,7 @@ class EvidenceBridge:
         self.session=session;self.descriptor=session.descriptor
         self.locator=None
         if repo is not None:
-            if session._store.adapter.identity!='immortal-defiance-frozen-normalized-v1' or session._store.repo is None or Path(repo).resolve()!=session._store.repo.resolve():raise Pending('domain locator is supported only for this session project adapter')
+            if session._store.adapter.identity!='immortal-defiance-current-export-v1' or session._store.repo is None or Path(repo).resolve()!=session._store.repo.resolve():raise Pending('domain locator is supported only for this session project adapter')
             from evidence_locator import EvidenceLocator
             self.locator=EvidenceLocator(repo,session)
     def query(self,owner,limit=12):

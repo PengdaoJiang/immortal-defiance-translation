@@ -44,7 +44,8 @@ class SourceOverlayTests(unittest.TestCase):
             self.assertEqual(c['baseline'],'raw');self.assertEqual(c['after'],'next');self.assertEqual(c['patch_ids'],['fixture'])
 # Integration check for scoped loader injection, without any repository writes.
 METADATA_TRANSLATION_PATH=Path('metadata.json')
-def _fixture_renderer(corpus,*,critical_sha256,translation_snapshot,preview=False):
+def _fixture_renderer(corpus,*,critical_sha256,translation_snapshot,artifact_dir,preview=False):
+    assert artifact_dir == 'translation/en/master'
     return load_json(METADATA_TRANSLATION_PATH)
 class RendererBindingTests(unittest.TestCase):
     def adapter(self,basis):

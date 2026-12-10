@@ -11,16 +11,21 @@ from scripts import novel_pipeline as p, restore_master
 from tests.receipt_helpers import ReceiptWorkspace
 
 
-class CompletedDoctorTests(unittest.TestCase):
-    def test_default_does_not_load_the_installed_store_or_production_evidence(self):
+class MaintenanceCommandTests(unittest.TestCase):
+    def test_default_checks_or_refreshes_this_checkout_without_stage_evidence(self):
         with (
             mock.patch.object(p, "_resolve_editorial_store", side_effect=AssertionError("old store")),
             mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("historical receipts")),
             mock.patch.object(p, "_command_doctor_full_stage", side_effect=AssertionError("historical checks")),
-            mock.patch.object(restore_master, "main", return_value=0) as check,
+            mock.patch.object(p, "_command_master_full_stage", side_effect=AssertionError("historical packaging")),
+            mock.patch.object(restore_master, "main", return_value=0) as render,
         ):
             self.assertEqual(p.main(["doctor"]), 0)
-        check.assert_called_once_with(["--repository", str(p.ROOT), "--check"])
+            self.assertEqual(p.main(["master"]), 0)
+        self.assertEqual(render.call_args_list, [
+            mock.call(["--repository", str(p.ROOT), "--check"]),
+            mock.call(["--repository", str(p.ROOT)]),
+        ])
 
     def test_full_stage_is_explicit_and_keeps_the_historical_checker(self):
         with (
@@ -44,6 +49,12 @@ class CompletedDoctorTests(unittest.TestCase):
             ):
                 self.assertEqual(p.main(["doctor", option, "example"]), 2)
                 self.assertIn("require doctor --full-stage", errors.getvalue())
+        with (
+            mock.patch.object(restore_master, "main", side_effect=AssertionError("unexpected refresh")),
+            redirect_stderr(io.StringIO()) as errors,
+        ):
+            self.assertEqual(p.main(["master", "--m3-evidence-commit", "example"]), 2)
+            self.assertIn("require master --full-stage", errors.getvalue())
 
 
 class ReceiptFixture(unittest.TestCase):
