@@ -175,7 +175,7 @@ class Checks:
             self.note(code, label, line)
 
     def identity(self, raw: bytes, label: str) -> None:
-        match = re.search(rb"<([^<>\r\n]+)> \d+ [+-]\d{4}$", raw.rstrip(b"\n"))
+        match = re.search(rb"<([^<>\r\n]+)> \d+ [+-]\d{4}$", raw.rstrip(b"\r\n"))
         if not match or not public_address(match[1]):
             self.note("configure-a-public-noreply-identity", label)
         self.text(raw, label)

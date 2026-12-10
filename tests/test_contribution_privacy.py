@@ -235,6 +235,24 @@ class ContributionPrivacyTests(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertEqual(forwarded, [expected])
 
+    def test_crlf_git_identities_accept_public_noreply_and_block_private_email(self):
+        public_check = privacy.Checks()
+        public_check.identity(
+            f"Synthetic Contributor <{PUBLIC_EMAIL}> 1700000000 +0000\r\n".encode(),
+            "staged-author",
+        )
+        self.assertEqual(public_check.findings, set())
+
+        private_check = privacy.Checks()
+        private_check.identity(
+            f"Synthetic Contributor <{PRIVATE_EMAIL}> 1700000000 +0000\r\n".encode(),
+            "staged-author",
+        )
+        self.assertEqual(
+            {code for code, _, _ in private_check.findings},
+            {"configure-a-public-noreply-identity", "email"},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
