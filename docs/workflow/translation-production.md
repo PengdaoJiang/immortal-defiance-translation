@@ -123,10 +123,10 @@ M5、M6 各自冻结当时的全书事实，记录状态、工作包、问题账
 
 历史快照由 `python -X utf8 scripts/novel_pipeline.py freeze-stage M5`／`freeze-stage M6` 形成确定性归档，阶段 QA 可据此复核。当前日常维护读取领域成品及其必要证据；真实变更按实际影响处理新版本，完整未变判断和原有责任继承。
 
-原生产合同与当时状态可从 [Git 历史](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/3eabc2e3d54da87e8e709633d20949c5d0adfd61/docs/workflow/translation-production.md) 准确读取。以下日期明确的实测记录保留原文。
+原生产合同与当时状态可从 [Git 历史](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/ca3890f28d993b638c575f5b15c904951667c596/docs/workflow/translation-production.md) 准确读取。以下日期明确的实测记录保留原文。
 
 ## 实际源准备的等价优化（2026-11-06）
 
 从 [Drive 项目适配来源]([private-drive-link]) 的 `676cd0d2 → 8650f916` 补丁中，仅吸收汉字计数和 `apply_patches` 的无持久缓存优化：稀疏原始行锚、保持顺序的全局计数，以及经过真实匹配数核实的命中行定位。定位不确定时回到原逐行处理，保留原错误、补丁日志与全部来源标记；新的 helper 纳入既有搜索代码指纹。没有接入研究包的依赖图、RAM 会话、指针发布器或另一套存储。Drive 文件只是来源，不是运行依赖。
 
-本机以 Git `3e5fbddf890d76835c67066603cfe2f96750a4e6` 的两个原函数对照当前实现，完整原始字节、文本、行、统计、记录、补丁日志及 Corpus 直接相等：429 条补丁、126984 条记录、2079 单元、120697 段。一轮顺序实测源准备为 13.296 → 4.363 秒；不是稳定性能分布，也不等于文学审读吞吐提升三倍。18 项算法差分测试（含 1050 组固定种子案例、Unicode 全码点及回退）通过。复现窄测试用 `python -X utf8 -B -m unittest tests.test_apply_patches_equivalence tests.test_source_statistics_equivalence`；可选真实输入分版本对照用 `python -X utf8 -B tests/benchmark_apply_patches.py`，仅在临时目录准备输入、不改变正式数据。M5/M6 原有接受、冻结与独立审裁合同不变。
+本机以 Git `12bd476be88a87269bfaceef6e89ccd03d453c68` 的两个原函数对照当前实现，完整原始字节、文本、行、统计、记录、补丁日志及 Corpus 直接相等：429 条补丁、126984 条记录、2079 单元、120697 段。一轮顺序实测源准备为 13.296 → 4.363 秒；不是稳定性能分布，也不等于文学审读吞吐提升三倍。18 项算法差分测试（含 1050 组固定种子案例、Unicode 全码点及回退）通过。复现窄测试用 `python -X utf8 -B -m unittest tests.test_apply_patches_equivalence tests.test_source_statistics_equivalence`；可选真实输入分版本对照用 `python -X utf8 -B tests/benchmark_apply_patches.py`，仅在临时目录准备输入、不改变正式数据。M5/M6 原有接受、冻结与独立审裁合同不变。

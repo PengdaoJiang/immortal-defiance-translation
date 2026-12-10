@@ -1,6 +1,6 @@
 # 优化版技术验收记录
 
-本记录对应新增 `scripts/optimized_translation/` 的技术接入。基底为 `258c969185c9944f9bad2dd6a6212b9abafee21c`；只新增实现、测试、可重建输入索引和说明，不修改源文、正式译文、P/C/A 原件、批准、hold 或安装状态。四条已裁译文的真实试验发生于隔离候选，不是正式安装。
+本记录对应新增 `scripts/optimized_translation/` 的技术接入。基底为 `5c6c074c56e57c2a550aaed0eca2db27f3c95130`；只新增实现、测试、可重建输入索引和说明，不修改源文、正式译文、P/C/A 原件、批准、hold 或安装状态。四条已裁译文的真实试验发生于隔离候选，不是正式安装。
 
 ## 两项硬门槛
 
@@ -17,7 +17,7 @@
 - N0：`ec54f7cf495154a5232b75f70d33959ac1b07b3a`。
 - 独立预期并实际相符的 M：`1296168aa686fe1a65fd09019e5cb0274aaf7db9`。
 
-从精确 Git 原件重建输入：2079 owners，111 份保留旧 target payload，原始 payload 共 69,286,076 字节。捕获基底 `ef8b4f250c5217982b36a6dbe2e71e5ddb8f87fd` 与此次合并基底只有三份工作流文档差异，文学/源数据对象未变。
+从精确 Git 原件重建输入：2079 owners，111 份保留旧 target payload，原始 payload 共 69,286,076 字节。捕获基底 `d9d535cf46669c132d00c744d562c7dc798bb853` 与此次合并基底只有三份工作流文档差异，文学/源数据对象未变。
 
 全书构建、闭包核对和有界 full pack 输出共约 659.8 秒。共 365,767 条记录：241,394 nodes、120,697 coverage、3,676 notes。生成 55,373 个 Git 对象，full pack 为 139,594,186 字节；实际 SHA-256 为 `e7b33d3ed1b7173635512d2ee502b6127698307a8309df524664bf027d00a219`，额外 `index-pack --strict` 通过。父进程观察 worker 正常退出并回收，核实际输入、inventory、计数、独立 roots、代码、grant/checkpoint 和 pack 后才签发实例 host。
 
