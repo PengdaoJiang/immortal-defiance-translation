@@ -1,4 +1,4 @@
-"""The public edition is reproducible from this checkout, not a historical byte lock."""
+"""The public edition is reproducible from this checkout."""
 import io
 import json
 import os

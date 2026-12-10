@@ -1,4 +1,4 @@
-"""Isolated publication mechanics only: no literary acceptance is simulated."""
+"""Isolated publication mechanics."""
 from __future__ import annotations
 
 import copy

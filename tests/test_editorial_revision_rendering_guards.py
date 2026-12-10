@@ -1,4 +1,4 @@
-"""Pure native-rendering boundaries; these tests confer no literary acceptance."""
+"""Pure native-rendering boundaries."""
 from __future__ import annotations
 
 import copy

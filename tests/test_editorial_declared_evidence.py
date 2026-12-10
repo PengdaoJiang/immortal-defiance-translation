@@ -1,4 +1,4 @@
-"""Exact declared-report transport, not new literary approval."""
+"""Exact declared-report transport."""
 from __future__ import annotations
 
 import copy

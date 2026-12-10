@@ -3701,7 +3701,7 @@ def _corpus_search_index_matches(path: Path, fingerprint: str) -> bool:
 
 
 def ensure_corpus_search_index(config: dict[str, Any]) -> Path:
-    """Prepare only the Chinese search index; do not write reports or acceptance."""
+    """Prepare only the Chinese search index."""
     path = ROOT / config["build_dir"] / "corpus.sqlite3"
     fingerprint = corpus_search_input_fingerprint(config)
     if _corpus_search_index_matches(path, fingerprint):
@@ -4917,7 +4917,7 @@ def _source_anchored_patch_delta(
     before: dict[str, Any], after: dict[str, Any],
     reviewed: dict[str, Any], config: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Check an exact approved append, not its literary acceptance.
+    """Check an exact approved append.
 
     The caller must resolve reviewed bytes through the actual locked P/C/A and
     signed before/after witnesses. This pure comparison confers no acceptance,
@@ -5214,7 +5214,7 @@ del _m1_bind_source_reconstructor_issuer
 def _m1_source_input_references(declaration: Any, critical_sha256: str) -> tuple[Path, Path, Path] | None:
     """Read only exact source locators from the existing signed P input.
 
-    These references grant no acceptance. The complete real source/M1 precheck
+    The complete real source/M1 precheck
     must still issue the reconstructor subsequently consumed by M1.
     """
     if not isinstance(declaration, dict) or "source_inputs" not in declaration:
@@ -6628,8 +6628,7 @@ def select_current_actual_uses(
     """Select full records, indexing each locked asset once per pinned view.
 
     Neither rendering text, routing owner nor line number identifies a use.
-    This is a current-value read only: no receipt or literary acceptance is
-    inferred. The caller must verify the pinned view before exposing a result.
+    The caller must verify the pinned view before exposing a result.
     """
     from copy import deepcopy
 
@@ -7680,8 +7679,7 @@ def read_current_literary_inputs(
                 document(ref, view, current_documents)
         successors.append(successor)
 
-    # Current Chinese rows are reading material, not renewed acceptance. Use
-    # the view's cached bytes rather than caller-mutable loaded input objects.
+    # Use the view's cached bytes rather than caller-mutable loaded input objects.
     m2 = {"items": [], "dispositions": [], "claim_dependencies": [], "sources": [],
           "unresolved_references": [], "formal_acceptance": False,
           "limits": ["Original row status is retained, including superseded history; no row is reapproved.",
@@ -11939,7 +11937,7 @@ def _m2_source_evidence_endpoint(
 ) -> tuple[dict[str, Any], dict[str, Any], Path, dict[Path, bytes], list[dict[str, str]]]:
     """Locate source evidence only through each real M2 P's signed prestate.
 
-    This locates evidence, not source/M1 acceptance. The existing complete
+    The existing complete
     source transaction checks must still run at the original cross-source P.
     """
     watched: list[dict[str, str]] = []
@@ -12385,7 +12383,7 @@ def _nomenclature_chinese_projection_sha256(
     seed_obligations: Sequence[dict[str, Any]] = (),
     inventory_coverage_sha256: str | None = None,
 ) -> str:
-    """The existing stage-owned subject calculation, with no reads or acceptance."""
+    """The existing stage-owned subject calculation, with no reads."""
     external_route = external_screening is not None
     chinese_source_ids = {
         row["source_id"]
@@ -13912,7 +13910,7 @@ def _m3_post_m2_successor_prestate(*, predecessor_commit_oid: str | None = None)
             and prior.get("source_critical_sha256") == source):
         # Same-source succession needs the exact new M2 P/C/A outputs. Closed
         # predecessors remain checked as signed registry/control bytes below,
-        # not as unrelated physical dossiers. This does not grant acceptance.
+        # not as unrelated physical dossiers.
         ids = [snapshot.get(key) for key in
                ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id")]
         try:
@@ -14002,7 +14000,7 @@ def _require_m2_candidate_view(view: Any) -> None:
 
 
 def _m2_candidate_file_bindings(bindings: Sequence[dict[str, str]]):
-    """Reuse the existing read adapter, not a new acceptance or storage format."""
+    """Reuse the existing read adapter."""
     if __package__:
         from . import editorial_delta as editorial
     else:
@@ -20056,7 +20054,7 @@ def milestones_markdown(report: dict[str, Any]) -> str:
     lines = [
         "# 项目里程碑状态",
         "",
-        f"旧合同技术入口满足：{'是' if report['formal_translation_entry_authorized'] else '否'}；不代表用户施工授权。",
+        f"旧合同技术入口满足：{'是' if report['formal_translation_entry_authorized'] else '否'}。",
         f"本地主母版完成：{'是' if report['project_complete'] else '否'}。",
         "",
         "| 里程碑 | 状态 | 进度 | 证据锁 |",
@@ -27264,7 +27262,7 @@ def _resolve_editorial_store(args: argparse.Namespace) -> Path | None:
 
 
 def command_editorial_current_read(args: argparse.Namespace) -> int:
-    """Return selected current records or one exact body, not a new acceptance."""
+    """Return selected current records or one exact body."""
     try:
         from scripts import editorial_delta
     except ModuleNotFoundError:
@@ -28052,7 +28050,7 @@ def build_parser() -> argparse.ArgumentParser:
                       help="exact local Git revision for absent locked M3 attachment originals")
     gate.set_defaults(func=command_gate)
     translation_qa = subparsers.add_parser(
-        "translation-qa", help="Read-only saved-unit source/alignment QA; does not authorize production or release holds"
+        "translation-qa", help="Read-only saved-unit source/alignment QA"
     )
     translation_qa.add_argument(
         "--full-stage", action="store_true",
@@ -28063,7 +28061,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="With --full-stage only: exact full local Git commit for absent locked M3 attachments",
     )
     translation_qa.add_argument("--editorial-store", type=Path,
-                                help="Read an isolated current version; mechanical input checks only, not full translation QA")
+                                help="Read an isolated current version; mechanical input checks only")
     translation_qa.set_defaults(func=command_translation_qa)
     chinese_qa = subparsers.add_parser(
         "chinese-qa",
@@ -28260,13 +28258,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate Chinese provenance research and later English naming design",
     )
     nomenclature_qa.add_argument("--editorial-store", type=Path,
-                                 help="Read an isolated current version; mechanical input checks only, not stage acceptance")
+                                 help="Read an isolated current version; mechanical input checks only")
     nomenclature_qa.add_argument("--m3-evidence-commit", default=None,
                                 help="exact local Git revision for absent locked M3 attachment originals during full QA")
     nomenclature_qa.set_defaults(func=command_nomenclature_qa)
     revision_check = subparsers.add_parser(
         "editorial-revision-check",
-        help="Read-only check of a versioned local revision's exact P/C/A chain; does not build, accept a project, or publish",
+        help="Read-only check of a versioned local revision's exact P/C/A chain",
     )
     revision_input = revision_check.add_mutually_exclusive_group()
     revision_input.add_argument("revision", nargs="?", type=Path, help="revision document inside this workspace")
@@ -28275,7 +28273,7 @@ def build_parser() -> argparse.ArgumentParser:
     revision_check.set_defaults(func=command_editorial_revision_check)
     current_read = subparsers.add_parser(
         "editorial-current-read",
-        help="Read explicit current context or navigate exact current names to item IDs; no acceptance",
+        help="Read explicit current context or navigate exact current names to item IDs",
     )
     current_read.add_argument("--editorial-store", type=Path,
                               help="Select a current store explicitly instead of project.json editorial_store")
@@ -28304,7 +28302,7 @@ def build_parser() -> argparse.ArgumentParser:
     current_read.set_defaults(func=command_editorial_current_read)
     milestones = subparsers.add_parser(
         "milestones",
-        help="Show historical production milestone states and evidence progress (not current edition validation)",
+        help="Show historical production milestone states and evidence progress",
     )
     milestones.add_argument("--m5-only", action="store_true",
                             help="read-only M5 status using the signed current bounded M4 inheritance; does not evaluate M0-M4, M6 or M7")
@@ -28325,7 +28323,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     freeze_stage.add_argument("stage", choices=("M5", "M6", "m5", "m6"))
     freeze_stage.add_argument("--m3-evidence-commit", default=None,
-                              help="exact local Git revision for absent locked M3 attachment originals; no change to stage authorization")
+                              help="exact local Git revision for absent locked M3 attachment originals")
     freeze_stage.add_argument("--m6-reuse-input", type=Path, default=None)
     freeze_stage.add_argument("--m6-reuse-input-sha256", default=None)
     freeze_stage.set_defaults(func=command_freeze_stage)

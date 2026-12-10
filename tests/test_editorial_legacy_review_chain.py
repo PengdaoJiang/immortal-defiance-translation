@@ -1,7 +1,6 @@
 """Synthetic native lock-file chains; recorded IDs are not runtime authentication.
 
 Every lock and report is a real temporary file; no validator result is mocked.
-Fixture dispositions do not claim real acceptance or identity authentication.
 """
 from __future__ import annotations
 

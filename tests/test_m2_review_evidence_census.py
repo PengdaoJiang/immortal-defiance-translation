@@ -1,4 +1,4 @@
-"""Coverage tests for a read-only evidence index, not acceptance tests."""
+"""Coverage tests for a read-only evidence index."""
 import unittest
 from scripts.m2_review_evidence_census import census
 

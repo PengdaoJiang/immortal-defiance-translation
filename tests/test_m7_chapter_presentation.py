@@ -1,4 +1,4 @@
-"""Mechanical reader checks. These do not certify M7 or edit an approved target."""
+"""Mechanical reader checks."""
 import json
 import hashlib
 import subprocess

@@ -1,4 +1,4 @@
-"""Pure limited M4 projection and real frozen responsibility, not literary QA."""
+"""Pure limited M4 projection and real frozen responsibility."""
 from __future__ import annotations
 
 import copy

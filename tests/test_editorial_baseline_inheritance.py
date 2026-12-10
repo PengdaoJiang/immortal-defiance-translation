@@ -1,6 +1,6 @@
 """Synthetic, real P/C/A chains for zero-change baseline inheritance.
 
-No validation result is mocked and no production file is changed. The imported
+The imported
 fixture module is kept as a module, so its TestCase is not rediscovered here.
 """
 from __future__ import annotations

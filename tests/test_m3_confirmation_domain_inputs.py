@@ -1,4 +1,4 @@
-"""Bounded confirmation originals, not a replay or approval of literary work."""
+"""Bounded confirmation originals."""
 import copy
 import json
 import os

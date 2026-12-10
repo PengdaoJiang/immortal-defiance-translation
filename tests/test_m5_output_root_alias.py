@@ -1,4 +1,4 @@
-"""Synthetic root-alias regression; never reads or freezes the actual project."""
+"""Synthetic root-alias regression."""
 import contextlib
 import errno
 import io

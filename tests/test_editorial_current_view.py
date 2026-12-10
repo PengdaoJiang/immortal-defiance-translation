@@ -1,4 +1,3 @@
-"""Pinned current-value reads do not confer literary acceptance."""
 from __future__ import annotations
 
 import hashlib

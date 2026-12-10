@@ -1,7 +1,7 @@
-"""M4 actual assembly forwards bounded inherited M3 context; no new acceptance.
+"""M4 actual assembly forwards bounded inherited M3 context.
 
 Real production entry, actual synthetic incoming six-role hashes, and the
-existing real latest-scope proof in disposable fixtures. No production rewrite.
+existing real latest-scope proof in disposable fixtures.
 """
 import copy,csv,json,unittest
 from unittest import mock

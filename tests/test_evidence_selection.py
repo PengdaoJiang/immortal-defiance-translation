@@ -1,4 +1,4 @@
-"""Explicit original/excerpt reads, not another cache or acceptance layer."""
+"""Explicit original/excerpt reads."""
 import io
 import json
 import os

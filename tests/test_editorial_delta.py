@@ -1,4 +1,4 @@
-"""Finite batch mechanics only: no literary acceptance or formal installation."""
+"""Finite batch mechanics."""
 from __future__ import annotations
 
 import copy

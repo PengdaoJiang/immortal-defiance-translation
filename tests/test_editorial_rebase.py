@@ -1,4 +1,4 @@
-"""Unchanged-row rebasing only; temporary fixtures grant no literary authority."""
+"""Unchanged-row rebasing."""
 from __future__ import annotations
 
 import copy

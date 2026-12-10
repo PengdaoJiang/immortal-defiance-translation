@@ -1,4 +1,4 @@
-"""Exact domain JSONL versions; storage changes do not re-sign literary work."""
+"""Exact domain JSONL versions."""
 import copy
 import hashlib
 import io

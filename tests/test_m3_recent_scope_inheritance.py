@@ -1,4 +1,4 @@
-"""Latest accepted-scope inheritance in disposable fixtures, not literary approval."""
+"""Latest accepted-scope inheritance in disposable fixtures."""
 from contextlib import ExitStack
 import copy
 import json

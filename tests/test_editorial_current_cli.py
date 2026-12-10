@@ -1,8 +1,8 @@
 """Current command wiring over real temporary baseline and P/C/A fixtures.
 
-No acceptance reader is mocked. Mocked old reports only test unchanged legacy
+Mocked old reports only test unchanged legacy
 dispatch, not acceptance. Invalid versions are mechanically sealed solely to
-exercise consumer rejection; sealing alone never grants literary authority.
+exercise consumer rejection.
 """
 from __future__ import annotations
 
@@ -72,7 +72,6 @@ class EditorialCurrentCommandParserTests(unittest.TestCase):
                     legacy_read.assert_called_once()
                     if command == "milestones":
                         self.assertIn("旧合同技术入口满足：" + ("是" if ready else "否"), output.getvalue())
-                        self.assertIn("不代表用户施工授权", output.getvalue())
                         self.assertNotIn("正式全文翻译放行", output.getvalue())
                         self.assertEqual(document["formal_translation_entry_authorized"], ready)
 

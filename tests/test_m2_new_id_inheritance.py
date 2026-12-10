@@ -1,4 +1,4 @@
-"""Late NOM allocation only. Synthetic passes are not literary receipts.
+"""Late NOM allocation only.
 
 The real fixtures deliberately preserve, and assert, identity-binding failures.
 They must not manufacture old task UUIDs or insert a future UUID into old A.

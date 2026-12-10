@@ -19,7 +19,7 @@ python -B scripts/restore_master.py --check
 
 ## 历史记录
 
-2026-11-14 的 [M7 接收记录](../../data/editorial/m7/master/reception/installed-master.json)与[该版验收校验清单](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb82d6346e3c1e7a070d033dc5c0457c670b2907/data/editorial/local-master-checksums.json)只描述初版。旧译文可从相关 Git 提交查阅；历史阶段重放见[技术说明](optimized-translation.md)。这些收据不用于验收后续 PR。
+2026-11-14 的 [M7 接收记录](../../data/editorial/m7/master/reception/installed-master.json)与[该版验收校验清单](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fb82d6346e3c1e7a070d033dc5c0457c670b2907/data/editorial/local-master-checksums.json)只描述初版。旧译文可从相关 Git 提交查阅；历史阶段重放见[技术说明](optimized-translation.md)。
 
 旧规则、派工、暂停与接管过程保存在 Git 提交 `ca3890f28d993b638c575f5b15c904951667c596`：
 

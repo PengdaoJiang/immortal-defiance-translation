@@ -1,4 +1,4 @@
-"""Bounded selected M3 attachment reads, not literary acceptance."""
+"""Bounded selected M3 attachment reads."""
 from pathlib import Path
 import os
 import subprocess

@@ -1,6 +1,6 @@
 """Native rendering publication with actual temporary registered P/C/A chains.
 
-The synthetic opinions exercise exact transport, not literary quality. The
+The
 allocation preview issues no ID: only the existing atomic pointer commit does.
 """
 from __future__ import annotations

@@ -1,9 +1,7 @@
 # Narrow combined A contract
 
 Examples: `combined-A-example.json` (final output-locks) and
-`combined-A-inputs-example.json` (its one locked input manifest). They are
-illustrations with explicit placeholders, not evidence, not valid input and not
-prefilled author attestations. V05 uses its actual analogous old6/local1 paths
+`combined-A-inputs-example.json` (its one locked input manifest). V05 uses its actual analogous old6/local1 paths
 and role IDs. Never copy or rewrite the P payloads or frozen P/C originals.
 
 Final output-lock `/format` is exactly `combined-final-adjudication/v1`.
@@ -16,7 +14,6 @@ Final output-lock `/format` is exactly `combined-final-adjudication/v1`.
 Only the actual A records its own `/author_confirmation/confirmed_by`,
 `complete_effective_assigned_P_C_chain_read: true` and
 `actual_final_literary_adjudication: true` after personally doing the work.
-These fields record the A's statements, not conclusions of this reader.
 If unfinished, keep its real status and requirements; the reader must refuse it.
 
 `/candidate/components` names exactly one or two actual P/C pairs.
@@ -32,7 +29,7 @@ The observed V05 C spelling `counter_task_id` is read as its actual C identity;
 conflicting aliases are rejected. `files` and `outputs` are both accepted.
 Nested V05 change `source` and `target_baseline` fields are explicitly checked.
 The helper accepts exactly one or two components, with distinct P/C/A IDs within each
-real chain. It does not invent extra people when an actual role is validly reused.
+real chain.
 
 The A input manifest directly records `target_bases`, both authenticated
 `source_inputs`, `interfaces` and `direct_P_C_inputs`. Each selected row in the
@@ -52,7 +49,7 @@ Ordinary prepare requires the exact already authenticated
 `9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca`.
 Old changes omit paragraph hashes. The reader mechanically binds their exact
 source IDs to selected authenticated source rows; explicit hashes, where
-present, must agree. It never edits P or invents a literary judgment.
+present, must agree.
 
 ## Observed V03 original reader
 
@@ -85,8 +82,8 @@ The complete observed group `source_anchors`, `base_git_revision`,
 `base_file_bytes` and `base_file_sha256` is required together. The per-change
 revision must be a full commit-shaped identity and equal that exact delta's
 root revision. It is retained solely as provenance. Bytes/hash must equal A's
-explicit current base, already verified against the current Git blob. Old Git
-objects remain unnecessary and unread. Unknown `base_file_*` identity fields
+explicit current base, already verified against the current Git blob.
+Unknown `base_file_*` identity fields
 are rejected rather than ignored.
 
 Where the local P explicitly includes `zh_critical`, `before_utf8_sha256` or
@@ -104,8 +101,7 @@ the integer `0`, not `false`, a string or another count. Its actual independent
 C must read and lock the P's concrete retention judgment. A must finish its
 own whole-assigned-slice adjudication, explicitly select that exact component,
 and retain all applicable limits and actual dependent holds in the readable
-domain originals. No role is fabricated or deleted to accommodate an empty
-delta, and no English edit is needed merely to make the protocol nonempty.
+domain originals.
 
 Only a zero-change component adds this field to the existing final A:
 
@@ -129,7 +125,6 @@ Only a zero-change component adds this field to the existing final A:
 }
 ```
 
-The placeholders are illustrative only. They are not an artifact or approval.
 `retained_scope` has exactly those two fields. Its `target_bases` is a nonempty
 list of exact current target-file rows, each also present in A's current
 `target_bases` and that P's explicitly selected frozen direct inputs. Normal
@@ -149,8 +144,6 @@ all its paragraphs, or all other conclusions in the file. A real conclusion
 may concern just the complete SU-000162-P0057 carrier. Its exact literary
 scope, reading, cultural dependency, retention rationale and P/C/A dispositions
 remain in the actual readable domain originals, examined by the actual roles.
-The reader does not parse those judgments into another approval layer or a
-per-paragraph mirror table.
 
 ## Selection and unchanged safeguards
 
@@ -166,8 +159,7 @@ per-paragraph mirror table.
   their combined meaning and applicable concrete limits.
 - Actual distinct P/C/A IDs, the exact P root in C, C-to-P correspondence,
   complete selected locked outputs/direct inputs, final A status and all
-  existing A author confirmations remain required. Empty deltas provide none
-  of these facts on their own.
+  existing A author confirmations remain required.
 - A's mandatory-revision, new-hold and extra-English-edit counters remain
   exact integer zero. Pending requirements and unresolved blocking holds
   remain empty. A retention selection does not clear inherited uncertainty,
@@ -176,8 +168,7 @@ per-paragraph mirror table.
   empty changes are never its resolution.
 - Current admitted source/source basis, each selected current target base,
   direct-input identities, the external plan SHA256 and latest-HEAD checks
-  remain effective. No older source basis or stale English payload is served
-  as current. Historical Git provenance is not reopened recursively.
+  remain effective.
 
 ## Existing preparation and QA
 
@@ -201,14 +192,12 @@ The synthetic test exercises real `Snapshot`, `candidate_tree`, `prepare_tree`,
 disposable Git repository containing only synthetic prose: two explicit current
 scope files, a third deliberately unselected unit, no patches, unchanged base
 tree and HEAD/index/worktree, no whole-source Git blob read and no old-chain
-read. It does not run prepare/QA against any real literary library, install a
-formal result, touch native state, run cold/fullbook checks or alter pins.
+read.
 
 ## New P/C/A drafts: canonical spelling before first freeze
 
 For new, unfrozen M6 segment-change/retention work, use this existing
-receiver-compatible subset. It is not a new schema, acceptance gate or
-migration. Frozen originals stay byte-for-byte unchanged. Existing `files`,
+receiver-compatible subset. Frozen originals stay byte-for-byte unchanged. Existing `files`,
 `counter_task_id`, `C_task_id`/`P_task_id`, `worker`/`producer`, role-group and
 flat-chain variants remain historical read compatibility, not new dispatch
 options. Do not invent more role-ID, packaging or dependency-selection aliases.
@@ -217,7 +206,7 @@ options. Do not invent more role-ID, packaging or dependency-selection aliases.
   exactly `producer`, `counter-reviewer` or `adjudicator`, own `task_id` and
   equal role-specific ID (`producer_task_id`, `counter_reviewer_task_id` or
   `adjudicator_task_id`), actual `status`, `author_confirmation`, `outputs`.
-  IDs come from real dispatch, never fabricated role labels. Each P/C/A chain
+  IDs come from real dispatch. Each P/C/A chain
   has three distinct actual IDs. Omit unassigned future-role IDs.
 - `outputs`: only exact own children, never the root; each row has safe
   project-relative `path`, nonnegative integer `bytes` (not boolean), 64-hex
@@ -235,8 +224,7 @@ options. Do not invent more role-ID, packaging or dependency-selection aliases.
   `pointer` (`/segments/N/en` or `/segments/N/notes`), `target_segment_id`,
   `source_paragraph_ids`, `op`, `before_present`, `before`, `after_present`,
   `after`. Keep all applicable existing exact source/base anchors and presence
-  semantics; complete notes replacement remains one typed operation. These
-  names do not replace their checks. Empty changes retain
+  semantics; complete notes replacement remains one typed operation. Empty changes retain
   the actual readable P judgment, not an invented edit.
 - A: keep the existing combined root format, final statuses, components,
   exact P/C root and delta rows, `/changes/N` selections, author statements
@@ -254,7 +242,7 @@ reading, dispositions and final readback, then first-freezes exact originals
 at their assigned domain addresses. Never prefill another author's statements,
 relocate/re-sign an old lock, or copy entire prose/tables/chain mirrors.
 
-Structural references, not templates or approvals:
+Structural references:
 `data/editorial/m6/v09/read-1163-1178-continuation-20261110/output-locks.json`,
 `data/editorial/m6/v09/counter-1163-1178-continuation-20261110/output-locks.json`,
 and canonical A
@@ -290,8 +278,7 @@ and false author statements can still have valid types. Task syntax is not authe
 selected-row membership, source/base identities, actual reading, literary
 quality, acceptance and installation remain unchecked. Roles still personally
 read, read back and first-freeze; the unchanged existing receiver and one
-applicable scoped QA retain their jobs. This optional check is not another
-mandatory gate or a new acceptance layer.
+applicable scoped QA retain their jobs.
 
 ## Complete existing unit-note replacement
 
@@ -316,5 +303,4 @@ The normalized `unit_notes` operation and `unit_note_replacements` receipt
 count are separate from English edits and segment-note additions/replacements.
 The bounded self-file checker grants no acceptance; actual P/C/A, complete
 value authentication, whole-unit inverse preservation, current HEAD and pins,
-and the one existing all-selected-unit scoped QA still apply. Existing frozen
-originals remain unchanged. A new configured address never confers acceptance.
+and the one existing all-selected-unit scoped QA still apply.

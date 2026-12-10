@@ -1,4 +1,4 @@
-"""In-memory transport guards; no literary acceptance or publication fixture."""
+"""In-memory transport guards."""
 from __future__ import annotations
 
 import copy

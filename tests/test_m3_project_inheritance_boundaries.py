@@ -1,7 +1,6 @@
 """PROJECT owns explicit latest-scope context without weakening existing guards.
 
-Actual production functions and disposable fixture Git only. No production
-rewriting, AST loading, full corpus/QA, formal install or invented acceptance.
+Actual production functions and disposable fixture Git only.
 """
 import unittest
 from unittest import mock

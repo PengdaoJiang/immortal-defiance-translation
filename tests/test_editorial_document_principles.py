@@ -1,4 +1,4 @@
-"""Finite two-generation rules fixtures, not new literary acceptance."""
+"""Finite two-generation rules fixtures."""
 from __future__ import annotations
 
 import copy

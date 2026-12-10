@@ -1,4 +1,4 @@
-"""Current Chinese reading slices; temporary seals do not grant acceptance."""
+"""Current Chinese reading slices."""
 from __future__ import annotations
 
 import copy

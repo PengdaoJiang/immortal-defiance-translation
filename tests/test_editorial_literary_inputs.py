@@ -1,8 +1,7 @@
-"""Bounded reading tests, not a new acceptance mechanism.
+"""Bounded reading tests.
 
 The existing fixture creates real temporary P/C/A chains. Extra current-view
-metadata below is mechanically sealed only to exercise reading boundaries;
-neither that seal nor these tests claims literary approval for the additions.
+metadata below is mechanically sealed only to exercise reading boundaries.
 """
 from __future__ import annotations
 

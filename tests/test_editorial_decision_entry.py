@@ -1,4 +1,4 @@
-"""Offline boundaries of the dynamic system experiment, not literary acceptance."""
+"""Offline boundaries of the dynamic system experiment."""
 from contextlib import redirect_stderr
 import copy
 import io

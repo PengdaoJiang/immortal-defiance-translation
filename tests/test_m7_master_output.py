@@ -1,4 +1,4 @@
-"""Narrow export checks, not editorial approval."""
+"""Narrow export checks."""
 import hashlib
 import json
 from pathlib import Path

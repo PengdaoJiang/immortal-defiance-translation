@@ -1,4 +1,4 @@
-"""Contract and failure-path tests; fixture claims are not literary judgments."""
+"""Contract and failure-path tests."""
 from copy import deepcopy
 import json
 import unittest

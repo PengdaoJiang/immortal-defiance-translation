@@ -1,7 +1,6 @@
 """Current accepted M2 original tables survive a later M3 formal promotion.
 
-Small real P/C/A fixture and real immutable Git blobs, not a full literary QA
-or corpus/install fixture. Test the production guard and atomic writer directly.
+Small real P/C/A fixture and real immutable Git blobs. Test the production guard and atomic writer directly.
 """
 import copy
 import json

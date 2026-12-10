@@ -1,6 +1,5 @@
 """Pure naming projection over temporary, genuinely locked P/C/A fixtures.
 
-The synthetic chain exercises actual readers; it is not literary acceptance.
 All current and historical bytes live in the temporary test directory.
 """
 from __future__ import annotations

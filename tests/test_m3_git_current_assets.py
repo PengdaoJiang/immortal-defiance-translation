@@ -1,4 +1,4 @@
-"""Exact Git storage for selected M3 originals; no new literary acceptance."""
+"""Exact Git storage for selected M3 originals."""
 import copy
 import builtins
 import csv

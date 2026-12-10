@@ -1,4 +1,4 @@
-"""Isolated exact-route fixtures: no literary acceptance or ID allocation."""
+"""Isolated exact-route fixtures."""
 import copy
 import tempfile
 from pathlib import Path

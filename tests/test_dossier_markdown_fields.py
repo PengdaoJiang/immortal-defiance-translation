@@ -1,4 +1,4 @@
-"""Exact dossier field presentation; no literary or identity inference."""
+"""Exact dossier field presentation."""
 from __future__ import annotations
 
 import json

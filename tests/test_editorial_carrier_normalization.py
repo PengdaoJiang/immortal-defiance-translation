@@ -1,4 +1,4 @@
-"""Isolated exact-carrier adaptation checks; no literary acceptance is mocked."""
+"""Isolated exact-carrier adaptation checks."""
 from __future__ import annotations
 
 import copy

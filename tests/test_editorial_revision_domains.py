@@ -1,7 +1,7 @@
 """Native domain revisions over genuinely validated, temporary locked chains.
 
 Only synthetic judgments are registered here. These tests establish transport,
-ownership and atomicity, not the literary quality of the fixture's judgments.
+ownership and atomicity.
 """
 from __future__ import annotations
 

@@ -14,7 +14,7 @@
 
 `data/nomenclature/items.tsv` 和 `chinese-origins.tsv` 保存输入去向与中文研究结论。`name-analysis.tsv` 的姓名结构、构词、关系及披露限制属于中文研究；拼音、英文策略及英文接受属于 M3。M1、M2 分别验收后，M3 使用 `english-precedents.tsv`、`rendering-candidates.tsv`，覆盖 active 命名对象及实际称名用法。研究记录、专业对应和候选为正式词库提供依据，各自状态清楚区分。
 
-旧 `candidates.tsv`、`candidate-links.tsv` 和 `corpus-manifest.json` 已退役，现存内容用于历史取证。初版译名的论证见 M3 研究记录和原 P／C／A 链；后续改名以[贡献指南](../../CONTRIBUTING.md)规定的独立核读和维护者决定为据。枚举和频次帮助定位用例，不能代替对词义、源流、身份和英文选择的判断。
+旧 `candidates.tsv`、`candidate-links.tsv` 和 `corpus-manifest.json` 已退役，现存内容用于历史取证。初版译名的论证见 M3 研究记录和原 P／C／A 链；后续改名以[贡献指南](../../CONTRIBUTING.md)规定的独立核读和维护者决定为据。
 
 ## 状态与查阅
 
@@ -53,6 +53,6 @@ canonical 词头与已裁表层可有名词／动词构式、大小写、冠词�
 
 ## 数据核验
 
-默认的 `python -B scripts/novel_pipeline.py doctor` 只核对当前输入能否生成现行成品（同 `restore_master.py --check`），不替代词库核验。需要词库审计时，`python -B -X utf8 scripts/novel_pipeline.py build` 会生成 `build/reports/termbase-audit.json` 及 `.md` 等临时报告。当前成品查读见[项目首页](../../README.md)。
+默认的 `python -B scripts/novel_pipeline.py doctor` 只核对当前输入能否生成现行成品（同 `restore_master.py --check`）。需要词库审计时，`python -B -X utf8 scripts/novel_pipeline.py build` 会生成 `build/reports/termbase-audit.json` 及 `.md` 等临时报告。当前成品查读见[项目首页](../../README.md)。
 
-校验覆盖五表 schema、枚举、ID、中文所有权、alias／relation 外键、关系时间区间及 SU／首见行证据。通过结构检查并不证明译名贴切；改动正式译名还要核读所指、适用条件以及相关段落里的声音。
+校验覆盖五表 schema、枚举、ID、中文所有权、alias／relation 外键、关系时间区间及 SU／首见行证据。

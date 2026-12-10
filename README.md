@@ -63,6 +63,6 @@ python -B scripts/read_master_chapter.py translation/en/master/immortal-defiance
 
 本项目有权授权的贡献均采用 [MIT 许可证](LICENSE)，包括英文译文中的项目原创表达、词库、考据、审裁记录、数据、文档和代码。许可证中的 “Software” 在此指上述贡献，不限于程序。
 
-《仙逆》中文原著不纳入 MIT，无论是全文、摘录，还是中英对照、样例和证据文件中的中文原文。第三方材料沿用其各自的许可或权利声明。对项目贡献的授权不授予原著或其他第三方权利。
+《仙逆》中文原著不纳入 MIT，无论是全文、摘录，还是中英对照、样例和证据文件中的中文原文。第三方材料沿用其各自的许可或权利声明。
 
-The [MIT License](LICENSE) applies to all contributions this project has the right to license, including the project's original expression in the English translation, as well as its glossary, research, editorial records, data, documentation, and code. “Software” in the license refers to these contributions, not just code. The original Chinese text of *Xian Ni* is excluded wherever it appears, including in excerpts, bilingual files, samples, and evidence files. Third-party material remains subject to its own terms. This license grants no rights in the underlying work or other third-party content.
+The [MIT License](LICENSE) applies to all contributions this project has the right to license, including the project's original expression in the English translation, as well as its glossary, research, editorial records, data, documentation, and code. “Software” in the license refers to these contributions, not just code. The original Chinese text of *Xian Ni* is excluded wherever it appears, including in excerpts, bilingual files, samples, and evidence files. Third-party material remains subject to its own terms.

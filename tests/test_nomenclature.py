@@ -23,7 +23,7 @@ SPEC.loader.exec_module(pipeline)
 
 class NomenclatureTests(unittest.TestCase):
     def test_m2_retirement_anchor_bytes_lock_reopened_form_boundaries(self) -> None:
-        """Lock producer-selected anchors; code checks bytes, not literary meaning."""
+        """Lock producer-selected anchors; code checks bytes."""
         discovery = ROOT / "data" / "nomenclature" / "discovery"
         retirements = {
             row["item_id"]: row

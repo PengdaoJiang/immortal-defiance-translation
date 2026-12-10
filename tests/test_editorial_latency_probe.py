@@ -923,7 +923,7 @@ class EditorialLatencyProbeTests(unittest.TestCase):
 
 
 class EditorialOverlapChainTests(unittest.TestCase):
-    """Scheduling/identity evidence only; these mocks are not literary evidence."""
+    """Scheduling/identity evidence only."""
 
     setUp = EditorialLatencyProbeTests.setUp
     context_fixture = EditorialLatencyProbeTests.context_fixture

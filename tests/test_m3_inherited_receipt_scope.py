@@ -1,7 +1,6 @@
 """Current M3 receipt inputs do not replay signed inherited Chinese history.
 
-Uses the existing real accepted-current M2 fixture/guard, not a fake acceptance.
-Its intentionally incomplete linguistic rows do not make this a full QA pass.
+Uses the existing real accepted-current M2 fixture/guard.
 """
 import copy
 import unittest
@@ -58,7 +57,7 @@ class M3InheritedReceiptScopeTests(unittest.TestCase):
         self.assertFalse(result['m2_historical_research_revalidated'])
         self.assertEqual(self.fixture.guard.call_count,1)
         self.assertNotIn('selected receipt ID is unknown','\n'.join(result['errors']))
-        self.assertFalse(result['valid'])  # This is not a literary/full-QA fixture.
+        self.assertFalse(result['valid'])
 
     def test_unknown_current_m3_producer_counter_and_adjudicator_are_not_filtered(self):
         for role,field in [('producer','producer_receipt_id'),('counter','review_receipt_id'),('adjudicator','adjudication_receipt_id')]:

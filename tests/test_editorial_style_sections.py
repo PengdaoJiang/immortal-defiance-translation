@@ -1,4 +1,4 @@
-"""Exact reading selection, not semantic compression or literary acceptance."""
+"""Exact reading selection."""
 import copy
 import json
 from pathlib import Path

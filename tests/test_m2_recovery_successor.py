@@ -1,4 +1,4 @@
-"""Exact transition checks, not literary acceptance or blanket drift waivers."""
+"""Exact transition checks."""
 from __future__ import annotations
 
 import copy

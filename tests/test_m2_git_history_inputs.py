@@ -1,6 +1,6 @@
-"""Opt-in exact historical reads after retirement, not current-stage admission.
+"""Opt-in exact historical reads after retirement.
 
-These tests neither install nor accept literary work. The explicit Git view
+The explicit Git view
 reads a historical version; it is not a fallback for a changed current table.
 Run with IMMORTAL_CURRENT_READ_INTEGRATION=1 when checking these selected reads.
 """

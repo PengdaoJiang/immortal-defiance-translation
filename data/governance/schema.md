@@ -2,7 +2,7 @@
 
 `task-receipts.tsv` describes the original Codex production workflow. Its exact-byte contract applies when replaying that workflow with the archived originals. A redacted reading copy can preserve the decision without matching the original bytes. Edition recovery and ordinary PR review do not use this registry as an admission check.
 
-The registry does not contain literary reasoning or replace the reviewed artifact. UTF-8, LF or CRLF line endings, one header row, and tab-separated fields are required.
+UTF-8, LF or CRLF line endings, one header row, and tab-separated fields are required.
 
 ## Exact columns
 
@@ -34,7 +34,7 @@ receipt_id\ttask_id\trole\tstage\tscope_id\tinput_sha256\toutput_path\toutput_sh
 | `counter-reviewer` | `completed` | `superseded`, `stale` |
 | `adjudicator` | `accepted`, `rework-required`, `unresolved` | `superseded`, `stale` |
 
-There are no `pending`, `not-started`, or `in-progress` receipts. Those are workflow states, not evidence. A registry row is written only after its output exists. `accepted` is valid only for an adjudicator; neither a producer nor a counter-reviewer can accept its own scope.
+There are no `pending`, `not-started`, or `in-progress` receipts. A registry row is written only after its output exists. `accepted` is valid only for an adjudicator; neither a producer nor a counter-reviewer can accept its own scope.
 
 ## Valid chain
 
@@ -50,20 +50,20 @@ For a single accepted literary scope, exactly this topology is required:
 
 ## Governed subject binding
 
-A receipt chain must lock both its readable reasoning and the literary payload being judged. New P/C/A work may be drafted under `build/`, but its selected originals and necessary input/attachment references must use the existing subject areas before the first freeze and handoff. Reuse an exact retained original rather than copy a whole job tree. Existing frozen or paused cycles retain their exact bytes and provenance; they are not rewritten or re-signed to remove old paths. At the existing formal reception/installation point, verify the formal result and necessary evidence, including conditions, scope, voice/disclosure limits, source anchors, real P/C/A responsibility and readable disposition. Release temporary dependencies only after the retained originals can be read through their explicit current readers. This is part of the existing reception, not a new receipt status or gate.
+A receipt chain must lock both its readable reasoning and the literary payload being judged. New P/C/A work may be drafted under `build/`, but its selected originals and necessary input/attachment references must use the existing subject areas before the first freeze and handoff. Reuse an exact retained original rather than copy a whole job tree. Existing frozen or paused cycles retain their exact bytes and provenance; they are not rewritten or re-signed to remove old paths. At the existing formal reception/installation point, verify the formal result and necessary evidence, including conditions, scope, voice/disclosure limits, source anchors, real P/C/A responsibility and readable disposition. Release temporary dependencies only after the retained originals can be read through their explicit current readers.
 
 Retained historical locked records preserve their exact bytes and provenance. Legacy reads do not revoke acceptance, and relocation does not require a new literary adjudication. New unlocked references use the properly placed originals; a transitional archive pointer is not proof of subject-based placement. Downstream consumption must not require every temporary snapshot, expanded map or duplicate workspace from a closed cycle. Retire those copies after their necessary evidence has been preserved; do not discard unique judgment grounds or unresolved qualifications just to shrink the archive. Reproducible caches remain runtime views, not permanent acceptance dependencies.
 
 A downstream author consumes the accepted conclusions and complete relevant usage conditions, not a fresh adjudication of the upstream chain. Reception checks exact versions and responsibility links; counter-review and adjudication examine their assigned effective locked work and actual changes. ID allocation, formatting and inheritance preparation belong to mechanical support using existing tools, not to each literary role rebuilding that machinery. Literary authors still confirm their exact outputs.
 
-Keep each exact original once and record each role's own scope, complete dispositions, new reasoning and unresolved qualifications. An exact reference to an existing original (including its immutable Git version when historical) carries unchanged text and previous judgments; a new output need not embed a whole upstream P/C/A, table or expanded chain again. Existing locked originals are not compacted in place. A selected line or JSON value is a reading view of that original, not a new literary artifact or evidence that the reader completed the whole assigned scope. This changes storage and delivery, not independent editorial responsibility.
+Keep each exact original once and record each role's own scope, complete dispositions, new reasoning and unresolved qualifications. An exact reference to an existing original (including its immutable Git version when historical) carries unchanged text and previous judgments; a new output need not embed a whole upstream P/C/A, table or expanded chain again. Existing locked originals are not compacted in place. A selected line or JSON value is a reading view of that original, not a new literary artifact or evidence that the reader completed the whole assigned scope.
 
 Every producer dossier declares exactly one uppercase SHA-256 named `subject_sha256`:
 
 - Markdown: one standalone line `subject_sha256: HASH` (backticks around `HASH` are allowed).
 - JSON: a root string field `subject_sha256`.
 
-The existing subject reader also accepts the observed root `candidate_subject_sha256` spelling in an explicitly frozen M6 producer output-lock JSON: `scope_id` is `TR-META` or `TR-V01`–`TR-V13`, `frozen` is true, `producer_confirmation` is non-empty, and `outputs` is a non-empty valid locked-reference collection. This is representation compatibility, not a new literary gate or acceptance. A canonical `subject_sha256`, when present, must agree with the alias; malformed, conflicting or duplicate subject declarations do not fall back. Original bytes and responsibility stay unchanged, and the existing stage-subject recomputation, receipt identities, hashes and necessary-edge checks still apply.
+The existing subject reader also accepts the observed root `candidate_subject_sha256` spelling in an explicitly frozen M6 producer output-lock JSON: `scope_id` is `TR-META` or `TR-V01`–`TR-V13`, `frozen` is true, `producer_confirmation` is non-empty, and `outputs` is a non-empty valid locked-reference collection. A canonical `subject_sha256`, when present, must agree with the alias; malformed, conflicting or duplicate subject declarations do not fall back. Original bytes and responsibility stay unchanged, and the existing stage-subject recomputation, receipt identities, hashes and necessary-edge checks still apply.
 
 The stage validator defines the canonical subject projection and recomputes its hash while excluding receipt IDs, dossier paths and lifecycle timestamps. Examples include a complete M1 alignment scope, one declared M2/M3 literary research package, a declared bilingual volume or metadata package, or the M0 foundation-policy payload. Changing the governed wording, evidence, disposition or alignment therefore invalidates the old producer receipt even when the dossier file itself is unchanged. Governance fields are excluded to avoid a circular hash dependency.
 
@@ -75,8 +75,8 @@ An adjudicator status of `rework-required` or `unresolved` closes that review at
 
 - Keep rows in creation order and never reuse a `receipt_id`.
 - Never fabricate missing task IDs or backfill legacy decisions as though independent Codex review had occurred.
-- The offline repository validator checks canonical task-ID syntax and chain evidence; it cannot query the Codex orchestration service retroactively or prove that a syntactically valid identity is real. At issuance, use only the task ID actually returned by the executing task's public runtime record. For a CLI execution, the identity source is its own `thread.started.thread_id`; the dispatcher, inherited owner, environment variable, or invented `/root/...` mapping cannot sign for that execution. A fabricated path or UUID remains a governance violation even if its syntax passes.
-- Preserve the exact identity and source of existing receipts and locked artifacts; adding UUID syntax support does not rename historical tasks, rewrite their receipts, or establish equivalence between a path and a UUID. The three roles for one accepted scope still require three genuinely distinct tasks, with the same input, subject, output, and lifecycle constraints. A completed CLI request alone is not literary acceptance.
+- The offline repository validator checks canonical task-ID syntax and chain evidence; it cannot query the Codex orchestration service retroactively or prove that a syntactically valid identity is real. At issuance, use only the task ID actually returned by the executing task's public runtime record. For a CLI execution, the identity source is its own `thread.started.thread_id`; the dispatcher, inherited owner, environment variable, or invented `/root/...` mapping cannot sign for that execution.
+- Preserve the exact identity and source of existing receipts and locked artifacts; adding UUID syntax support does not rename historical tasks, rewrite their receipts, or establish equivalence between a path and a UUID. The three roles for one accepted scope still require three genuinely distinct tasks, with the same input, subject, output, and lifecycle constraints.
 - Provenance fields are immutable. If a task produced the wrong artifact, preserve the row and supersede it through a new receipt rather than changing its identity.
 - A lifecycle transition to `stale` or `superseded` may change only `status` and `notes`; Git history remains the audit trail. It can never be changed back to `completed` or `accepted`.
-- Literary acceptance is the conjunction of a valid accepted three-receipt chain and the stage's deterministic QA. A count, boolean, filename, or machine-valid report alone is insufficient.
+- Literary acceptance is the conjunction of a valid accepted three-receipt chain and the stage's deterministic QA.

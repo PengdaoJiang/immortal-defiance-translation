@@ -1,7 +1,6 @@
-"""New revisions over a real isolated baseline; no mocked literary acceptance.
+"""New revisions over a real isolated baseline.
 
 All identities, receipts and judgments here are synthetic temporary fixtures.
-The tests prove transport/closure contracts, not the quality of those judgments.
 """
 from __future__ import annotations
 
