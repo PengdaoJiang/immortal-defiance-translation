@@ -53,6 +53,6 @@ canonical 词头与已裁表层可有名词／动词构式、大小写、冠词�
 
 ## 数据核验
 
-维护时按实际变化选择检查范围。既有 `python -X utf8 scripts/novel_pipeline.py doctor` 可检查词库；显式运行 `build` 时，它也执行该检查，并输出 `build/reports/termbase-audit.json` 及 `.md`。这些是可再生成的工作报告，当前成品查读见 [项目首页](../../README.md)。
+维护时按实际变化选择检查范围。当前默认的 `python -B scripts/novel_pipeline.py doctor` 仅执行已接受成品的只读核对（与 `restore_master.py --check` 相同），不检查词库；历史全阶段诊断 `python -B -X utf8 scripts/novel_pipeline.py doctor --full-stage`（需精确历史原件）或显式运行 `build` 才会执行词库检查，后者同时输出 `build/reports/termbase-audit.json` 及 `.md`（可再生成工作报告，完工交接前须保持 `build/` 为空）。当前成品查读见 [项目首页](../../README.md)。
 
 校验覆盖五表 schema、枚举、ID、中文所有权、alias／relation 外键、关系时间区间及 SU／首见行证据。文学接受另由有来源、有适用理由的完整独立链承担。外部研究沿已有输入去向和风险抽查范围继承；英译选择经过 M3 及其实际后继的独立双语反审与裁定。

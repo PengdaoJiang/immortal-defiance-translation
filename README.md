@@ -12,6 +12,8 @@
 | [完整中英对照](translation/en/master/immortal-defiance.bilingual.jsonl) | 全书中英对齐、段落标识、原注及样式信息；结构化 JSONL，可按章导出阅读 |
 | [母版说明](translation/en/master/manifest.json) | 已接受母版的范围和原始身份；准确字节见[冻结清单](data/editorial/local-master-checksums.json) |
 
+上面的 TXT 和中英对照是 M7 冻结版。要看之后的修订，请读[按单元保存的英文正文](translation/en/units/)和下方译名词典。例如，[第 1555 单元的修订稿](translation/en/units/SU-001555.json)校正了结丹、元婴的译法，可用段落 ID 与冻结版对照。
+
 原文包含 13 卷、2,079 个物理单元、120,697 个源段落。显示章号到 2088，范围题头和重号沿用本地原文；每个物理单元另有稳定 ID。
 
 ## 中英译名词典（正式译名表）
@@ -30,7 +32,7 @@
 
 M7 已于 **2026-11-14** 完成全书总校与本地主母版验收，文学施工已停止。正式状态及独立责任见 [M7 接收记录](data/editorial/m7/master/reception/installed-master.json)。
 
-成品保存在 `translation/en/master/`，`build/` 已清空。仓库目前私有，项目进入完工维护。
+冻结成品保存在 `translation/en/master/`；项目已进入完工维护。
 
 ## 本地阅读与恢复
 

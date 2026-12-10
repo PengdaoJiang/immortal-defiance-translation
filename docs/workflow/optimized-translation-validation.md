@@ -43,4 +43,4 @@ Git 领域原件继续是唯一文学权威。真实 P/C/A 身份、结论、适
 
 ## 发布传输包装
 
-单次大 GitHub 写入未完成，因此将 1.07 MB 的压缩 owners 索引拆成 17 个小文件。读取器先核每块身份，再核原完整压缩及展开身份；五份逻辑元数据均逐字节等于真实全书构建的输入。四项破坏负测和完整读取测试通过。runtime/core/build 代码及所有原始文学输入未变，未重跑全书。证明见 `provision/TRANSPORT_REPACK_VALIDATION.json`；此处只改变交付包装，不改文学语义或既有运行时 pin。
+单次大 GitHub 写入未完成，因此将 1.07 MB 的压缩 owners 索引拆成 17 个小文件。读取器先核每块身份，再核原完整压缩及展开身份；五份逻辑元数据均逐字节等于真实全书构建的输入。四项破坏负测和完整读取测试通过。runtime/core/build 代码及所有原始文学输入未变，未重跑全书。证明见 `scripts/optimized_translation/provision/TRANSPORT_REPACK_VALIDATION.json`；此处只改变交付包装，不改文学语义或既有运行时 pin。

@@ -72,11 +72,11 @@ incense 路线本身可以成立；问题是不能只凭这些片段把另一类
 
 ## 记录与可复查材料
 
-- [事前固定方案](./data/research/naming-guidance-experiment-20261013/protocol.md)
-- [共同证据](./data/research/naming-guidance-experiment-20261013/common-input.md)与[四条指导](./data/research/naming-guidance-experiment-20261013/guidance.md)
-- [普通轮 A](./build/research/naming-guidance-experiment-20261013/run-a.md)、[指导轮 B](./build/research/naming-guidance-experiment-20261013/run-b.md)、[独立重复 C](./build/research/naming-guidance-experiment-20261013/run-c.md)
-- [独立比较全文](./build/research/naming-guidance-experiment-20261013/independent-comparison.md)
-- [运行身份、参数与文件哈希](./data/research/naming-guidance-experiment-20261013/run-record.json)
+- [事前固定方案](../../data/research/naming-guidance-experiment-20261013/protocol.md)
+- [共同证据](../../data/research/naming-guidance-experiment-20261013/common-input.md)与[四条指导](../../data/research/naming-guidance-experiment-20261013/guidance.md)
+- [普通轮 A](../../data/research/naming-guidance-experiment-20261013/original-results/run-a-296732B700A6.md)、[指导轮 B](../../data/research/naming-guidance-experiment-20261013/original-results/run-b-AF76712043AC.md)、[独立重复 C](../../data/research/naming-guidance-experiment-20261013/original-results/run-c-56419B3DF594.md)
+- [独立比较全文](../../data/research/naming-guidance-experiment-20261013/original-results/independent-comparison-CAA2FA11AE98.md)
+- [运行身份、参数与文件哈希](../../data/research/naming-guidance-experiment-20261013/run-record.json)
 
 方法参考：[OpenAI 评估实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)。宗教、辞典及器物来源的具体链接、访问时间和本次继承范围见共同证据。未查阅现有小说英译本或平台目录。
 
