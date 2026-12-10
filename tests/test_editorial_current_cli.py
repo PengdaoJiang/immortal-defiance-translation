@@ -470,7 +470,7 @@ class EditorialDefaultSourceTests(unittest.TestCase):
 
     def test_unconnected_commands_are_rejected_before_their_handlers(self):
         calls = [(["build"], "command_build"), (["audit"], "command_audit"),
-                 (["doctor"], "command_doctor"), (["chinese-qa"], "command_chinese_qa"),
+                 (["doctor", "--full-stage"], "command_doctor"), (["chinese-qa"], "command_chinese_qa"),
                  (["freeze-stage", "M5"], "command_freeze_stage"), (["master"], "command_master"),
                  (["m1-assemble"], "command_m1_assemble"), (["m2-n0-assemble"], "command_m2_n0_assemble"),
                  (["m2-n1-assemble"], "command_m2_n1_assemble"),

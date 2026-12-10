@@ -9,9 +9,11 @@ python -B scripts/restore_master.py --repository . --check
 python -B scripts/restore_master.py --repository .
 ```
 
-第一条核对现存成品；第二条从接受输入补齐缺件。两条命令直接使用领域原件，现存文件有差异时报告问题。
+第一条核对现存成品；第二条从当前 Git 提交的正式成品补齐缺件。只补与 M7 清单逐字节匹配的成品，不覆盖现存差异，也不调用原生产渲染器。
 
-完工维护核对实际接受的 M7 成品及必要输入。M2→M3 准入检查属于另行授权的 M3 施工，不是成品阅读或恢复的前置；其隔离小样例仍用于维护相应生产工具。旧暂停现场的整包测试保存在 Git 历史，当前测试改为检查真实母版、明确拒绝母版差异和准确历史读取。
+完工维护核对实际接受的 M7 成品及必要输入；`python -B scripts/novel_pipeline.py doctor` 使用同一个只读核对，不读取旧收据、旧阶段准入或本机登记的候选版本。普通 PR 检查本次改动和必要依赖。
+
+历史生产诊断用 `doctor --full-stage` 和精确原件；在早期检出中，使用该版原有的 `doctor`。重新从原输入渲染母版用 `restore_master.py --repository <原版检出> --rebuild`。旧诊断仍按原规则核查收据和阶段控制；脱敏档案供阅读，其字节不能代替原收据核验的原件。两者都不是阅读、投稿或补齐已发布文件的前置。
 
 运行环境为 Python 3.11+ 和 Git；检索工具另用标准库 SQLite 的 FTS5/trigram。完整历史备份包括 Git 历史、必要领域原件和 LFS 正文。按需执行 `git lfs install --local`、`git lfs fetch --all origin`，随后增量同步；普通阅读直接使用当前成品。历史 LFS 的 `git show` 结果是对象指针，对应正文由 LFS 获取。原件的换行和字节身份按仓库属性保存。
 
@@ -43,7 +45,7 @@ python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.
 
 完工后退役的旧 M2 全量工作表、收据整表、代码候选和接续副本，完整版本保存在 `751264b91861b96d92d6be52f457be552adc5896` 的原路径。已有锁的历史原件可沿用 `editorial_delta.py --read-evidence PATH --evidence-commit 751264b91861b96d92d6be52f457be552adc5896 --evidence-sha256 LOCKED_SHA`；普通文档可直接查看该提交。现有 M2 历史输入测试仍使用其原固定提交 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436`。
 
-生产工具按用途调用：`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 会生成或重建 `build/`，`search` 可生成派生物，`doctor` 包含项目诊断；`translation-qa` 检查现存正文结构。assemble／capture／freeze／master 等命令用于相应生产任务。成品阅读使用本页开头的直接文件与恢复工具。
+生产工具按用途调用：`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 会生成或重建 `build/`，`search` 可生成派生物；`translation-qa` 检查现存正文结构。assemble／capture／freeze／master 等命令用于相应生产任务。成品阅读使用本页开头的直接文件与恢复工具。
 
 ## 运行时与技术记录
 

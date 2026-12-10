@@ -26894,8 +26894,23 @@ def command_m3_snapshot_capture(args: argparse.Namespace) -> int:
     return 0 if report["complete"] else 1
 
 
-@_with_m3_receipt_evidence
 def command_doctor(args: argparse.Namespace) -> int:
+    if getattr(args, "full_stage", False):
+        return _command_doctor_full_stage(args)
+    if any(getattr(args, name, None) for name in (
+        "m3_evidence_commit", "m3_record_bundle", "m3_judgment_view"
+    )):
+        raise PipelineError("historical evidence options require doctor --full-stage")
+    try:
+        from scripts import restore_master
+    except ModuleNotFoundError:
+        import restore_master
+    return restore_master.main(["--repository", str(ROOT), "--check"])
+
+
+@_with_m3_evidence_storage
+@_with_m3_receipt_evidence
+def _command_doctor_full_stage(args: argparse.Namespace) -> int:
     config = load_config()
     checks: list[tuple[str, bool, str]] = []
     doctor_corpus: Corpus | None = None
@@ -27973,7 +27988,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Prepare, audit, align, and search the immutable Chinese novel source."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
-    doctor = subparsers.add_parser("doctor", help="Validate runtime and locked inputs")
+    doctor = subparsers.add_parser("doctor", help="Check the accepted edition; historical stage diagnostics are opt-in")
+    doctor.add_argument("--full-stage", action="store_true",
+                        help="run the historical production checks on a checkout with its exact evidence")
     doctor.add_argument("--m3-evidence-commit", default=None,
                         help="exact local Git revision for absent locked M3 originals during broad checks")
     doctor.set_defaults(func=command_doctor)
@@ -28292,7 +28309,8 @@ def build_parser() -> argparse.ArgumentParser:
                              help="explicit domain base/change bundle for selected M3 originals; repeat as needed")
         command.add_argument("--m3-judgment-view", action="append", default=[],
                              help="explicit complete-equivalent judgment reading file; original receipt bytes remain in Git")
-        command.set_defaults(func=_with_m3_evidence_storage(command.get_default("func")))
+        if name != "doctor":
+            command.set_defaults(func=_with_m3_evidence_storage(command.get_default("func")))
     return parser
 
 
@@ -28300,6 +28318,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command == "doctor" and not args.full_stage:
+            return int(args.func(args))
         args.editorial_store = _resolve_editorial_store(args)
         if (args.command == "editorial-revision-check" and args.editorial_store is None
                 and args.revision is None):

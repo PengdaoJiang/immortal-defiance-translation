@@ -1,6 +1,8 @@
 # Codex task receipt contract
 
-`task-receipts.tsv` is the compact provenance registry for Codex literary work. It does not contain literary reasoning and it does not replace the reviewed artifact. UTF-8, LF or CRLF line endings, one header row, and tab-separated fields are required.
+`task-receipts.tsv` describes the original Codex production workflow. Its exact-byte contract applies when replaying that workflow with the archived originals. A redacted reading copy can preserve the decision without matching the original bytes. Edition recovery and ordinary PR review do not use this registry as an admission check.
+
+The registry does not contain literary reasoning or replace the reviewed artifact. UTF-8, LF or CRLF line endings, one header row, and tab-separated fields are required.
 
 ## Exact columns
 

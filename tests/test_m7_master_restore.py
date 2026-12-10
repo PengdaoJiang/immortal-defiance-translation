@@ -81,13 +81,81 @@ class RestoreTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             guard, control, artifacts, operations = self.fixture(folder)
             r.restore_files(guard, control, artifacts, **operations)
-            with patch.object(r, "prepare", return_value=(guard, control, None, operations)) as prep, \
+            with patch.object(r, "prepare_delivery", return_value=(guard, control, None, operations)) as prep, \
+                 patch.object(r, "prepare", side_effect=AssertionError("delivery check must not replay production")), \
                  patch.object(r, "restore_files", side_effect=AssertionError("check must not restore")), \
                  patch("sys.argv", ["restore_master.py", "--repository", folder, "--check"]), \
                  redirect_stdout(io.StringIO()) as output:
                 r.main()
             prep.assert_called_once_with(Path(folder), check=True)
             self.assertEqual(json.loads(output.getvalue())["status"], "checked")
+
+    def test_replay_requires_explicit_rebuild(self):
+        with TemporaryDirectory() as folder:
+            guard, control, artifacts, operations = self.fixture(folder)
+            with patch.object(r, "prepare", return_value=(guard, control, artifacts, operations)) as replay, \
+                 patch.object(r, "prepare_delivery", side_effect=AssertionError("replay must use original inputs")), \
+                 redirect_stdout(io.StringIO()):
+                self.assertEqual(r.main(["--repository", folder, "--rebuild"]), 0)
+            replay.assert_called_once_with(Path(folder))
+
+    def write_delivery_controls(self, root, control):
+        def write(path, document):
+            target = root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            raw = json.dumps(document).encode()
+            target.write_bytes(raw)
+            return {"path": path, "sha256": r.sha(raw), "bytes": len(raw)}
+        checksum = write(r.CHECKSUMS, control)
+        gate = write(r.GATE, {
+            "editorial_decisions": {"local_master_accepted": True},
+            "artifact_locks": {"local_master_accepted": [checksum]},
+        })
+        write(r.RESULT, {"operation": "install-master", "facts": {"M7_milestone": {
+            "state": "accepted", "blockers": [],
+        }}, "outputs": [gate]})
+
+    def committed_delivery(self, folder):
+        guard, control, artifacts, operations = self.fixture(folder)
+        root = guard.root
+        self.write_delivery_controls(root, control)
+        r.restore_files(guard, control, artifacts, **operations)
+        git = ["git", "-C", str(root), "-c", "user.name=Tester", "-c", "user.email=tester@local",
+               "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"]
+        for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "fixture"]):
+            subprocess.run([*git, *args], check=True, capture_output=True)
+        return root, control, artifacts
+
+    def test_committed_delivery_restores_without_production_files_or_receipts(self):
+        with TemporaryDirectory() as folder:
+            root, _, artifacts = self.committed_delivery(folder)
+            for name in artifacts:
+                (root / r.domain_name(name)).unlink()  # Only this test's disposable checkout.
+            with patch.object(r, "prepare", side_effect=AssertionError("do not open production")), \
+                 redirect_stdout(io.StringIO()):
+                self.assertEqual(r.main(["--repository", folder]), 0)
+                self.assertEqual(r.main(["--repository", folder, "--check"]), 0)
+            self.assertEqual({name: (root / r.domain_name(name)).read_bytes() for name in artifacts}, artifacts)
+            self.assertFalse((root / "build").exists())
+
+    def test_check_refuses_a_rewritten_gate_or_reception_in_the_worktree(self):
+        with TemporaryDirectory() as folder:
+            root, control, artifacts = self.committed_delivery(folder)
+            original_reception = (root / r.RESULT).read_bytes()
+            name = sorted(artifacts)[0]
+            new_bytes = b"unaccepted replacement"
+            (root / r.domain_name(name)).write_bytes(new_bytes)
+            for row in control["files"]:
+                if row["path"] == name:
+                    row["sha256"] = r.sha(new_bytes)
+            control["tree_sha256"] = r.sha(json.dumps(control["files"], ensure_ascii=False, sort_keys=True,
+                                                      separators=(",", ":")).encode())
+            self.write_delivery_controls(root, control)
+            with self.assertRaisesRegex(ValueError, "differs from its lock: .*installed-master"):
+                r.prepare_delivery(root, check=True)
+            (root / r.RESULT).write_bytes(original_reception)
+            with self.assertRaisesRegex(ValueError, "differs from its lock: .*delivery-gate"):
+                r.prepare_delivery(root, check=True)
 
     def test_missing_partial_and_idempotent_keep_existing_bytes_and_identity(self):
         for retained in (0, 1, 2, 3):
@@ -244,10 +312,18 @@ class CurrentMasterReadTests(unittest.TestCase):
 
     @contextmanager
     def read_only(self):
-        """Observe real IO; allow only reads and the adapter's Git HEAD query."""
+        """Observe real IO; only published metadata and read-only Git are needed."""
         active = [True]
         root = os.path.normcase(str(self.root))
         build = os.path.join(root, "build")
+        receipts = os.path.join(root, "data", "governance", "task-receipts.tsv")
+        git = ["git", "--no-replace-objects", "-C", str(self.root)]
+        head = subprocess.check_output([*git, "rev-parse", "--verify", "HEAD^{commit}"]).decode().strip()
+        allowed = [
+            [*git, "rev-parse", "--show-toplevel"],
+            [*git, "rev-parse", "--verify", "HEAD^{commit}"],
+            [*git, "cat-file", "blob", f"{head}:{r.RESULT}"],
+        ]
         def inside(value, base):
             if not isinstance(value, (str, bytes, os.PathLike)):
                 return False
@@ -258,6 +334,7 @@ class CurrentMasterReadTests(unittest.TestCase):
                 return
             if event == "open":
                 self.assertFalse(inside(args[0], build), "physical build read")
+                self.assertFalse(inside(args[0], receipts), "historical receipt read")
                 mode, flags = args[1:3]
                 writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or (
                     isinstance(flags, int) and flags & (
@@ -268,11 +345,10 @@ class CurrentMasterReadTests(unittest.TestCase):
                 paths = args[:2] if event in {"os.rename", "os.link", "os.symlink"} else args[:1]
                 self.assertFalse(any(inside(name, root) for name in paths), "repository mutation")
             elif event == "subprocess.Popen":
-                expected = ["git", "rev-parse", "--verify", "HEAD^{commit}"]
                 command = args[1]
-                self.assertEqual(command, subprocess.list2cmdline(expected)
-                                 if isinstance(command, str) else expected,
-                                 "only the read-only HEAD query is needed")
+                self.assertIn(command, [subprocess.list2cmdline(expected) if isinstance(command, str)
+                                        else expected for expected in allowed],
+                              "only the accepted Git identity is needed")
         sys.addaudithook(audit)
         try:
             yield
@@ -284,7 +360,7 @@ class CurrentMasterReadTests(unittest.TestCase):
             for name in ("require_m2_external_acceptance_for_m3", "_m3_post_m2_successor_prestate",
                          "validate_nomenclature", "run_build", "build_expected_master_artifacts"):
                 stack.enter_context(patch.object(p, name, side_effect=AssertionError(name + " was called")))
-            guard, control, artifacts, operations = r.prepare(self.root, check=True)
+            guard, control, artifacts, operations = r.prepare_delivery(self.root, check=True)
             self.assertIsNone(artifacts)
             result = r.check_files(guard, control, boundary=operations["boundary"])
             self.assertEqual(result, {"status": "checked", "created": [],
@@ -306,7 +382,8 @@ class CurrentMasterReadTests(unittest.TestCase):
         with self.read_only(), patch.object(Path, "read_bytes", drift):
             with self.assertRaisesRegex(ValueError,
                     r"^existing master differs from frozen bytes: build/master/manifest\.json$"):
-                r.prepare(self.root, check=True)
+                guard, control, _, operations = r.prepare_delivery(self.root, check=True)
+                r.check_files(guard, control, boundary=operations["boundary"])
         self.assertEqual(changed, [True])
         self.assertEqual(target.read_bytes(), original)
         self.assertEqual(bounded.ReadGuard._signature(target.stat()), signature)

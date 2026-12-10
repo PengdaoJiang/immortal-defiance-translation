@@ -5,8 +5,10 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import stat
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -77,7 +79,7 @@ def inventory(guard, expected):
 
 
 def check_files(guard, control, *, boundary):
-    """Read current domain bytes and their accepted inputs; never restore."""
+    """Check all three accepted members; never restore."""
     expected = frozen_files(control)
     actual = inventory(guard, expected)
     missing = CANONICAL - actual.keys()
@@ -124,8 +126,66 @@ def restore_files(guard, control, artifacts, *, atomic_write, publish, boundary)
             "matched": [domain_name(n) for n in sorted(previous)]}
 
 
+def _git_read(root, *args):
+    env = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    try:
+        result = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(root), *args],
+            stdin=subprocess.DEVNULL, capture_output=True, env=env, timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError("could not read the committed master locally") from exc
+    require(result.returncode == 0, "could not read the committed master locally")
+    return result.stdout
+
+
+def prepare_delivery(repository, *, check):
+    """Check/restore the accepted release without replaying production."""
+    root = Path(repository).resolve(strict=True)
+    sys.path.insert(0, str(root))
+    from scripts.m5_bounded_freeze import ReadGuard
+    from scripts.optimized_translation.runtime import platform_api
+
+    guard = ReadGuard(SimpleNamespace(ROOT=root, PipelineError=ValueError))
+    guard.record_units()
+    toplevel = Path(os.fsdecode(_git_read(root, "rev-parse", "--show-toplevel")).rstrip("\r\n"))
+    require(toplevel.resolve(strict=True) == root, "expected the exact checkout root")
+
+    def current_head():
+        return _git_read(root, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
+
+    head = current_head()
+    def committed(path):
+        return _git_read(root, "cat-file", "blob", f"{head}:{path}")
+
+    # The accepted Git record, not self-consistent edited controls in the
+    # worktree, is the authority for this already-published edition.
+    accepted = json.loads(guard.add(RESULT, sha(committed(RESULT))))
+    milestone = accepted.get("facts", {}).get("M7_milestone", {})
+    require(accepted.get("operation") == "install-master" and milestone.get("state") == "accepted"
+            and milestone.get("blockers") == [], "actual accepted M7 reception is required")
+    gate_refs = [ref for ref in accepted["outputs"] if ref["path"] == GATE]
+    require(len(gate_refs) == 1, "one accepted delivery gate is required")
+    gate = json.loads(guard.add_ref(gate_refs[0]))
+    require(gate["editorial_decisions"].get("local_master_accepted") is True, "M7 is not currently accepted")
+    locks = [ref for ref in gate["artifact_locks"]["local_master_accepted"] if ref["path"] == CHECKSUMS]
+    require(len(locks) == 1, "one accepted master inventory is required")
+    control = json.loads(guard.add_ref(locks[0]))
+
+    def boundary():
+        guard.verify()
+        require(current_head() == head, "HEAD changed during master restoration")
+
+    if check:
+        return guard, control, None, {"boundary": boundary}
+    artifacts = {name: committed(domain_name(name)) for name in frozen_files(control)}
+    return guard, control, artifacts, dict(atomic_write=platform_api.write_exclusive,
+                                           publish=platform_api.publish_noreplace, boundary=boundary)
+
+
 def prepare(repository, *, check=False):
-    """Inherit the actual accepted roots, not another full final-QA admission."""
+    """Replay the original render from its exact accepted inputs and code."""
     root = Path(repository).resolve(strict=True)
     sys.path.insert(0, str(root))
     adapter_path = root / "data/editorial/m7/technical/final-reception/check_current.py"
@@ -199,20 +259,25 @@ def prepare(repository, *, check=False):
         publish=platform_api.publish_noreplace, boundary=boundary)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", type=Path, default=Path.cwd(), help="Git checkout (default: current directory)")
-    parser.add_argument("--check", action="store_true", help="read-only check of accepted inputs and translation/en/master; refuse missing files")
-    args = parser.parse_args()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="read-only byte check of the accepted delivery; refuse missing files")
+    mode.add_argument("--rebuild", action="store_true", help="replay the original render in a checkout with the exact accepted inputs and code")
+    args = parser.parse_args(argv)
     try:
-        guard, control, artifacts, operations = prepare(args.repository, check=args.check)
+        guard, control, artifacts, operations = (
+            prepare(args.repository) if args.rebuild else prepare_delivery(args.repository, check=args.check)
+        )
         result = (check_files(guard, control, boundary=operations["boundary"]) if args.check else
                   restore_files(guard, control, artifacts, **operations))
         print(json.dumps(result, ensure_ascii=False))
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
         parser.exit(1, "REFUSED: " + str(exc) +
                     "\nNo public member was overwritten or removed; a complete published subset may remain.\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

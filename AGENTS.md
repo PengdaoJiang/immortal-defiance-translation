@@ -5,11 +5,11 @@ This is a traceable literary English translation of 《仙逆》. M7 is accepted
 ## Reading and storage
 
 - [README.md](README.md) links the full text, bilingual edition and approved glossary. The accepted delivery is in `translation/en/master/`; structured originals are in `translation/en/units/` and `translation/en/metadata.json`.
-- `python -B scripts/restore_master.py --check` checks the delivery. Running it without `--check` restores missing files from accepted inputs; existing differences are reported for investigation.
+- `python -B scripts/restore_master.py --check` checks the accepted delivery. Running it without `--check` restores missing files from the committed master after checking their accepted bytes. `--rebuild` explicitly replays the original render with its archived inputs and code.
 - `build/` holds temporary work and is empty at completed handoff. Reading and recovery use the domain files. Frozen `build/master/` labels retain their historical identity.
 - Store each necessary original in its subject area: research in `data/research/` and `docs/research/`, nomenclature in its existing attempts, source/alignment in `data/alignment/` or `data/editorial/`, editorial evidence in `data/editorial/`, target snapshots in `data/editorial/history/`, and current prose in `translation/en/`.
 - Use project-relative paths and exact domain or pinned Git references. Reuse retained originals; place new role outputs and necessary attachments in their domain before freezing. Retire temporary copies after checking the actual readers.
-- Locked originals retain their exact bytes, real identities, conclusions and qualifications. Past versions and execution records are available through Git history.
+- Preserve accepted originals byte for byte in their archive, with their identities, conclusions and qualifications. A public copy with private execution details omitted preserves the reasoning and credit; it does not replace the exact archived original.
 
 ## Literary work
 
@@ -18,15 +18,14 @@ This is a traceable literary English translation of 《仙逆》. M7 is accepted
 - Whole-book research supports local wording that preserves voice, speaker, conditions, ambiguity and disclosure. Research citations include a URL/source ID and access date.
 - Use the approved termbase with its senses, aliases and usage scope. Confirmed surname–given-name structures use surname-first standard pinyin; other forms follow the documented literary route.
 - Professional religious, mythological, historical and literary correspondences, derivatives and coinages are available for fictional adaptation. Explain the supported relationship, concrete semantic differences and affected uses.
-- Codex performs production, review and adjudication. The user supplies goals, taste and necessary direction.
-- New literary acceptance uses three distinct real canonical Codex task IDs: producer → counter-reviewer → adjudicator. The reviewer reads the locked output; the adjudicator reads the complete effective chain and applicable uses, and gives explicit dispositions.
-- Keep substantive reasons with the original artifacts and responsibility in `data/governance/task-receipts.tsv`, following `data/governance/schema.md`. Codex decides literary matters; deterministic tools check identity, anchors, coverage and reproducibility.
+- Accept proposals through ordinary PRs. A change to meaning, voice, or approved terminology needs independent literary review of the affected passages; the maintainer records the decision and reason. Routine corrections use ordinary review. Contributors do not need Codex task IDs, signed commits, or project receipts.
+- Keep the reasons and source anchors with substantive decisions. The historical Codex production, counter-review and adjudication roles remain documented in their artifacts and receipts; those receipts describe the original production releases, not PR admission.
 - Inherit unchanged accepted conclusions. Review the actual change and its necessary dependencies; the formal merger handles scope, version and cross-package consistency.
 - Detailed contracts: [milestones](docs/workflow/milestones.md), [termbase](docs/editorial/termbase-policy.md), [style](docs/editorial/translation-style-guide.md), [governance](docs/editorial/codex-governance.md).
 
 ## Maintenance and exchange
 
-- Use existing validated tools, including `scripts/novel_pipeline.py`. Routine work uses scoped checks. An explicitly created native runtime and a genuinely changed source basis use their corresponding admission procedures. Platform adapters provide the required filesystem/process semantics and report unsupported capabilities.
+- Check the accepted edition with `python -B scripts/restore_master.py --check`. For a proposal, check the changes and their necessary dependencies. Use full historical stage checks only when replaying an original production version. Platform adapters provide filesystem and process support without machine-specific paths in the project.
 - Keep current entry points focused on present facts, useful procedures and evidence links. Reuse the existing subject directories and coordination facilities.
 - The private GitHub repository `PengdaoJiang/immortal-defiance-translation` exchanges versions across hosts; Drive holds backups. Git retains necessary history, including LFS objects. Credentials and machine-private state stay local.
 - Commits, synchronization and literary acceptance have separate responsibilities. Uploads, pushes, publication and sharing changes follow explicit user authorization. Fetch and reconcile remote work before updating a shared branch.

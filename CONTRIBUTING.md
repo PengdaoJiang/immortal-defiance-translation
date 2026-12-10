@@ -1,12 +1,14 @@
 # 贡献指南
 
-翻译、考据与工具改进都欢迎。请说明改动范围、依据和实际核对结果；涉及文学取舍时，保留段落或术语 ID、公开出处和审读理由，并遵循[工作规则](AGENTS.md)。不要从废弃克隆或保全副本投稿，也不要把旧历史合并回当前分支。
+翻译、考据与工具改进都欢迎。用普通 PR 提交，说明改了什么、对应段落或术语、怎样核对。错字、排版、文档和工具修正走常规评审；改变译义、人物声线或正式术语的提案，由独立读者核对实际用法，维护者记录取舍及理由。贡献者不需要数字签名、Codex 任务 ID、另填收据或重验旧里程碑。
+
+译文提案改相应的[结构化正文](translation/en/units/)或[术语表](data/termbase/)，以相对路径或稳定 ID 定位。冻结母版是已有成品，不是投稿草稿。提案核对本次变更；核查已接受的成品才用 `python -B scripts/restore_master.py --check`。
 
 ## 上传前在本机检查
 
 预检用现有的 Python 3.11+ 和 Git；实际检查或上传 LFS 时还需要 Git LFS。
 
-1. 从当前脱敏的官方 `main` 干净克隆或派生分支。用公开昵称和 [GitHub 提供的 no-reply 邮箱](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)设置此克隆的 Git 作者身份，不用私人邮箱。投稿只推送指定分支，不用 `--all` 或 `--mirror`。
+1. 从当前脱敏的官方 `main` 干净克隆或派生分支，不合入旧私有历史。用公开昵称和 [GitHub 提供的 no-reply 邮箱](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)设置此克隆的 Git 作者身份，不用私人邮箱。投稿只推送指定分支。
 2. 暂存后、提交前，在仓库根运行 `python -B scripts/check_contribution_privacy.py --staged`。推送前先更新可信的官方基线，再运行 `python -B scripts/check_contribution_privacy.py --range origin/main HEAD`；若 `origin` 是自己的 fork，则用指向官方仓库的 `upstream/main`。范围检查包括中途加入、后来又删掉的内容；不能只核对最后一版。
 3. 预检以暂存内容和待推送提交为准。LFS 文件需要核对本地实体，只有指针或实体缺失不算通过；无法核对的二进制、归档和机器原始日志会阻断投稿。命中后在本地修正并复查，分享检查结果时只发类别和数量，不贴原值。
 

@@ -40,7 +40,7 @@ M7 已于 **2026-11-14** 完成全书总校与本地主母版验收，文学施�
 python -B scripts/restore_master.py --check
 ```
 
-成品缺失时去掉 `--check` 执行恢复，工具按冻结字节补齐 `translation/en/master/`。现存文件有差异时会报告具体问题。
+成品缺失时去掉 `--check`，从当前 Git 提交按冻结字节补齐 `translation/en/master/`。现存差异只报告、不覆盖。需要从原输入重新渲染时，使用[技术说明中的历史重放入口](docs/workflow/optimized-translation.md#完工维护与历史取证)。
 
 按章阅读和主动查阅原注的示例：
 

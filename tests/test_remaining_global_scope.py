@@ -1,5 +1,5 @@
 """Current controls select their evidence; explicit audits retain exact history."""
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 import io
 import json
 from pathlib import Path
@@ -7,8 +7,43 @@ import tempfile
 import unittest
 from unittest import mock
 
-from scripts import novel_pipeline as p
+from scripts import novel_pipeline as p, restore_master
 from tests.receipt_helpers import ReceiptWorkspace
+
+
+class CompletedDoctorTests(unittest.TestCase):
+    def test_default_does_not_load_the_installed_store_or_production_evidence(self):
+        with (
+            mock.patch.object(p, "_resolve_editorial_store", side_effect=AssertionError("old store")),
+            mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("historical receipts")),
+            mock.patch.object(p, "_command_doctor_full_stage", side_effect=AssertionError("historical checks")),
+            mock.patch.object(restore_master, "main", return_value=0) as check,
+        ):
+            self.assertEqual(p.main(["doctor"]), 0)
+        check.assert_called_once_with(["--repository", str(p.ROOT), "--check"])
+
+    def test_full_stage_is_explicit_and_keeps_the_historical_checker(self):
+        with (
+            mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("old receipt differs")) as history,
+            mock.patch.object(restore_master, "main", side_effect=AssertionError("wrong checker")),
+            mock.patch.object(p, "load_config", return_value={}),
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            # The other historical readers can fail in this incomplete fixture.
+            self.assertEqual(p.main(["doctor", "--full-stage"]), 2)
+        history.assert_called()
+        self.assertIn("[FAIL] codex-task-receipts: old receipt differs", output.getvalue())
+
+    def test_history_options_do_not_implicitly_enable_full_stage(self):
+        for option in ("--m3-evidence-commit", "--m3-record-bundle", "--m3-judgment-view"):
+            with (
+                self.subTest(option=option),
+                mock.patch.object(p, "_command_doctor_full_stage", side_effect=AssertionError("historical checks")),
+                mock.patch.object(restore_master, "main", side_effect=AssertionError("wrong checker")),
+                redirect_stderr(io.StringIO()) as errors,
+            ):
+                self.assertEqual(p.main(["doctor", option, "example"]), 2)
+                self.assertIn("require doctor --full-stage", errors.getvalue())
 
 
 class ReceiptFixture(unittest.TestCase):
