@@ -23,27 +23,27 @@ Windows 克隆的长路径设置：
 git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defiance-translation.git
 ```
 
-历史取证按准确版本选择所需原件。命令 `scripts/editorial_delta.py --read-evidence PATH --evidence-sha256 LOCKED_SHA` 读取指定原件；基底／变化表示的 JSONL 另给 `--record-bundle BUNDLE --record-version VERSION`，并可用 `--line`／`--json-pointer` 限定范围。参数取自实际原锁和对应表示，[原 README 示例](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/4463fe38e3e2a4962684103452cb9fb1ebe3398e/README.md#L100-L116)提供细节。
+历史取证按准确版本选择所需原件。命令 `scripts/editorial_delta.py --read-evidence PATH --evidence-sha256 LOCKED_SHA` 读取指定原件；基底／变化表示的 JSONL 另给 `--record-bundle BUNDLE --record-version VERSION`，并可用 `--line`／`--json-pointer` 限定范围。参数取自实际原锁和对应表示，[原 README 示例](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fd8044bc9548ff797ba40a941c36ae258eb25b4a/README.md#L100-L116)提供细节。
 
 旧安装或审裁读取器的可选参数：
 
 | 显式参数 | 准确 Git 版本及用途 |
 | --- | --- |
-| `--m3-evidence-commit` | `242df26b1efe6139c420bf3d34b7f1e602ccaccb`：已退役的 M3 附件、必要前代稿及登记输出 |
-| `--m2-evidence-commit` | `e237f01bb8ce60911514b29dbae5487f9e495177`：相应接收入口选定的 M2 签定原件 |
-| `--m2-predecessor-commit` | `ce592febedd70fd88947b8b4da36a708eea02119`：特定 M2 前态 |
+| `--m3-evidence-commit` | `c9f81d90b363c380487c22a94508e5bbf787da8e`：已退役的 M3 附件、必要前代稿及登记输出 |
+| `--m2-evidence-commit` | `d254baa71bf5789e1110e77677de063a0e6bc046`：相应接收入口选定的 M2 签定原件 |
+| `--m2-predecessor-commit` | `6ce402f95a1c8f7bb84bbf2b39919c185bb69152`：特定 M2 前态 |
 
-各命令核对选定版本及原锁；差异会作为读取错误报告。M2 旧根账、M5 历史输入及特定接收路径见[历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/4463fe38e3e2a4962684103452cb9fb1ebe3398e/README.md#L178-L229)。清理批次和恢复实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
+各命令核对选定版本及原锁；差异会作为读取错误报告。M2 旧根账、M5 历史输入及特定接收路径见[历史读法](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/fd8044bc9548ff797ba40a941c36ae258eb25b4a/README.md#L178-L229)。清理批次和恢复实绩见[存储记录](../../data/governance/incidents/build-storage-closeout-20261027.json)。
 
 例如，M2 已签候选锁中的 `build/.../candidate-root/nomenclature/dossiers.tsv` 是当时的路径身份；其准确原件可直接从以下 Git 版本读取。读取器先核对完整原件，再返回所选行；当前正式表已有后续变化，不能替代这个历史版本。
 
 ```text
-python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.tsv --evidence-commit e237f01bb8ce60911514b29dbae5487f9e495177 --evidence-sha256 78D1A9BB10BAE34B2BBA1C5D6DF00F7B50A2404FF3920F46EDB497500BB1C047 --line 1
+python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.tsv --evidence-commit d254baa71bf5789e1110e77677de063a0e6bc046 --evidence-sha256 78D1A9BB10BAE34B2BBA1C5D6DF00F7B50A2404FF3920F46EDB497500BB1C047 --line 1
 ```
 
 这条读取直接使用 Git 原件，旧 `build/` 地址只保留在签定记录中作为来源信息。
 
-完工后退役的旧 M2 全量工作表、收据整表、代码候选和接续副本，完整版本保存在 `751264b91861b96d92d6be52f457be552adc5896` 的原路径。已有锁的历史原件可沿用 `editorial_delta.py --read-evidence PATH --evidence-commit 751264b91861b96d92d6be52f457be552adc5896 --evidence-sha256 LOCKED_SHA`；普通文档可直接查看该提交。现有 M2 历史输入测试仍使用其原固定提交 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436`。
+完工后退役的旧 M2 全量工作表、收据整表、代码候选和接续副本，完整版本保存在 `a721930dc5af9ce16c1950f8c5977fbbff1cd15d` 的原路径。已有锁的历史原件可沿用 `editorial_delta.py --read-evidence PATH --evidence-commit a721930dc5af9ce16c1950f8c5977fbbff1cd15d --evidence-sha256 LOCKED_SHA`；普通文档可直接查看该提交。现有 M2 历史输入测试仍使用其原固定提交 `08a7fe1827f84b2131a81e644e8476ed80512ac9`。
 
 生产工具按用途调用：`novel_pipeline.py` 的 `build`、`audit`、全阶段 QA、`gate --refresh`／`milestones --refresh` 会生成或重建 `build/`，`search` 可生成派生物；`translation-qa` 检查现存正文结构。assemble／capture／freeze／master 等命令用于相应生产任务。成品阅读使用本页开头的直接文件与恢复工具。
 
@@ -51,4 +51,4 @@ python -B scripts/editorial_delta.py --read-evidence data/nomenclature/dossiers.
 
 [运行时说明](../../scripts/optimized_translation/runtime/README.md)和[平台接口](../../scripts/optimized_translation/runtime/PLATFORM_API.md)介绍有界读取、增量存储、恢复及实际能力。
 
-M6 接入过程、固定版本命令和逐批性能记录保存在[此文档的历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/c736bea7138ac1bd4f43f2158ac0ac01dc92584a/docs/workflow/optimized-translation.md#历史-m6-优化投影已测范围与限制)。[技术验收记录](optimized-translation-validation.md)保留当时的测试数据与适用范围。
+M6 接入过程、固定版本命令和逐批性能记录保存在[此文档的历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d9ed3deb9b922a3fccad0e6f18e7bc298973b51a/docs/workflow/optimized-translation.md#历史-m6-优化投影已测范围与限制)。[技术验收记录](optimized-translation-validation.md)保留当时的测试数据与适用范围。

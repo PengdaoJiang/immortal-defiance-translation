@@ -10,7 +10,7 @@ import subprocess
 import sys
 from urllib.parse import unquote_to_bytes
 
-SANITIZED_ROOT = "75c282a2446bfe3cebc9a78c4d41a7bb6e0c86a9"
+SANITIZED_ROOT = "a4dcb6ce1621f2fdcd93d1d45ce8970720337ac5"
 MAX_BLOB = 160 * 1024 * 1024
 OID = re.compile(rb"[0-9a-f]{40}")
 EMAIL = re.compile(rb"[a-z0-9_.+-]+(?:\[bot\])?@[a-z0-9.-]+\.[a-z]{2,}", re.I)

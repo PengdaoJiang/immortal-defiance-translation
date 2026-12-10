@@ -6,7 +6,7 @@
 
 M1 完成中文全文对齐与有据限界，M2 完成锁定输入的去向、必要书外研究和独立审理，M3 完成全部活动对象及实际称名用途的英译命名。维护时继承有效快照、真实 P/C/A 和语义锁；新增问题按具体源段、证据和影响范围进入相应局部后继。
 
-原阶段授权、停点及当时状态保存在[本文历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/c736bea7138ac1bd4f43f2158ac0ac01dc92584a/docs/workflow/pretranslation-gate.md)。
+原阶段授权、停点及当时状态保存在[本文历史版本](https://github.com/PengdaoJiang/immortal-defiance-translation/blob/d9ed3deb9b922a3fccad0e6f18e7bc298973b51a/docs/workflow/pretranslation-gate.md)。
 
 ## M4：试译、风格冻结及技术放行
 
